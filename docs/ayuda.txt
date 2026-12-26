@@ -16,32 +16,46 @@ make help | less (flechas para desplazarte y q para salir).
    make gpu         Comprueba grupos y aceleración OpenGL del contenedor.
                     Si aparece llvmpipe, revisá la sección de GPU del README.
 
-2. Práctica del curso con TurtleSim
+2. Clases 1 y 2 | ROS 2 y los tópicos de TurtleSim (docs/CURSO.md)
 
-   Con el servicio activo, dejá cada proceso en su propia terminal.
+   A  make aula     Antes de iniciar el simulador, ejecutá dentro del aula:
 
-   A  make sim      Abre el simulador. Dejá la ventana abierta.
-   B  make mando    Mueve la tortuga con las flechas. Dale foco a la terminal B.
-   C  make aula     Abre Bash con ROS 2 en el contenedor. Allí podés ejecutar:
-
-         ls ~                 # curso y ros2_ws
-         ls ~/curso           # ejemplos de solo lectura, también en /curso
          ros2 node list
          ros2 topic list -t
+         ros2 topic echo /rosout
+
+      /rosout transporta registros y /parameter_events informa cambios
+      de parámetros. Dejá el observador activo mientras abrís B.
+
+   B  make sim      Abre la tortuga. En A cortá echo con Ctrl+C y compará:
+
+         ros2 topic list -t
+         ros2 node info /turtlesim
          ros2 topic echo /turtle1/pose --once
-         ros2 topic hz /turtle1/pose
+         ros2 topic echo /turtle1/color_sensor --once
 
-   D  make monitor  Lee /turtle1/pose y publica el estado en /curso/estado.
-                    Muestra los cambios de estado y no mueve la tortuga.
-                    Para ver todos los mensajes, en C cortá hz con Ctrl+C y usá:
+   C  make mando    En A ejecutá ros2 topic echo /turtle1/cmd_vel.
+                    Pulsá las flechas con el foco en C. Observá avance y giro.
+                    Cerrá el mando antes de publicar desde Python.
 
-         ros2 topic echo /curso/estado
+   D  make monitor  Lee la pose y publica en /curso/estado.
+                    Para verlo, en A ejecutá ros2 topic echo /curso/estado.
 
-   Estos cuatro comandos usan ROS_DOMAIN_ID=25 y ROS_LOCALHOST_ONLY=1.
-   Si no ves la tortuga en ros2 node list, verificá que A siga abierta y
-   que hayas entrado en C con make aula.
+   Estos comandos usan el dominio 25 y comunicación local.
 
-3. Programar en Python con el paquete local avances
+3. Python con TurtleSim | Dentro del aula
+
+         cat ~/curso/README.md
+         cat ~/curso/01_turtlesim/README.md
+         mkdir -p ~/ros2_ws/src/fundamentos_python
+         cp -n ~/curso/01_turtlesim/*.py ~/ros2_ws/src/fundamentos_python/
+         cd ~/ros2_ws/src/fundamentos_python
+         python3 01_movimiento.py
+         python3 02_publicar.py
+
+   El primero imprime Twist. El segundo publica la orden de movimiento.
+   Seguí con pose, color, arcos y distancia en la guía. Para practicar
+   más adelante con un paquete instalado, usá avances.
 
    Si tenés ros2_ws/src/avances, dejá make sim activo y cerrá make mando
    con Ctrl+C para evitar órdenes simultáneas. Dentro de make aula ejecutá:
@@ -96,6 +110,3 @@ make help | less (flechas para desplazarte y q para salir).
    make grafico      Abre rqt_graph para ver las conexiones.
    make integrador   Con make sim activo y sin mando, recorre cuatro puntos
                      y guarda un CSV en ros2_ws. Usá make monitor en paralelo.
-
-   Dentro del aula leé las diez prácticas con cat ~/curso/python/README.md
-   y ejecutá python3 ~/curso/python/01_velocidad.py para empezar.

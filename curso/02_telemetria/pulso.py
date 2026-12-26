@@ -1,5 +1,6 @@
 """Ejemplo para copiar al paquete pulso_aula."""
 import rclpy
+from rclpy.executors import ExternalShutdownException
 from rclpy.node import Node
 from std_msgs.msg import UInt32
 
@@ -18,7 +19,7 @@ def main(args=None):
     nodo.create_timer(0.5, emitir)
     try:
         rclpy.spin(nodo)
-    except KeyboardInterrupt:
+    except (KeyboardInterrupt, ExternalShutdownException):
         pass
     finally:
         nodo.destroy_node()

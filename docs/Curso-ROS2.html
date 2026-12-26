@@ -182,14 +182,8 @@ href="#turtle-ros-2-humble--de-la-primera-orden-a-la-supervisión-de-un-robot"
 id="toc-turtle-ros-2-humble--de-la-primera-orden-a-la-supervisión-de-un-robot">🐢
 ROS 2 Humble · De la primera orden a la supervisión de un robot</a>
 <ul>
-<li><a href="#compass-cómo-empezar-en-itba"
-id="toc-compass-cómo-empezar-en-itba">🧭 Cómo empezar en itba</a></li>
-<li><a href="#1--desktop_computer-qué-se-ejecuta-y-dónde"
-id="toc-1--desktop_computer-qué-se-ejecuta-y-dónde">1 · 🖥️ ¿Qué se
-ejecuta y dónde?</a></li>
-<li><a href="#2--satellite-seguir-una-orden-desde-el-teclado"
-id="toc-2--satellite-seguir-una-orden-desde-el-teclado">2 · 📡 Seguir
-una orden desde el teclado</a></li>
+<li><a href="#ros2">1 · ¿Qué es ROS 2 y qué tópicos aparecen al empezar?</a></li>
+<li><a href="#tortuga">2 · Los tres tópicos de TurtleSim</a></li>
 <li><a href="#3--bricks-del-script-al-paquete-ejecutable"
 id="toc-3--bricks-del-script-al-paquete-ejecutable">3 · 🧱 Del script al
 paquete ejecutable</a></li>
@@ -242,128 +236,116 @@ Hiwonder.</p>
 que no cambia. ¿El robot se detuvo, se perdió la comunicación o el
 sensor sigue enviando el mismo valor? Vas a construir una respuesta
 medible y a explicar qué sigue sin poder saberse.</p>
-<p>En el aula, leé <code>cat ~/curso/python/README.md</code> para empezar las diez prácticas de Python y el integrador de posición.</p>
-<h2 id="compass-cómo-empezar-en-itba">🧭 Cómo empezar en itba</h2>
-<ol type="1">
-<li>Extraé Curso-ROS2 en <code>~/robots_workspace/Containers</code>. Respaldá los cambios locales y conservá <code>ros2_ws</code> si actualizás el proyecto.</li>
-<li>Para instalar Docker, comprobar X11 y entender los permisos, usá el
-<code>README.md</code> incluido. Se necesita Ubuntu con sesión gráfica,
-Docker Compose v2, Python 3, Make, xauth y dispositivos DRM. La PC de
-referencia ya mostró Intel ADL GT2 acelerada, con grupos 44 y 110. En
-otra PC verificá de nuevo.</li>
-<li>Ejecutá la siguiente secuencia en la <strong>PC</strong>. La
-recreación incorpora la carpeta compartida <code>/curso</code> y
-descarta los cambios manuales dentro del contenedor fuera de los
-montajes.</li>
-</ol>
-<pre class="bash"><code>cd ~/robots_workspace/Containers/Curso-ROS2
-make pruebas
-make relanzar
-make gpu
-make aula</code></pre>
-<p><strong>Convención para todo el curso.</strong> 🖥️ Las órdenes
-<code>make</code> se ejecutan en la PC desde esa carpeta. 🐳 El resto se
-ejecuta en el contenedor después de <code>make aula</code>. Abrí una
-terminal por proceso que quede activo. Si abrís otra, repetí el
-<code>cd</code> y luego <code>make aula</code> cuando corresponda.
-<code>Ctrl+C</code> corta la actividad en primer plano.
-<code>exit</code> vuelve al host. Al cambiar de clase, cerrá los
-procesos de la anterior.</p>
+<p><a href="../curso/README.md">Índice de prácticas y anexos</a> · <a href="../curso/plantillas/bitacora.md">Plantilla de bitácora</a></p>
+<h2 id="ros2">1 · ¿Qué es ROS 2 y qué tópicos aparecen al empezar?</h2>
+<p><strong>ROS 2</strong> reúne bibliotecas y herramientas para construir programas de robótica que intercambian datos. Humble es la distribución que usamos. TurtleSim simula una tortuga y nos permite ver qué efecto tiene cada orden. Docker proporciona el entorno donde corren los programas.</p>
+<p>Imaginá que manejás la tortuga con el teclado. Un programa interpreta las flechas y otro calcula el movimiento. ¿Cómo llega la orden de uno al otro?</p>
+<ul>
+<li>Un <strong>nodo</strong> es un participante del sistema. Un proceso puede contener varios nodos.</li>
+<li>Un <strong>tópico</strong> es un canal con nombre. Su tipo de mensaje define qué campos se intercambian.</li>
+<li>Un <strong>publicador</strong> envía mensajes. Un <strong>suscriptor</strong> recibe los que se publican en ese tópico con un tipo y políticas de comunicación compatibles.</li>
+<li>El <strong>grafo de ROS 2</strong> describe a los nodos y sus conexiones. La terminal permite inspeccionarlo. Un comando como <code>ros2 topic echo</code> también crea un suscriptor.</li>
+</ul>
+<h3>Preparar el entorno</h3>
+<p>En la PC ubicá el proyecto en <code>~/robots_workspace/Containers/Curso-ROS2</code>. Para instalar los requisitos consultá el <a href="../README.md">README</a>. Si ya tenés el servicio activo, podés pasar directamente a <code>make aula</code>.</p>
+<pre><code class="language-bash">cd ~/robots_workspace/Containers/Curso-ROS2
+make iniciar
+make diagnostico
+make aula
+</code></pre>
+<p>Las órdenes <strong>make</strong> se ejecutan en la PC desde esa carpeta. Las órdenes <strong>ros2</strong> y <strong>python3</strong> van dentro del aula. Usá una terminal por proceso. Ctrl+C interrumpe una observación y exit sale del aula. El aula usa el dominio 25 y comunicación local. Los comandos alternativos make entrar, make tortuga y make teclado pueden usar otro dominio.</p>
+<h3>Primera medición sin tortuga</h3>
+<p>Dejá cerrados el simulador, el mando y el monitor. En la terminal A, dentro del aula, ejecutá las órdenes de a una.</p>
+<pre><code class="language-bash">printenv ROS_DISTRO ROS_DOMAIN_ID ROS_LOCALHOST_ONLY
+ros2 pkg prefix turtlesim
+ros2 node list
+ros2 topic list -t
+</code></pre>
+<p>Esperá Humble (humble), 25 y 1. La ruta del paquete indica que está instalado. La lista de nodos puede estar vacía. Aunque todavía no arrancaste el simulador, es habitual encontrar estos dos tópicos de infraestructura.</p>
 <table>
 <thead>
-<tr class="header">
-<th>Orden 🖥️</th>
-<th>Para qué sirve</th>
+<tr>
+<th>Tópico</th>
+<th>Tipo</th>
+<th>Qué transporta</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
-<td><code>make iniciar</code></td>
-<td>Arranque habitual después de la primera instalación.</td>
+<tr>
+<td><code>/rosout</code></td>
+<td><code>rcl_interfaces/msg/Log</code></td>
+<td>Registros de los nodos, con nivel, nombre y texto.</td>
 </tr>
-<tr class="even">
-<td><code>make aula</code></td>
-<td>Abre una terminal ROS 2 en el dominio 25, con comunicación
-local.</td>
-</tr>
-<tr class="odd">
-<td><code>make sim</code> y <code>make mando</code></td>
-<td>Inician por separado la simulación y el teclado en ese dominio.</td>
-</tr>
-<tr class="even">
-<td><code>make monitor</code></td>
-<td>Ejecuta el supervisor desarrollado para este curso.</td>
-</tr>
-<tr class="odd">
-<td><code>make pruebas</code></td>
-<td>Prueba la lógica en la PC sin necesitar ROS ni Docker.</td>
-</tr>
-<tr class="even">
-<td><code>make detener</code></td>
-<td>Detiene el servicio al terminar.</td>
+<tr>
+<td><code>/parameter_events</code></td>
+<td><code>rcl_interfaces/msg/ParameterEvent</code></td>
+<td>Avisos de parámetros creados, modificados o eliminados.</td>
 </tr>
 </tbody>
 </table>
-<p><strong>No mezcles</strong> <code>make entrar</code>,
-<code>make tortuga</code> o <code>make teclado</code> del tutorial
-inicial con las nuevas tareas de clase. Esas órdenes originales no fijan
-el dominio del aula. La restricción local evita buscar nodos en otros equipos por
-la red durante las prácticas. Procesos de la misma PC en el mismo
-dominio pueden coincidir. Un dominio no constituye un control de
-acceso.</p>
-<p><strong>Dinámica sugerida.</strong> Dedicá 15 minutos a predecir el
-resultado, 25 a discutir conceptos, 55 a experimentar, 15 a reproducir
-un fallo y 10 a registrar evidencia. En cada encuentro guardá una
-predicción, un comando, su salida y una conclusión en
-<code>ros2_ws/bitacora.md</code>. Hay una plantilla en
-<code>curso/bitacora.md</code>.</p>
-<h2 id="1--desktop_computer-qué-se-ejecuta-y-dónde">1 · 🖥️ ¿Qué se
-ejecuta y dónde?</h2>
-<p><strong>Lecturas 1, 2 y 4.</strong> Una imagen reúne programas y
-dependencias. El contenedor ejecuta esos programas. ROS 2 organiza el
-trabajo en nodos que se descubren entre sí. La terminal de comandos
-consulta ese sistema. El objetivo es distinguir instalación, ejecución y
-visualización.</p>
-<p>🐳 Comprobá la preparación del entorno.</p>
-<pre class="bash"><code>whoami
-printenv ROS_DISTRO ROS_DOMAIN_ID ROS_LOCALHOST_ONLY
-ros2 pkg prefix turtlesim
-ls /curso</code></pre>
-<p>🖥️ En otra terminal usá <code>make sim</code>. Volvé a la primera y
-ejecutá <code>ros2 node list</code>. Cerrá la ventana y repetí la
-consulta unos segundos después. Finalmente repetí
-<code>ros2 pkg prefix turtlesim</code>.</p>
-<p><strong>Entrega.</strong> Registrá qué desapareció y qué siguió
-instalado. Explicá por qué una imagen con TurtleSim instalado puede
-tener cero nodos del simulador. Si la ventana abre pero aparece
-<code>llvmpipe</code>, anotá por separado el estado de la GUI y la
-aceleración.</p>
-<h2 id="2--satellite-seguir-una-orden-desde-el-teclado">2 · 📡 Seguir
-una orden desde el teclado</h2>
-<p><strong>Lecturas 3, 8 y 20.</strong> Un tópico es un canal con nombre
-y tipo de mensaje. El publicador envía, el suscriptor recibe. Un nodo
-puede cumplir ambas funciones. La velocidad deseada y la posición
-observada describen cosas distintas.</p>
-<p>🖥️ A ejecuta <code>make sim</code> y B ejecuta
-<code>make mando</code>. 🐳 En C usá estas órdenes de a una. Cuando un
-observador quede activo, usá las flechas con el foco en B y cortá la
-observación con <code>Ctrl+C</code> en C.</p>
-<pre class="bash"><code>ros2 node list
-ros2 topic list -t
-ros2 topic info /turtle1/cmd_vel -v
+<p>La propia herramienta de consulta puede participar en el grafo. La lista depende de los procesos activos. Ver el nombre de un tópico no implica que estén llegando mensajes.</p>
+<p><strong>Experimento.</strong> En A ejecutá <code>ros2 topic echo /rosout</code>. En una terminal B de la PC ejecutá <code>make sim</code>. Buscá el mensaje de creación de la tortuga y frená el observador con Ctrl+C. Si no lo capturaste, seguí con la inspección. Repetí <code>ros2 node list</code> y <code>ros2 topic list -t</code>. Anotá qué apareció. ¿Qué diferencia hay entre un paquete instalado y un nodo activo?</p>
+<h2 id="tortuga">2 · Los tres tópicos de TurtleSim</h2>
+<p>Con la ventana abierta, ejecutá <code>ros2 node info /turtlesim</code> en A. Buscá los apartados Publishers y Subscribers. Leé la tabla desde el punto de vista del simulador.</p>
+<table>
+<thead>
+<tr>
+<th>Tópico</th>
+<th>Tipo</th>
+<th>Papel de /turtlesim</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/turtle1/cmd_vel</code></td>
+<td><code>geometry_msgs/msg/Twist</code></td>
+<td>Recibe velocidad de avance y giro.</td>
+</tr>
+<tr>
+<td><code>/turtle1/pose</code></td>
+<td><code>turtlesim/msg/Pose</code></td>
+<td>Publica posición, orientación y velocidades.</td>
+</tr>
+<tr>
+<td><code>/turtle1/color_sensor</code></td>
+<td><code>turtlesim/msg/Color</code></td>
+<td>Publica el color RGB bajo la tortuga.</td>
+</tr>
+</tbody>
+</table>
+<h3>Leer la telemetría en reposo</h3>
+<pre><code class="language-bash">ros2 interface show turtlesim/msg/Pose
+ros2 topic echo /turtle1/pose --once
+ros2 interface show turtlesim/msg/Color
+ros2 topic echo /turtle1/color_sensor --once
+ros2 topic hz /turtle1/pose
+</code></pre>
+<p>Anotá x, y y theta (rumbo en radianes). Cortá hz con Ctrl+C tras diez segundos. Si la posición permanece fija, ¿cómo sabés que seguís recibiendo muestras? Pose no incluye la hora de adquisición. La frecuencia observada mide recepción.</p>
+<h3>Seguir una orden desde el teclado</h3>
+<p>En una tercera terminal C de la PC ejecutá <code>make mando</code>. En A inspeccioná el canal de órdenes.</p>
+<pre><code class="language-bash">ros2 topic info /turtle1/cmd_vel -v
 ros2 interface show geometry_msgs/msg/Twist
 ros2 topic echo /turtle1/cmd_vel
-ros2 topic echo /turtle1/pose --once
-ros2 topic hz /turtle1/pose</code></pre>
-<p>Probá ↑, ← y ↑. Identificá el avance en <code>linear.x</code>, el
-giro en <code>angular.z</code> y el rumbo en <code>theta</code>. Lanzá
-<code>rqt_graph</code> y dibujá quién consume la orden. Abrí
-<code>rqt</code>, elegí Plot y compará <code>/turtle1/pose/x</code> con
-<code>/turtle1/pose/theta</code>. Si falta un complemento, usá la
-observación por terminal.</p>
-<p><strong>Entrega.</strong> Compará diez segundos de reposo y diez de
-movimiento. ¿Qué tópico sigue enviando datos en reposo? Indicá por qué
-dejar de recibir órdenes de teclado no implica perder la posición.</p>
+</code></pre>
+<p>Con el foco en C pulsá ↑, ← y ↑. Identificá qué tecla cambia linear.x (avance sobre el eje de la tortuga) y cuál cambia angular.z (giro en rad/s). En A cortá echo y volvé a leer la pose. Compará diez segundos en reposo y diez con movimiento. En otra terminal de la PC, <code>make grafico</code> muestra las conexiones.</p>
+<pre><code class="language-text">Teclado → /turtle1/cmd_vel → /turtlesim → /turtle1/pose → observador
+                                       ↘ /turtle1/color_sensor
+</code></pre>
+<p><strong>Reto de parámetros.</strong> Cerrá el mando y abrí en C un aula con <code>make aula</code>. En A observá <code>ros2 topic echo /parameter_events</code>. En C consultá <code>ros2 param get /turtlesim background_r</code>, anotá el valor y elegí otro entre 0 y 255 con <code>ros2 param set /turtlesim background_r 180</code>. Buscá background_r en el evento y restaurá el valor inicial. Cerrá el observador.</p>
+<h3>Del comando manual al primer programa</h3>
+<p>Con espacio para avanzar, leé la pose en A. En C ejecutá esta orden una vez y esperá dos segundos.</p>
+<pre><code class="language-bash">ros2 topic pub --once /turtle1/cmd_vel geometry_msgs/msg/Twist &quot;{linear: {x: 1.0}, angular: {z: 0.0}}&quot;
+</code></pre>
+<p>Volvé a medir la pose. El valor 1.0 es una velocidad, no una posición de destino. Si cambió el rumbo, el avance puede modificar tanto x como y.</p>
+<p><strong>Entrega.</strong> En <code>~/ros2_ws/bitacora.md</code> registrá una predicción, una salida observada y una conclusión. Indicá quién publica y quién recibe en cada uno de los cinco tópicos estudiados. Usá <code>ros2 topic info -v</code> con el nombre del tópico para verificarlo.</p>
+<h3>Taller de Python con la tortuga</h3>
+<p>Abrí la <a href="../curso/01_turtlesim/README.md">guía de Python</a> o leé <code>cat ~/curso/01_turtlesim/README.md</code> dentro del aula. Empezá por crear tu copia de trabajo.</p>
+<pre><code class="language-bash">mkdir -p ~/ros2_ws/src/fundamentos_python
+cp -n ~/curso/01_turtlesim/*.py ~/ros2_ws/src/fundamentos_python/
+cd ~/ros2_ws/src/fundamentos_python
+python3 01_movimiento.py
+</code></pre>
+<p>Compará el objeto impreso con Twist. ¿Qué falta para que llegue al simulador? Probá <code>python3 02_publicar.py</code> y observá el tópico en otra aula. Antes de la clase 3 completá las prácticas 03 y 04 de posición y color. En la clase 4 retomá 05 y 06 para trabajar con tiempos y distancia. Los ejemplos de instrumentación quedan como consulta opcional.</p>
 <h2 id="3--bricks-del-script-al-paquete-ejecutable">3 · 🧱 Del script al
 paquete ejecutable</h2>
 <p><strong>Lecturas 5, 6 y 7.</strong> Un workspace agrupa paquetes.
@@ -394,17 +376,18 @@ ejecutable y el módulo Python. Si falta <code>colcon</code>, usá
 Dockerfile antes de reconstruir.</p>
 <h2 id="4--incoming_envelope-crear-telemetría-con-python">4 · 📨 Crear
 telemetría con Python</h2>
+<p>Con TurtleSim activo, completá los ejercicios 05 y 06 de la guía de Python. Compará el bucle que dibuja un arco con el temporizador que publica distancia. Después cerrá los ejemplos y el simulador para trabajar con pulso.</p>
 <p><strong>Lecturas 8 y 11.</strong> Una función de retorno o
 <em>callback</em> se ejecuta cuando ocurre un evento. Un temporizador
 genera eventos periódicos. <code>rclpy.spin</code> mantiene al nodo
 atendiendo esos eventos. Una cola de profundidad 10 guarda muestras
 pendientes y no establece la frecuencia de emisión.</p>
-<p>🐳 El archivo propio <code>/curso/pulso.py</code> publica un número
-de secuencia. Leelo con <code>cat /curso/pulso.py</code>. Copialo
+<p>🐳 El archivo propio <code>/curso/02_telemetria/pulso.py</code> publica un número
+de secuencia. Leelo con <code>cat /curso/02_telemetria/pulso.py</code>. Copialo
 únicamente sobre el ejemplo recién generado en la clase 3. La opción
 <code>-i</code> permite confirmar la sustitución.</p>
 <pre class="bash"><code>cd ~/ros2_ws
-cp -i /curso/pulso.py src/pulso_aula/pulso_aula/pulso.py
+cp -i /curso/02_telemetria/pulso.py src/pulso_aula/pulso_aula/pulso.py
 colcon build --symlink-install --packages-select pulso_aula
 source install/setup.bash
 ros2 run pulso_aula pulso</code></pre>
@@ -456,7 +439,7 @@ ros2 topic echo /aula/pose --once
 cd ~/ros2_ws
 ros2 param dump /sim_a &gt; sim_a.yaml</code></pre>
 <p>Reiniciá A con la misma orden y consultá el rojo. Después inspeccioná
-<code>/curso/modelo.launch.py</code>. Identificá los dos procesos que
+<code>/curso/03_modelo/modelo.launch.py</code>. Identificá los dos procesos que
 lanzará en la clase 9.</p>
 <p><strong>Entrega.</strong> Explicá qué pasaría con un monitor que
 sigue escuchando <code>/turtle1/pose</code>. Compará el reinicio de A
@@ -513,7 +496,7 @@ simular física cuando hay un mundo, un modelo y los componentes
 necesarios. El modelo de aula es una base con un sensor fijo. Sus
 dimensiones son didácticas.</p>
 <p>🐳 A ejecuta:</p>
-<pre class="bash"><code>ros2 launch /curso/modelo.launch.py</code></pre>
+<pre class="bash"><code>ros2 launch /curso/03_modelo/modelo.launch.py</code></pre>
 <p>En RViz elegí <code>base_link</code> como <strong>Fixed
 Frame</strong>. Agregá <strong>RobotModel</strong> con fuente de
 descripción por tópico y elegí <code>/robot_description</code>. Agregá
@@ -528,7 +511,7 @@ tras cerrar la primera escena. Si falta, registralo como dependencia
 opcional. El Dockerfile del curso no instala explícitamente ese conjunto
 de demos.</p>
 <p><strong>Entrega.</strong> Encontrá el desplazamiento en
-<code>/curso/modelo.urdf</code> y contrastalo con TF. Enumerá qué
+<code>/curso/03_modelo/modelo.urdf</code> y contrastalo con TF. Enumerá qué
 faltaría para simular un chasis que acelera y colisiona. La
 visualización y TF son suficientes para aprobar esta clase.</p>
 <h2 id="10--factory-integrador-de-supervisión-y-calidad-de-dato">10 · 🏭
@@ -553,7 +536,7 @@ el cambio y retrocedé. El área de referencia es un cuadrado didáctico de
 porque el parámetro es de punto flotante.</li>
 <li>Cerrá solo C. Medí desde la última muestra hasta el aviso. Reiniciá
 C y verificá la recuperación sin reiniciar A.</li>
-<li>Leé <code>/curso/monitor.py</code>. La consola informa transiciones.
+<li>Leé <code>/curso/04_supervision/monitor.py</code>. La consola informa transiciones.
 El tópico publica cada 0,25 segundos aunque el estado siga igual.
 Verificalo con <code>ros2 topic hz /curso/estado</code>.</li>
 </ol>
@@ -566,7 +549,7 @@ esos campos.</p>
 <p><strong>Extensión de programación.</strong> Copiá los archivos a un
 directorio propio de escritura con <code>mkdir -p ~/ros2_ws/reto</code>
 y
-<code>cp /curso/{monitor,estado,test_estado}.py ~/ros2_ws/reto/</code>.
+<code>cp /curso/04_supervision/{monitor,estado,test_estado}.py ~/ros2_ws/reto/</code>.
 Agregá histéresis para entrar en alarma al llegar a 1,0 y salir al
 superar 1,2. Probá la secuencia 1,3 → 1,0 → 1,1 → 1,3. Conservá la
 prioridad de pérdida de datos. Ejecutá tu copia con

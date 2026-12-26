@@ -1,8 +1,8 @@
-> [Python desde cero e integrador](curso/python/README.md) · [Guía de comandos](docs/ayuda.txt)
-
-> 🎓 **[Abrir el curso de ROS 2](docs/CURSO.md)** · Diez clases con ejercicios y evaluación. Para el curso usá make aula, make sim y make mando.
-
 # 🐢 Primeros pasos con ROS 2 Humble y Docker
+
+**[Empezá por la clase 1](docs/CURSO.md)** · [Curso en HTML](docs/Curso-ROS2.html) · [Python con TurtleSim](curso/01_turtlesim/README.md) · [Prácticas](curso/README.md) · [Comandos](docs/ayuda.txt)
+
+ROS 2 conecta programas llamados nodos. En las clases 1 y 2 vas a comparar los tópicos de infraestructura con los que agrega TurtleSim. Después vas a construir en Python la misma orden que genera el teclado.
 
 En esta práctica vas a abrir una ventana con una tortuga, moverla con las flechas y ver los mensajes que viajan entre el teclado y el simulador. Todo ocurre en tu PC. No necesitás un robot físico.
 
@@ -10,10 +10,10 @@ En esta práctica vas a abrir una ventana con una tortuga, moverla con las flech
 
 ## 🧭 Cómo leer esta guía
 
-Si recién empezás, seguí las secciones 1 a 6 en orden. Después podés usar el resto como referencia.
+Si ya tenés Docker y el proyecto funcionando, abrí la clase 1 antes de iniciar la tortuga. Para instalar el entorno, seguí las secciones 1 a 4 y retomá el curso.
 
 - 🖥️ **PC o host** indica una terminal de tu Linux habitual. Acá se ejecutan los comandos `make` y `docker`.
-- 🐳 **Contenedor** indica una terminal abierta con `make entrar`. Acá vas a ejecutar los comandos `ros2`.
+- 🐳 **Contenedor** indica una terminal abierta con `make aula`. Acá vas a ejecutar los comandos `ros2`.
 - ✅ **Resultado esperado** indica qué deberías observar.
 - ⚠️ **Atención** indica una precaución o una situación en la que conviene detenerse.
 
@@ -118,7 +118,7 @@ ls -la
 
 Si solo querés actualizar la documentación, reemplazá únicamente `README.md`. **No hace falta recrear el contenedor para leer esta guía.**
 
-Para actualizar también los scripts, respaldá primero tus archivos modificados y copiá a `ros2_ws` cualquier trabajo que tengas dentro del contenedor. Desde la carpeta `Containers`, `unzip -o ~/Descargas/Curso-ROS2.zip` sobrescribe los archivos del proyecto que coincidan. El ZIP no incluye `ros2_ws`. Usá la misma carpeta que antes para conservar la ruta del trabajo y la identidad del proyecto en Compose. El antiguo `compose.gpu.yaml` ya no se utiliza.
+Para actualizar también los scripts, respaldá primero tus archivos modificados y copiá a `ros2_ws` cualquier trabajo que tengas dentro del contenedor. Desde la carpeta `Containers`, `unzip -o ~/Descargas/Curso-ROS2.zip` sobrescribe los archivos del proyecto que coincidan. Respaldá también `ros2_ws/src` porque se distribuyen las fuentes. Usá la misma carpeta que antes para conservar la ruta del trabajo y la identidad del proyecto en Compose. El antiguo `compose.gpu.yaml` ya no se utiliza.
 
 ## 4. 🚀 Primer arranque y prueba gráfica
 
@@ -158,7 +158,7 @@ Abrí tres pestañas con `Ctrl + Shift + T` o tres ventanas. Cada una permite de
 
 ```bash
 cd ~/robots_workspace/Containers/Curso-ROS2
-make tortuga
+make sim
 ```
 
 ✅ Aparece una ventana con una tortuga cerca del centro. La terminal queda ocupada porque el programa está funcionando. Dejala abierta. Si ya tenías una tortuga de un intento anterior, cerrala antes de iniciar otra.
@@ -169,7 +169,7 @@ make tortuga
 
 ```bash
 cd ~/robots_workspace/Containers/Curso-ROS2
-make teclado
+make mando
 ```
 
 Hacé clic **dentro de la terminal B** y pulsá ↑. Después probá ← y nuevamente ↑. La tortuga debería avanzar, girar y avanzar en la nueva dirección. Las flechas ↓ y → permiten retroceder y girar hacia el otro lado.
@@ -180,7 +180,7 @@ Hacé clic **dentro de la terminal B** y pulsá ↑. Después probá ← y nueva
 
 ```bash
 cd ~/robots_workspace/Containers/Curso-ROS2
-make entrar
+make aula
 ```
 
 🐳 **Contenedor, en la misma terminal C**
@@ -252,7 +252,7 @@ Hay dos rutas que apuntan a la misma carpeta. Docker llama a esta conexión *bin
 | `./curso` | `~/curso` → `/curso` (solo lectura) |
 | `./ros2_ws/src` | `/home/ubuntu/ros2_ws/src` |
 
-Para comprobarlo, iniciá el servicio y entrá con `make entrar`. En el contenedor ejecutá:
+Para comprobarlo, iniciá el servicio y entrá con `make aula`. En el contenedor ejecutá:
 
 ```bash
 cd ~/ros2_ws/src
@@ -337,12 +337,12 @@ Busca el contenedor activo del servicio, consulta su configuración real con `do
 ### 📁 Archivos ocultos
 
 - `.dockerignore` limita los archivos que se envían al proceso de construcción. Solo deja pasar el Dockerfile.
-- `.gitignore` evita agregar por defecto a Git el archivo de autorización, el entorno local y el workspace.
+- `.gitignore` evita agregar por defecto a Git el archivo de autorización, el entorno local y el contenido de ros2_ws salvo las fuentes de src.
 - `.xauth` se genera en tu PC. Es una credencial privada. No la adjuntes en consultas ni la publiques.
 
 ## 9. 🎛️ Referencia del Makefile
 
-Para el curso, usá `make iniciar`, `make diagnostico` y `make aula`. Abrí [Python desde cero y control de posición](curso/python/README.md) para empezar. Las prácticas también están en `~/curso/python` dentro del aula.
+Para el curso, usá `make iniciar`, `make diagnostico` y `make aula`. Abrí [Índice de prácticas](curso/README.md) para empezar. Las prácticas también están en `~/curso/01_turtlesim` dentro del aula.
 
 | En la PC | Resultado |
 |---|---|
@@ -387,8 +387,8 @@ Leé primero las líneas anteriores a `make: *** ... Error 1` o `Error 2`. La ú
 | `Devices=null` y `Groups=null` | 🖥️ El contenedor inspeccionado se creó sin esas opciones. Seguí el diagnóstico de abajo. |
 | `Failed to query drm device`, `failed to create dri3 screen` o `failed to load driver: iris` | 🖥️ Usá `make gpu`. Comprobá dispositivos, GID y renderizador. El mensaje aislado no identifica una causa única. |
 | `XDG_RUNTIME_DIR not set` | 🐳 Revisá `echo "$XDG_RUNTIME_DIR"` y `ls -ld /home/ubuntu/.runtime`. Si falta la configuración, verificá que reconstruiste la imagen actual. |
-| `ros2: command not found` | 🖥️ Usá `make entrar`. 🐳 Dentro, probá `source /opt/ros/humble/setup.bash` y `ros2 --help`. |
-| La tortuga aparece pero no se mueve | Verificá que `make teclado` siga abierto y que la terminal B tenga el foco. Observá `/turtle1/cmd_vel` desde C. |
+| `ros2: command not found` | 🖥️ Usá `make aula`. 🐳 Dentro, probá `source /opt/ros/humble/setup.bash` y `ros2 --help`. |
+| La tortuga aparece pero no se mueve | Verificá que `make mando` siga abierto y que la terminal B tenga el foco. Observá `/turtle1/cmd_vel` desde C. |
 | Hay dos tortugas en ventanas distintas | Cerrá las instancias repetidas y lanzá una sola. Usar `&` deja un proceso en segundo plano. Las tareas de esta guía no lo necesitan. |
 
 ### Caso concreto · Docker no muestra los dispositivos
@@ -412,7 +412,7 @@ Compará la configuración con los grupos del contenedor activo. Las variables e
 
 ### Prueba temporal · Dibujar por CPU
 
-Si el contenedor ya arranca y la pantalla está autorizada, cerrá la tortuga anterior. Entrá con `make entrar` y ejecutá dentro:
+Si el contenedor ya arranca y la pantalla está autorizada, cerrá la tortuga anterior. Entrá con `make aula` y ejecutá dentro:
 
 ```bash
 LIBGL_ALWAYS_SOFTWARE=true ros2 run turtlesim turtlesim_node
