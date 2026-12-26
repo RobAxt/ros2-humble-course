@@ -2,9 +2,48 @@
 
 [Índice](CURSO.md) · Pedí una predicción escrita antes de mostrar la referencia. En parejas, alterná quién ejecuta y quién verifica. Para recuperar una clase, repetí la evidencia con una única variable cambiada.
 
-## 00 · Del mando a la medición
+## 00 · ¿Cómo sabemos que un robot se movió?
 
-Los cambios son +1 y 0 u. Si falta algún extremo, devolvé desconocido antes de restar. Pedí justificar por qué la posición simulada reemplaza al estimador.
+[Clase del estudiante](clases/00.md) · Prepará papel, una regla y un círculo recortado si querés representar la rueda. La pregunta inicial es cómo garantizar 3 m. Pedí una decisión por escrito antes de abrir cada respuesta. Recuperá las propias palabras del alumno y preguntá qué observación lo haría cambiar de opinión.
+
+### A · Movimiento y medición · 25 min
+
+Buscá que separe intención, acción y evidencia. Dedicá 5 min al programa, 12 a la rueda y 8 a suspender el chasis. Si iguala orden y velocidad, preguntá «¿Qué dato del programa proviene del piso?». Primera pista, hacé una marca en el borde. Segunda, desenrollá una vuelta y dividila por la cantidad de cuentas.
+
+Esperá d = vt solo bajo velocidad real constante. Con 0,10π m por vuelta, 3.000 / (0,10π) ≈ 9.549,30 cuentas. Verificá por qué el primer entero suficiente es 9.550. El giro correcto puede coexistir con avance cero. Si culpa al encoder, pedí identificar qué magnitud dejó de representar el giro. En los 10 min extra, contrastá ciclos por eje, cuadratura y reducción.
+
+### B · Sensores y estimación · 25 min
+
+Dedicá 7 min a identificar magnitudes, 8 a comparar dos historias y 10 a la pared. Buscá que el alumno delimite lo que puede inferir. Ante «aceleración cero implica reposo», preguntá «¿Qué pasaría en un tren que mantiene su velocidad?». Primero pedí dos velocidades constantes distintas. Después fijá las mismas lecturas periféricas con el chasis retenido y sin retener. Aceptá que pida condiciones iniciales e historial. Rechazá una conclusión formal sobre observabilidad basada solo en un instante.
+
+Esperá 5 − 2,6 = 2,4 m, 2,4 / 3 = 0,8 m/s y 0,6 / 3 = 20 % bajo los supuestos de la guía. Si llama absoluta a la posición, pedí que gire el haz. Si cuestiona el cero inicial, conservá la duda hasta el siguiente bloque. En los 40 min extra, integrá un sesgo constante con v = bt y x = bt²/2. Para 10 y 60 s obtenés 0,5 y 18 m ficticios. Pedí explicar por qué dos sensores pueden compartir una ambigüedad aun con un filtro.
+
+### C · Muestreo y realimentación · 35 min
+
+Reservá 10 min al pulso, 8 a la ventana de laboratorio y 17 al bucle. Si infiere reposo de cuatro ceros, preguntá «¿Qué parte del segundo no observaste?». Primero marcá los instantes. Después superponé el pulso y desplazá la rejilla. A 1 Hz en la fase indicada se pierde el arranque. A 62,506 Hz hay unos 16 ms entre recepciones. No aceptes esa cifra como latencia.
+
+Para revisar el algoritmo usá un salto de 2,99 a 3,01 m y una serie constante. Valorá que surja el plazo sin ayuda. Si el alumno usa igualdad, preguntá qué números llegó a observar. Si confía en el timeout, pedí señalar dónde se consulta el reloj al bloquearse la lectura. En los 40 min extra, calculá 0,8 / 0,2 = 4 m/s² y el área 0,08 + 0,8 × 2,8 = 2,32 m. Distinguir este resultado del caso instantáneo es parte del diagnóstico. Contrastá fases, aliasing y secuencias duplicadas.
+
+### D · Control y arquitectura · 35 min
+
+Usá 7 min para el lazo, 10 para la parada, 5 para la ley proporcional y 13 para el grafo, la traza y la defensa. Ante un frenado instantáneo, preguntá «¿Cuándo se entera el controlador y cuándo está quieto el chasis?». Primera pista, dibujá los instantes en ese orden. Segunda, calculá el área del triángulo de frenado y sumá el rectángulo de espera. El desarrollo de la etapa 14 corresponde a la docente.
+
+Esperá e = referencia − medición, a = −2,5 m/s² y 0,20 m de frenado y una distancia por espera inferior a 0,10 m. En la ley unilateral, con error de −0,12 m hay orden cero fuera de tolerancia. Pedí seguir el camino de Twist y el de Pose en sentidos opuestos. Si adjudica al supervisor autoridad de parada, preguntá por qué canal llega su decisión al actuador. En los 30 min extra, variá por separado latencia y ganancia. La traza da +1 u, 0 u y desconocido. Al recuperar x = 5 u el último intervalo da 0 u.
+
+### Evidencia y devolución
+
+Evaluá cada criterio como autónomo, con pista o pendiente. Pedí que repita sin ayuda una variante del que necesitó pista.
+
+| Evidencia | Para considerarla lograda |
+|---|---|
+| Hipótesis y cuenta | Distingue pedido, valor observado y supuesto, con unidades. |
+| Diagnóstico | Da un contraejemplo físico y conserva como desconocido el intervalo sin lectura. |
+| Algoritmo | Usa referencia inicial, cruce de umbral y plazo. Distingue orden de parada y evidencia de reposo. |
+| Dibujo y defensa | Cierra el lazo con signo correcto, identifica emisor y receptor y explica una limitación. |
+
+En los 30 min autónomos pedí la autoevaluación y la [bitácora](../curso/plantillas/bitacora.md). La transferencia opcional lleva 60 min. La solución desplegable al final de 00 permite corregir la entrega. Verificá 20.372 cuentas, 8 % de discrepancia y sobrepaso desde 12 hasta menos de 16 cm. Aceptá otro algoritmo si justifica supuestos, tolerancia y verificación. Estas actividades opcionales no condicionan el paso a 01 ni cambian la rúbrica final.
+
+**Piloto.** Usá la ficha de esta guía. Primero ensayá solo la ruta esencial. Medí cada bloque y anotá si el alumno anticipa el deslizamiento, cuestiona el instante inicial y propone un timeout antes de desplegar las respuestas. Registrá el primer concepto que necesitó ayuda. Al cierre, cambiá el piso y pedí otra explicación sin consultar la guía. Hacé la ampliación en otra sesión. Los tiempos son estimaciones pendientes de validación.
 
 ## 01 · Un entorno reproducible
 

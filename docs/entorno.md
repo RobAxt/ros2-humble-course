@@ -297,3 +297,11 @@ python3 -m venv .venv
 .venv/bin/pip install Markdown==3.5.2
 .venv/bin/python scripts/manual.py
 ```
+
+Para regenerar los 15 SVG de la clase 00, desde la raíz usá el mismo entorno virtual con Matplotlib y NumPy. La edición actual se generó con Matplotlib 3.6.3. Los dibujos y curvas se calculan localmente. Para leer el manual conservá la carpeta figuras junto al HTML.
+
+```bash
+.venv/bin/pip install matplotlib numpy
+.venv/bin/python scripts/figuras00.py
+.venv/bin/python scripts/manual.py
+```

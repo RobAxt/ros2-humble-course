@@ -10,7 +10,7 @@ Son 15 encuentros de dos horas (30 horas en total). Estimá otras 18 horas de tr
 
 ### Primeros pasos
 
-- [00 · Del mando a la medición](clases/00.md) — Dibujar el lazo y clasificar sus señales.
+- [00 · ¿Cómo sabemos que un robot se movió?](clases/00.md) — Defender un desplazamiento de 3 m desde la medición hasta el grafo de ROS 2. Cuatro bloques esenciales de 25, 25, 35 y 35 min más 30 min autónomos. La profundización opcional agrega 2 h guiadas y 1 h de transferencia fuera de la carga principal.
 - [01 · Un entorno reproducible](clases/01.md) — Verificar distribución y dominio y recuperar un archivo desde la PC.
 - [02 · Leer el grafo](clases/02.md) — Comparar grafos y medir órdenes y estado.
 

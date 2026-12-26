@@ -1,12 +1,12 @@
 # ROS 2 Humble desde cero
 
-Le pedís a un robot que avance un segundo. ¿Cómo comprobás que se movió? ¿Qué hacés si deja de informar su posición?
+¿Cómo podemos garantizar que un robot se desplace 3 metros? ¿Qué hacés si deja de informar su posición?
 
 En este curso vas a programar en Python una tortuga simulada, guiarla por cuatro puntos y comprobar con mediciones cuándo llega y cuándo debe frenar. Podés empezar sin experiencia en robótica, sin robot físico y sin instalar nada.
 
-## [Empezá acá · Clase 00 — Del mando a la medición](docs/clases/00.md)
+## [Empezá acá · Clase 00 — ¿Cómo sabemos que un robot se movió?](docs/clases/00.md)
 
-1. **Hoy** necesitás papel o un editor. Leé tres mediciones, dibujá qué conecta al mando con la tortuga y anotá tu predicción.
+1. **Hoy** necesitás papel o un editor. Proponé una solución, ponela a prueba con mediciones y comparala con las respuestas desplegables. La ruta esencial lleva 120 min y 30 min de trabajo autónomo. La ampliada opcional suma otras 3 h.
 2. **En la [clase 01](docs/clases/01.md)** prepará la computadora y comprobá dónde se guardan tus archivos.
 3. **En la [clase 02](docs/clases/02.md)** mové la tortuga con las flechas y observá qué mensajes circulan.
 
