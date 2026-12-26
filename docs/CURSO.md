@@ -2,7 +2,7 @@
 
 **[Empezá por la clase 00](clases/00.md)** con papel o un editor. Desde la clase 01 vas a usar el entorno de prácticas. Desde la 03 necesitás Python básico.
 
-Son 15 encuentros de dos horas (30 horas en total). Reservá además una hora por clase para trabajo autónomo. Guardá en una copia de la [bitácora](../curso/plantillas/bitacora.md) tu predicción, lo que probaste y lo que observaste.
+Son 15 encuentros de dos horas (30 horas en total). Estimá otras 18 horas de trabajo autónomo, incluidas lectura de guías, programación, análisis y preparación de entregas. Calculá 30 min por clase de 00 a 02, 1 h por clase de 03 a 12, 2 h para 13 y 4 h 30 para 14. Medí aparte la instalación y las compilaciones, que dependen del equipo y la conexión. La nivelación y los laboratorios quedan fuera de esas horas. Guardá en una copia de la [bitácora](../curso/plantillas/bitacora.md) tu predicción, lo que probaste y lo que observaste.
 
 [🟢 Nivelación](nivelacion.md) · [🟣 Laboratorio opcional](laboratorio.md) · [Pauta docente](docente.md) · [Inicio](../README.md)
 
@@ -35,6 +35,6 @@ Son 15 encuentros de dos horas (30 horas en total). Reservá además una hora po
 
 ### Controlar y verificar la llegada
 
-- [13 · Control planar](clases/13.md) — Integrar una orden y comparar dos controles desde la misma pose.
+- [13 · Control de posición sobre X](clases/13.md) — Integrar una orden y comparar dos controles desde la misma pose.
 - [14 · Llegar y detectar fallos](clases/14.md) — Implementar una ley de control y defender una parada con evidencia.
 

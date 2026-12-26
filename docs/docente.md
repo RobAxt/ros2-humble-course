@@ -36,7 +36,12 @@ La tupla `('este', 'oeste', 'sur')` agrega /sur/sensor. Ambas parten de 2.0, sol
 
 ## 08 · Descubrimiento y calidad de servicio
 
-Ofertas por filas reliable y best_effort, solicitudes en ese orden. Filas sí/sí y no/sí. Solo el lector transient_local espera historia previa. Usá `from rclpy.qos import QoSProfile, ReliabilityPolicy` y `QoSProfile(depth=1, reliability=ReliabilityPolicy.BEST_EFFORT)`.
+| Oferta ↓ / solicitud → | reliable | best_effort |
+|---|---|---|
+| reliable | compatible | compatible |
+| best_effort | incompatible | compatible |
+
+El escritor debe cubrir la garantía solicitada. La compatibilidad no asegura que ya haya una publicación. Con historia de profundidad uno, el lector transient_local puede recibir 1 antes de pulsar Enter. El volatile empieza con 2. Ambos deben recibir 2 en vivo si permanecen conectados. Usá `from rclpy.qos import QoSProfile, ReliabilityPolicy` y `QoSProfile(depth=1, reliability=ReliabilityPolicy.BEST_EFFORT)`.
 
 ## 09 · Registrar y reproducir
 
@@ -54,14 +59,54 @@ Agregá `<xacro:arg name="yaw" default="0"/>` y `rpy="0 0 $(arg yaw)"`. En el or
 
 Por ejemplo `rgba="0.8 0.2 0.1 1"`. TF debe permanecer idéntico. Pedí distinguir una escena disponible de una ventana dibujada.
 
-## 13 · Control planar
+## 13 · Control de posición sobre X
 
-En cada paso ejecutá `x += .1*cos(theta)`, `y += .1*sin(theta)` y `theta += .1*w` con funciones de math. Para w=0 y rumbos 0 y π/2 se desplaza 1 u en x o y. No premies afirmar que P siempre gana.
+Con 1 u/s durante 3,3 s el modelo ideal predice −0,3 u de error. Verificá que las cuatro corridas arranquen en la misma x y que el alumno distinga sobrepaso máximo de error final. Para 2 u los tiempos son 2 y 2,2 s. En cada paso con rumbo cero se integra x sumando v Δt. Si gira, la componente horizontal pasa a ser v cos(theta).
 
 ## 14 · Llegar y detectar fallos
 
 Contrastá con ley.py de referencia y ensayá el banco. Esperá salida a 0,5 s desde la última válida y monitor sin actualización a 2 s. El monitor vuelve solo. El controlador vencido requiere reinicio.
 
+
+## Corrección durante la práctica
+
+Usá la pista antes de compartir las respuestas. Para aprobar cada práctica pedí también la evidencia del cierre de su guía.
+
+| Clase | Error observable | Pista para el alumno | Cómo verificar |
+|---|---|---|---|
+| 00 | Anota −5 u al perder x | ¿Qué valores pudiste leer? | Tapá un extremo y pedí reclasificar ese intervalo. |
+| 01 | Busca el archivo en /tmp | Seguí el montaje desde la PC. | Compará el mismo nombre tras reiniciar y pedí identificar el renderizador. |
+| 02 | Dibuja echo como emisor de Pose | Mirá qué contador cambia. | Al cerrarlo baja el número de lectores. El simulador sigue publicando. |
+| 03 | Presenta el print como recepción | ¿Qué observa otro proceso? | Exigí que echo indique el nuevo valor y revisá el contador con color constante. |
+| 04 | Encuentra latido sin cargar el segundo entorno | Pedí la ruta completa. | Contrastá prefix con los dos listados en una terminal limpia. |
+| 05 | Llama latencia a 100 ms de período | ¿Dónde está el instante de emisión? | Revisá dos ventanas de 20 s y que la distancia deje de publicarse sin pose. |
+| 06 | Interpreta aceptación como llegada | Buscá el último estado. | Contrastá tres mensajes con echo y pedí justificar servicio para consulta, acción para trabajo cancelable. |
+| 07 | Lee el nombre previo al remapeo | Compará el nombre resuelto con la lista. | Comprobá recepción en ambas zonas y repetí get tras reiniciar. |
+| 08 | Atribuye la historia a reliable | Fijá la fiabilidad y mirá los números. | Contrastá tabla, perfiles e identificadores antes y después de Enter. |
+| 09 | Calcula tantos intervalos como muestras | Marcá las separaciones en papel. | Pedí contrastar tamaño y conteos. A media velocidad se espera aproximadamente la mitad de Hz en una ventana suficiente. |
+| 10 | Solo niega la traslación | ¿En qué ejes está escrita? | Componé directa e inversa sobre un punto y exigí recuperar el original. |
+| 11 | Desplaza el visual con TF intacto | Ubicá la unión padre e hijo. | Verificá 0,10 m de diferencia horizontal y z constante. |
+| 12 | Atribuye la física a RViz | Seguí el origen de la odometría. | Pedí restaurar base_link o, sin pantalla, distinguir estado de escena de recepción ROS. |
+| 13 | Compara distintas metas | Revisá la primera fila de cada CSV. | Contrastá sobrepaso y error con signo. En una corrida local, 3 s dio +0,008 u frente a +0,078 u con 2/s, compatible con parar dentro de tolerancia. |
+| 14 | Afirma que el CSV demuestra frenado | ¿Quién escucha Twist? | Contrastá la ruta de la ley, las cuatro últimas muestras por meta y el cero del observador. |
+
+## Ficha para una prueba piloto
+
+Validación con pasante pendiente. Probá primero 00–03, después 04 en un clon nuevo y finalmente 13–14. Dejá que intente cada paso antes de ofrecer la pista. Usá una ficha por clase y compará los tiempos con el [índice](CURSO.md) antes de ajustar la carga.
+
+| Registro | Estimado (min) | Real (min) |
+|---|---|---|
+| Clase y fecha | | |
+| Instalación y descargas | | |
+| Compilación | | |
+| Aprendizaje guiado | 120 | |
+| Trabajo autónomo | | |
+
+- Primer bloqueo y minuto en que apareció …
+- Comando o concepto confuso …
+- Ayuda necesaria y resultado al repetir sin ayuda …
+- Evidencia obtenida y ubicación local …
+- Explicación final del alumno en sus palabras y qué cambiaría al repetir …
 
 ## Rúbrica de 100 puntos
 
@@ -78,7 +123,7 @@ Cada fila suma dos evidencias independientes. Asigná la mitad del máximo por e
 | 10 | Explicación del callback y del reloj | Defensa de tolerancia y ganancia |
 | 10 | Nueva meta ensayada | Predicción contrastada con la medición |
 
-Para la transferencia proponé (6,8) como primera meta. Pedí un ensayo desde reset, un cálculo previo del rumbo y una explicación de por qué el programa no evita obstáculos. Las extensiones opcionales no suman ni restan.
+Para la transferencia proponé (6,8) como primera meta. Pedí un ensayo desde reset, un cálculo previo del rumbo y una explicación de por qué el programa no evita obstáculos. Pedí que explique una modificación en vivo antes de acreditar autoría. Una ejecución copiada solo acredita las mediciones que pueda demostrar. Las extensiones opcionales y el hardware adicional no suman ni restan.
 
 ## Referencia de laboratorio
 

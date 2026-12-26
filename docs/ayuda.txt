@@ -10,7 +10,7 @@ Entorno
   make gpu          Comprueba dispositivos y renderizado.
   make build        Compila los paquetes. Abrí otra aula para cargarlos.
   make pruebas      Ejecuta las pruebas de supervisor y control sin Docker.
-  make consola      Abre el servicio sin pantalla. Consultá el cierre en README.md.
+  make consola      Abre el servicio sin pantalla. Consultá el cierre en docs/entorno.md.
 
 Aula de escritorio · dominio 25, solo localhost
   make nodos        Lista los nodos. Si hay nodos ajenos, suspendé la práctica.

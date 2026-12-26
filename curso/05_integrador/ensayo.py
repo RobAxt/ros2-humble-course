@@ -7,6 +7,7 @@ import sys
 from time import monotonic
 
 import rclpy
+from std_msgs.msg import String
 from geometry_msgs.msg import Twist
 from turtlesim.msg import Pose
 
@@ -17,6 +18,8 @@ if (os.getenv('ROS_LOCALHOST_ONLY') != '1' or
 
 rclpy.init()
 nodo = rclpy.create_node('banco')
+estados = []
+nodo.create_subscription(String, '/curso/estado', lambda m: estados.append(m.data), 10)
 ordenes = []
 nodo.create_subscription(Twist, '/turtle1/cmd_vel',
                          lambda m: ordenes.append((m.linear.x, m.angular.z)), 100)
@@ -57,13 +60,28 @@ def prueba(caso):
             esperar(.2)
             print(caso, salida, ordenes[-1:], flush=True)
             comprobar(ordenes and ordenes[-1] == (0., 0.), 'falta cero final')
+            ruta = salida.split('Registro: ')[1].splitlines()[0]
+            with open(ruta) as archivo:
+                filas = list(csv.DictReader(archivo))
+            eventos = [f['evento'] for f in filas]
+            comprobar(eventos[0] == 'inicio' and eventos[-1] == 'salida' and
+                      eventos.count('salida') == 1 and filas[-1]['motivo'], 'cierre CSV')
+            comprobar(eventos[-3:-1] == ['intento_cero', 'envio'], 'cero CSV')
+            if caso != 'nominal':
+                edad = filas[-1]['s' if caso == 'inicio' else 'edad_pose_s']
+                comprobar(float(edad) >= (5 if caso == 'inicio' else .5), 'salida prematura')
+            if caso == 'inicio':
+                comprobar(all(not f['edad_pose_s'] and not f['x'] for f in filas), caso)
+            if caso == 'invalida':
+                comprobar('muestra' in eventos[eventos.index('invalida')+1:], caso)
             if caso == 'nominal':
                 comprobar(proceso.returncode == 0, caso)
-                with open(salida.split('Registro: ')[1].splitlines()[0]) as archivo:
-                    finales = {int(f['punto']): f for f in csv.DictReader(archivo)}
+                finales = {int(f['punto']): f for f in filas if f['evento'] == 'muestra'}
+                comprobar(eventos.count('cambio_meta') == 3 and eventos.count('llegada') == 1, caso)
                 comprobar(set(finales) == {1, 2, 3, 4} and
                           all(float(f['error']) <= .08 for f in finales.values()), caso)
             else:
+                comprobar(eventos.count('vencimiento') == 1 and not filas[-1]['x'], caso)
                 motivo = 'Sin posición' if caso == 'inicio' else 'interrumpió'
                 comprobar(proceso.returncode != 0 and motivo in salida, caso)
         finally:
@@ -75,8 +93,16 @@ esperar(1)
 comprobar(set(nodo.get_node_names()) == {'banco'}, 'Hay otros nodos')
 prueba('inicio')
 fuente = nodo.create_publisher(Pose, '/turtle1/pose', 1)
-prueba('corte')
-prueba('invalida')
+with subprocess.Popen([sys.executable, '/curso/04_supervision/monitor.py']) as monitor:
+    try:
+        prueba('corte')
+        esperar(2.4)
+        comprobar(estados and estados[-1] == 'SIN_ACTUALIZACION', 'sin alarma')
+        estados.clear()
+        prueba('invalida')
+        comprobar('NORMAL' in estados, 'el supervisor no se recuperó')
+    finally:
+        monitor.terminate()
 nodo.destroy_publisher(fuente)
 with subprocess.Popen(['ros2', 'run', 'turtlesim', 'turtlesim_node'],
                       start_new_session=True) as sim:

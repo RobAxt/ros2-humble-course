@@ -1,6 +1,7 @@
 """Compilá la edición local con Python-Markdown. No necesita JavaScript."""
 from pathlib import Path
 import os
+from html import escape
 import re
 from urllib.parse import quote
 import markdown
@@ -20,6 +21,7 @@ salida = ['''<!doctype html><html lang="es"><meta charset="utf-8">
 body{font:17px/1.6 system-ui;margin:auto;max-width:52rem;color:#17314a;padding:0 5%}
 h1,h2,h3{line-height:1.2;color:#103c56}a{color:#00685d}
 section{padding:2rem 0;border-bottom:3px solid #019782;overflow-wrap:anywhere}
+img{max-width:100%;height:auto}figure{margin:1rem 0}figure td:nth-child(2){color:#00554f;background:#e7f6f2}
 pre{padding:1rem;background:#102e42;color:white;overflow:auto;border-radius:.5rem}
 table{display:block;overflow:auto;border-collapse:collapse}td,th{border:1px solid #99adaf;padding:.5rem}
 th{background:#e1f4ee}li{margin-bottom:.5rem}nav{margin-top:2rem}
@@ -28,27 +30,38 @@ th{background:#e1f4ee}li{margin-bottom:.5rem}nav{margin-top:2rem}
 
 
 def diagrama(match):
-    # Las dos figuras usan una arista etiquetada por línea.
-    lineas = re.findall(r'\[([^]]+)\] -->\|([^|]+)\|\s*\w+\[([^]]+)\]', match[1])
-    assert lineas
-    return '\n'.join(f'- **{a}** ── {b} → **{c}**' for a, b, c in lineas)
+    """Tabla accesible sin JavaScript, en el orden de las flechas del original."""
+    filas = []
+    for linea in match[1].strip().splitlines()[1:]:
+        if '->>' in linea:
+            origen, destino, mensaje = re.fullmatch(r' *(\w+)->>(\w+): *(.+)', linea).groups()
+        else:
+            origen, mensaje, destino = re.fullmatch(
+                r' *\w+\[([^]]+)\] -->\|([^|]+)\| *\w+\[([^]]+)\]', linea).groups()
+        # Las comillas protegen rutas absolutas y caracteres especiales en GitHub.
+        origen, destino = origen.strip('"'), destino.strip('"')
+        filas.append(f'<tr><td>{escape(origen)}</td><td>→ {escape(mensaje)} →</td>'
+                     f'<td>{escape(destino)}</td></tr>')
+    assert filas
+    return ('<figure><table><thead><tr><th>Origen</th><th>Relación o mensaje</th>'
+            '<th>Destino</th></tr></thead><tbody>' + ''.join(filas) + '</tbody></table></figure>')
 
 
 def enlace(m):
-    destino = m[1]
+    atributo, destino = m.groups()
     if destino.startswith(('https:', 'http:', '#')):
         return m[0]
     ruta = (pagina.parent / destino).resolve()
     if not ruta.exists():
         raise FileNotFoundError(ruta)
     href = '#' + ids[ruta] if ruta in ids else quote(os.path.relpath(ruta, docs))
-    return f'href="{href}"'
+    return f'{atributo}="{href}"'
 
 
 for pagina in paginas:
     fuente = re.sub(r'```mermaid(.*?)```', diagrama, pagina.read_text(), flags=re.S)
     html = markdown.markdown(fuente, extensions=['tables', 'fenced_code'])
-    html = re.sub(r'href="([^"]+)"', enlace, html)
+    html = re.sub(r'(href|src)="([^"]+)"', enlace, html)
     salida.append(f'<section id="{ids[pagina]}">{html}<nav><a href="#p1">Índice general ↑</a></nav></section>')
 salida.append('</body></html>')
 (docs / 'Curso-ROS2.html').write_text('\n'.join(salida) + '\n')

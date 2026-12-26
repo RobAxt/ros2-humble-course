@@ -1,6 +1,6 @@
 # Contrato del ensayo · Solo TurtleSim
 
-[Volver a 14](../../docs/clases/14.md) · [Plantilla](../plantillas/ley.py) · [Referencia](ley.py) · [Adaptador ROS](control.py)
+[Volver a 14](../../docs/clases/14.md) · [Plantilla](../plantillas/ley.py) · [Referencia docente para después de la entrega](ley.py) · [Adaptador ROS](control.py)
 
 | Canal y tipo | Responsable | Escala y ritmo esperado |
 |---|---|---|
@@ -13,15 +13,29 @@ Cerrá mando y otros controladores. Con el simulador abierto verificá en el aul
 
 ## Decisiones
 
-Las constantes de [ley.py](ley.py) mantienen las cuatro metas (7.5,5.5), (7.5,7.5), (5.5,7.5), (5.5,5.5) y la [ley proporcional de 13](../../docs/clases/13.md). Cada llegada a distancia ≤ 0,08 u genera cero y cambia de punto. La siguiente muestra puede mostrar un salto de error.
+Las constantes de la plantilla mantienen las cuatro metas (7.5,5.5), (7.5,7.5), (5.5,7.5), (5.5,5.5) y la [ley planar de 14](../../docs/clases/14.md). Cada llegada a distancia ≤ 0,08 u genera cero y cambia de punto. La siguiente muestra puede mostrar un salto de error.
 
-El reloj monotónico local mide recepción. Se aborta al alcanzar 5 s sin primera pose válida, 0,5 s desde la última válida o 60 s totales. El bucle revisa cada retorno de spin_once (espera hasta 0,1 s) y antes de actuar. No hay garantía de tiempo real. Una x, y o theta no finita ordena cero sin renovar el plazo. Una válida a tiempo permite continuar. Tras el vencimiento hay que reiniciar. Un dato repetido reciente puede ocultar una fuente congelada porque Pose no trae fecha de adquisición. La orden cero puede perderse y no acredita una parada física.
+El reloj monotónico local mide recepción. Se aborta al alcanzar 5 s sin primera pose válida, 0,5 s desde la última válida o 60 s totales. El bucle revisa cada retorno de spin_once (espera hasta 0,05 s) y antes de actuar. No hay garantía de tiempo real. Una x, y o theta no finita ordena cero sin renovar el plazo. Una válida a tiempo permite continuar. Tras el vencimiento hay que reiniciar. Un dato repetido reciente puede ocultar una fuente congelada porque Pose no trae fecha de adquisición. La orden cero puede perderse y no acredita una parada física.
 
 El supervisor mira solo x,y. Arranca SIN_DATOS, marca SIN_ACTUALIZACION desde 2 s de silencio y se recupera al volver a recibir. Con muestra reciente distingue INVALIDA, BORDE y NORMAL en ventana didáctica de 11 u. El parámetro margen vale 1,0 u, admite desde 0 hasta menos de 5,5 y fuera de rango genera CONFIG_INVALIDA. Probá `ros2 param set /supervisor margen 0.5`. No emite velocidad.
 
 ## Datos y repetición
 
-Cada ejecución crea un CSV único en ~/ros2_ws. Cada fila válida lleva s (segundos desde inicio), punto (1 a 4), x, y, objetivo_x, objetivo_y y error (u), v (u/s) y w (rad/s). La parada por silencio no tiene muestra asociada. Observá la orden por separado. Copiá la ruta impresa después de Registro en la variable de esta terminal 🐳
+Cada ejecución crea un CSV único en ~/ros2_ws. Una fila representa un evento. Los campos sin medición quedan vacíos.
+
+| Campo | Interpretación |
+|---|---|
+| s, utc | Segundos monotónicos desde el inicio y fecha UTC de registro para correlación |
+| edad_pose_s | Segundos desde la última pose válida, vacío antes de recibirla |
+| punto, objetivo_x, objetivo_y | Índice desde 1 y meta activa en u antes de cambiar de punto |
+| x, y, error, error_angular_rad | Posición y distancia en u, error de rumbo normalizado en rad |
+| v, w | Orden lineal en u/s y angular en rad/s |
+| estado, evento, motivo | Fase, hecho registrado y causa de terminación |
+| publicacion | calculada, intento, solicitada o fallida según la etapa |
+
+Seguí inicio, muestra o invalida, cambio_meta y llegada. Un vencimiento o interrupcion puede ocurrir sin pose nueva. La fila salida conserva la causa. Para verificar el error final filtrá por muestra en cada punto. intento_cero precede al envío de cero. envio indica que publish volvió sin excepción. Solo el observador independiente confirma recepción.
+
+Copiá la ruta impresa después de Registro en la variable de esta terminal 🐳
 
 ```bash
 read -r archivo
@@ -33,7 +47,7 @@ Pegá la ruta y pulsá Enter. Después ejecutá
 python3 /curso/05_integrador/graficar.py "$archivo"
 ```
 
-Abrí el PNG nuevo desde ros2_ws en la PC. Contrastá trayectoria y metas activas con error por tiempo. Un CSV sin muestras solo tiene encabezado.
+Abrí el PNG nuevo desde ros2_ws en la PC. Contrastá trayectoria y metas activas con error por tiempo. Sin muestras válidas el gráfico lo indica. Los CSV antiguos carecen de panel angular completo.
 
 Para repetir el banco de referencia en 🖥️ PC usá `make consola`. Dentro de esa consola sin red externa, sin otros nodos, ejecutá
 
@@ -43,4 +57,4 @@ ros2 daemon stop || true
 python3 /curso/05_integrador/ensayo.py
 ```
 
-El banco usa poses sintéticas para inicio sin datos, corte durante avance y NaN con recuperación seguida de corte. Luego lanza TurtleSim sin ventana para el recorrido completo. Verifica el último Twist cero en cada caso y las cuatro llegadas en el CSV nominal. Para probar tu versión copiá ensayo.py junto a tu control.py y ley.py y ejecutá esa copia. Cerrá con exit y el comando de [consola](../../README.md).
+El banco usa poses sintéticas para inicio sin datos, corte durante avance y NaN con recuperación seguida de corte. Luego lanza TurtleSim sin ventana para el recorrido completo. Verifica el último Twist cero en cada caso y las cuatro llegadas en el CSV nominal. Para probar tu versión en esa consola ejecutá `python3 ~/ros2_ws/practicas/final/ensayo.py` después de preparar los archivos de la clase 14. El banco imprime la ruta de la ley y verifica la recuperación del supervisor. Cerrá con exit y el comando de [consola](../../docs/entorno.md).

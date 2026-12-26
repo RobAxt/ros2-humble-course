@@ -6,9 +6,10 @@ TOLERANCIA = 0.08
 
 def calcular(pose, objetivo):
     if not all(map(isfinite, (pose.x, pose.y, pose.theta, *objetivo))):
-        return None, 0.0, 0.0
+        return None, 0.0, 0.0, None
     # TODO: calculá la distancia, el error angular y las dos velocidades.
-    # Retorná (distancia, v, w) aun cuando hayas llegado.
+    # Retorná (distancia_u, v_u_s, w_rad_s, error_angular_rad).
+    # Distancia cero: ángulo indefinido (None). Dentro de tolerancia: v=w=0.
     raise NotImplementedError("Completá calcular antes del ensayo")
 
 

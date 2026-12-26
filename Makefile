@@ -32,13 +32,14 @@ monitor:
 
 pruebas:
 	python3 -B curso/04_supervision/test_estado.py
+	python3 -B curso/control_x/test_eje.py
 	python3 -B curso/05_integrador/test_ley.py
 help:
 	@cat docs/ayuda.txt
 
 .PHONY: build nodos topicos grafico diagnostico integrador
 build:
-	$(DC) exec -T humble /ros_entrypoint.sh bash -c 'cd ~/ros2_ws && exec colcon build --symlink-install'
+	$(DC) exec -T humble /ros_entrypoint.sh bash -c 'cd ~/ros2_ws && exec colcon build --symlink-install --base-paths src'
 nodos topicos: ENTORNO := $(AULA) -T
 nodos:
 	$(ROS) ros2 node list

@@ -3,7 +3,7 @@ ARG HOST_UID=1000
 ARG HOST_GID=1000
 RUN apt-get update \
  && DEBIAN_FRONTEND=noninteractive apt-get install -y \
-      vim sudo mesa-utils libgl1-mesa-dri xauth ros-humble-desktop-full ros-humble-turtlesim \
+      python3-matplotlib vim nano sudo mesa-utils libgl1-mesa-dri xauth ros-humble-desktop-full ros-humble-turtlesim \
  && rm -rf /var/lib/apt/lists/*
 RUN set -e; \
     if ! getent group "$HOST_GID" >/dev/null; then groupadd -g "$HOST_GID" ubuntu; fi; \

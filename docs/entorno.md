@@ -272,11 +272,11 @@ Dentro del contenedor ejecutá
 
 ```bash
 cd ~/ros2_ws
-colcon build --symlink-install
+colcon build --symlink-install --base-paths src
 source install/setup.bash
 ```
 
-El servicio de consola funciona sin red externa. Podés practicar las consultas de texto de las clases 02 a 11. En vez de make sim usá `ros2 run turtlesim turtlesim_node` dentro de la consola. La tortuga funciona sin ventana. Observá los cambios con echo. Omití las herramientas gráficas y evitá compilar en los dos servicios al mismo tiempo.
+El servicio de consola funciona sin red externa. Podés practicar las consultas de texto de las clases 02 a 11 y los controles de 13 y 14. En vez de make sim usá `ros2 run turtlesim turtlesim_node` dentro de la consola. La tortuga funciona sin ventana. Observá los cambios con echo. Para el supervisor usá `python3 /curso/04_supervision/monitor.py` en otra consola del mismo servicio. Omití las herramientas gráficas y evitá compilar en los dos servicios al mismo tiempo.
 
 Para cerrar, salí de las terminales con `exit` y ejecutá en la PC
 
@@ -285,6 +285,8 @@ docker compose -p curso_consola -f consola.yaml stop aula
 ```
 
 Sin Docker podés hacer la clase 00, los ejercicios de instrumentación y `make pruebas`.
+
+Para probar las figuras en esa consola, ejecutá `python3 -B /curso/05_integrador/test_grafica.py`. Para regenerar las curvas de referencia seguí los ensayos de [13](clases/13.md) y [14](clases/14.md) con la referencia docente. Revisá comparacion.png y el PNG del CSV nominal antes de reemplazar respectivamente docs/figuras/eje.png y docs/figuras/recorrido.png. Los tiempos medidos pueden variar.
 
 ## Mantenimiento del manual
 

@@ -6,7 +6,7 @@ TOLERANCIA = 0.08
 
 def calcular(pose, objetivo):
     if not all(map(isfinite, (pose.x, pose.y, pose.theta, *objetivo))):
-        return None, 0.0, 0.0
+        return None, 0.0, 0.0, None
     dx = objetivo[0] - pose.x
     dy = objetivo[1] - pose.y
     distancia = hypot(dx, dy)
@@ -17,7 +17,7 @@ def calcular(pose, objetivo):
         w = max(-3.0, min(3.0, 4 * error))
         if abs(error) < 0.2:
             v = min(2.0, 2 * distancia)
-    return distancia, v, w
+    return distancia, v, w, error if distancia else None
 
 
 def vencimiento(ahora, inicio, ultima):

@@ -3,6 +3,12 @@ from estado import evaluar
 
 
 class Pruebas(unittest.TestCase):
+    def test_plazo(self):
+        self.assertEqual(evaluar(2.999, 1, 5, 5), 'NORMAL')
+        for t in (3, 3.001):
+            self.assertEqual(evaluar(t, 1, 5, 5), 'SIN_ACTUALIZACION')
+            self.assertEqual(evaluar(t, t, 5, 5), 'NORMAL')
+
     def test_inicio(self):
         self.assertEqual(evaluar(3, None, 0, 0), 'SIN_DATOS')
 

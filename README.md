@@ -15,7 +15,7 @@ Al pie de cada clase, elegí **Siguiente** para continuar. Si preferís leer sin
 | Recorrido | Cuándo elegirlo |
 |---|---|
 | 🟢 [Nivelación opcional](docs/nivelacion.md) | Si querés repasar Python, terminal o Git. |
-| 🔵 [Índice de las 15 clases](docs/CURSO.md) | El curso principal dura 30 horas, más unas 15 de práctica autónoma. |
+| 🔵 [Índice de las 15 clases](docs/CURSO.md) | El curso principal dura 30 horas, más unas 18 de práctica autónoma. |
 | 🟣 [Laboratorios opcionales](docs/laboratorio.md) | Si querés profundizar en comunicaciones y análisis de datos. |
 
 ## Cómo obtener el material
@@ -28,6 +28,8 @@ Si usás Git, ejecutá estas órdenes en una terminal de la PC para descargar la
 git clone https://github.com/RobAxt/ros2-humble-course.git
 cd ros2-humble-course
 ```
+
+Para las prácticas necesitás Python básico, Ubuntu, Make, Docker y Compose. El escritorio requiere además X11 o XWayland, xauth y acceso gráfico. También hay una [modalidad de consola](docs/entorno.md). La primera prueba de diez minutos forma parte de la clase 02 de dos horas.
 
 La carpeta que contiene este README y el archivo `Makefile` se llama **raíz del proyecto**. Desde ahí vas a ejecutar las órdenes que empiezan con `make`.
 
