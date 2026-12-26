@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es" xml:lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Curso de ROS 2 Humble</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <style>
+  body{max-width:940px;margin:auto;padding:4vw;font:17px/1.62 system-ui;color:#19304a}h1,h2,h3{line-height:1.22;text-wrap:balance}h1{font-size:2.35em;color:#11365c}h2{border-top:3px solid #13998f;padding-top:1em;margin-top:2em}h3,a{color:#006960}code{font-size:.9em;background:#eaf3f6;overflow-wrap:anywhere}pre{padding:1em;background:#112d46;color:#e6f6ff;border-radius:8px;white-space:pre-wrap}pre code{background:transparent}table{width:100%;border-collapse:collapse;font-size:.92em}th,td{padding:.6em;text-align:left;vertical-align:top;border-bottom:1px solid #d0e1ea;overflow-wrap:anywhere}th{color:white;background:#144364}tr:nth-child(even){background:#f1f7f8}nav{background:#eff7f5;padding:.7em 1em;border-radius:8px}nav ul{list-style:none;padding-left:1em}nav a{text-decoration:none}header{display:none} @media print{body{font-size:10pt}h2{break-before:page}h3{break-after:avoid}pre,tr{break-inside:avoid}}
+  </style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Curso de ROS 2 Humble</h1>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a
+href="#turtle-ros-2-humble--de-la-primera-orden-a-la-supervisión-de-un-robot"
+id="toc-turtle-ros-2-humble--de-la-primera-orden-a-la-supervisión-de-un-robot">🐢
+ROS 2 Humble · De la primera orden a la supervisión de un robot</a>
+<ul>
+<li><a href="#compass-cómo-empezar-en-itba"
+id="toc-compass-cómo-empezar-en-itba">🧭 Cómo empezar en itba</a></li>
+<li><a href="#1--desktop_computer-qué-se-ejecuta-y-dónde"
+id="toc-1--desktop_computer-qué-se-ejecuta-y-dónde">1 · 🖥️ ¿Qué se
+ejecuta y dónde?</a></li>
+<li><a href="#2--satellite-seguir-una-orden-desde-el-teclado"
+id="toc-2--satellite-seguir-una-orden-desde-el-teclado">2 · 📡 Seguir
+una orden desde el teclado</a></li>
+<li><a href="#3--bricks-del-script-al-paquete-ejecutable"
+id="toc-3--bricks-del-script-al-paquete-ejecutable">3 · 🧱 Del script al
+paquete ejecutable</a></li>
+<li><a href="#4--incoming_envelope-crear-telemetría-con-python"
+id="toc-4--incoming_envelope-crear-telemetría-con-python">4 · 📨 Crear
+telemetría con Python</a></li>
+<li><a href="#5--handshake-elegir-entre-tópico-servicio-y-acción"
+id="toc-5--handshake-elegir-entre-tópico-servicio-y-acción">5 · 🤝
+Elegir entre tópico, servicio y acción</a></li>
+<li><a href="#6--control_knobs-parámetros-nombres-y-arranque-coordinado"
+id="toc-6--control_knobs-parámetros-nombres-y-arranque-coordinado">6 ·
+🎛️ Parámetros, nombres y arranque coordinado</a></li>
+<li><a
+href="#7--globe_with_meridians-descubrimiento-dds-y-compatibilidad-qos"
+id="toc-7--globe_with_meridians-descubrimiento-dds-y-compatibilidad-qos">7
+· 🌐 Descubrimiento DDS y compatibilidad QoS</a></li>
+<li><a
+href="#8--triangular_ruler-dónde-está-el-sensor-según-quién-lo-mira"
+id="toc-8--triangular_ruler-dónde-está-el-sensor-según-quién-lo-mira">8
+· 📐 Dónde está el sensor según quién lo mira</a></li>
+<li><a href="#9--mechanical_arm-del-modelo-geométrico-a-la-simulación"
+id="toc-9--mechanical_arm-del-modelo-geométrico-a-la-simulación">9 · 🦾
+Del modelo geométrico a la simulación</a></li>
+<li><a href="#10--factory-integrador-de-supervisión-y-calidad-de-dato"
+id="toc-10--factory-integrador-de-supervisión-y-calidad-de-dato">10 · 🏭
+Integrador de supervisión y calidad de dato</a></li>
+<li><a href="#teacher-pauta-docente-y-soluciones-de-control"
+id="toc-teacher-pauta-docente-y-soluciones-de-control">🧑‍🏫 Pauta docente
+y soluciones de control</a></li>
+<li><a
+href="#books-anexo-a--las-veinte-lecturas-y-sus-decisiones-de-uso"
+id="toc-books-anexo-a--las-veinte-lecturas-y-sus-decisiones-de-uso">📚
+Anexo A · Las veinte lecturas y sus decisiones de uso</a></li>
+<li><a href="#microscope-anexo-b--lectura-del-código-original"
+id="toc-microscope-anexo-b--lectura-del-código-original">🔬 Anexo B ·
+Lectura del código original</a></li>
+</ul></li>
+</ul>
+</nav>
+<h1
+id="turtle-ros-2-humble--de-la-primera-orden-a-la-supervisión-de-un-robot">🐢
+ROS 2 Humble · De la primera orden a la supervisión de un robot</h1>
+<p><strong>Laboratorio de ROS 2 · 10 encuentros de 2 horas · Nivel
+inicial</strong><br />
+Material del alumno y guía docente. La duración es una propuesta. Todas
+las prácticas principales se hacen en la PC, con el robot apagado. La
+última sección vincula cada ejercicio con los PDF y archivos de
+Hiwonder.</p>
+<p><strong>Pregunta del curso.</strong> En una pantalla ves una posición
+que no cambia. ¿El robot se detuvo, se perdió la comunicación o el
+sensor sigue enviando el mismo valor? Vas a construir una respuesta
+medible y a explicar qué sigue sin poder saberse.</p>
+<p>En el aula, leé <code>cat ~/curso/python/README.md</code> para empezar las diez prácticas de Python y el integrador de posición.</p>
+<h2 id="compass-cómo-empezar-en-itba">🧭 Cómo empezar en itba</h2>
+<ol type="1">
+<li>Extraé Curso-ROS2 en <code>~/robots_workspace/Containers</code>. Respaldá los cambios locales y conservá <code>ros2_ws</code> si actualizás el proyecto.</li>
+<li>Para instalar Docker, comprobar X11 y entender los permisos, usá el
+<code>README.md</code> incluido. Se necesita Ubuntu con sesión gráfica,
+Docker Compose v2, Python 3, Make, xauth y dispositivos DRM. La PC de
+referencia ya mostró Intel ADL GT2 acelerada, con grupos 44 y 110. En
+otra PC verificá de nuevo.</li>
+<li>Ejecutá la siguiente secuencia en la <strong>PC</strong>. La
+recreación incorpora la carpeta compartida <code>/curso</code> y
+descarta los cambios manuales dentro del contenedor fuera de los
+montajes.</li>
+</ol>
+<pre class="bash"><code>cd ~/robots_workspace/Containers/Curso-ROS2
+make pruebas
+make relanzar
+make gpu
+make aula</code></pre>
+<p><strong>Convención para todo el curso.</strong> 🖥️ Las órdenes
+<code>make</code> se ejecutan en la PC desde esa carpeta. 🐳 El resto se
+ejecuta en el contenedor después de <code>make aula</code>. Abrí una
+terminal por proceso que quede activo. Si abrís otra, repetí el
+<code>cd</code> y luego <code>make aula</code> cuando corresponda.
+<code>Ctrl+C</code> corta la actividad en primer plano.
+<code>exit</code> vuelve al host. Al cambiar de clase, cerrá los
+procesos de la anterior.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Orden 🖥️</th>
+<th>Para qué sirve</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>make iniciar</code></td>
+<td>Arranque habitual después de la primera instalación.</td>
+</tr>
+<tr class="even">
+<td><code>make aula</code></td>
+<td>Abre una terminal ROS 2 en el dominio 25, con comunicación
+local.</td>
+</tr>
+<tr class="odd">
+<td><code>make sim</code> y <code>make mando</code></td>
+<td>Inician por separado la simulación y el teclado en ese dominio.</td>
+</tr>
+<tr class="even">
+<td><code>make monitor</code></td>
+<td>Ejecuta el supervisor desarrollado para este curso.</td>
+</tr>
+<tr class="odd">
+<td><code>make pruebas</code></td>
+<td>Prueba la lógica en la PC sin necesitar ROS ni Docker.</td>
+</tr>
+<tr class="even">
+<td><code>make detener</code></td>
+<td>Detiene el servicio al terminar.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>No mezcles</strong> <code>make entrar</code>,
+<code>make tortuga</code> o <code>make teclado</code> del tutorial
+inicial con las nuevas tareas de clase. Esas órdenes originales no fijan
+el dominio del aula. La restricción local evita buscar nodos en otros equipos por
+la red durante las prácticas. Procesos de la misma PC en el mismo
+dominio pueden coincidir. Un dominio no constituye un control de
+acceso.</p>
+<p><strong>Dinámica sugerida.</strong> Dedicá 15 minutos a predecir el
+resultado, 25 a discutir conceptos, 55 a experimentar, 15 a reproducir
+un fallo y 10 a registrar evidencia. En cada encuentro guardá una
+predicción, un comando, su salida y una conclusión en
+<code>ros2_ws/bitacora.md</code>. Hay una plantilla en
+<code>curso/bitacora.md</code>.</p>
+<h2 id="1--desktop_computer-qué-se-ejecuta-y-dónde">1 · 🖥️ ¿Qué se
+ejecuta y dónde?</h2>
+<p><strong>Lecturas 1, 2 y 4.</strong> Una imagen reúne programas y
+dependencias. El contenedor ejecuta esos programas. ROS 2 organiza el
+trabajo en nodos que se descubren entre sí. La terminal de comandos
+consulta ese sistema. El objetivo es distinguir instalación, ejecución y
+visualización.</p>
+<p>🐳 Comprobá la preparación del entorno.</p>
+<pre class="bash"><code>whoami
+printenv ROS_DISTRO ROS_DOMAIN_ID ROS_LOCALHOST_ONLY
+ros2 pkg prefix turtlesim
+ls /curso</code></pre>
+<p>🖥️ En otra terminal usá <code>make sim</code>. Volvé a la primera y
+ejecutá <code>ros2 node list</code>. Cerrá la ventana y repetí la
+consulta unos segundos después. Finalmente repetí
+<code>ros2 pkg prefix turtlesim</code>.</p>
+<p><strong>Entrega.</strong> Registrá qué desapareció y qué siguió
+instalado. Explicá por qué una imagen con TurtleSim instalado puede
+tener cero nodos del simulador. Si la ventana abre pero aparece
+<code>llvmpipe</code>, anotá por separado el estado de la GUI y la
+aceleración.</p>
+<h2 id="2--satellite-seguir-una-orden-desde-el-teclado">2 · 📡 Seguir
+una orden desde el teclado</h2>
+<p><strong>Lecturas 3, 8 y 20.</strong> Un tópico es un canal con nombre
+y tipo de mensaje. El publicador envía, el suscriptor recibe. Un nodo
+puede cumplir ambas funciones. La velocidad deseada y la posición
+observada describen cosas distintas.</p>
+<p>🖥️ A ejecuta <code>make sim</code> y B ejecuta
+<code>make mando</code>. 🐳 En C usá estas órdenes de a una. Cuando un
+observador quede activo, usá las flechas con el foco en B y cortá la
+observación con <code>Ctrl+C</code> en C.</p>
+<pre class="bash"><code>ros2 node list
+ros2 topic list -t
+ros2 topic info /turtle1/cmd_vel -v
+ros2 interface show geometry_msgs/msg/Twist
+ros2 topic echo /turtle1/cmd_vel
+ros2 topic echo /turtle1/pose --once
+ros2 topic hz /turtle1/pose</code></pre>
+<p>Probá ↑, ← y ↑. Identificá el avance en <code>linear.x</code>, el
+giro en <code>angular.z</code> y el rumbo en <code>theta</code>. Lanzá
+<code>rqt_graph</code> y dibujá quién consume la orden. Abrí
+<code>rqt</code>, elegí Plot y compará <code>/turtle1/pose/x</code> con
+<code>/turtle1/pose/theta</code>. Si falta un complemento, usá la
+observación por terminal.</p>
+<p><strong>Entrega.</strong> Compará diez segundos de reposo y diez de
+movimiento. ¿Qué tópico sigue enviando datos en reposo? Indicá por qué
+dejar de recibir órdenes de teclado no implica perder la posición.</p>
+<h2 id="3--bricks-del-script-al-paquete-ejecutable">3 · 🧱 Del script al
+paquete ejecutable</h2>
+<p><strong>Lecturas 5, 6 y 7.</strong> Un workspace agrupa paquetes.
+<code>src</code> contiene fuentes, <code>build</code> es el área de
+construcción, <code>install</code> contiene los resultados utilizables y
+<code>log</code> guarda los registros de compilación.
+<code>source</code> modifica la terminal actual para que encuentre esos
+resultados.</p>
+<p>🐳 Vamos a construir un paquete nuevo. Usá un nombre libre y ejecutá
+la creación una sola vez. Si ya existe <code>pulso_aula</code>, revisá
+su contenido antes de continuar.</p>
+<pre class="bash"><code>cd ~/ros2_ws/src
+ros2 pkg create pulso_aula --build-type ament_python --node-name pulso --dependencies rclpy std_msgs
+cd ~/ros2_ws
+colcon build --symlink-install --packages-select pulso_aula
+source install/setup.bash
+ros2 pkg executables pulso_aula
+ros2 run pulso_aula pulso</code></pre>
+<p>Abrí <code>src/pulso_aula/setup.py</code> y buscá
+<code>console_scripts</code>. Seguí el nombre <code>pulso</code> hasta
+la función <code>main</code>. En otra terminal probá localizar el
+paquete antes y después de ejecutar
+<code>source ~/ros2_ws/install/setup.bash</code>.</p>
+<p><strong>Entrega.</strong> Documentá el nombre del paquete, el
+ejecutable y el módulo Python. Si falta <code>colcon</code>, usá
+<code>command -v colcon</code> para confirmarlo y agregá
+<code>python3-colcon-common-extensions</code> a la instalación del
+Dockerfile antes de reconstruir.</p>
+<h2 id="4--incoming_envelope-crear-telemetría-con-python">4 · 📨 Crear
+telemetría con Python</h2>
+<p><strong>Lecturas 8 y 11.</strong> Una función de retorno o
+<em>callback</em> se ejecuta cuando ocurre un evento. Un temporizador
+genera eventos periódicos. <code>rclpy.spin</code> mantiene al nodo
+atendiendo esos eventos. Una cola de profundidad 10 guarda muestras
+pendientes y no establece la frecuencia de emisión.</p>
+<p>🐳 El archivo propio <code>/curso/pulso.py</code> publica un número
+de secuencia. Leelo con <code>cat /curso/pulso.py</code>. Copialo
+únicamente sobre el ejemplo recién generado en la clase 3. La opción
+<code>-i</code> permite confirmar la sustitución.</p>
+<pre class="bash"><code>cd ~/ros2_ws
+cp -i /curso/pulso.py src/pulso_aula/pulso_aula/pulso.py
+colcon build --symlink-install --packages-select pulso_aula
+source install/setup.bash
+ros2 run pulso_aula pulso</code></pre>
+<p>🐳 En otra terminal observá <code>ros2 topic echo /curso/pulso</code>
+y luego <code>ros2 topic hz /curso/pulso</code>. En tu copia cambiá el
+intervalo de 0,5 a 0,2 segundos. Reiniciá el nodo y medí otra vez. Si tu
+instalación no refleja la edición, repetí la compilación y la carga del
+entorno.</p>
+<p><strong>Entrega.</strong> Compará los valores medidos con 1 dividido
+por el período. Explicá qué podés inferir si la primera secuencia
+observada es 47. ¿Se perdieron 46 mensajes o el observador empezó tarde?
+Diseñá una segunda prueba.</p>
+<h2 id="5--handshake-elegir-entre-tópico-servicio-y-acción">5 · 🤝
+Elegir entre tópico, servicio y acción</h2>
+<p><strong>Lecturas 9, 10 y 11.</strong> Un tópico transmite una
+secuencia. Un servicio vincula una solicitud con una respuesta. Una
+acción permite seguir una meta, recibir avances y obtener un resultado.
+La posibilidad de solicitar cancelación no garantiza que un servidor la
+acepte.</p>
+<p>🖥️ Dejá solo <code>make sim</code>. 🐳 Creá una segunda tortuga y
+solicitá que la primera gire hasta un ángulo absoluto de 1,57 radianes.
+Empezá con el simulador recién abierto.</p>
+<pre class="bash"><code>ros2 service list -t
+ros2 interface show turtlesim/srv/Spawn
+ros2 service call /spawn turtlesim/srv/Spawn &quot;{x: 3.0, y: 4.0, theta: 0.0, name: &#39;auxiliar&#39;}&quot;
+ros2 action list -t
+ros2 interface show turtlesim/action/RotateAbsolute
+ros2 action send_goal /turtle1/rotate_absolute turtlesim/action/RotateAbsolute &quot;{theta: 1.57}&quot; --feedback</code></pre>
+<p>Repetí la creación con el mismo nombre. Revisá también la terminal
+del simulador. Si el segundo giro termina enseguida, compará el ángulo
+actual con la meta.</p>
+<p><strong>Entrega.</strong> Elegí una interfaz para informar presión
+periódica, consultar una configuración y seguir una inspección de varios
+minutos. Justificá cada decisión por la información que necesita el
+solicitante.</p>
+<h2 id="6--control_knobs-parámetros-nombres-y-arranque-coordinado">6 ·
+🎛️ Parámetros, nombres y arranque coordinado</h2>
+<p><strong>Lecturas 12 y 15.</strong> Un parámetro pertenece a un nodo.
+Cambiarlo durante la ejecución no edita automáticamente su configuración
+de inicio. El remapeo cambia el nombre que usa una conexión sin editar
+el código.</p>
+<p>🐳 Cerrá las simulaciones anteriores. En A ejecutá:</p>
+<pre class="bash"><code>ros2 run turtlesim turtlesim_node --ros-args -r __node:=sim_a -p background_r:=180 -r /turtle1/pose:=/aula/pose</code></pre>
+<p>🐳 En B verificá qué cambió:</p>
+<pre class="bash"><code>ros2 param get /sim_a background_r
+ros2 param set /sim_a background_r 30
+ros2 topic list
+ros2 topic echo /aula/pose --once
+cd ~/ros2_ws
+ros2 param dump /sim_a &gt; sim_a.yaml</code></pre>
+<p>Reiniciá A con la misma orden y consultá el rojo. Después inspeccioná
+<code>/curso/modelo.launch.py</code>. Identificá los dos procesos que
+lanzará en la clase 9.</p>
+<p><strong>Entrega.</strong> Explicá qué pasaría con un monitor que
+sigue escuchando <code>/turtle1/pose</code>. Compará el reinicio de A
+con el caso de <code>param_demo</code> del anexo, donde el parámetro
+cambia sin reiniciar.</p>
+<h2
+id="7--globe_with_meridians-descubrimiento-dds-y-compatibilidad-qos">7 ·
+🌐 Descubrimiento DDS y compatibilidad QoS</h2>
+<p><strong>Lecturas 13 y 14.</strong> El dominio separa grupos de
+descubrimiento. La política de calidad de servicio o QoS define, entre
+otras cosas, la fiabilidad ofrecida y solicitada. Descubrir un
+publicador no implica que cada suscriptor sea compatible.</p>
+<p>🐳 Cerrá los ejercicios anteriores. En A publicá en el dominio
+25:</p>
+<pre class="bash"><code>ros2 topic pub -r 2 --qos-reliability best_effort /curso/qos std_msgs/msg/String &quot;{data: &#39;muestra&#39;}&quot;</code></pre>
+<p>🐳 En B ejecutá por separado. <code>timeout</code> limita la espera.
+Una terminación por tiempo puede devolver código 124.</p>
+<pre class="bash"><code>ros2 topic info /curso/qos -v
+timeout 8 ros2 topic echo /curso/qos --qos-reliability reliable
+timeout 8 ros2 topic echo /curso/qos --qos-reliability best_effort
+ROS_DOMAIN_ID=26 ros2 topic list --no-daemon
+ros2 topic list --no-daemon</code></pre>
+<p>Repetí cambiando la oferta de A a <code>reliable</code>. Mantené las
+demás condiciones. Si el descubrimiento tarda, repetí la consulta antes
+de concluir.</p>
+<p><strong>Entrega.</strong> Completá una matriz de dos ofertas por dos
+solicitudes. Anotá por separado si viste el tópico y si recibiste
+muestras. Conservá el mismo nombre y tipo de mensaje. El ejercicio
+ocurre en una sola PC, sin cambiar la configuración permanente de
+red.</p>
+<h2 id="8--triangular_ruler-dónde-está-el-sensor-según-quién-lo-mira">8
+· 📐 Dónde está el sensor según quién lo mira</h2>
+<p><strong>Lectura 16.</strong> Un marco de referencia define un origen
+y ejes. TF2 permite expresar una ubicación respecto de otro marco. La
+transformación de un sensor atornillado a la base es fija. La de una
+base móvil respecto del entorno cambia con el tiempo.</p>
+<p>🐳 A publica una transformación fija de un metro y sin rotación. B
+consulta las dos direcciones por separado.</p>
+<pre class="bash"><code>ros2 run tf2_ros static_transform_publisher --x 1 --y 0 --z 0 --frame-id mundo --child-frame-id base</code></pre>
+<pre class="bash"><code>ros2 run tf2_ros tf2_echo mundo base
+ros2 run tf2_ros tf2_echo base mundo</code></pre>
+<p>Interrumpí la primera consulta antes de iniciar la segunda. Puede
+aparecer un aviso inicial mientras se descubre el publicador. Cambiá la
+rotación del publicador agregando <code>--yaw 1.570796</code> después de
+detener la instancia anterior. Repetí ambas consultas.</p>
+<p><strong>Entrega.</strong> Dibujá los dos ejes. Explicá por qué
+invertir la transformación con rotación exige también cambiar la base en
+la que se expresa el desplazamiento.</p>
+<h2 id="9--mechanical_arm-del-modelo-geométrico-a-la-simulación">9 · 🦾
+Del modelo geométrico a la simulación</h2>
+<p><strong>Lecturas 17, 18 y 19.</strong> URDF describe piezas y
+uniones. RViz2 visualiza datos y transformaciones. Gazebo permite
+simular física cuando hay un mundo, un modelo y los componentes
+necesarios. El modelo de aula es una base con un sensor fijo. Sus
+dimensiones son didácticas.</p>
+<p>🐳 A ejecuta:</p>
+<pre class="bash"><code>ros2 launch /curso/modelo.launch.py</code></pre>
+<p>En RViz elegí <code>base_link</code> como <strong>Fixed
+Frame</strong>. Agregá <strong>RobotModel</strong> con fuente de
+descripción por tópico y elegí <code>/robot_description</code>. Agregá
+<strong>TF</strong>. 🐳 En B comprobá la posición del sensor y la
+presencia del paquete opcional de Gazebo.</p>
+<pre class="bash"><code>ros2 run tf2_ros tf2_echo base_link sensor
+ros2 pkg prefix ros_gz_sim_demos</code></pre>
+<p>Cortá la consulta TF antes del segundo comando. Si el paquete existe
+y contiene el lanzamiento de la lectura 18, probá
+<code>ros2 launch ros_gz_sim_demos robot_description_publisher.launch.py</code>
+tras cerrar la primera escena. Si falta, registralo como dependencia
+opcional. El Dockerfile del curso no instala explícitamente ese conjunto
+de demos.</p>
+<p><strong>Entrega.</strong> Encontrá el desplazamiento en
+<code>/curso/modelo.urdf</code> y contrastalo con TF. Enumerá qué
+faltaría para simular un chasis que acelera y colisiona. La
+visualización y TF son suficientes para aprobar esta clase.</p>
+<h2 id="10--factory-integrador-de-supervisión-y-calidad-de-dato">10 · 🏭
+Integrador de supervisión y calidad de dato</h2>
+<p><strong>Lecturas 8, 12, 14 y 20.</strong> Vas a supervisar la
+posición sin enviar comandos de movimiento desde el monitor. La etiqueta
+<code>SIN_ACTUALIZACION</code> informa que este observador dejó de
+recibir muestras. Por sí sola no permite identificar la causa.</p>
+<ol type="1">
+<li>🖥️ A ejecuta <code>make monitor</code> <strong>antes</strong> de
+abrir el simulador. 🐳 B ejecuta
+<code>ros2 topic echo /curso/estado</code>. Anotá el primer estado.</li>
+<li>🖥️ C ejecuta <code>make sim</code>. No toques el teclado durante
+diez segundos. Anotá si la posición quieta dispara una falta de
+actualización.</li>
+<li>🖥️ D ejecuta <code>make mando</code>. Avanzá hacia un borde. Observá
+el cambio y retrocedé. El área de referencia es un cuadrado didáctico de
+11 por 11, con margen inicial 1.</li>
+<li>🐳 En otra terminal cambiá el margen con
+<code>ros2 param set /supervisor margen 2.0</code>. Probá
+<code>-1.0</code> y luego restaurá <code>1.0</code>. Usá decimales
+porque el parámetro es de punto flotante.</li>
+<li>Cerrá solo C. Medí desde la última muestra hasta el aviso. Reiniciá
+C y verificá la recuperación sin reiniciar A.</li>
+<li>Leé <code>/curso/monitor.py</code>. La consola informa transiciones.
+El tópico publica cada 0,25 segundos aunque el estado siga igual.
+Verificalo con <code>ros2 topic hz /curso/estado</code>.</li>
+</ol>
+<p><strong>Entrega final.</strong> Presentá una captura del grafo, una
+tabla con cuatro transiciones y tiempos, la salida de las pruebas y una
+explicación de qué queda sin diagnosticar. Proponé cómo detectar un
+valor congelado que se sigue publicando. Considerá una marca temporal
+del origen o un contador. <code>turtlesim/msg/Pose</code> no incluye
+esos campos.</p>
+<p><strong>Extensión de programación.</strong> Copiá los archivos a un
+directorio propio de escritura con <code>mkdir -p ~/ros2_ws/reto</code>
+y
+<code>cp /curso/{monitor,estado,test_estado}.py ~/ros2_ws/reto/</code>.
+Agregá histéresis para entrar en alarma al llegar a 1,0 y salir al
+superar 1,2. Probá la secuencia 1,3 → 1,0 → 1,1 → 1,3. Conservá la
+prioridad de pérdida de datos. Ejecutá tu copia con
+<code>python3 ~/ros2_ws/reto/monitor.py</code> después de cerrar el
+monitor original.</p>
+<h2 id="teacher-pauta-docente-y-soluciones-de-control">🧑‍🏫 Pauta docente
+y soluciones de control</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Clase</th>
+<th>Qué permite comprobar el aprendizaje</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>El paquete sigue localizado después de cerrar el proceso. El dominio
+esperado es 25 y el alcance local vale 1.</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>La pose continúa en reposo. El mando emite órdenes al usar el
+teclado. La frecuencia se mide, no se deduce de la imagen.</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Una nueva terminal necesita cargar el entorno de instalación propio.
+El ejecutable pulso apunta al módulo del paquete.</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Los períodos 0,5 y 0,2 s corresponden a 2 y 5 Hz nominales. Una
+secuencia aislada no prueba pérdidas.</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Presión periódica por tópico, consulta por servicio, inspección con
+avance por acción. Un nombre duplicado no crea dos tortugas
+homónimas.</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>El reinicio recompone el valor 180. El monitor original deja de
+recibir porque la ruta cambió.</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>La oferta reliable satisface ambos pedidos. Best effort solo
+satisface best effort si las otras políticas coinciden. Un dominio
+distinto impide el descubrimiento habitual.</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>Sin rotación se esperan +1 y −1 en X. Con giro positivo de 90°, el
+desplazamiento inverso se observa aproximadamente como +1 en Y.</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>La traslación del sensor es (0,10 m, 0 m, 0,07 m). Faltan
+colisiones, inercias, articulaciones móviles y actuadores para el caso
+dinámico.</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td>SIN_DATOS → NORMAL → BORDE → NORMAL. Al cerrar la fuente aparece
+SIN_ACTUALIZACION y se recupera al volver. CONFIG_INVALIDA indica margen
+fuera del intervalo permitido.</td>
+</tr>
+</tbody>
+</table>
+<p>El monitor usa tiempo monotónico de recepción. Con un plazo de 2 s y
+revisión cada 0,25 s, la detección nominal ocurre entre 2 y 2,25 s desde
+la última recepción. La planificación del sistema y la observación
+agregan demora. Los siete tests verifican la lógica de clasificación.
+Para evaluar el sistema completo hay que ejecutar el ejercicio con
+ROS.</p>
+<h3 id="evaluación-sobre-100-puntos">Evaluación sobre 100 puntos</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Evidencia</th>
+<th style="text-align: right;">Puntos</th>
+<th>Criterio para el puntaje completo</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Reproducción y bitácora</td>
+<td style="text-align: right;">15</td>
+<td>Otro alumno puede repetir el arranque, observar el dominio y cerrar
+la práctica.</td>
+</tr>
+<tr class="even">
+<td>Grafo, interfaces y Python</td>
+<td style="text-align: right;">20</td>
+<td>Identifica dirección y tipos, construye el paquete y contrasta dos
+frecuencias.</td>
+</tr>
+<tr class="odd">
+<td>Prueba de comunicaciones</td>
+<td style="text-align: right;">20</td>
+<td>Presenta las cuatro combinaciones QoS, aísla el dominio y explica
+una ausencia de datos.</td>
+</tr>
+<tr class="even">
+<td>TF y visualización</td>
+<td style="text-align: right;">15</td>
+<td>Predice la transformación inversa y verifica el sensor con dos
+herramientas.</td>
+</tr>
+<tr class="odd">
+<td>Integrador</td>
+<td style="text-align: right;">30</td>
+<td>Registra transiciones, mide demora, prueba recuperación y justifica
+límites.</td>
+</tr>
+</tbody>
+</table>
+<p>Asigná la mitad de cada ítem si hay procedimiento reproducible pero
+falta la interpretación. Si falta evidencia, dejá el ítem pendiente. La
+extensión de histéresis sirve para profundizar.</p>
+<h2 id="books-anexo-a--las-veinte-lecturas-y-sus-decisiones-de-uso">📚
+Anexo A · Las veinte lecturas y sus decisiones de uso</h2>
+<p>Se comparó el texto extraído de <a
+href="https://drive.google.com/drive/folders/1_Vp4pV1Ee4URUd9YpLmhABbvCGFwWwyD">2025</a>
+y <a
+href="https://drive.google.com/drive/folders/1GgCu0eZQGXc8UUOUPxzpPSQywWkS6DZG">2024</a>.
+Los 15 textos compartidos coinciden. Esto no comprueba que las capturas
+o archivos binarios sean idénticos. Los enlaces requieren el permiso
+correspondiente de Google Drive.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Lección y PDF</th>
+<th>Edición usada</th>
+<th>Qué conviene observar</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a
+href="https://drive.google.com/file/d/1_2Ginuj7OMZxLzjxCPboq6EXYBY418fS/view?usp=drivesdk">1.
+ROS 1 y ROS 2</a></td>
+<td>2025</td>
+<td>Diferenciar el grafo de ROS 2 del maestro de ROS 1.</td>
+</tr>
+<tr class="even">
+<td><a
+href="https://drive.google.com/file/d/1BLXP1HT4_FnjLuRae5xaXPAJhtcTVVCF/view?usp=drivesdk">2.
+Instalación</a></td>
+<td>2025</td>
+<td>Sustituir la instalación manual por el Dockerfile existente. Usar
+xauth y evitar xhost +.</td>
+</tr>
+<tr class="odd">
+<td><a
+href="https://drive.google.com/file/d/1pgBlLS1KRhwipeiPGs9JoW4WO4_zVJmC/view?usp=drivesdk">3.
+Línea de comandos</a></td>
+<td>2025</td>
+<td>Probar la CLI sobre los nombres descubiertos.</td>
+</tr>
+<tr class="even">
+<td><a
+href="https://drive.google.com/file/d/1NIeGK-TMhOxNfkSwYb73a0dEPKsTPax4/view?usp=drivesdk">4.
+Herramientas</a></td>
+<td>2025</td>
+<td>Comprobar herramientas instaladas antes de sumar simuladores.</td>
+</tr>
+<tr class="odd">
+<td><a
+href="https://drive.google.com/file/d/1SWpLDvrrcEx4N2-QYnxYg1xzrKoFYs_Y/view?usp=drivesdk">5.
+Workspace</a></td>
+<td>2025</td>
+<td>Usar ~/ros2_ws para persistir en el montaje del proyecto en lugar de
+~/hiwonder_ws.</td>
+</tr>
+<tr class="even">
+<td><a
+href="https://drive.google.com/file/d/1avUgsOkzOZ0MMkuWfMEJxFpHD_LrDX7L/view?usp=drivesdk">6.
+Paquete</a></td>
+<td>2025</td>
+<td>Seguir la relación entre setup.py y el ejecutable.</td>
+</tr>
+<tr class="odd">
+<td><a
+href="https://drive.google.com/file/d/1Ocaxghq6jwquDXC1H59MxpNCiYtSM9Vr/view?usp=drivesdk">7.
+Nodo</a></td>
+<td>2025</td>
+<td>Comparar un bucle bloqueante con un temporizador.</td>
+</tr>
+<tr class="even">
+<td><a
+href="https://drive.google.com/file/d/1Ol5-Clo3sozCkrdx_TQiRomotBex5WDh/view?usp=drivesdk">8.
+Tópico</a></td>
+<td><strong>2024</strong></td>
+<td>Medir el período y seguir el tipo String.</td>
+</tr>
+<tr class="odd">
+<td><a
+href="https://drive.google.com/file/d/1H-FEwQrVvHxJqShtHhvGMo0Tle_o9Nen/view?usp=drivesdk">9.
+Servicio</a></td>
+<td>2025</td>
+<td>Probar una suma y una solicitud con argumentos incorrectos.</td>
+</tr>
+<tr class="even">
+<td><a
+href="https://drive.google.com/file/d/1sT4NHL72ea61JT05cmP-zFvhqfHdbhIo/view?usp=drivesdk">10.
+Acción</a></td>
+<td><strong>2024</strong></td>
+<td>Distinguir avance simulado y transferencia real.</td>
+</tr>
+<tr class="odd">
+<td><a
+href="https://drive.google.com/file/d/1J1nhuWNsTKvLT1vyQyqhkdTajbML2W2S/view?usp=drivesdk">11.
+Interfaces</a></td>
+<td>2025</td>
+<td>Leer los separadores entre pedido, resultado y avance.</td>
+</tr>
+<tr class="even">
+<td><a
+href="https://drive.google.com/file/d/19tLFXoAAgHCWN1WGwmeeDvDh54wtT_3P/view?usp=drivesdk">12.
+Parámetros</a></td>
+<td>2025</td>
+<td>Diferenciar una escritura del nodo de un reinicio.</td>
+</tr>
+<tr class="odd">
+<td><a
+href="https://drive.google.com/file/d/1Plrxw1tRktvQ_B5yPpOZw2-1x3tV7_wg/view?usp=drivesdk">13.
+Comunicación distribuida</a></td>
+<td>2025</td>
+<td>Variar un dominio en un solo proceso.</td>
+</tr>
+<tr class="even">
+<td><a
+href="https://drive.google.com/file/d/1mMSTx3tG3DRUgjfpx2_CXKlTJdoQlzr7/view?usp=drivesdk">14.
+DDS</a></td>
+<td>2025</td>
+<td>Contrastar fiabilidad ofrecida y solicitada.</td>
+</tr>
+<tr class="odd">
+<td><a
+href="https://drive.google.com/file/d/1Xyaqf4Xg4aBA5VgjQ-11F4USjhFJ364A/view?usp=drivesdk">15.
+Launch</a></td>
+<td><strong>2024</strong></td>
+<td>Para remapear, lanzar remapping.launch.py.</td>
+</tr>
+<tr class="even">
+<td><a
+href="https://drive.google.com/file/d/1CMhai8Hr6SOc-Z5EKQso5APt1Cnsh8ZQ/view?usp=drivesdk">16.
+TF2</a></td>
+<td><strong>2024</strong></td>
+<td>Invertir una transformación y predecir su signo.</td>
+</tr>
+<tr class="odd">
+<td><a
+href="https://drive.google.com/file/d/1EOE2dk9QexjYAq4MHOYUSTGmpqpIF95u/view?usp=drivesdk">17.
+URDF</a></td>
+<td>2025</td>
+<td>Separar geometría visual y propiedades físicas.</td>
+</tr>
+<tr class="even">
+<td><a
+href="https://drive.google.com/file/d/11LFlLEqXYE-XFslLvMGNi_dgi3EUCsmv/view?usp=drivesdk">18.
+Gazebo</a></td>
+<td>2025</td>
+<td>La demo depende de ros_gz_sim_demos.</td>
+</tr>
+<tr class="odd">
+<td><a
+href="https://drive.google.com/file/d/1BZie4WRpxf-nKd8v8P91xVWj2_plhdOM/view?usp=drivesdk">19.
+RViz</a></td>
+<td><strong>2024</strong></td>
+<td>Elegir un marco fijo que exista en TF.</td>
+</tr>
+<tr class="even">
+<td><a
+href="https://drive.google.com/file/d/1fgiFtl670Ji6zRBoF5uRjDDTHRmqSj4l/view?usp=drivesdk">20.
+RQT</a></td>
+<td>2025</td>
+<td>Para la primera tortuga usar /turtle1/pose/x, no /turtle/pose/.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="microscope-anexo-b--lectura-del-código-original">🔬 Anexo B ·
+Lectura del código original</h2>
+<p>Se revisaron 49 archivos de implementación, interfaces, configuración
+y empaquetado de <a
+href="https://drive.google.com/drive/folders/1wDs2HfS-47cMacnCZKAOn3d2Mujwmk_U">ros2_ws
+2025</a>. Las dos carpetas muestran los mismos diez nombres de paquetes.
+No se presupone equivalencia de sus implementaciones. Los ejemplos de
+este curso son propios. Podés hacer las diez clases sin descargar código
+de terceros.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Paquete de Drive</th>
+<th>Hallazgo al leer el código</th>
+<th>Prueba para discutir</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a
+href="https://drive.google.com/drive/folders/1Jb8QWMk1mwNm3DJOpEKvJHtVCySA3gjI">action_demo</a></td>
+<td>El cliente pide 100 unidades. El servidor suma incrementos
+aleatorios de 1 a 10 y limita el resultado a la meta.</td>
+<td>Verificar que el avance termina en 100 %. El ejemplo simula una
+descarga, sin transferir un archivo.</td>
+</tr>
+<tr class="even">
+<td><a
+href="https://drive.google.com/drive/folders/1gRKGvfRfy4TSbY5FfnNPW8RvOj_CNmM0">DDS_qos_demo</a></td>
+<td>Ambos extremos usan RELIABLE y profundidad 1 en topic. El publicador
+comparte nombre con el de topic_demo.</td>
+<td>Cerrá topic_demo antes de medir. Cambiá una sola política, como en
+la clase 7.</td>
+</tr>
+<tr class="odd">
+<td><a
+href="https://drive.google.com/drive/folders/10hJPIgpYumKe1K7OENT_-eC3_8pvz-K-">demo_interfaces</a></td>
+<td>CMakeLists.txt genera Student.msg, AddInts.srv y
+FileDownload.action. Student incluye nombre, edad y altura.</td>
+<td>Comparar los campos de Student con el tipo String que usa realmente
+topic_demo.</td>
+</tr>
+<tr class="even">
+<td><a
+href="https://drive.google.com/drive/folders/1rSdXE62pnrL1tBlQPSMnYjVICDYU67Q2">hello_world_demo</a></td>
+<td>hello_world.py escribe cada medio segundo con un bucle y sleep.</td>
+<td>¿Cómo afectaría a otras tareas ejecutadas en el mismo hilo?</td>
+</tr>
+<tr class="odd">
+<td><a
+href="https://drive.google.com/drive/folders/1KAO86mTpuchUQx9oonWmd-u7ZApuSvca">launch_demo</a></td>
+<td>multi_node.launch.py inicia dos ejecutables. remapping.launch.py
+cambia /topic a topic_pub.</td>
+<td>En la práctica de remapeo de la lección 15, ejecutar el segundo
+archivo en lugar de repetir multi_node.</td>
+</tr>
+<tr class="even">
+<td><a
+href="https://drive.google.com/drive/folders/1CHSTCcgI_mt-gmK2koXjRfsgLrJCb0eH">param_demo</a></td>
+<td>El temporizador lee my_parameter y vuelve a fijarlo en hiwonder cada
+segundo.</td>
+<td>Tras cambiarlo a world, consultarlo dos segundos después. El valor
+vuelve al inicial por código.</td>
+</tr>
+<tr class="odd">
+<td><a
+href="https://drive.google.com/drive/folders/1XiQughWkmW5V63njG6zM9MKs38BPq1SA">service_demo</a></td>
+<td>El cliente convierte dos argumentos a enteros y llama a
+add_two_ints. El servidor importa AddInts de demo_interfaces.</td>
+<td>Ejecutar service_server y, en otra terminal, service_client 1 2.
+Esperar 3.</td>
+</tr>
+<tr class="even">
+<td><a
+href="https://drive.google.com/drive/folders/1G7e9bOH0W93lSlgwbpVXwBOSQ4Nq5Gnx">tf_demo</a></td>
+<td>El emisor estático ubica home en (6, 11, 0) respecto de world. El
+seguidor publica en turtle2/cmd_vel.</td>
+<td>Verificar con tf2_echo world home. Los scripts importan
+tf_transformations. Comprobar su disponibilidad.</td>
+</tr>
+<tr class="odd">
+<td><a
+href="https://drive.google.com/drive/folders/1INgA3HPhAGA_GQgpkqLYXBuhreXp17ZK">topic_demo</a></td>
+<td>topic_pub y topic_sub usan String, nombre relativo topic y
+profundidad 10. El período del publicador es 0,5 s.</td>
+<td>Ejecutar ambos y medir /topic. Comparar con la clase 4.</td>
+</tr>
+<tr class="even">
+<td><a
+href="https://drive.google.com/drive/folders/15WfaFdvK49koy8EQrISuwvLK4oV2wOUw">urdf_demo</a></td>
+<td>rviz_view.launch.py lee simple_demo.urdf. El modelo usa dos uniones
+fijas. También hay un archivo Xacro.</td>
+<td>Editar solo Xacro no cambia lo que abre ese lanzamiento. Identificar
+el archivo que consume cada proceso.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="práctica-opcional-con-los-originales-autorizados">Práctica
+opcional con los originales autorizados</h3>
+<p>Copiá únicamente los paquetes que quieras probar desde Drive a
+<code>ros2_ws/src</code>, con cada <code>package.xml</code> directamente
+dentro de la carpeta de su paquete. Evitá duplicar nombres en el
+workspace. Inspeccioná los scripts antes de ejecutar código externo. No
+se incluyen los PDF ni los fuentes de Hiwonder en el ZIP.</p>
+<p><strong>Dependencia que conviene corregir en una copia de
+trabajo.</strong> Los manifiestos de servicio y acción no declaran
+<code>demo_interfaces</code> aunque el código lo importa. En cada
+<code>package.xml</code> agregá
+<code>&lt;exec_depend&gt;demo_interfaces&lt;/exec_depend&gt;</code>
+dentro de <code>&lt;package&gt;</code>. Para aislar el problema,
+construí primero las interfaces. Los siguientes comandos suponen que ya
+copiaste los tres paquetes.</p>
+<pre class="bash"><code>cd ~/ros2_ws
+colcon list
+colcon build --packages-select demo_interfaces
+source install/setup.bash
+ros2 interface show demo_interfaces/srv/AddInts
+ros2 interface show demo_interfaces/action/FileDownload
+colcon build --packages-select service_demo action_demo
+source install/setup.bash
+ros2 run service_demo service_server</code></pre>
+<p>En otra terminal de aula ejecutá
+<code>source ~/ros2_ws/install/setup.bash</code> y luego
+<code>ros2 run service_demo service_client 1 2</code>. Para la acción,
+usá <code>ros2 run action_demo action_server</code> y
+<code>ros2 run action_demo action_client</code> en terminales separadas
+con ese mismo entorno cargado. Estos pasos provienen de la inspección
+estática. No se ejecutaron los paquetes del fabricante.</p>
+<h3 id="del-simulador-al-robot">Del simulador al robot</h3>
+<p>Cuando pases a hardware, empezá con una hoja de correspondencia entre
+el simulador y el robot. Para cada dato registrá nombre real, tipo,
+unidad, frecuencia, marco de referencia y quién publica. Confirmá
+primero la recepción de telemetría. El entorno de aula está limitado a
+la PC, y los nombres de TurtleSim no definen la interfaz del robot real. La
+comunicación entre equipos y el control de motores quedan fuera de esta
+práctica.</p>
+</body>
+</html>

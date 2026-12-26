@@ -1,0 +1,41 @@
+services:
+  humble:
+    image: curso-ros2:humble
+    build:
+      context: .
+      args:
+        HOST_UID: "${HOST_UID:?Ejecutá make configurar}"
+        HOST_GID: "${HOST_GID:?Ejecutá make configurar}"
+    devices:
+      - "/dev/dri:/dev/dri:rw"
+    group_add:
+      - "${VIDEO_GID:?Ejecutá make configurar}"
+      - "${RENDER_GID:?Ejecutá make configurar}"
+    network_mode: host
+    restart: always
+    stdin_open: true
+    tty: true
+    environment:
+      DISPLAY: "${DISPLAY:-}"
+      XAUTHORITY: /tmp/curso-ros2.xauth
+      QT_X11_NO_MITSHM: "1"
+    volumes:
+      - type: bind
+        source: ./curso
+        target: /curso
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ./ros2_ws
+        target: /home/ubuntu/ros2_ws
+        read_only: false
+        bind:
+          create_host_path: false
+      - /tmp/.X11-unix:/tmp/.X11-unix:ro
+      - type: bind
+        source: ./.xauth
+        target: /tmp/curso-ros2.xauth
+        read_only: true
+        bind:
+          create_host_path: false

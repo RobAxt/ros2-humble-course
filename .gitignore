@@ -1,0 +1,11 @@
+.xauth*
+.env
+
+# Solo versionar las fuentes del workspace ROS 2
+/ros2_ws/*
+!/ros2_ws/src/
+/ros2_ws/src/**/__pycache__/
+/ros2_ws/src/**/*.py[co]
+
+# Bitácora local de coordinación
+/PROGRESS.md

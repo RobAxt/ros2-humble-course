@@ -1,0 +1,14 @@
+<robot name="aula">
+  <link name="base_link">
+    <visual><geometry><box size="0.32 0.22 0.10"/></geometry>
+    <material name="azul"><color rgba="0.10 0.45 0.85 1"/></material></visual>
+  </link>
+  <link name="sensor">
+    <visual><geometry><cylinder radius="0.03" length="0.04"/></geometry>
+    <material name="naranja"><color rgba="1 0.45 0 1"/></material></visual>
+  </link>
+  <joint name="soporte" type="fixed">
+    <parent link="base_link"/><child link="sensor"/>
+    <origin xyz="0.10 0 0.07" rpy="0 0 0"/>
+  </joint>
+</robot>
