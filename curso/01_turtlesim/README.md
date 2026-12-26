@@ -1,20 +1,8 @@
-# Python con ROS 2 y TurtleSim
+# Lectura de los scripts de TurtleSim
 
-Empezá por las [clases 1 y 2](../../docs/CURSO.md). Antes de escribir código, identificá quién publica en cada tópico y qué cambia cuando apretás ↑. En la PC abrí `make sim` y, en otra terminal, `make aula`. Conservá una tercera para observar mensajes con otra aula.
+Seguí el [índice del curso](../../docs/CURSO.md) desde la [clase 00](../../docs/clases/00.md). Esta ficha explica los archivos que usan las clases 02, 03 y 05.
 
-## Prepará tu copia editable
-
-En el aula, ejecutá estas órdenes una vez. La opción -n evita sobrescribir ejercicios propios. Git puede incluir tus cambios en src.
-
-```bash
-mkdir -p ~/ros2_ws/src/fundamentos_python
-cp -n ~/curso/01_turtlesim/*.py ~/ros2_ws/src/fundamentos_python/
-cd ~/ros2_ws/src/fundamentos_python
-cat 01_movimiento.py
-python3 01_movimiento.py
-```
-
-Al abrir otra aula repetí solo el cd. Estos scripts se ejecutan directamente con Python. Más adelante vas a convertir un script en un paquete instalable. Podés editar desde la PC o con vim dentro del aula.
+Para los scripts 01 a 04, prepará la copia editable de la [clase 03](../../docs/clases/03.md). En el aula trabajá desde `~/ros2_ws/practicas/nodos`. Cada apartado corresponde al número del archivo.
 
 ## 1. Construir una orden
 
@@ -50,6 +38,8 @@ Ejecutá `python3 03_pose.py`. Usá `make mando` en otra terminal. `def mostrar(
 
 Ejecutá `python3 04_color.py`. Una clase agrupa datos y funciones. `self.anterior` recuerda el color de la llamada anterior. `None` indica que todavía no llegó una muestra. Con el mando cruzá un trazo ya dibujado. Compará con `ros2 topic hz /turtle1/color_sensor`. ¿Por qué el programa puede estar en silencio mientras siguen llegando muestras? Cerrá el mando.
 
+Para los scripts siguientes, cambiá a `~/ros2_ws/practicas/tiempo` después de preparar la copia de la [clase 05](../../docs/clases/05.md).
+
 ## 5. Dibujar un arco
 
 Con espacio libre alrededor de la tortuga ejecutá `python3 05_arco.py`. La función recorrer recibe velocidad, giro y duración. El bucle repite la orden aproximadamente cada 50 ms. En la segunda aula observá `ros2 topic echo /turtle1/cmd_vel`. Identificá la orden final de frenado. Predecí el radio con R = |v/ω| para giro distinto de cero. Invertí el signo del giro. ¿Cambia el radio o el sentido?
@@ -58,4 +48,8 @@ Con espacio libre alrededor de la tortuga ejecutá `python3 05_arco.py`. La func
 
 Ejecutá `python3 06_distancia.py`. El mismo nodo recibe Pose y publica Float32. El temporizador despierta cada 0,2 s. En otra aula medí `ros2 topic hz /curso/distancia` y después `ros2 topic echo /curso/distancia`. Con el teclado acercate al punto (8, 5). Cerrá TurtleSim y observá qué sucede con las publicaciones. El programa descarta datos sin actualizar durante más de medio segundo según su reloj local.
 
-Después de las prácticas, seguí con la [clase 3](../../docs/CURSO.md) o volvé al [índice](../README.md).
+## 7. Comparar frecuencias
+
+Usá 07_frecuencia.py según la [clase 05](../../docs/clases/05.md). El argumento fija cuántas órdenes se envían por segundo. La velocidad de giro se mantiene en 0,3 rad/s.
+
+[Volver al índice de clases](../../docs/CURSO.md)

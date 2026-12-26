@@ -1,112 +1,35 @@
-ROS 2 Humble | Guía de uso
+ROS 2 Humble · Referencia de comandos
 
-Ejecutá make en la PC, sin sudo, desde la carpeta que contiene el Makefile.
-Abrí cada terminal en esa misma carpeta. Para leer por partes, usá
-make help | less (flechas para desplazarte y q para salir).
+Empezá en README.md y seguí con docs/clases/00.md. El recorrido completo está en docs/CURSO.md.
+Ejecutá make en la PC desde la raíz del proyecto, sin sudo.
 
-1. Primer arranque y sesiones posteriores
+Entorno
+  make iniciar      Prepara la configuración y arranca el escritorio.
+  make diagnostico  Verifica pantalla, montajes, GPU y ROS 2.
+  make estado       Muestra el estado del servicio.
+  make gpu          Comprueba dispositivos y renderizado.
+  make build        Compila los paquetes. Abrí otra aula para cargarlos.
+  make pruebas      Ejecuta las pruebas de supervisor y control sin Docker.
+  make consola      Abre el servicio sin pantalla. Consultá el cierre en README.md.
 
-   En Ubuntu necesitás Docker con Compose, Make, xauth, una sesión gráfica
-   X11 o XWayland y dispositivos en /dev/dri. Para instalar, consultá README.md.
+Aula de escritorio · dominio 25, solo localhost
+  make nodos        Lista los nodos. Si hay nodos ajenos, suspendé la práctica.
+  make aula         Abre Bash. Dentro del aula usá cd ~/ros2_ws.
+  make sim          Inicia TurtleSim.
+  make mando        Controla la tortuga con las flechas.
+  make topicos      Lista los tópicos y sus tipos.
+  make grafico      Abre rqt_graph.
+  make monitor      Publica el estado de la pose.
+  make integrador   Ejecuta la referencia y guarda un CSV en ros2_ws.
+                    Cerrá antes el mando y los demás publicadores de velocidad.
 
-   make iniciar     Detecta los grupos, actualiza .env, prepara el acceso
-                    gráfico, construye la imagen e inicia el servicio humble.
-                    Usalo también para volver a trabajar después de detenerlo.
-   make estado      Muestra los servicios activos. Buscá "Up" en STATUS.
-   make gpu         Comprueba grupos y aceleración OpenGL del contenedor.
-                    Si aparece llvmpipe, revisá la sección de GPU del README.
+Cierre y mantenimiento
+  Ctrl+C            Interrumpe el proceso de la terminal.
+  exit              Sale del aula.
+  make detener      Detiene el servicio de escritorio.
+  make configurar   Actualiza .env sin iniciar el servicio.
+  make relanzar     Reemplaza el contenedor. Guardá antes el trabajo en ros2_ws.
+  make help         Muestra esta referencia.
 
-2. Clases 1 y 2 | ROS 2 y los tópicos de TurtleSim (docs/CURSO.md)
-
-   A  make aula     Antes de iniciar el simulador, ejecutá dentro del aula:
-
-         ros2 node list
-         ros2 topic list -t
-         ros2 topic echo /rosout
-
-      /rosout transporta registros y /parameter_events informa cambios
-      de parámetros. Dejá el observador activo mientras abrís B.
-
-   B  make sim      Abre la tortuga. En A cortá echo con Ctrl+C y compará:
-
-         ros2 topic list -t
-         ros2 node info /turtlesim
-         ros2 topic echo /turtle1/pose --once
-         ros2 topic echo /turtle1/color_sensor --once
-
-   C  make mando    En A ejecutá ros2 topic echo /turtle1/cmd_vel.
-                    Pulsá las flechas con el foco en C. Observá avance y giro.
-                    Cerrá el mando antes de publicar desde Python.
-
-   D  make monitor  Lee la pose y publica en /curso/estado.
-                    Para verlo, en A ejecutá ros2 topic echo /curso/estado.
-
-   Estos comandos usan el dominio 25 y comunicación local.
-
-3. Python con TurtleSim | Dentro del aula
-
-         cat ~/curso/README.md
-         cat ~/curso/01_turtlesim/README.md
-         mkdir -p ~/ros2_ws/src/fundamentos_python
-         cp -n ~/curso/01_turtlesim/*.py ~/ros2_ws/src/fundamentos_python/
-         cd ~/ros2_ws/src/fundamentos_python
-         python3 01_movimiento.py
-         python3 02_publicar.py
-
-   El primero imprime Twist. El segundo publica la orden de movimiento.
-   Seguí con pose, color, arcos y distancia en la guía. Para practicar
-   más adelante con un paquete instalado, usá avances.
-
-   Si tenés ros2_ws/src/avances, dejá make sim activo y cerrá make mando
-   con Ctrl+C para evitar órdenes simultáneas. Dentro de make aula ejecutá:
-
-         cd ~/ros2_ws
-         colcon build --symlink-install --packages-select avances
-         source install/setup.bash
-         ros2 run avances mover
-
-   Al abrir el aula se cargan los paquetes ya compilados. Si solo editás mover.py,
-   guardá el archivo y repetí ros2 run. Para reiniciar la posición y borrar
-   el dibujo antes de otra prueba, ejecutá dentro del aula:
-
-         ros2 service call /reset std_srvs/srv/Empty
-
-4. Configuración, pruebas y mantenimiento en la PC
-
-   make help        Muestra esta guía sin iniciar Docker.
-   make configurar  Actualiza HOST_UID, HOST_GID, VIDEO_GID y RENDER_GID
-                    en .env sin arrancar el servicio. Es opcional porque
-                    make iniciar ya lo hace. Si falta .env al usar Compose,
-                    ejecutá este comando en la PC.
-   make pruebas     Prueba la lógica del supervisor con Python 3 en la PC.
-                    Funciona sin Docker, ROS 2 ni simulador.
-   make relanzar    Fuerza el reemplazo del contenedor. Cierra sus procesos
-                    y descarta cambios internos fuera de los montajes.
-                    Guardá tus programas en ~/ros2_ws antes de usarlo.
-
-5. Comandos del tutorial inicial
-
-   Usá estos tres juntos. No fijan el dominio local del curso, así que
-   podrían no comunicarse con los nodos de make sim, make mando o make aula.
-
-   make tortuga     Abre TurtleSim en el entorno predeterminado.
-   make teclado     Controla la tortuga desde otra terminal con las flechas.
-   make entrar      Abre Bash en el contenedor con el entorno predeterminado.
-
-6. Terminar la sesión
-
-   Ctrl+C           Interrumpe el proceso activo de esa terminal.
-   exit             Sale de Bash y vuelve a la PC.
-   make detener     Detiene el servicio y sus procesos. Conserva el contenedor
-                    y los archivos de ros2_ws.
-
-7. Herramientas del aula y proyecto integrador (en la PC)
-
-   make diagnostico  Comprueba host, pantalla, GPU, montajes y ROS 2.
-   make build        Compila todos los paquetes con enlaces simbólicos.
-                     Abrí otra aula para cargar los paquetes nuevos.
-   make nodos        Lista los nodos del dominio 25.
-   make topicos      Lista los tópicos y sus tipos.
-   make grafico      Abre rqt_graph para ver las conexiones.
-   make integrador   Con make sim activo y sin mando, recorre cuatro puntos
-                     y guarda un CSV en ros2_ws. Usá make monitor en paralelo.
+Los alias entrar, tortuga y teclado heredan el entorno predeterminado.
+Para conservar el aislamiento del aula usá aula, sim y mando.

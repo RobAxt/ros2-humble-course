@@ -9,3 +9,11 @@
 
 # Bitácora local de coordinación
 /PROGRESS.md
+
+__pycache__/
+*.csv
+*.db3
+*.mcap
+rosbag2_*/
+/ros2_ws/src/fundamentos_python/
+.venv/

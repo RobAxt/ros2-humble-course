@@ -1,0 +1,17 @@
+services:
+  aula:
+    image: curso-ros2:consola
+    build:
+      context: .
+      args:
+        HOST_UID: ${HOST_UID:-1000}
+        HOST_GID: ${HOST_GID:-1000}
+    network_mode: none
+    environment:
+      ROS_DOMAIN_ID: "25"
+      ROS_LOCALHOST_ONLY: "1"
+      QT_QPA_PLATFORM: offscreen
+    volumes:
+      - ./curso:/curso:ro
+      - ./ros2_ws:/home/ubuntu/ros2_ws
+    command: sleep infinity

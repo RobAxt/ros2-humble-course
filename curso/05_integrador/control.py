@@ -1,6 +1,5 @@
 """Seguimiento de puntos para TurtleSim. Ejecutar con make integrador."""
 import csv
-from math import atan2, sin, cos, hypot, isfinite
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 from time import monotonic
@@ -11,22 +10,7 @@ from rclpy.executors import ExternalShutdownException
 from std_msgs.msg import Float32
 from turtlesim.msg import Pose
 
-PUNTOS = [(7.5, 5.5), (7.5, 7.5), (5.5, 7.5), (5.5, 5.5)]
-TOLERANCIA = 0.08
-
-
-def calcular(pose, objetivo):
-    dx = objetivo[0] - pose.x
-    dy = objetivo[1] - pose.y
-    distancia = hypot(dx, dy)
-    angulo = atan2(dy, dx) - pose.theta
-    error = atan2(sin(angulo), cos(angulo))  # Giro más corto.
-    orden = Twist()
-    if distancia > TOLERANCIA:
-        orden.angular.z = max(-3.0, min(3.0, 4 * error))
-        if abs(error) < 0.2:
-            orden.linear.x = min(2.0, 2 * distancia)
-    return distancia, orden
+from ley import PUNTOS, TOLERANCIA, calcular, vencimiento
 
 
 def main():
@@ -45,13 +29,17 @@ def main():
 
     def recibir(pose):
         nonlocal ultima, punto
-        if not all(map(isfinite, (pose.x, pose.y, pose.theta))):
-            motor.publish(Twist())
+        ahora = monotonic()
+        if vencimiento(ahora, inicio, ultima):
             return
-        ultima = monotonic()
         objetivo = PUNTOS[punto]
-        distancia, orden = calcular(pose, objetivo)
+        distancia, v, w = calcular(pose, objetivo)
+        orden = Twist()
+        orden.linear.x, orden.angular.z = v, w
         motor.publish(orden)
+        if distancia is None:
+            return
+        ultima = ahora
         grafico.publish(Float32(data=distancia))
         tabla.writerow([ultima - inicio, punto + 1, pose.x, pose.y, *objetivo,
                         distancia, orden.linear.x, orden.angular.z])
@@ -64,13 +52,9 @@ def main():
     try:
         while punto < len(PUNTOS):
             rclpy.spin_once(nodo, timeout_sec=0.1)
-            ahora = monotonic()
-            if ultima is None and ahora - inicio > 5:
-                raise SystemExit("Sin posición. Iniciá make sim primero.")
-            if ultima is not None and ahora - ultima > 0.5:
-                raise SystemExit("Se interrumpió la recepción de posiciones válidas.")
-            if ahora - inicio > 60:
-                raise SystemExit("Tiempo máximo de recorrido superado.")
+            motivo = vencimiento(monotonic(), inicio, ultima)
+            if motivo:
+                raise SystemExit(motivo)
     except (KeyboardInterrupt, ExternalShutdownException):
         pass
     finally:

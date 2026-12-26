@@ -2,12 +2,12 @@
 
 En la PC ejecutá `make aula`. En el aula, copiá los ejemplos una sola vez a una carpeta de trabajo. El original queda disponible en `~/curso/anexos/instrumentacion` para comparar.
 
-    mkdir -p ~/ros2_ws/src/instrumentacion
-    cp -in ~/curso/anexos/instrumentacion/*.py ~/ros2_ws/src/instrumentacion/
-    cd ~/ros2_ws/src/instrumentacion
+    mkdir -p ~/ros2_ws/practicas/instrumentacion
+    cp -n ~/curso/anexos/instrumentacion/*.py ~/ros2_ws/practicas/instrumentacion/
+    cd ~/ros2_ws/practicas/instrumentacion
     python3 01_velocidad.py
 
-Abrí el archivo con `vim 01_velocidad.py` o desde el editor de la PC en `ros2_ws/src/instrumentacion`. En cada práctica predecí la salida, ejecutá el programa, cambiá un solo valor y explicá qué cambió. La primera línea entre comillas triples propone un desafío.
+Abrí el archivo con `vim 01_velocidad.py` o desde el editor de la PC en `ros2_ws/practicas/instrumentacion`. En cada práctica predecí la salida, ejecutá el programa, cambiá un solo valor y explicá qué cambió. La primera línea entre comillas triples propone un desafío.
 
 | Archivo | Qué aprender | Cómo comprobarlo |
 |---|---|---|

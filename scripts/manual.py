@@ -1,0 +1,54 @@
+"""Compilá la edición local con Python-Markdown. No necesita JavaScript."""
+from pathlib import Path
+import os
+import re
+from urllib.parse import quote
+import markdown
+
+raiz = Path(__file__).resolve().parents[1]
+docs = raiz / 'docs'
+clases = sorted((docs / 'clases').glob('*.md'))
+assert clases == [docs / f'clases/{i:02}.md' for i in range(15)]
+paginas = [raiz / 'README.md', docs / 'CURSO.md', docs / 'nivelacion.md',
+           *clases, raiz / 'curso/05_integrador/README.md',
+           docs / 'laboratorio.md', docs / 'docente.md', docs / 'entorno.md']
+ids = {ruta: f'p{i}' for i, ruta in enumerate(paginas)}
+salida = ['''<!doctype html><html lang="es"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ROS 2 Humble · Laboratorio de posición</title>
+<style>
+body{font:17px/1.6 system-ui;margin:auto;max-width:52rem;color:#17314a;padding:0 5%}
+h1,h2,h3{line-height:1.2;color:#103c56}a{color:#00685d}
+section{padding:2rem 0;border-bottom:3px solid #019782;overflow-wrap:anywhere}
+pre{padding:1rem;background:#102e42;color:white;overflow:auto;border-radius:.5rem}
+table{display:block;overflow:auto;border-collapse:collapse}td,th{border:1px solid #99adaf;padding:.5rem}
+th{background:#e1f4ee}li{margin-bottom:.5rem}nav{margin-top:2rem}
+@media print{section{break-before:page}pre{white-space:pre-wrap;color:black}}
+</style><body>''']
+
+
+def diagrama(match):
+    # Las dos figuras usan una arista etiquetada por línea.
+    lineas = re.findall(r'\[([^]]+)\] -->\|([^|]+)\|\s*\w+\[([^]]+)\]', match[1])
+    assert lineas
+    return '\n'.join(f'- **{a}** ── {b} → **{c}**' for a, b, c in lineas)
+
+
+def enlace(m):
+    destino = m[1]
+    if destino.startswith(('https:', 'http:', '#')):
+        return m[0]
+    ruta = (pagina.parent / destino).resolve()
+    if not ruta.exists():
+        raise FileNotFoundError(ruta)
+    href = '#' + ids[ruta] if ruta in ids else quote(os.path.relpath(ruta, docs))
+    return f'href="{href}"'
+
+
+for pagina in paginas:
+    fuente = re.sub(r'```mermaid(.*?)```', diagrama, pagina.read_text(), flags=re.S)
+    html = markdown.markdown(fuente, extensions=['tables', 'fenced_code'])
+    html = re.sub(r'href="([^"]+)"', enlace, html)
+    salida.append(f'<section id="{ids[pagina]}">{html}<nav><a href="#p1">Índice general ↑</a></nav></section>')
+salida.append('</body></html>')
+(docs / 'Curso-ROS2.html').write_text('\n'.join(salida) + '\n')

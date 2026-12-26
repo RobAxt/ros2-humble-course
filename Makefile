@@ -32,6 +32,7 @@ monitor:
 
 pruebas:
 	python3 -B curso/04_supervision/test_estado.py
+	python3 -B curso/05_integrador/test_ley.py
 help:
 	@cat docs/ayuda.txt
 
@@ -49,3 +50,8 @@ diagnostico:
 	bash scripts/diagnostico.sh
 integrador:
 	$(ROS) python3 -B /curso/05_integrador/control.py
+
+.PHONY: consola
+consola:
+	HOST_UID=$$(id -u) HOST_GID=$$(id -g) docker compose -p curso_consola -f consola.yaml up -d --build
+	docker compose -p curso_consola -f consola.yaml exec aula bash
