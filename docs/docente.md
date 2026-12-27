@@ -32,13 +32,13 @@ Esperá 5 − 2,6 = 2,4 m, 2,4 / 3 = 0,8 m/s y 0,6 / 3 = 20 % bajo los supuestos
 
 ### C · Muestreo y realimentación · 35 min
 
-Reservá 10 min al pulso, 8 a la ventana de laboratorio y 17 al bucle. Si infiere reposo de cuatro ceros, preguntá «¿Qué parte del segundo no observaste?». Primero marcá los instantes. Después superponé el pulso y desplazá la rejilla. A 1 Hz en la fase indicada se pierde el arranque. A 62,506 Hz hay unos 16 ms entre recepciones. No aceptes esa cifra como latencia.
+Reservá 10 min al pulso, 8 a seguir una medición y 17 al bucle. Si infiere reposo de cuatro ceros, preguntá «¿Qué parte del segundo no observaste?». Primero marcá los instantes. Después superponé el pulso y desplazá la rejilla. A 1 Hz en la fase indicada se pierde el arranque. Contrastá ese caso con la IMU a 100 Hz y la consulta de la última muestra a 1 Hz. Pedí que ubiquen dónde se pierde el pulso en cada viaje y qué cambiaría con un buffer. Dejá pendiente cómo medir la recepción.
 
 Para revisar el algoritmo usá un salto de 2,99 a 3,01 m y una serie constante. Valorá que surja el plazo sin ayuda. Si el alumno usa igualdad, preguntá qué números llegó a observar. Si confía en el timeout, pedí señalar dónde se consulta el reloj al bloquearse la lectura. En los 40 min extra, calculá 0,8 / 0,2 = 4 m/s² y el área 0,08 + 0,8 × 2,8 = 2,32 m. Distinguir este resultado del caso instantáneo es parte del diagnóstico. Contrastá fases, aliasing y secuencias duplicadas.
 
 ### D · Control y arquitectura · 35 min
 
-Usá 6 min para el lazo, 9 para la parada, 5 para la ley proporcional y 15 para el grafo, la traza y la defensa. Ante un frenado instantáneo, preguntá «¿Cuándo se entera el controlador y cuándo está quieto el chasis?». Primera pista, dibujá los instantes en ese orden. Segunda, calculá el área del triángulo de frenado y sumá el rectángulo de espera. El desarrollo de la etapa 14 corresponde a la docente.
+Usá 6 min para el lazo, 9 para la parada, 5 para la ley proporcional y 15 para el grafo, la traza y la defensa. Ante un frenado instantáneo, preguntá «¿Cuándo se entera el controlador y cuándo está quieto el chasis?». Primera pista, dibujá los instantes en ese orden. Segunda, calculá el área del triángulo de frenado y sumá el rectángulo de espera. El desarrollo de la etapa 14 corresponde a la docente. Una vez presentada la pose de TurtleSim, retomá la pregunta de la etapa 11. A 62,506 Hz hay unos 16 ms entre recepciones. Pedí que expliquen por qué ese intervalo no mide latencia ni revela el ritmo interno del simulador.
 
 Esperá e = referencia − medición, a = −2,5 m/s² y 0,20 m de frenado y una distancia por espera inferior a 0,10 m. En la ley unilateral, con error de −0,12 m hay orden cero fuera de tolerancia. Pedí seguir el camino de Twist y el de Pose en sentidos opuestos. Si adjudica al supervisor autoridad de parada, preguntá por qué canal llega su decisión al actuador. En los 30 min extra, variá por separado latencia y ganancia. La traza da +1 u, 0 u y desconocido. Al recuperar x = 5 u el último intervalo da 0 u.
 

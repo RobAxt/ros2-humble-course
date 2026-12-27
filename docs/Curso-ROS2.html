@@ -412,7 +412,7 @@ for t in (1, 10, 60, 300, 600):
 <p>Levantá la vista. Frente al robot hay una pared. Si al principio el sensor que lleva en el frente está a 5 m de ella, ¿a qué distancia debería quedar cuando el centro del robot haya avanzado los tres metros que le pedimos?</p>
 <p>La pared nos da una referencia externa. Para medir el alcance usamos un <strong>LiDAR</strong>, un instrumento que puede cronometrar la ida y vuelta de un pulso de luz. Vamos a mantener la orientación fija y el haz perpendicular a la misma pared. En el dibujo, seguí el extremo del haz que se mueve con el robot.</p>
 <p><img alt="Posiciones sucesivas del sensor frente a la misma pared y disminución del alcance del haz" src="figuras/00-pared.svg" /></p>
-<p>La pared sigue en su lugar. Cada metro que gana el robot se lo quita al haz. Leamos juntos el registro de un primer modelo simplificado. El encoder informa la rapidez que corresponde al giro de la rueda.</p>
+<p>La pared sigue en su lugar. Cada metro que gana el robot se lo quita al haz. En este primer modelo simplificado, la fila de 0 s corresponde al instante anterior al arranque. El encoder informa la rapidez que corresponde al giro de la rueda. La IMU aporta la aceleración horizontal del chasis, con la gravedad compensada.</p>
 <table>
 <thead>
 <tr>
@@ -449,7 +449,7 @@ for t in (1, 10, 60, 300, 600):
 </tr>
 </tbody>
 </table>
-<p>La pared está cada vez más cerca. ¿Alcanzamos la cinta? Podemos comparar la velocidad media que sugiere el LiDAR con la del encoder y calcular qué fracción de los 3 m odométricos nos falta.</p>
+<p>La pared está cada vez más cerca. ¿Alcanzamos la cinta? En este modelo idealizamos el arranque y contamos tres segundos de giro a 1 m/s. ¿Qué fracción de esos 3 m odométricos nos falta según la pared?</p>
 <p>Hay algo más en ese registro. En toda la columna de aceleración aparecen ceros.</p>
 <p><strong>Estudiante —</strong> El desplazamiento real del robot es el que indica el LiDAR. La velocidad parece ser de 0,8 m/s. Pero hay algo que me resulta raro. ¿Cómo puede ser que la aceleración sea cero si el robot acaba de arrancar?</p>
 <p>Esa duda merece más atención que la cuenta. Para pasar del reposo a la marcha tuvo que cambiar la velocidad. ¿Simplificamos demasiado el movimiento o se nos escapó algo entre dos mediciones? Pueden haber ocurrido las dos cosas.</p>
@@ -468,7 +468,7 @@ for t in (1, 10, 60, 300, 600):
 <p><a id="tiempo00"></a></p>
 <h2>C · Muestreo y realimentación</h2>
 <h3>9 · Reconstruí el arranque</h3>
-<p>Démosle al robot un poco de tiempo para arrancar. Sale del reposo y tarda 200 ms en alcanzar los 0,8 m/s. Mientras tanto, acelera de manera constante. Después mantiene esa velocidad. Por ahora dejemos el frenado para más adelante.</p>
+<p>En el primer modelo la pared se acercaba 0,8 m cada segundo. Conservemos esa velocidad de marcha, pero démosle al robot un poco de tiempo para arrancar. Sale del reposo y tarda 200 ms en alcanzar los 0,8 m/s. Mientras tanto, acelera de manera constante. Después mantiene esa velocidad. Por ahora dejemos el frenado para más adelante.</p>
 <p>En un gráfico de velocidad contra tiempo, el avance de 2,4 m ocupaba un rectángulo de 3 s de ancho y 0,8 m/s de alto. Ahora el borde superior empieza con una rampa. A los tres segundos, ¿la pared quedará más cerca o más lejos?</p>
 <details>
 <summary>¿Cuántos centímetros perdimos durante el arranque?</summary>
@@ -565,9 +565,10 @@ for t in (1, 10, 60, 300, 600):
 </details>
 <h3>10 · ¿Qué vio la IMU?</h3>
 <p>Durante los primeros 0,2 s avanzamos a una media de 0,4 m/s. Recorrimos 8 cm donde antes contábamos 16. Así se explica que el avance baje de 2,40 a 2,32 m. Falta la otra mitad de la objeción. ¿Cómo pudo la IMU perderse la aceleración?</p>
-<p>Probemos sin hacer ninguna integral. Dibujá tres segundos en una hoja y sombreá apenas el primer quinto de segundo. Ahí el robot pasa de 0 a 0,8 m/s con una aceleración horizontal de 4 m/s². Fuera de esa franja la aceleración vale cero. Ahora marcá las lecturas instantáneas de una IMU a 1 Hz, una justo antes de arrancar (0⁻) y las otras a 1, 2 y 3 s.</p>
-<p>Leé solamente lo que hay bajo tus marcas. Si alguien te entregara esos cuatro valores y te dijera que el robot partió del reposo, ¿qué velocidad calcularías? ¿Coincide con la que lleva el robot?</p>
-<p>Si la primera lectura cayera a los 0,1 s, la IMU mediría en pleno arranque. También podríamos tomar muestras más seguidas. Cambiar el instante de la primera lectura y cambiar la frecuencia son dos decisiones distintas.</p>
+<p>El robot parte del reposo y alcanza 0,8 m/s en 200 ms. Durante ese intervalo su aceleración horizontal es constante, <strong>0,8 m/s ÷ 0,2 s = 4 m/s²</strong>. Después vuelve a cero y el robot sigue avanzando. Suponemos que la gravedad está bien compensada.</p>
+<p>Ahora imaginá ese pulso de aceleración dibujado sobre una hoja. La IMU toma una muestra instantánea por segundo, es decir, a <strong>1 Hz</strong>. La primera cae en <strong>0⁻</strong>, el instante inmediatamente anterior al arranque. Las siguientes caen a 1 s, 2 s y 3 s.</p>
+<p>Si marcás esos instantes sobre el dibujo, ¿cuántas marcas caen dentro del pulso? ¿Qué velocidad calcularías desde el reposo si solo conocieras los valores bajo esas marcas?</p>
+<p>A esta forma de observar una señal en instantes separados la llamamos <strong>muestreo</strong>. Si la primera lectura cayera a los 0,1 s, la IMU mediría en pleno arranque. También podríamos tomar muestras más seguidas. Cambiar el instante de la primera lectura y cambiar la frecuencia son dos decisiones distintas.</p>
 <details>
 <summary>¿Cómo puede estar avanzando si todas las muestras dan cero?</summary>
 <p><strong>Estudiante —</strong> Nos podemos perder la aceleración del arranque.</p>
@@ -619,32 +620,87 @@ for t in (1, 10, 60, 300, 600):
 <p>El muestreo es insuficiente si no conserva lo que necesitás saber. La resolución temporal indica qué separaciones en el tiempo podés distinguir. El ancho de banda describe el rango de frecuencias que transmite el instrumento o contiene la señal de interés.</p>
 <p>En el caso habitual de señales de banda base, hablamos de submuestreo al tomar muestras por debajo de lo necesario para representar la banda. Puede aparecer <strong>aliasing</strong> cuando componentes distintas se vuelven indistinguibles. Por ejemplo, cosenos de 1 y 9 Hz con fase inicial cero dan las mismas muestras a 10 Hz. Un filtro analógico previo puede atenuar componentes altas antes de muestrear, a costa de suavizar cambios rápidos. Perder un pulso aislado ilustra la importancia de la fase. No constituye una demostración del teorema de Nyquist.</p>
 </details>
-<h3>11 · Una medición pasa por cuatro manos</h3>
-<p>Las cuatro lecturas originales valen cero. Si las usamos para reconstruir la velocidad desde el reposo, perdemos el arranque entero. A esa elección de los instantes en que observamos la señal la llamamos <strong>muestreo</strong>. Es tentador resolverlo comprando un sensor más rápido. Antes de cambiarlo, te propongo seguir el viaje de una muestra.</p>
-<p>La IMU adquiere un dato. Un programa lo publica. Otro lo recibe. Finalmente, el controlador lo usa para decidir qué pedirles a los motores. ¿En cuál de esos cuatro momentos pondrías el reloj si quisieras saber cuántas veces por segundo mide la IMU?</p>
-<p>Supongamos que el fabricante promete cien mediciones por segundo. Con Python podrías guardar la hora de llegada de cada mensaje y calcular las diferencias. Eso te diría a qué ritmo recibís datos. Para saber cuándo midió el instrumento necesitarías información del otro extremo.</p>
-<p>Una de las herramientas de ROS 2, el software que vamos a usar para comunicar los programas del robot, hace justamente esa cuenta. Te muestro una salida real del laboratorio. Acá cambiamos de fuente por un instante. En lugar de la IMU, escuchamos mensajes con la posición y el rumbo de una tortuga simulada.</p>
-<p>El comando fue <code>ros2 topic hz /turtle1/pose</code>. La última parte identifica el canal de la tortuga. Por ahora alcanza con interpretar el resultado. ¿Cuánto tiempo pasó, en promedio, entre dos mensajes?</p>
-<pre><code class="language-text">average rate: 62.506
-min: 0.015s max: 0.017s
-std dev: 0.00052s window: 64
-</code></pre>
+<h3>11 · ¿Estamos recibiendo todas las mediciones?</h3>
+<p>Volvamos al arranque de 200 ms. Mientras el robot pasaba del reposo a 0,8 m/s, la aceleración horizontal fue de 4 m/s². Con la IMU a 1 Hz, esto es todo lo que recibió el programa.</p>
+<table>
+<thead>
+<tr>
+<th>Instante</th>
+<th style="text-align: right;">Aceleración horizontal registrada</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0⁻ s</td>
+<td style="text-align: right;">0 m/s²</td>
+</tr>
+<tr>
+<td>1 s</td>
+<td style="text-align: right;">0 m/s²</td>
+</tr>
+<tr>
+<td>2 s</td>
+<td style="text-align: right;">0 m/s²</td>
+</tr>
+<tr>
+<td>3 s</td>
+<td style="text-align: right;">0 m/s²</td>
+</tr>
+</tbody>
+</table>
+<p>Cuatro mediciones. Cuatro ceros. En 0⁻ todavía no había empezado el movimiento. Cuando llegó la segunda muestra, el robot llevaba 0,8 s a velocidad constante. La IMU midió correctamente en cada instante, pero el arranque entero quedó entre dos lecturas.</p>
+<p>Si el algoritmo toma esos ceros como representativos de todo el recorrido, al integrar desde el reposo estima que la velocidad siguió en cero. El robot, mientras tanto, ya está camino a la segunda cinta.</p>
+<p><strong>¿Y si la IMU hubiera visto el arranque?</strong></p>
+<p>Repitamos el mismo viaje con otra configuración hipotética. Esta vez la IMU hace <strong>cien mediciones por segundo</strong>. Al abrir el archivo que guarda nuestro algoritmo encontramos, para nuestra sorpresa, la misma tabla. ¿Dónde quedaron las mediciones en las que sí se veía la aceleración?</p>
+<p>Sigamos una de ellas. El sensor mide la aceleración. Esa es la <strong>adquisición</strong>. El programa que atiende al sensor elige una de cada dos mediciones y la pone a disposición de otros programas en un mensaje. Esa es la <strong>publicación</strong>.</p>
+<p>En este ejemplo todos los mensajes llegan al programa que estima la velocidad. Podemos contar cada llegada para conocer la frecuencia de <strong>recepción</strong>. Pero el programa guarda una sola lectura en memoria. Cada mensaje reemplaza al anterior. Una vez por segundo el algoritmo consulta ese valor, lo usa en el cálculo y lo anota en el archivo. Ese es el ritmo de <strong>procesamiento</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Etapa</th>
+<th style="text-align: right;">Frecuencia</th>
+<th style="text-align: right;">Período</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Adquisición de la IMU</td>
+<td style="text-align: right;">100 Hz</td>
+<td style="text-align: right;">10 ms</td>
+</tr>
+<tr>
+<td>Publicación de mediciones</td>
+<td style="text-align: right;">50 Hz</td>
+<td style="text-align: right;">20 ms</td>
+</tr>
+<tr>
+<td>Recepción de mensajes</td>
+<td style="text-align: right;">50 Hz</td>
+<td style="text-align: right;">20 ms</td>
+</tr>
+<tr>
+<td>Procesamiento de la última muestra</td>
+<td style="text-align: right;">1 Hz</td>
+<td style="text-align: right;">1 s</td>
+</tr>
+</tbody>
+</table>
+<p>En la figura, la franja sombreada dura 200 ms. ¿Hasta qué fila llegan las mediciones que muestran el arranque?</p>
+<p><img alt="Primer segundo del viaje. La IMU toma 20 muestras durante la aceleración, se publican y reciben 10. El algoritmo consulta solo la última lectura antes del arranque y al segundo, ambas de valor cero." src="figuras/00-tiempos.svg" /></p>
+<p>Hay veinte mediciones del pulso en la primera fila y diez en cada una de las dos siguientes. En la última fila no hay ninguna dentro de la franja. Cuando el algoritmo vuelve a mirar, los mensajes que indicaban 4 m/s² ya fueron reemplazados por otros que indican cero.</p>
+<p>Con las consultas en 0⁻, 1, 2 y 3 s, los dos viajes dejan el mismo registro por motivos distintos. En el primero nunca se midió el pulso. En el segundo lo medimos y hasta lo recibimos, pero el cálculo no lo usó.</p>
+<p>¿Y si, en lugar de sobrescribir el dato, guardáramos todas las lecturas recibidas con sus instantes de adquisición en una memoria intermedia (<em>buffer</em>)? Podríamos procesarlas juntas una vez por segundo y recuperar la evidencia del arranque. Para decidir cuándo frenar, todavía importaría cuánto tardamos en hacerlo.</p>
 <details>
-<summary>¿De quién son esos 62,506 Hz?</summary>
-<p>Si escribiste «el sensor mide a 62,506 Hz», volvamos a ubicar el reloj. La herramienta calcula la tasa media a partir de los intervalos entre mensajes que llegan a su propia suscripción, es decir, a su conexión de escucha. En este caso la fuente era un simulador.</p>
-<ul>
-<li>T = 1 / 62,506 Hz ≈ 0,016 s = <strong>16 ms</strong>.</li>
-<li>Los intervalos mínimo y máximo observados fueron 15 y 17 ms.</li>
-<li>La desviación estándar de 0,00052 s equivale a 0,52 ms y cuantifica dispersión alrededor de la media. La variación temporal de los intervalos se conoce como <em>jitter</em>.</li>
-<li>La ventana indicada es de 64 muestras de la estadística de recepción. Describe un tramo limitado de la experiencia.</li>
-</ul>
-<p>Ahora cambiemos de ejemplo. En este dibujo buscá el primer punto de la fila «Adquirir» y seguí el tiempo hacia la derecha. Cuando el controlador toma su primera decisión, ¿cuántas veces tuvo oportunidad de medir el sensor?</p>
-<p><img alt="Cronograma ilustrativo con adquisición cada 10 ms, publicación cada 20 ms, recepción irregular y procesamiento cada 40 ms" src="figuras/00-tiempos.svg" /></p>
-<p>En este ejemplo hipotético el sensor adquiere a 100 Hz, el emisor selecciona una de cada dos lecturas y publica a 50 Hz. Las entregas sufren demoras variables y hasta pueden perderse. El controlador consulta la última recibida a 25 Hz. ¿Qué lecturas nunca llega a usar?</p>
-<p>Si tomás el dato adquirido a los 0 ms, se publica a los 2 ms, llega a los 6 ms y puede usarse a los 10 ms. La <strong>latencia</strong> entre adquisición y uso sería de 10 ms. Para medirla de verdad necesitás identificar la misma muestra y tener relojes comparables. Con los intervalos de recepción de hz solamente, esa cuenta queda abierta.</p>
+<summary>¿Qué cambia si procesamos las muestras por lotes?</summary>
+<p>En el diagrama suponemos que la IMU ya medía antes de arrancar. El primer dato posterior al arranque se adquiere a los 5 ms. Cada muestra elegida tarda 2 ms en publicarse y otros 2 ms en llegar. Así, la de los 5 ms se publica a los 7 ms y llega a los 9 ms. La <strong>latencia</strong> desde la adquisición hasta la recepción es de 4 ms. Si recién la usamos a los 1.000 ms, su <strong>antigüedad</strong> al usarla es de 995 ms. Para hacer estas restas hay que identificar la misma muestra y tener relojes comparables.</p>
+<p>Con el último valor disponible, al segundo usamos la muestra adquirida a los 985 ms y recibida a los 989 ms. Tiene apenas 15 ms de antigüedad, pero perdimos la historia del arranque.</p>
+<p>Con un lote podemos recorrer en orden las 50 muestras recibidas durante ese segundo e integrar respetando sus marcas temporales. Seguimos sin tener las 50 que el emisor omitió. Si llegan más mensajes de los que caben antes de vaciar la memoria, hay <strong>desbordamiento</strong>. Según la política elegida, podrían descartarse mensajes antiguos o nuevos. Registrar una fila por cálculo tampoco nos dice cuántas muestras entraron en ese cálculo.</p>
 </details>
+<p>El fabricante puede asegurarnos que la IMU mide cien veces por segundo. Todavía tenemos que averiguar cuántas lecturas llegan, con qué demora y cuántas usamos. Empecemos por una pregunta que podemos investigar desde el programa que escucha.</p>
+<p><strong>¿Cómo comprobamos con qué frecuencia recibimos realmente los mensajes?</strong></p>
+<p>Una posibilidad sería registrar el instante de cada llegada y calcular cuánto tiempo transcurre entre dos recepciones consecutivas. Guardemos esa idea. Más adelante vamos a conocer una herramienta que hace precisamente eso.</p>
 <h3>12 · Tu primera decisión basada en una lectura</h3>
-<p>Los 62,506 Hz equivalen a unos 16 ms entre recepciones. Seguimos sin saber cuánto tiempo llevaba viajando cada dato. En nuestro primer programa también medíamos el tiempo. Le habíamos dado una responsabilidad bastante mayor.</p>
+<p>Mientras tanto, nuestro robot sigue sin llegar a la segunda cinta. En el primer programa también usábamos un reloj, pero le habíamos confiado la decisión de cuándo parar.</p>
 <pre><code class="language-python">avanzar(velocidad=1.0)
 time.sleep(3)
 detener()
@@ -884,7 +940,7 @@ finally:
     registrar(estado, decision)
     dibujar(estado)
 </code></pre>
-<p>Durante esa pausa, ¿quién podía cambiar la orden a los motores? Si el LiDAR tarda 100 ms en responder y la IMU necesita atención cada 5 ms, pasan veinte oportunidades de leerla. Según cómo almacene sus datos, podríamos recuperarlos más tarde o perder lecturas. Hasta dibujar una ventana al final de la vuelta puede atrasar la decisión siguiente.</p>
+<p>Durante esa pausa, ¿quién podía cambiar la orden a los motores? Para esta prueba de software cambiamos la configuración de la IMU a 200 Hz, una lectura cada 5 ms. Si el LiDAR tarda 100 ms en responder, pasan veinte oportunidades de leerla. Según cómo almacene sus datos, podríamos recuperarlos más tarde o perder lecturas. Hasta dibujar una ventana al final de la vuelta puede atrasar la decisión siguiente.</p>
 <p>Este código sirve para pensar en papel. Si te interesa explorar cómo se reparten esas esperas, podés volver después a <a href="#software00">la ruta de software</a>.</p>
 <p><a id="grafo00"></a></p>
 <p><strong>Una solución que ya tenemos a mano</strong></p>
@@ -907,7 +963,7 @@ finally:
 <p>El nodo del LiDAR envía esos mensajes mediante un <strong>publicador</strong> (<em>publisher</em>). Elegimos <code>/scan</code> como nombre del <strong>tópico</strong> (<em>topic</em>) por donde circulan. El estimador y la pantalla escuchan ese mismo tópico, cada uno con su <strong>suscriptor</strong> (<em>subscriber</em>).</p>
 <p>Al encender la segunda computadora, ¿cómo se encuentran los programas? En una configuración habitual de ROS 2 con DDS, el mecanismo de descubrimiento (<em>DDS Discovery</em>) permite que los participantes se anuncien y encuentren publicadores y suscriptores compatibles sin un broker central. Importan la conectividad, el dominio, el tópico, el tipo y las políticas de entrega.</p>
 <p>En la primera prueba con ROS 2, la pantalla queda en blanco. Antes de desarmar el sensor, podemos mirar el <strong>grafo</strong>, el dibujo de los nodos y sus conexiones. La herramienta <code>rqt_graph</code> nos permitiría descubrir que el visualizador escucha <code>/laser</code>, mientras el instrumento publica en <code>/scan</code>.</p>
-<p>Corregimos el nombre y aparece la conexión. Todavía queremos saber qué está llegando. Con <code>ros2 topic echo /scan</code> podemos leer los mensajes y buscar aquellos 3,42 m. Para comprobar si recibimos unos diez barridos por segundo tenemos <code>ros2 topic hz /scan</code>. Es el mismo reloj de la etapa 11, situado del lado de quien escucha.</p>
+<p>Corregimos el nombre y aparece la conexión. Todavía queremos saber qué está llegando. Desde la terminal podemos usar <code>ros2 topic echo /scan</code> para leer los mensajes y buscar aquellos 3,42 m entre los alcances del barrido.</p>
 <p>Queda un detalle que nos devuelve a las cintas. El LiDAR está 15 cm por delante del centro del chasis. Si mira perpendicularmente a la pared y mide 2 m, el centro está a 2,15 m. Al restar dos alcances con rumbo fijo, esos 15 cm se cancelaban. Al dibujar el robot respecto de la pared, vuelven a importar.</p>
 <p><strong>TF2</strong> permite consultar cómo se relacionan los sistemas de coordenadas del sensor y del chasis a lo largo del tiempo. Una vez que alguien describe el montaje, distintos programas pueden usar esa misma transformación.</p>
 <p>En nuestro robot, el controlador también cumple los dos roles. Escucha la posición estimada y publica la velocidad que pide a los motores.</p>
@@ -979,7 +1035,23 @@ finally:
 <p>Los tipos completos son <strong>geometry_msgs/msg/Twist</strong> para la orden y <strong>turtlesim/msg/Pose</strong> para la posición y orientación. En este ejercicio el simulador reemplaza motores, chasis y la cadena de medición y estimación.</p>
 <p>Un lector puede observar Pose aunque nadie pulse una tecla. ¿A qué componente debería llegar esa pose para corregir la próxima orden automáticamente?</p>
 </details>
-<p>Ya tenemos una primera investigación para la terminal. Cuando soltás la tecla de avance, ¿dejan de llegar posiciones o siguen llegando posiciones iguales?</p>
+<p><strong>El reloj que dejamos pendiente en la etapa 11</strong></p>
+<p>¿Te acordás de la IMU que medía cien veces por segundo mientras el algoritmo usaba una sola lectura? Nos preguntamos cómo comprobar a qué ritmo llegaban realmente los mensajes.</p>
+<p>Ahora podemos probar la idea con la tortuga. Vamos a escuchar su posición y su orientación, reunidas en un mensaje de tipo <strong>Pose</strong>. Esta es una medición real de laboratorio. Todavía no hace falta ejecutar nada.</p>
+<pre><code class="language-bash">ros2 topic hz /turtle1/pose
+</code></pre>
+<p>Con <code>ros2</code> invocamos la herramienta de línea de comandos de ROS 2. Con <code>topic</code> elegimos trabajar con tópicos. La operación <code>hz</code> registra los intervalos entre llegadas para estimar cuántos mensajes recibe por segundo. El nombre final, <code>/turtle1/pose</code>, identifica el tópico donde el simulador publica la pose de la tortuga.</p>
+<pre><code class="language-text">average rate: 62.506
+min: 0.015s max: 0.017s
+std dev: 0.00052s window: 64
+</code></pre>
+<p>La primera línea indica una frecuencia media de recepción de <strong>62,506 mensajes por segundo</strong>. Para pasar de mensajes por segundo a segundos entre mensajes, invertimos la frecuencia.</p>
+<p><strong>T = 1 / (62,506 Hz) ≈ 0,016 s ≈ 16 ms.</strong></p>
+<p>Los intervalos observados fueron de <strong>15 a 17 ms</strong>. La desviación estándar de 0,00052 s, o <strong>0,52 ms</strong>, describe cuánto se dispersaron alrededor de la media. A esa variación de los intervalos la llamamos <em>jitter</em>. La ventana de observación (<code>window: 64</code>) abarca 64 muestras de la estadística de recepción, un tramo del ensayo.</p>
+<p>De las cuatro frecuencias que distinguimos en la etapa 11, <code>ros2 topic hz</code> estima la de <strong>recepción en su propia suscripción</strong>. Para investigar los barridos del LiDAR podríamos usar <code>ros2 topic hz /scan</code>. Por sí sola, esa medida no revela la frecuencia de <strong>adquisición</strong> física, el ritmo original de <strong>publicación</strong>, cuántas muestras se descartaron antes de publicar, la frecuencia de <strong>procesamiento</strong> del controlador ni la latencia de extremo a extremo.</p>
+<p><strong>Si recibimos aproximadamente 62,5 mensajes por segundo, ¿podemos asegurar que el simulador realiza exactamente 62,5 cálculos internos por segundo?</strong></p>
+<p>No. Podría calcular varias posiciones entre dos publicaciones. También podría ocurrir que algún mensaje no llegara a quien está escuchando. Para contar los cálculos tendríamos que observar al propio simulador mientras los hace.</p>
+<p>Hay otra pregunta que sí podemos investigar desde la terminal. Cuando soltás la tecla de avance, ¿dejan de llegar posiciones o siguen llegando posiciones iguales?</p>
 <p>En este registro imaginario cada orden vale desde la fila en que aparece. Al principio la posición cambia. Después se repite. En la última fila, el lector se quedó sin dato. ¿En qué intervalos podrías calcular el desplazamiento?</p>
 <p>Si tapás la posición de t = 1 s, ¿cuántos intervalos perdés? Después, con esa fila otra vez visible, suponé que recuperás la lectura de t = 3 s y dice 5 u. ¿Cómo distinguiría tu programa una posición sin cambio de una falta de evidencia?</p>
 <table>
@@ -1017,7 +1089,7 @@ finally:
 <summary>¿Qué diferencia hay entre desplazamiento cero y lectura ausente?</summary>
 <p>Si falta cualquiera de los extremos, marcá el intervalo como desconocido. En otro caso restá final menos inicial. Obtenés +1 u, 0 u y desconocido. Al tapar la segunda posición perdés las dos primeras diferencias. Con todas las lecturas recuperadas la última diferencia vale 0 u. Dos posiciones iguales no excluyen una ida y vuelta entre muestras.</p>
 </details>
-<p>Cuando lleguemos a <a href="#p16">13</a> vas a poder comparar las dos estrategias sobre un eje. En <a href="#p17">14</a> te tocará implementar el seguimiento en el plano y defender cómo detectaste una falla. Por ahora, tenemos suficiente para contestar la pregunta del comienzo.</p>
+<p>Cuando lleguemos a <a href="#p16">13</a> vas a poder comparar el control de avance o parada con el proporcional sobre un eje. En <a href="#p17">14</a> te tocará implementar el seguimiento en el plano y defender cómo detectaste una falla. Por ahora, tenemos suficiente para contestar la pregunta del comienzo.</p>
 <p><a id="cierre00"></a></p>
 <h2>Volvamos a las dos cintas</h2>
 <p>Buscá la primera respuesta que anotaste. Si decía «un metro por segundo durante tres segundos», la cuenta sigue siendo correcta. Lo que cambió es que ahora sabés qué preguntar antes de dar por bueno el resultado.</p>
@@ -1659,7 +1731,7 @@ finally:
 <p>¿Qué compararías entre las dos corridas? Volvé por un momento a aquella aceleración que la IMU no llegó a registrar. En ese caso importaba cuándo mirábamos. Ahora importa también durante cuánto tiempo dejamos actuar la última orden.</p>
 <details>
 <summary>¿Qué puede esconder una media de 10 Hz?</summary>
-<p>La escena de la cámara es hipotética. Según cómo se repartan los recursos, la nueva tarea podría demorar el cálculo o no afectarlo en absoluto. Para poner a prueba la sospecha, anotemos el instante de cada <strong>ejecución del controlador</strong>. Este registro ilustrativo mide algo distinto de las recepciones reales que vimos en la etapa 11.</p>
+<p>La escena de la cámara es hipotética. Según cómo se repartan los recursos, la nueva tarea podría demorar el cálculo o no afectarlo en absoluto. Para poner a prueba la sospecha, anotemos el instante de cada <strong>ejecución del controlador</strong>. Este registro ilustrativo mide algo distinto de las recepciones de Pose que observamos en la etapa 16.</p>
 <pre><code class="language-text">average rate: 10 Hz
 min: 0.080 s
 max: 0.160 s
@@ -3192,10 +3264,10 @@ db.close()
 <p>Dedicá 7 min a identificar magnitudes, 8 a comparar dos historias y 10 a la pared. Buscá que el alumno delimite lo que puede inferir. Ante «aceleración cero implica reposo», preguntá «¿Qué pasaría en un tren que mantiene su velocidad?». Primero pedí dos velocidades constantes distintas. Después fijá las mismas lecturas periféricas con el chasis retenido y sin retener. Aceptá que pida condiciones iniciales e historial. Rechazá una conclusión formal sobre observabilidad basada solo en un instante.</p>
 <p>Esperá 5 − 2,6 = 2,4 m, 2,4 / 3 = 0,8 m/s y 0,6 / 3 = 20 % bajo los supuestos de la guía. Si llama absoluta a la posición, pedí que gire el haz. Si cuestiona el cero inicial, conservá la duda hasta el siguiente bloque. En los 40 min extra, integrá un sesgo constante con v = bt y x = bt²/2. Para 10 y 60 s obtenés 0,5 y 18 m ficticios. Pedí explicar por qué dos sensores pueden compartir una ambigüedad aun con un filtro.</p>
 <h3>C · Muestreo y realimentación · 35 min</h3>
-<p>Reservá 10 min al pulso, 8 a la ventana de laboratorio y 17 al bucle. Si infiere reposo de cuatro ceros, preguntá «¿Qué parte del segundo no observaste?». Primero marcá los instantes. Después superponé el pulso y desplazá la rejilla. A 1 Hz en la fase indicada se pierde el arranque. A 62,506 Hz hay unos 16 ms entre recepciones. No aceptes esa cifra como latencia.</p>
+<p>Reservá 10 min al pulso, 8 a seguir una medición y 17 al bucle. Si infiere reposo de cuatro ceros, preguntá «¿Qué parte del segundo no observaste?». Primero marcá los instantes. Después superponé el pulso y desplazá la rejilla. A 1 Hz en la fase indicada se pierde el arranque. Contrastá ese caso con la IMU a 100 Hz y la consulta de la última muestra a 1 Hz. Pedí que ubiquen dónde se pierde el pulso en cada viaje y qué cambiaría con un buffer. Dejá pendiente cómo medir la recepción.</p>
 <p>Para revisar el algoritmo usá un salto de 2,99 a 3,01 m y una serie constante. Valorá que surja el plazo sin ayuda. Si el alumno usa igualdad, preguntá qué números llegó a observar. Si confía en el timeout, pedí señalar dónde se consulta el reloj al bloquearse la lectura. En los 40 min extra, calculá 0,8 / 0,2 = 4 m/s² y el área 0,08 + 0,8 × 2,8 = 2,32 m. Distinguir este resultado del caso instantáneo es parte del diagnóstico. Contrastá fases, aliasing y secuencias duplicadas.</p>
 <h3>D · Control y arquitectura · 35 min</h3>
-<p>Usá 6 min para el lazo, 9 para la parada, 5 para la ley proporcional y 15 para el grafo, la traza y la defensa. Ante un frenado instantáneo, preguntá «¿Cuándo se entera el controlador y cuándo está quieto el chasis?». Primera pista, dibujá los instantes en ese orden. Segunda, calculá el área del triángulo de frenado y sumá el rectángulo de espera. El desarrollo de la etapa 14 corresponde a la docente.</p>
+<p>Usá 6 min para el lazo, 9 para la parada, 5 para la ley proporcional y 15 para el grafo, la traza y la defensa. Ante un frenado instantáneo, preguntá «¿Cuándo se entera el controlador y cuándo está quieto el chasis?». Primera pista, dibujá los instantes en ese orden. Segunda, calculá el área del triángulo de frenado y sumá el rectángulo de espera. El desarrollo de la etapa 14 corresponde a la docente. Una vez presentada la pose de TurtleSim, retomá la pregunta de la etapa 11. A 62,506 Hz hay unos 16 ms entre recepciones. Pedí que expliquen por qué ese intervalo no mide latencia ni revela el ritmo interno del simulador.</p>
 <p>Esperá e = referencia − medición, a = −2,5 m/s² y 0,20 m de frenado y una distancia por espera inferior a 0,10 m. En la ley unilateral, con error de −0,12 m hay orden cero fuera de tolerancia. Pedí seguir el camino de Twist y el de Pose en sentidos opuestos. Si adjudica al supervisor autoridad de parada, preguntá por qué canal llega su decisión al actuador. En los 30 min extra, variá por separado latencia y ganancia. La traza da +1 u, 0 u y desconocido. Al recuperar x = 5 u el último intervalo da 0 u.</p>
 <h3>Evidencia y devolución</h3>
 <p>Evaluá cada criterio como autónomo, con pista o pendiente. Pedí que repita sin ayuda una variante del que necesitó pista.</p>

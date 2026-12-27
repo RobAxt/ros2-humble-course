@@ -262,13 +262,54 @@ def curvas():
     axs[-1].set_xlabel("Tiempo (ms) · detalle del arranque")
     exportar(fig, "muestreo")
 
-    fig, ax = plt.subplots(figsize=(10,3.4), constrained_layout=True)
-    for nivel, tiempos in enumerate([[10,50,90], [6,27,45,68,86], [2,22,42,62,82], range(0,91,10)]):
-        ax.scatter(tiempos, [nivel]*len(tiempos), color=[VERDE,OCRE,AZUL,VERDE][nivel],s=76)
-    ax.set(yticks=range(4), yticklabels=["Procesar","Recibir","Publicar","Adquirir"],
-           xticks=range(0,91,10), ylim=(-.5,3.5), xlabel="Tiempo (ms)",
-           title="Ejemplo temporal · cada punto representa un evento")
-    ax.grid(axis='x',alpha=.25)
+    tiempos_imu()
+
+
+def tiempos_imu():
+    """Un segundo de actividad, con un detalle de los primeros 240 ms."""
+    # El sensor ya funciona antes de arrancar. Se envía una de cada dos
+    # muestras, con 2 ms para publicar y otros 2 ms para entregar.
+    medidas = np.arange(-15, 1000, 10)
+    enviadas = medidas[::2]
+    recibidas = enviadas + 4
+    consultas = np.array([0, 1000])  # 0 representa el límite izquierdo 0⁻.
+    usadas = enviadas[np.searchsorted(recibidas, consultas) - 1]
+    filas = [
+        ("Adquisición · 100 Hz", medidas, medidas),
+        ("Publicación · 50 Hz", enviadas + 2, enviadas),
+        ("Recepción · 50 Hz", recibidas, enviadas),
+        ("Última muestra · 1 Hz", consultas, usadas),
+    ]
+
+    fig, axs = plt.subplots(2, 1, figsize=(11, 6.4), constrained_layout=True)
+    fig.suptitle("¿Qué pasó con el arranque?  ·  Aceleración horizontal", color=AZUL)
+    for ax, fin, paso, titulo in [
+        (axs[0], 1000, 200, "Primer segundo  ·  franja de aceleración de 200 ms"),
+        (axs[1], 240, 40, "Detalle del arranque  ·  misma escala de tiempo en las cuatro filas"),
+    ]:
+        ax.axvspan(0, 200, color="#fee3ba")
+        for y, (_, eventos, origen) in zip(range(3, -1, -1), filas):
+            ax.axhline(y, color=AZUL, alpha=.35, lw=1)
+            # El color depende del instante de adquisición, aun al procesar.
+            pulso = (origen >= 0) & (origen < 200)
+            for mask, color, marca in [(pulso, OCRE, "o"), (~pulso, VERDE, "|")]:
+                t = eventos[mask & (eventos >= 0) & (eventos <= fin)]
+                ax.scatter(t, np.full_like(t, y), marker=marca,
+                           s=25 if marca == "o" else 128, color=color, zorder=3)
+        for t in consultas[consultas <= fin]:
+            ax.text(t, -.34, "0 m/s²", color=VERDE, ha="center", va="center", fontsize=11)
+        ticks = list(range(0, fin + 1, paso))
+        ax.set(yticks=range(3, -1, -1), yticklabels=[f[0] for f in filas],
+               xticks=ticks, xticklabels=["0⁻"] + [str(t) for t in ticks[1:]],
+               xlim=(-fin*.05, fin*1.05), ylim=(-.64, 3.5), xlabel="Tiempo (ms)")
+        ax.set_title(titulo, fontsize=13, loc="left", color=AZUL)
+        ax.grid(axis="x", alpha=.22)
+        ax.spines[["top", "left", "right"]].set_visible(False)
+        ax.tick_params(axis="y", length=0, colors=AZUL)
+    axs[0].text(500, .12, "Sin consultas durante el arranque", ha="center", color=AZUL)
+    axs[1].scatter([], [], marker="o", color=OCRE, label="Muestra de 4 m/s²")
+    axs[1].scatter([], [], marker="|", s=128, color=VERDE, label="Muestra de 0 m/s²")
+    axs[1].legend(loc="upper center", bbox_to_anchor=(.5, -.21), ncol=2, frameon=False)
     exportar(fig, "tiempos")
 
 
