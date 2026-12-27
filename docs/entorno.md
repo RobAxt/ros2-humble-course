@@ -286,7 +286,7 @@ docker compose -p curso_consola -f consola.yaml stop aula
 
 Sin Docker podés hacer la clase 00, los ejercicios de instrumentación y `make pruebas`.
 
-Para probar las figuras en esa consola, ejecutá `python3 -B /curso/05_integrador/test_grafica.py`. Para regenerar las curvas de referencia seguí los ensayos de [13](clases/13.md) y [14](clases/14.md) con la referencia docente. Revisá comparacion.png y el PNG del CSV nominal antes de reemplazar respectivamente docs/figuras/eje.png y docs/figuras/recorrido.png. Los tiempos medidos pueden variar.
+Para probar las figuras en esa consola, ejecutá `python3 -B /curso/05_integrador/test_grafica.py`. Para regenerar las curvas de referencia seguí los ensayos de [13](clases/13.md) y [14](clases/14.md) con la implementación de referencia. Revisá comparacion.png y el PNG del CSV nominal antes de reemplazar respectivamente docs/figuras/eje.png y docs/figuras/recorrido.png. Los tiempos medidos pueden variar.
 
 ## Mantenimiento del manual
 
@@ -295,5 +295,14 @@ Para regenerar docs/Curso-ROS2.html a partir de Markdown, desde la raíz de la P
 ```bash
 python3 -m venv .venv
 .venv/bin/pip install Markdown==3.5.2
+.venv/bin/python scripts/manual.py
+.venv/bin/python scripts/test_manual.py
+```
+
+Para regenerar los 30 SVG de la clase 00, desde la raíz usá el mismo entorno virtual con Matplotlib y NumPy. La edición actual se generó con Matplotlib 3.6.3. Los dibujos y curvas se calculan localmente. Para leer el manual conservá la carpeta figuras junto al HTML.
+
+```bash
+.venv/bin/pip install matplotlib numpy
+.venv/bin/python scripts/figuras00.py
 .venv/bin/python scripts/manual.py
 ```

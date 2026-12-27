@@ -1,6 +1,15 @@
 # 🟢 ¿Qué conviene repasar?
 
-Respondé antes de leer las claves. Si podés justificar las cuatro, pasá a [00](clases/00.md).
+Podés empezar por [00](clases/00.md) sin instalar nada. Para esa clase alcanza con interpretar distancia, velocidad y tiempo. Si querés repasar unidades, convertí 10 cm a metros y 200 ms a segundos antes de desplegar la clave.
+
+<details>
+<summary>Ver conversiones</summary>
+
+Dividí por 100 para pasar de centímetros a metros y por 1.000 para pasar de milisegundos a segundos. Obtenés 0,10 m y 0,2 s. Multiplicá m/s por s y verificá que queden metros.
+
+</details>
+
+Las cuatro preguntas siguientes preparan las prácticas posteriores. Respondé antes de leer las claves.
 
 1. ¿Cómo ubicás la carpeta actual y revisás cambios sin publicarlos?
 2. ¿Qué queda si se reemplaza el contenedor?

@@ -1,6 +1,6 @@
 # Contrato del ensayo · Solo TurtleSim
 
-[Volver a 14](../../docs/clases/14.md) · [Plantilla](../plantillas/ley.py) · [Referencia docente para después de la entrega](ley.py) · [Adaptador ROS](control.py)
+[Volver a 14](../../docs/clases/14.md) · [Plantilla](../plantillas/ley.py) · [Referencia para comparar después de tu intento](ley.py) · [Adaptador ROS](control.py)
 
 | Canal y tipo | Responsable | Escala y ritmo esperado |
 |---|---|---|

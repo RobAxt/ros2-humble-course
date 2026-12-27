@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 505" width="900" height="505" role="img"><title>Grafo hipotético de ROS 2</title>
+<rect width="100%" height="100%" fill="white"/>
+<defs><marker id="m16466b" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#16466b"/></marker></defs>
+<defs><marker id="m006b61" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#006b61"/></marker></defs>
+<defs><marker id="ma53e0e" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#a53e0e"/></marker></defs>
+<rect x="12.0" y="26" width="126" height="46" rx="9" fill="#e5f3f0" stroke="#006b61" stroke-width="2"/>
+<text x="75" y="55" fill="#16466b" font-family="DejaVu Sans,sans-serif" font-size="18" text-anchor="middle">Encoders</text>
+<text x="245" y="40" fill="#16466b" font-family="DejaVu Sans,sans-serif" font-size="17" text-anchor="middle">/wheel/odometry</text>
+<path d="M138 49H457V113" fill="none" stroke="#16466b" stroke-width="3" marker-end="url(#m16466b)"/>
+<rect x="12.0" y="116" width="126" height="46" rx="9" fill="#e5f3f0" stroke="#006b61" stroke-width="2"/>
+<text x="75" y="145" fill="#16466b" font-family="DejaVu Sans,sans-serif" font-size="18" text-anchor="middle">IMU</text>
+<text x="245" y="130" fill="#16466b" font-family="DejaVu Sans,sans-serif" font-size="17" text-anchor="middle">/imu/data</text>
+<path d="M138 139H382" fill="none" stroke="#16466b" stroke-width="3" marker-end="url(#m16466b)"/>
+<rect x="12.0" y="206" width="126" height="46" rx="9" fill="#e5f3f0" stroke="#006b61" stroke-width="2"/>
+<text x="75" y="235" fill="#16466b" font-family="DejaVu Sans,sans-serif" font-size="18" text-anchor="middle">LiDAR</text>
+<text x="245" y="220" fill="#16466b" font-family="DejaVu Sans,sans-serif" font-size="17" text-anchor="middle">/scan</text>
+<path d="M138 229H457V165" fill="none" stroke="#16466b" stroke-width="3" marker-end="url(#m16466b)"/>
+<rect x="385.0" y="116" width="144" height="46" rx="9" fill="#e5f3f0" stroke="#006b61" stroke-width="2"/>
+<text x="457" y="145" fill="#16466b" font-family="DejaVu Sans,sans-serif" font-size="18" text-anchor="middle">Estimador</text>
+<path d="M529 139H710" fill="none" stroke="#16466b" stroke-width="3" marker-end="url(#m16466b)"/>
+<text x="615" y="127" fill="#16466b" font-family="DejaVu Sans,sans-serif" font-size="20" text-anchor="middle">/odom</text>
+<rect x="713.0" y="116" width="160" height="46" rx="9" fill="#e5f3f0" stroke="#006b61" stroke-width="2"/>
+<text x="793" y="145" fill="#16466b" font-family="DejaVu Sans,sans-serif" font-size="18" text-anchor="middle">Controlador</text>
+<path d="M793 162V281" fill="none" stroke="#16466b" stroke-width="3" marker-end="url(#m16466b)"/>
+<text x="727" y="218" fill="#16466b" font-family="DejaVu Sans,sans-serif" font-size="17" text-anchor="middle">/cmd_vel</text>
+<rect x="713.0" y="284" width="160" height="46" rx="9" fill="#e5f3f0" stroke="#006b61" stroke-width="2"/>
+<text x="793" y="313" fill="#16466b" font-family="DejaVu Sans,sans-serif" font-size="18" text-anchor="middle">Motores</text>
+<path d="M560 139V307H534" fill="none" stroke="#16466b" stroke-width="3" marker-end="url(#m16466b)"/>
+<rect x="384.0" y="284" width="146" height="46" rx="9" fill="#e5f3f0" stroke="#006b61" stroke-width="2"/>
+<text x="457" y="313" fill="#16466b" font-family="DejaVu Sans,sans-serif" font-size="18" text-anchor="middle">Supervisor</text>
+<path d="M457 330V432" fill="none" stroke="#a53e0e" stroke-width="3" marker-end="url(#ma53e0e)"/>
+<text x="362" y="393" fill="#a53e0e" font-family="DejaVu Sans,sans-serif" font-size="20" text-anchor="middle">/diagnostics</text>
+<rect x="331.0" y="435" width="252" height="46" rx="9" fill="#e5f3f0" stroke="#006b61" stroke-width="2"/>
+<text x="457" y="464" fill="#16466b" font-family="DejaVu Sans,sans-serif" font-size="18" text-anchor="middle">Registro y visualización</text>
+<path d="M560 307V411H532V432" fill="none" stroke="#16466b" stroke-width="3" marker-end="url(#m16466b)"/>
+<path d="M793 248H610V458H586" fill="none" stroke="#16466b" stroke-width="3" marker-end="url(#m16466b)"/>
+</svg>

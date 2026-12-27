@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 330" width="900" height="330" role="img"><title>Igual giro, distinto avance</title>
+<rect width="100%" height="100%" fill="white"/>
+<defs><marker id="m16466b" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#16466b"/></marker></defs>
+<defs><marker id="m006b61" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#006b61"/></marker></defs>
+<defs><marker id="ma53e0e" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#a53e0e"/></marker></defs>
+<text x="132" y="77" fill="#16466b" font-family="DejaVu Sans,sans-serif" font-size="20" text-anchor="middle">Rodadura ideal</text>
+<circle cx="300" cy="70" r="29" fill="#16466b"/><circle cx="300" cy="70" r="19.720000000000002" fill="white"/>
+<path d="M300 70v29" fill="none" stroke="#a53e0e" stroke-width="3"/>
+<path d="M264 70a36 36 0 0 1 72 0" fill="none" stroke="#a53e0e" stroke-width="3" marker-end="url(#ma53e0e)"/>
+<path d="M265 101H850" fill="none" stroke="#16466b" stroke-width="3"/>
+<path d="M345 70h450" fill="none" stroke="#006b61" stroke-width="3" marker-end="url(#m006b61)"/>
+<text x="843" y="77" fill="#006b61" font-family="DejaVu Sans,sans-serif" font-size="20" text-anchor="middle">3 m</text>
+<text x="132" y="172" fill="#16466b" font-family="DejaVu Sans,sans-serif" font-size="20" text-anchor="middle">Deslizamiento parcial</text>
+<circle cx="300" cy="165" r="29" fill="#16466b"/><circle cx="300" cy="165" r="19.720000000000002" fill="white"/>
+<path d="M300 165v29" fill="none" stroke="#a53e0e" stroke-width="3"/>
+<path d="M264 165a36 36 0 0 1 72 0" fill="none" stroke="#a53e0e" stroke-width="3" marker-end="url(#ma53e0e)"/>
+<path d="M265 196H850" fill="none" stroke="#16466b" stroke-width="3"/>
+<path d="M345 165h225.0" fill="none" stroke="#006b61" stroke-width="3" marker-end="url(#m006b61)"/>
+<text x="618.0" y="172" fill="#006b61" font-family="DejaVu Sans,sans-serif" font-size="20" text-anchor="middle">1,5 m</text>
+<text x="132" y="267" fill="#16466b" font-family="DejaVu Sans,sans-serif" font-size="20" text-anchor="middle">Giro sin traslación</text>
+<circle cx="300" cy="260" r="29" fill="#16466b"/><circle cx="300" cy="260" r="19.720000000000002" fill="white"/>
+<path d="M300 260v29" fill="none" stroke="#a53e0e" stroke-width="3"/>
+<path d="M264 260a36 36 0 0 1 72 0" fill="none" stroke="#a53e0e" stroke-width="3" marker-end="url(#ma53e0e)"/>
+<path d="M265 291H850" fill="none" stroke="#16466b" stroke-width="3"/>
+<text x="393" y="267" fill="#006b61" font-family="DejaVu Sans,sans-serif" font-size="20" text-anchor="middle">0 m</text>
+</svg>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 482" width="900" height="482" role="img"><title>Descubrimiento SIMPLE entre dos equipos</title>
+<rect width="100%" height="100%" fill="white"/>
+<defs><marker id="m16466b" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#16466b"/></marker></defs>
+<defs><marker id="m006b61" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#006b61"/></marker></defs>
+<defs><marker id="ma53e0e" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#a53e0e"/></marker></defs>
+<rect x="20.0" y="20" width="248" height="46" rx="9" fill="#e5f3f0" stroke="#006b61" stroke-width="2"/>
+<text x="144" y="49" fill="#16466b" font-family="DejaVu Sans,sans-serif" font-size="18" text-anchor="middle">Participante A</text>
+<path d="M144 67V460" fill="none" stroke="#16466b" stroke-width="3"/>
+<rect x="632.0" y="20" width="248" height="46" rx="9" fill="#e5f3f0" stroke="#006b61" stroke-width="2"/>
+<text x="756" y="49" fill="#16466b" font-family="DejaVu Sans,sans-serif" font-size="18" text-anchor="middle">Participante B</text>
+<path d="M756 67V460" fill="none" stroke="#16466b" stroke-width="3"/>
+<text x="450" y="116" fill="#16466b" font-family="DejaVu Sans,sans-serif" font-size="20" text-anchor="middle">SPDP · anuncio de A al grupo</text>
+<path d="M144 128H753" fill="none" stroke="#16466b" stroke-width="3" marker-end="url(#m16466b)"/>
+<text x="450" y="195" fill="#16466b" font-family="DejaVu Sans,sans-serif" font-size="20" text-anchor="middle">SPDP · información de B</text>
+<path d="M756 207H147" fill="none" stroke="#16466b" stroke-width="3" marker-end="url(#m16466b)"/>
+<text x="450" y="274" fill="#16466b" font-family="DejaVu Sans,sans-serif" font-size="20" text-anchor="middle">SEDP · escritor y perfil ofrecido</text>
+<path d="M144 286H753" fill="none" stroke="#16466b" stroke-width="3" marker-end="url(#m16466b)"/>
+<text x="450" y="353" fill="#16466b" font-family="DejaVu Sans,sans-serif" font-size="20" text-anchor="middle">SEDP · lector y perfil solicitado</text>
+<path d="M756 365H147" fill="none" stroke="#16466b" stroke-width="3" marker-end="url(#m16466b)"/>
+<text x="450" y="432" fill="#006b61" font-family="DejaVu Sans,sans-serif" font-size="20" text-anchor="middle">Datos · muestra de temperatura</text>
+<path d="M144 444H753" fill="none" stroke="#006b61" stroke-width="3" marker-end="url(#m006b61)"/>
+<text x="450" y="397" fill="#a53e0e" font-family="DejaVu Sans,sans-serif" font-size="17" text-anchor="middle">Coinciden tópico, tipo y QoS compatibles</text>
+<text x="65" y="275" fill="#16466b" font-family="DejaVu Sans,sans-serif" font-size="17" text-anchor="middle">Tiempo</text>
+<path d="M65 292V371" fill="none" stroke="#16466b" stroke-width="3" marker-end="url(#m16466b)"/>
+</svg>

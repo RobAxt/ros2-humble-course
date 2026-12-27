@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 225" width="900" height="225" role="img"><title>Ejemplo de sobrepaso</title>
+<rect width="100%" height="100%" fill="white"/>
+<defs><marker id="m16466b" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#16466b"/></marker></defs>
+<defs><marker id="m006b61" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#006b61"/></marker></defs>
+<defs><marker id="ma53e0e" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#a53e0e"/></marker></defs>
+<path d="M80 60V163" fill="none" stroke="#16466b" stroke-width="3"/>
+<text x="80" y="43" fill="#16466b" font-family="DejaVu Sans,sans-serif" font-size="20" text-anchor="middle">Meta</text>
+<text x="80" y="195" fill="#16466b" font-family="DejaVu Sans,sans-serif" font-size="20" text-anchor="middle">3,00 m</text>
+<path d="M288 60V163" fill="none" stroke="#16466b" stroke-width="3"/>
+<text x="288" y="43" fill="#16466b" font-family="DejaVu Sans,sans-serif" font-size="20" text-anchor="middle">Detección</text>
+<text x="288" y="195" fill="#16466b" font-family="DejaVu Sans,sans-serif" font-size="20" text-anchor="middle">3,08 m</text>
+<path d="M808 60V163" fill="none" stroke="#16466b" stroke-width="3"/>
+<text x="808" y="43" fill="#16466b" font-family="DejaVu Sans,sans-serif" font-size="20" text-anchor="middle">Reposo</text>
+<text x="808" y="195" fill="#16466b" font-family="DejaVu Sans,sans-serif" font-size="20" text-anchor="middle">3,28 m</text>
+<path d="M82 120H284" fill="none" stroke="#a53e0e" stroke-width="3" marker-end="url(#ma53e0e)"/>
+<path d="M290 120H805" fill="none" stroke="#006b61" stroke-width="3" marker-end="url(#m006b61)"/>
+<text x="184" y="99" fill="#a53e0e" font-family="DejaVu Sans,sans-serif" font-size="20" text-anchor="middle">Espera · 8 cm</text>
+<text x="548" y="99" fill="#006b61" font-family="DejaVu Sans,sans-serif" font-size="20" text-anchor="middle">Frenado · 20 cm</text>
+</svg>
