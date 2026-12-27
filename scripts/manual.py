@@ -17,6 +17,8 @@ ids = {ruta: f'p{i}' for i, ruta in enumerate(paginas)}
 # Mantené los destinos publicados de los anexos aunque cambie su orden.
 ids.update({docs / 'entorno.md': 'p21', docs / 'evaluacion.md': 'p22',
             docs / 'soluciones.md': 'p23'})
+for numero in ('01', '02'):
+    ids[raiz / 'ros2_ws/practicas' / numero / 'README.md'] = f'practica{numero}'
 paginas = list(ids)
 salida = ['''<!doctype html><html lang="es"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">

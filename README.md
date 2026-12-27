@@ -55,6 +55,6 @@ Si ya preparaste la PC, probá la [primera experiencia de diez minutos](docs/cla
 
 - **docs/clases** contiene las guías en orden. El resto de docs reúne material de consulta.
 - **[curso](curso/README.md)** contiene los ejemplos originales que vas a copiar. Sus números identifican carpetas de recursos.
-- **ros2_ws** es el espacio de trabajo. Guardá tus ejercicios en `ros2_ws/practicas`. En `ros2_ws/src` están los paquetes que vas a compilar.
+- **ros2_ws** es el espacio de trabajo. En `ros2_ws/practicas` encontrás la [práctica fundamental de entorno](ros2_ws/practicas/01/README.md) y los [experimentos opcionales de mensajes y latencia](ros2_ws/practicas/02/README.md). Guardá tus variantes con nombres propios junto a las referencias. Solo las referencias y sus guías están versionadas en esa carpeta. En `ros2_ws/src` están los paquetes que vas a compilar.
 
 [Preparación y diagnóstico](docs/entorno.md) · [Comandos](docs/ayuda.txt)

@@ -55,7 +55,8 @@ class ManualTest(unittest.TestCase):
     def setUpClass(cls):
         cls.pages = {MANUAL: Page(MANUAL.read_text())}
         sources = [ROOT / 'README.md', ROOT / 'TUTOR.md', *DOCS.rglob('*.md'),
-                   *(ROOT / 'curso').rglob('*.md')]
+                   *(ROOT / 'curso').rglob('*.md'),
+                   *(ROOT / 'ros2_ws/practicas' / n / 'README.md' for n in ('01', '02'))]
         for path in sources:
             source = path.read_text().replace('<details>', '<details markdown="block">')
             cls.pages[path] = Page(markdown.markdown(

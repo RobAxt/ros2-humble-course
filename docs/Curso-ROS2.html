@@ -57,7 +57,7 @@ cd ros2-humble-course
 <ul>
 <li><strong>docs/clases</strong> contiene las guías en orden. El resto de docs reúne material de consulta.</li>
 <li><strong><a href="../curso/README.md">curso</a></strong> contiene los ejemplos originales que vas a copiar. Sus números identifican carpetas de recursos.</li>
-<li><strong>ros2_ws</strong> es el espacio de trabajo. Guardá tus ejercicios en <code>ros2_ws/practicas</code>. En <code>ros2_ws/src</code> están los paquetes que vas a compilar.</li>
+<li><strong>ros2_ws</strong> es el espacio de trabajo. En <code>ros2_ws/practicas</code> encontrás la <a href="#practica01">práctica fundamental de entorno</a> y los <a href="#practica02">experimentos opcionales de mensajes y latencia</a>. Guardá tus variantes con nombres propios junto a las referencias. Solo las referencias y sus guías están versionadas en esa carpeta. En <code>ros2_ws/src</code> están los paquetes que vas a compilar.</li>
 </ul>
 <p><a href="#p21">Preparación y diagnóstico</a> · <a href="ayuda.txt">Comandos</a></p><nav><a href="#p1">Índice general ↑</a></nav></section>
 <section id="p1"><h1>ROS 2 Humble · Índice de clases</h1>
@@ -2680,8 +2680,8 @@ ros2 pkg prefix avances
 
 <p>El material en <code>/curso</code> queda protegido contra escrituras desde B. Para experimentar tenemos <code>~/ros2_ws</code>. Vamos a crear un archivo vacío con un nombre único. <code>mktemp</code> reemplaza las seis X y Bash guarda la ruta en la variable <code>prueba</code>.</p>
 <p>🐳 <strong>Contenedor B</strong></p>
-<pre><code class="language-bash">mkdir -p ~/ros2_ws/practicas
-prueba=$(mktemp ~/ros2_ws/practicas/prueba.XXXXXX)
+<pre><code class="language-bash">mkdir -p ~/ros2_ws/practicas/01
+prueba=$(mktemp ~/ros2_ws/practicas/01/prueba.XXXXXX)
 echo &quot;$prueba&quot;
 basename &quot;$prueba&quot;
 </code></pre>
@@ -2691,7 +2691,7 @@ basename &quot;$prueba&quot;
 </code></pre>
 <p>Vamos a dejar una señal fácil de reconocer. El bloque comprueba el formato del nombre, evita seguir un enlace en lugar del archivo y solo escribe si está vacío. Si te avisa que revises el nombre, volvé al paso de <code>read</code>.</p>
 <p>🖥️ <strong>PC A</strong></p>
-<pre><code class="language-bash">archivo=&quot;ros2_ws/practicas/$nombre&quot;
+<pre><code class="language-bash">archivo=&quot;ros2_ws/practicas/01/$nombre&quot;
 if [[ $nombre =~ ^prueba\.[[:alnum:]]{6}$ &amp;&amp;
       -f $archivo &amp;&amp; ! -L $archivo &amp;&amp; ! -s $archivo ]]; then
     printf '%s\n' 'tres metros' &gt;&gt; &quot;$archivo&quot;
@@ -2704,7 +2704,7 @@ fi
 <pre><code class="language-bash">cat &quot;$prueba&quot;
 </code></pre>
 <p>Si leíste <code>tres metros</code>, acabás de comprobar los dos sentidos del montaje. B creó el archivo que encontró A y A escribió lo que leyó B. No hubo que sincronizar dos copias. Por eso mismo, una edición equivocada también se vería de ambos lados. Para tener un respaldo necesitás otra copia independiente.</p>
-<p>Probemos qué depende de la sesión. En 🐳 <strong>contenedor B</strong> salí con <code>exit</code>. En 🖥️ <strong>PC A</strong> repetí <code>cat "$archivo"</code>. Volvé a entrar desde 🖥️ <strong>PC B</strong> con <code>make aula</code> (en consola usá la segunda terminal de la guía). En 🐳 <strong>contenedor B</strong> repetí la consulta de las tres variables y ejecutá <code>ls ~/ros2_ws/practicas</code>. El nombre sigue ahí aunque la nueva sesión ya no recuerde <code>$prueba</code>.</p>
+<p>Probemos qué depende de la sesión. En 🐳 <strong>contenedor B</strong> salí con <code>exit</code>. En 🖥️ <strong>PC A</strong> repetí <code>cat "$archivo"</code>. Volvé a entrar desde 🖥️ <strong>PC B</strong> con <code>make aula</code> (en consola usá la segunda terminal de la guía). En 🐳 <strong>contenedor B</strong> repetí la consulta de las tres variables y ejecutá <code>ls ~/ros2_ws/practicas/01</code>. El nombre sigue ahí aunque la nueva sesión ya no recuerde <code>$prueba</code>.</p>
 <p>Cerrar B termina esa sesión. Detener el servicio interrumpe sus procesos y reiniciarlo puede volver a usar el mismo contenedor. <strong>Recrear</strong> significa reemplazarlo. Esperamos recuperar este archivo incluso en un contenedor nuevo porque vive en la PC y volveríamos a montar la misma carpeta. Esa predicción se apoya en Compose y en la edición cruzada. No necesitamos reemplazar el contenedor para hacerla.</p>
 <details>
 <summary>¿Por qué puedo ver una carpeta y aun así no escribir? ¿Y si me perdí de directorio?</summary>
@@ -2718,7 +2718,7 @@ fi
 <h2>6 · ¿Y si mañana abrís otra terminal?</h2>
 <p>Hoy tenés A y B a la vista y sabés en cuál de las dos entraste al contenedor. Ahora imaginá que volvés al proyecto después de unas semanas. Abrís una terminal, ejecutás tu programa y algo falla.</p>
 <p>Antes de volver a revisar toda la instalación, vendría bien que el propio programa te avisara si falta <code>ROS_DISTRO</code>. Ya sabemos cómo consultarla desde Bash. ¿Cómo lo harías desde Python?</p>
-<p>En el editor de 🖥️ <strong>PC A</strong>, creá <code>ros2_ws/practicas/entorno.py</code>. Si ya existe, revisalo antes de editar. La función <code>os.getenv</code> te permite leer la variable. La idea es mostrar su valor si está presente y un aviso si falta. Si necesitás refrescar la sintaxis, tenés dos pistas y la <a href="#p2">nivelación de Python</a>.</p>
+<p>En el editor de 🖥️ <strong>PC A</strong>, escribí tu versión en <code>ros2_ws/practicas/01/mi_entorno.py</code>. Si ya existe, revisala antes de editar. Dejá <code>entorno.py</code> como referencia para después de tu intento. La función <code>os.getenv</code> te permite leer la variable. La idea es mostrar su valor si está presente y un aviso si falta. Si necesitás refrescar la sintaxis, tenés dos pistas y la <a href="#p2">nivelación de Python</a>.</p>
 <details>
 <summary>Pista 1 · ¿Qué valor puede leer el programa?</summary>
 <p>En 🐳 B, <code>printenv ROS_DISTRO</code> muestra el valor que Bash les pasa a los programas que inicia.</p>
@@ -2728,11 +2728,12 @@ fi
 <p>En 🐳 B probá <code>python3 -c 'import os; print(os.getcwd())'</code>. Ahí le pediste al módulo <code>os</code> la carpeta actual. Para consultar una variable usá <code>os.getenv</code> con su nombre entre comillas. Si falta, devuelve <code>None</code>.</p>
 </details>
 <p>🐳 <strong>Contenedor B</strong> · La segunda ejecución omite la variable solo para ese proceso. Tu terminal conserva sus ajustes.</p>
-<pre><code class="language-bash">python3 ~/ros2_ws/practicas/entorno.py
-env -u ROS_DISTRO python3 ~/ros2_ws/practicas/entorno.py
+<pre><code class="language-bash">python3 ~/ros2_ws/practicas/01/mi_entorno.py
+env -u ROS_DISTRO python3 ~/ros2_ws/practicas/01/mi_entorno.py
 </code></pre>
 <p>Si primero leíste <code>humble</code> y después viste tu aviso, tu programa distinguió los dos casos. Si mostró lo mismo dos veces, revisá si imprimiste un texto fijo en vez de consultar la variable.</p>
 <p>Fijate en un detalle. Entre una ejecución y la otra no desinstalamos nada. El aviso te cuenta qué variable recibió el programa. La prueba del comienzo, en cambio, te cuenta si ese intérprete pudo cargar <code>rclpy</code>. Ahora tenés dos pistas distintas para investigar una falla.</p>
+<p>Cuando quieras contrastar tu versión, repetí ambas órdenes con <code>entorno.py</code> en lugar de <code>mi_entorno.py</code>. La <a href="#practica01">guía de la práctica</a> explica cómo interpretar la comparación.</p>
 <p><strong>Para tu bitácora</strong>, imaginá que mañana solo vas a tener a mano tus notas. ¿Te alcanzarían para repetir el experimento? Anotá cómo identificaste el Python de A y B, desde dónde se cargó la biblioteca y qué significó <code>humble 25 1</code> antes y después de reabrir B. Guardá las dos rutas del archivo donde leíste <code>tres metros</code>, tu programa y sus dos resultados.</p>
 <p>Al terminar, salí de 🐳 B con <code>exit</code>. Si nadie más está usando el servicio, en 🖥️ A ejecutá <code>make detener</code> para el escritorio o seguí el cierre de consola de la guía.</p>
 <p>Volvamos al desafío de los tres metros.</p>
@@ -2778,12 +2779,14 @@ ros2 topic hz /turtle1/pose
 <p>Dejá de pulsar teclas. Si cmd_vel calla, revisá sus publicadores con <code>ros2 topic info /turtle1/cmd_vel</code> y recuperá el foco en C. Compará con pose en reposo.</p>
 <h2>Para resolver</h2>
 <p>En 🐳 A prepará una copia del lector de posición.</p>
-<pre><code class="language-bash">mkdir -p ~/ros2_ws/practicas
-cp -n /curso/01_turtlesim/03_pose.py ~/ros2_ws/practicas/grados.py
+<pre><code class="language-bash">mkdir -p ~/ros2_ws/practicas/02
+cp -n /curso/01_turtlesim/03_pose.py ~/ros2_ws/practicas/02/grados.py
 </code></pre>
-<p>Desde el editor de la PC abrí <code>ros2_ws/practicas/grados.py</code>. Adaptá la función mostrar para imprimir el rumbo en grados y actualizá la unidad del texto. Probalo en 🐳 A con <code>python3 ~/ros2_ws/practicas/grados.py</code>.</p>
+<p>Desde el editor de la PC abrí <code>ros2_ws/practicas/02/grados.py</code>. Adaptá la función mostrar para imprimir el rumbo en grados y actualizá la unidad del texto. Probalo en 🐳 A con <code>python3 ~/ros2_ws/practicas/02/grados.py</code>.</p>
 <p><strong>Pista 1.</strong> Leé theta.</p>
 <p><strong>Pista 2.</strong> Multiplicá por 180/π.</p>
+<h2>Si querés seguir investigando</h2>
+<p>¿Podés recibir hoy un mensaje escrito antes de abrir el lector? En la <a href="#practica02">guía de prácticas de la Clase 02</a> podés explorar esa duda con <code>analisis_qos.py</code>. Si querés ir más lejos, <code>ensayo_latencia.py</code> compara las marcas de tiempo del emisor y el receptor. Ambos son opcionales.</p>
 <h2>Cierre</h2>
 <p>¿Quién publica Pose? ¿Qué expresa hz? ¿Por qué Color puede quedar fijo?</p>
 <p><strong>Evidencia y criterio de logro</strong> — Tabla de reposo, giro y avance con tasa observada y grafo anterior y posterior. Incluí tu código y explicá cómo verificaste el cambio. Cerrá cada proceso con Ctrl+C, salí de las aulas con exit y ejecutá <code>make detener</code> en la PC al terminar.</p>
@@ -3715,7 +3718,7 @@ exit
 <h3>📁 Archivos ocultos</h3>
 <ul>
 <li><code>.dockerignore</code> limita los archivos que se envían al proceso de construcción. Solo deja pasar el Dockerfile.</li>
-<li><code>.gitignore</code> evita agregar por defecto a Git el archivo de autorización, el entorno local y el contenido de ros2_ws salvo las fuentes de src.</li>
+<li><code>.gitignore</code> evita agregar por defecto a Git el archivo de autorización, el entorno local y el contenido de ros2_ws salvo las fuentes de src y los programas y guías publicados en <code>practicas/01</code> y <code>practicas/02</code>. El montaje sigue siendo de lectura y escritura. Las variantes personales y los resultados quedan locales. Hacé una copia independiente para conservarlos.</li>
 <li><code>.xauth</code> se genera en tu PC. Es una credencial privada. No la adjuntes en consultas ni la publiques.</li>
 </ul>
 <p>Consultá <a href="ayuda.txt">los comandos de Make</a> o ejecutá <code>make help</code> desde la raíz.</p>
@@ -4228,13 +4231,13 @@ source install/setup.bash
 <details>
 <summary>Ver solución, variante y comprobación</summary>
 <p>En 🖥️ A y 🐳 B, <code>command -v python3</code> y <code>python3 --version</code> identifican ruta y versión. <code>python3 -c "import rclpy; print(rclpy.__file__)"</code> revela el archivo cargado cuando la importación funciona. Puede funcionar en ambas. Si solo funciona en B, ejecutá allí el programa que usa ROS 2.</p>
-<p>En 🐳 B, <code>humble 25 1</code> identifica la distribución, el dominio y el alcance local de la sesión. Esta es una solución para <code>entorno.py</code>.</p>
+<p>En 🐳 B, <code>humble 25 1</code> identifica la distribución, el dominio y el alcance local de la sesión. Compará <code>mi_entorno.py</code> con la <a href="../ros2_ws/practicas/01/entorno.py">referencia de 01</a> en <code>~/ros2_ws/practicas/01</code>.</p>
 <pre><code class="language-python">import os
 
 print(os.getenv(&quot;ROS_DISTRO&quot;) or &quot;Falta ROS_DISTRO&quot;)
 </code></pre>
 <p>Con las dos ejecuciones de la clase deberías leer <code>humble</code> y luego <code>Falta ROS_DISTRO</code>. Omitir esa variable en un proceso no desinstala la biblioteca.</p>
-<p><strong>Variante y comprobación.</strong> Para modificar un ejemplo de <code>/curso</code>, montado en solo lectura, haría una copia en <code>~/ros2_ws/practicas</code>. Allí vi en B la palabra escrita desde <code>ros2_ws/practicas</code> en la PC. El montaje explica por qué se conservaría al reemplazar el contenedor con la misma carpeta.</p>
+<p><strong>Variante y comprobación.</strong> Para modificar un ejemplo de <code>/curso</code>, montado en solo lectura, haría una copia en <code>~/ros2_ws/practicas/01</code>. Allí vi en B la palabra escrita desde <code>ros2_ws/practicas/01</code> en la PC. El montaje explica por qué se conservaría al reemplazar el contenedor con la misma carpeta.</p>
 <p><strong>Error frecuente.</strong> Buscar el archivo en <code>/tmp</code>. Verificá la carpeta con <code>pwd</code> y seguí el montaje desde la PC.</p>
 <p><strong>Aceptación.</strong> Contrastá las rutas y versiones, el contenido compartido, las variables antes y después de reabrir B y las dos ramas del programa. Reiniciar por sí solo no demuestra qué se montó.</p>
 </details>
@@ -4243,7 +4246,7 @@ print(os.getenv(&quot;ROS_DISTRO&quot;) or &quot;Falta ROS_DISTRO&quot;)
 <p><a href="#p5">Actividad y consignas</a></p>
 <details>
 <summary>Ver solución, variante y comprobación</summary>
-<p>Usá <code>math.degrees(pose.theta)</code> con import math. El giro puro cambia theta y el avance cambia x o y. Separá frecuencia de recepción y velocidad.</p>
+<p>En <code>ros2_ws/practicas/02/grados.py</code> usá <code>math.degrees(pose.theta)</code> con import math. El giro puro cambia theta y el avance cambia x o y. Separá frecuencia de recepción y velocidad.</p>
 <p><strong>Variante y comprobación.</strong> Para un giro de π/2 rad esperá 90°. También vale multiplicar por 180/π. Con rumbo π/2 el avance se verá sobre todo en y. Contrastá la pose, incluso si Color permanece fijo.</p>
 <p><strong>Error frecuente.</strong> Dibuja echo como emisor de Pose. Mirá qué contador cambia.</p>
 <p><strong>Aceptación.</strong> Al cerrarlo baja el número de lectores. El simulador sigue publicando.</p>
@@ -4396,4 +4399,80 @@ print(os.getenv(&quot;ROS_DISTRO&quot;) or &quot;Falta ROS_DISTRO&quot;)
 <p>En una corrida local sin pantalla el centro medido fue (5,544445, 5,544445). Tras avances se leyó x=8,520445. En otro ensayo nominal de cuatro metas el último error fue 0,07827 u a los 8,777 s. Son ejemplos medidos en condiciones distintas. Para comparar estrategias usá el protocolo de 13.</p>
 <p>Para validar escritorio desde una copia limpia, seguí <a href="#p0">inicio</a>, verificá la ventana y el movimiento por teclado en 02, las aristas en make grafico, el estado en rqt_console de 09, el árbol y la odometría de 12 y la curva en rqt_plot de 14. Para consola repetí el <a href="#p18">banco</a>.</p>
 </details><nav><a href="#p1">Índice general ↑</a></nav></section>
+<section id="practica01"><h1>01 · ¿Qué entorno recibió tu programa?</h1>
+<p><strong>Práctica fundamental</strong> de la <a href="#p4">Clase 01</a>. Acabás de abrir otra terminal. Antes de repetir toda la instalación, podemos pedirle al programa una pista sobre dónde está corriendo.</p>
+<p>En 🖥️ la PC, desde la raíz del proyecto, entrá con <code>make aula</code> una vez iniciado el servicio. En 🐳 el contenedor probá las dos ejecuciones de <a href="../ros2_ws/practicas/01/entorno.py">entorno.py</a>.</p>
+<pre><code class="language-bash">cd ~/ros2_ws/practicas/01
+python3 entorno.py
+env -u ROS_DISTRO python3 entorno.py
+</code></pre>
+<p>En el aula esperamos leer <code>humble</code>. La segunda vez le quitamos <code>ROS_DISTRO</code> solo al proceso que acabamos de lanzar. El programa consulta la variable con <code>os.getenv</code> y muestra <code>Falta ROS_DISTRO</code> si está ausente o vacía. Al repetir el primer comando deberías volver a ver <code>humble</code>.</p>
+<p>Entre las dos lecturas Python sigue instalado. Incluso podría cargar <code>rclpy</code> en ambas. Lo que acabás de observar es la configuración que heredó el proceso. Para probar la biblioteca, volvé al experimento de importación de la clase.</p>
+<p>La PC ve esta misma carpeta en <code>ros2_ws/practicas/01</code>. Si querés probar otra respuesta, guardala como <code>mi_entorno.py</code> junto a la referencia. Esa copia queda fuera de Git.</p><nav><a href="#p1">Índice general ↑</a></nav></section>
+<section id="practica02"><h1>02 · ¿Cuándo se escribió ese mensaje?</h1>
+<p><strong>Práctica fundamental.</strong> En la <a href="#p5">Clase 02</a> observás quién publica la pose y cómo cambia el rumbo. Tu adaptación del lector queda en <code>02/grados.py</code>, una copia local que creás durante la clase. Con la tortuga activa, en 🐳 ejecutá <code>python3 ~/ros2_ws/practicas/02/grados.py</code>. Un cuarto de vuelta desde cero debería cambiar el rumbo unos 90°. Terminá con Ctrl+C.</p>
+<p>Con eso alcanza para seguir a la clase siguiente. Si te llamó la atención que un mensaje pueda aparecer apenas abrís un lector, podemos investigar dos tiempos distintos.</p>
+<h2>Profundización opcional · ¿El mensaje ya existía?</h2>
+<p><a href="../ros2_ws/practicas/02/analisis_qos.py">analisis_qos.py</a> lee una captura de <code>/rosout</code>, el canal donde los nodos publican registros. Agrupa por nombre de nodo y compara la marca de cada registro con un instante de referencia. Usa PyYAML en el entorno del curso.</p>
+<p>Con el servicio iniciado, abrí dos terminales mediante <code>make aula</code> desde la raíz en la PC. En 🐳 A dejá un emisor funcionando unos segundos.</p>
+<pre><code class="language-bash">ros2 run demo_nodes_cpp talker
+</code></pre>
+<p>En 🐳 B guardemos la hora en nanosegundos y escuchemos el canal unos segundos. Pedimos durabilidad <code>transient_local</code> para poder recibir también registros conservados por publicadores compatibles que sigan activos. El bloque evita sobrescribir los archivos de entrada. Si alguno existe, conservá tus datos y usá otra instancia de laboratorio o analizá la captura previa si los dos archivos corresponden al mismo ensayo.</p>
+<pre><code class="language-bash">(
+  set -C
+  if [[ ! -e /tmp/inicio.txt &amp;&amp; ! -e /tmp/captura.yaml ]]; then
+    date +%s%N &gt; /tmp/inicio.txt &amp;&amp;
+    timeout -s INT 8s ros2 topic echo /rosout --qos-durability transient_local &gt; /tmp/captura.yaml
+  else
+    echo &quot;Ya hay archivos de una captura en /tmp.&quot;
+  fi
+)
+</code></pre>
+<p>El plazo de ocho segundos cierra el lector y puede devolver el estado 124. Terminá el emisor en A con Ctrl+C. En B, con ambos archivos del mismo ensayo, ejecutá</p>
+<pre><code class="language-bash">cd ~/ros2_ws/practicas/02
+python3 analisis_qos.py
+</code></pre>
+<p>Buscá el signo de <code>Tiempo (s)</code>. El programa resta el instante de referencia a la marca del mensaje y divide por mil millones. Un valor de −0,2 s significa que el registro se escribió 200 ms antes de la referencia. Cuenta como histórico. Un valor cero o positivo cuenta como nuevo, incluso si se escribió mientras arrancaba el lector.</p>
+<p>El resumen separa ambos grupos por nodo. Si solo ves encabezados, revisá si hubo publicaciones y si la captura tiene datos. Si faltan históricos, comprobá que el emisor seguía activo y revisá su durabilidad en <code>ros2 topic info /rosout -v</code>. La <a href="#p11">Clase 08</a> vuelve sobre la calidad de servicio (QoS). Comparar estas marcas requiere relojes compatibles y no mide cuánto tardó el mensaje en llegar.</p>
+<h2>Experimento avanzado · ¿Cuánto separa los dos registros?</h2>
+<p>Ahora nos interesa el intervalo entre lo que registra quien envía y lo que registra quien recibe. <a href="../ros2_ws/practicas/02/ensayo_latencia.py">ensayo_latencia.py</a> inicia sus propios nodos de demostración, observa <code>/rosout</code> y empareja los registros por número de mensaje. Necesitás <code>demo_nodes_cpp</code> y <code>demo_nodes_py</code> en el aula. Podés verificar su presencia con <code>ros2 pkg prefix</code> seguido del nombre de cada paquete.</p>
+<p>En 🐳 B, con los ensayos anteriores cerrados, probá una ronda breve.</p>
+<pre><code class="language-bash">cd ~/ros2_ws/practicas/02
+python3 ensayo_latencia.py --segundos 5 --repeticiones 1
+</code></pre>
+<p>Son cinco segundos de medición <strong>por combinación</strong>, más el calentamiento y la espera final. El programa cambia el orden de los casos por ronda. Sin argumentos hace tres rondas de 60 segundos por caso.</p>
+<table>
+<thead>
+<tr>
+<th>Caso</th>
+<th>Emisor</th>
+<th>Receptor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>C++</td>
+<td>Python</td>
+</tr>
+<tr>
+<td>B</td>
+<td>C++</td>
+<td>C++</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Python</td>
+<td>C++</td>
+</tr>
+<tr>
+<td>D</td>
+<td>Python</td>
+<td>Python</td>
+</tr>
+</tbody>
+</table>
+<p>En la carpeta actual aparece <code>latencia_&lt;instante&gt;</code>. Los resultados quedan locales. Empezá por <code>resumen.csv</code> y mirá cuántos pares hubo antes de comparar las medias. En <code>muestras.csv</code> podés reconstruir cada diferencia en milisegundos restando las marcas en nanosegundos y dividiendo por un millón. Un registro sin pareja no demuestra por sí solo que se perdió el mensaje original.</p>
+<p>En <code>comparacion.svg</code> cada punto representa la media de una repetición y cada barra promedia las repeticiones con igual peso. Compará B con C para cambiar solo el emisor. Una sola ronda sirve para probar el montaje. Para sacar conclusiones mirá también la dispersión y el percentil 95. El intervalo incluye la ejecución de los nodos y el momento en que escriben sus registros. No aísla el tiempo de red ni determina qué lenguaje es más rápido en general.</p>
+<p>Si el ensayo se interrumpe por falta de pares o tiempos negativos, conservá los archivos y contrastá los identificadores de <code>muestras.csv</code> con los logs del emisor y receptor. Las capturas y logs pueden contener datos de tu sesión. Revisalos antes de compartirlos.</p><nav><a href="#p1">Índice general ↑</a></nav></section>
 </body></html>

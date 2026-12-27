@@ -154,7 +154,7 @@ Si la importación también funciona en la PC, conservá ambas rutas. Si propone
 
 **Pista y prueba.** Ante `humble 25 1` reconocé distribución, dominio y alcance local. «¿Qué evidencia te permitiría asegurar que un archivo del espacio de trabajo sobrevivirá a la recreación del contenedor?» Si propone que cerrar B borra el archivo, pedile que lea en A el archivo único de la práctica con B cerrada. Si propone que Git lo guardó, preguntá qué paso creó un commit. Seguí `./ros2_ws` hasta `/home/ubuntu/ros2_ws` en Compose y pedile que compruebe en B la palabra escrita desde A. Diferenciá sesión, reinicio y reemplazo con el mismo montaje. No pidas recrear ni borrar archivos.
 
-**Avance.** Identifica el Python y el resultado de importar en ambos lados, explica las tres variables tras reabrir, demuestra la edición cruzada y reconoce los dos resultados de `entorno.py`. Sin laboratorio usá el esquema y dejá las comprobaciones pendientes. En consola seguí el servicio y cierre de la guía.
+**Avance.** Identifica el Python y el resultado de importar en ambos lados, explica las tres variables tras reabrir, demuestra la edición cruzada y reconoce los dos resultados de su `mi_entorno.py`. Para contrastar, usá [01/entorno.py](ros2_ws/practicas/01/README.md) en `~/ros2_ws/practicas/01`. Sin laboratorio usá el esquema y dejá las comprobaciones pendientes. En consola seguí el servicio y cierre de la guía.
 
 **Transferencia.** ¿Dónde crearías una copia editable de un ejemplo de /curso y por qué?
 
@@ -174,6 +174,8 @@ Si la importación también funciona en la PC, conservá ambas rutas. Si propone
 **Pista y prueba.** Si le atribuye el envío a echo, pedí comparar suscripciones antes y después de cerrarlo. Si sigue dudando, mantené abierto el simulador y cerrá solo el mando. Contrastá la pose repetida con el silencio de las órdenes. Sin pantalla, usá la traza de cuatro filas de 00 y dejá pendiente medir Hz.
 
 **Avance.** Distingue reposo, giro y avance con dos poses y una orden. Si falta, aislá un giro puro y compará theta.
+
+El ejercicio fundamental usa `~/ros2_ws/practicas/02/grados.py`. Si surge una duda sobre registros anteriores o tiempos entre mensajes, ofrecé la [guía de 02](ros2_ws/practicas/02/README.md). Reservá `analisis_qos.py` para profundizar y `ensayo_latencia.py` para un experimento avanzado. Ninguno condiciona el avance.
 
 **Transferencia.** Con dos lectores de pose, cerrá uno. ¿Qué conexión debería sobrevivir?
 

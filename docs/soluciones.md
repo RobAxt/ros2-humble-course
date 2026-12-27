@@ -95,7 +95,7 @@ Tapá las demás columnas al intentar cada pregunta. Verificá tu razonamiento c
 
 En 🖥️ A y 🐳 B, `command -v python3` y `python3 --version` identifican ruta y versión. `python3 -c "import rclpy; print(rclpy.__file__)"` revela el archivo cargado cuando la importación funciona. Puede funcionar en ambas. Si solo funciona en B, ejecutá allí el programa que usa ROS 2.
 
-En 🐳 B, `humble 25 1` identifica la distribución, el dominio y el alcance local de la sesión. Esta es una solución para `entorno.py`.
+En 🐳 B, `humble 25 1` identifica la distribución, el dominio y el alcance local de la sesión. Compará `mi_entorno.py` con la [referencia de 01](../ros2_ws/practicas/01/entorno.py) en `~/ros2_ws/practicas/01`.
 
 ```python
 import os
@@ -105,7 +105,7 @@ print(os.getenv("ROS_DISTRO") or "Falta ROS_DISTRO")
 
 Con las dos ejecuciones de la clase deberías leer `humble` y luego `Falta ROS_DISTRO`. Omitir esa variable en un proceso no desinstala la biblioteca.
 
-**Variante y comprobación.** Para modificar un ejemplo de `/curso`, montado en solo lectura, haría una copia en `~/ros2_ws/practicas`. Allí vi en B la palabra escrita desde `ros2_ws/practicas` en la PC. El montaje explica por qué se conservaría al reemplazar el contenedor con la misma carpeta.
+**Variante y comprobación.** Para modificar un ejemplo de `/curso`, montado en solo lectura, haría una copia en `~/ros2_ws/practicas/01`. Allí vi en B la palabra escrita desde `ros2_ws/practicas/01` en la PC. El montaje explica por qué se conservaría al reemplazar el contenedor con la misma carpeta.
 
 **Error frecuente.** Buscar el archivo en `/tmp`. Verificá la carpeta con `pwd` y seguí el montaje desde la PC.
 
@@ -122,7 +122,7 @@ Con las dos ejecuciones de la clase deberías leer `humble` y luego `Falta ROS_D
 <details>
 <summary>Ver solución, variante y comprobación</summary>
 
-Usá `math.degrees(pose.theta)` con import math. El giro puro cambia theta y el avance cambia x o y. Separá frecuencia de recepción y velocidad.
+En `ros2_ws/practicas/02/grados.py` usá `math.degrees(pose.theta)` con import math. El giro puro cambia theta y el avance cambia x o y. Separá frecuencia de recepción y velocidad.
 
 **Variante y comprobación.** Para un giro de π/2 rad esperá 90°. También vale multiplicar por 180/π. Con rumbo π/2 el avance se verá sobre todo en y. Contrastá la pose, incluso si Color permanece fijo.
 
