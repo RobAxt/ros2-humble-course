@@ -22,12 +22,12 @@ li{margin-bottom:.5rem}nav{margin-top:2rem}
 <p>En este curso vas a programar en Python una tortuga simulada, guiarla por cuatro puntos y comprobar con mediciones cuándo llega y cuándo debe frenar. Podés empezar sin experiencia en robótica, sin robot físico y sin instalar nada.</p>
 <h2>📖 Autodidacta</h2>
 <ol>
-<li>Abrí la <a href="#p3">Clase 00</a> con papel o un editor. Escribí cómo moverías el robot y compará tu predicción con las mediciones antes de abrir las respuestas. Podés completar el curso sin IA ni acompañamiento externo.</li>
+<li><strong>En la <a href="#p3">clase 00</a></strong> prepará papel o un editor. Escribí cómo moverías el robot y compará tu predicción con las mediciones antes de abrir las respuestas. Podés completar el curso sin IA, ni acompañamiento externo.</li>
 <li><strong>En la <a href="#p4">clase 01</a></strong> prepará la computadora y comprobá dónde se guardan tus archivos.</li>
 <li><strong>En la <a href="#p5">clase 02</a></strong> mové la tortuga con las flechas y observá qué mensajes circulan.</li>
 </ol>
 <h2>🤖 Con asistente de IA</h2>
-<p>Compartí <a href="../TUTOR.md">TUTOR.md</a> y la <a href="#p3">Clase 00</a> con tu asistente. Copiá este mensaje para empezar.</p>
+<p>Compartí <a href="../TUTOR.md">TUTOR.md</a> y las clases con tu asistente. Copiá este mensaje para empezar.</p>
 <blockquote>
 <p>Leé TUTOR.md y la Clase 00. Sé Python y nunca usé ROS 2. Guiame desde cero, una pregunta por vez. Esperá mi respuesta.</p>
 </blockquote>
@@ -73,7 +73,7 @@ cd ros2-humble-course
 <h3>Primeros pasos</h3>
 <ul>
 <li><a href="#p3">00 · ¿Cómo sabemos que un robot se movió?</a> — Defender un desplazamiento de 3 m desde la medición hasta el grafo de ROS 2. Cuatro bloques esenciales de 25, 25, 35 y 35 min más 30 min autónomos. Fuera de la carga principal podés sumar 2 h de ampliación de base y 1 h de transferencia. Elegí también rutas opcionales de matemática (90 min), control (75), instrumentación (75), comunicaciones (60) y software (45), con ejercicios incluidos.</li>
-<li><a href="#p4">01 · Un entorno reproducible</a> — Verificar distribución y dominio y recuperar un archivo desde la PC.</li>
+<li><a href="#p4">01 · Un entorno reproducible</a> — Comparar dos intérpretes de Python, verificar el entorno de ROS 2 y seguir un archivo entre la PC y el contenedor.</li>
 <li><a href="#p5">02 · Leer el grafo</a> — Comparar grafos y medir órdenes y estado.</li>
 </ul>
 <h3>Programar y conectar nodos</h3>
@@ -2538,60 +2538,207 @@ string unidad
 <p><a href="#ruta00">Volver al mapa</a> · <a href="#bitacora00">Anotar lo que cambió</a> · <a href="#p4">Siguiente →</a></p><nav><a href="#p1">Índice general ↑</a></nav></section>
 <section id="p4"><h1>01 · Un entorno reproducible</h1>
 <p><a href="#p3">← Anterior</a> · <a href="#p1">Índice</a> · <a href="#p5">Siguiente →</a></p>
-<p><strong>¿Qué sobrevive al cerrar la terminal?</strong></p>
-<p>Previos — clase 00 (¿Cómo sabemos que un robot se movió?). Objetivos — Verificar distribución y dominio y recuperar un archivo desde la PC.</p>
-<p>120 min · 20 de conceptos, 10 de predicción, 45 de práctica, 15 de diagnóstico, 20 de programación y 10 de comprobación individual.</p>
-<p>Git guarda versiones. Un clon crea tu copia. Docker construye una imagen y ejecuta un contenedor con sus herramientas. Compose describe el servicio y conecta carpetas mediante montajes. Una terminal es una sesión de órdenes. El dominio separa grupos de nodos y localhost limita la comunicación al equipo.</p>
-<p>El host es tu PC. La imagen contiene archivos y programas. El contenedor ejecuta procesos a partir de ella. Cada proceso tiene identificadores numéricos de usuario y grupo (UID y GID). Al montar una carpeta, ambos lados acceden a los mismos archivos y rigen sus permisos. Por ejemplo, si el propietario es 1000 y solo él puede escribir, otro UID sin privilegios podrá encontrar la ruta y aun así fallar al crear un archivo.</p>
-<p>X11 comunica la aplicación con la pantalla. DRM es la interfaz del núcleo para dispositivos gráficos. Una ventana también puede dibujarse con la CPU. Contrastá el renderizador informado por <code>make gpu</code> con la apertura de una ventana.</p>
-<figure><table><thead><tr><th>Origen</th><th>Relación o mensaje</th><th>Destino</th></tr></thead><tbody><tr><td>PC ./curso</td><td>→ solo lectura →</td><td>Aula /curso</td></tr><tr><td>PC ./ros2_ws</td><td>→ lectura y escritura →</td><td>Aula /home/ubuntu/ros2_ws</td></tr><tr><td>Aula /home/ubuntu/ros2_ws</td><td>→ cambios visibles →</td><td>PC ./ros2_ws</td></tr></tbody></table></figure>
-
-<p>¿Dónde buscarías en el host un archivo de practicas creado en el aula?</p>
-<h2>Antes de probar</h2>
-<p>¿Verás en la PC un archivo escrito dentro del workspace?</p>
-<h2>Práctica guiada</h2>
-<h3>1. Ubicate en la PC</h3>
-<p>Para el recorrido con ventanas necesitás Ubuntu con Python 3, Make, Docker Engine, Compose, xauth, una sesión gráfica X11 o XWayland y dispositivos de video y render en /dev/dri. Revisá las <a href="#p21">comprobaciones de escritorio</a> si te falta algo. Si no tenés pantalla o GPU, seguí la alternativa de consola al final de esa guía.</p>
-<p>🖥️ <strong>PC · Terminal A.</strong> Abrí una terminal en la carpeta del proyecto. Ejecutá una línea por vez. Si alguna falla, detenete y consultá la <a href="#p21">guía de diagnóstico</a>.</p>
+<p>Ayer nos quedamos pensando en cómo conseguir que nuestro robot recorra tres metros. Hoy queremos que cualquier persona pueda repetir el experimento.</p>
+<p>Ya tenés un programa en Python que calcula la velocidad necesaria. Lo corrés y la cuenta da lo que esperabas. Para recorrer tres metros en tres segundos a velocidad constante, hace falta un metro por segundo.</p>
+<p>Ahora queremos enviarle esa velocidad al robot.</p>
+<p>Para comunicarnos con ROS 2 desde Python vamos a usar <strong>rclpy</strong>, la biblioteca cliente de ROS 2 para Python. Nos permite crear un nodo, un componente del programa que podría enviar la orden y recibir mediciones.</p>
+<p>Probemos si podemos cargarla. En Python, <strong>importar</strong> una biblioteca significa pedirle al intérprete que la encuentre y la cargue para poder usarla. De paso, con <code>rclpy.__file__</code> vamos a averiguar desde qué archivo la cargó.</p>
+<p>🖥️ <strong>PC A · Bash.</strong> Abrí una terminal en tu computadora. Bash interpreta lo que escribís y <code>python3 -c</code> le pasa a Python el pequeño programa entre comillas. Al terminar volvés a Bash.</p>
+<pre><code class="language-bash">python3 -c &quot;import rclpy; print(rclpy.__file__)&quot;
+</code></pre>
+<p>En la PC de la sesión original, la última línea fue esta.</p>
+<pre><code class="language-text">ModuleNotFoundError: No module named 'rclpy'
+</code></pre>
+<p>«Pero si hace un minuto Python funcionaba perfectamente… ¿Qué está pasando?»</p>
+<p>Si te apareció ese error, dejalo a la vista. Volvamos a hacer la cuenta en la misma terminal, con el mismo Python. Esta vez podemos ver el programa entero en una línea.</p>
+<p>🖥️ <strong>PC A</strong></p>
+<pre><code class="language-bash">python3 -c &quot;print(3.0 / 3.0)&quot;
+</code></pre>
+<p>Ahí está otra vez el <code>1.0</code>. Para dividir dos números alcanza con el propio intérprete. En la primera prueba le pedimos algo distinto. Tenía que encontrar la biblioteca que nos va a permitir enviar la orden. El error solo nos dice que <strong>ese Python, en ese entorno, no encuentra rclpy</strong>. Podés seguir sin instalar ROS 2 en la PC.</p>
+<p>¿En tu pantalla apareció una ruta en lugar del error? Guardala. Cuando hagamos la misma prueba en otro entorno, vas a poder comparar qué Python ejecutó cada programa y qué copia de la biblioteca encontró.</p>
+<p>Una misma línea de Python puede dar resultados distintos según dónde la ejecutes. Y justo queríamos que el experimento se pudiera repetir.</p>
+<p><strong>Recorrido de 120 minutos.</strong> Reservá 15 para la escena inicial y el diseño del entorno, 20 para el arranque y el diagnóstico, 30 para comparar terminales y paquetes, 25 para seguir un archivo, 20 para programar y 10 para el cierre. La primera descarga puede llevar tiempo adicional. Si ya manejás Docker y el servicio está listo, pasá a <a href="#comparar01">comparar las terminales</a> y <a href="#montaje01">seguir el archivo</a>.</p>
+<h2>1 · ¿Qué necesitamos compartir además del programa?</h2>
+<p>Podrías anotar todo lo que instalaste en tu PC. El problema aparece cuando llegás a aquella herramienta que probaste hace seis meses. ¿La usa el programa o quedó ahí de otro experimento?</p>
+<p>En este proyecto dejamos la receta en el <a href="../Dockerfile">Dockerfile</a>. Docker la usa para construir una <strong>imagen</strong> con Python, ROS 2 Humble y las herramientas del curso. Al ponerla en marcha obtenemos un <strong>contenedor</strong>, un entorno donde podemos ejecutar programas. Docker Compose lee <a href="../compose.yaml">compose.yaml</a> para saber cómo poner en marcha el servicio que llamamos <code>humble</code>.</p>
+<p>Queda una decisión. Si mañana cambiamos la imagen, nos gustaría conservar el programa que escribiste hoy. Podemos guardarlo en una carpeta de la PC y hacer que el contenedor la vea desde adentro. Esa conexión se llama <strong>montaje</strong>. En un rato vamos a escribir en esa carpeta desde una terminal y a buscar lo que escribimos desde la otra.</p>
+<p>Para trabajar con ventanas necesitás Ubuntu, Python 3, Make, Docker Engine con Compose, xauth, una sesión X11 o XWayland y dispositivos de video y render en <code>/dev/dri</code>. La <a href="#p21">guía de instalación</a> te acompaña desde la preparación de la PC hasta la descarga del proyecto. Si lo clonaste con Git, ya tenés una copia local con su historial.</p>
+<p><strong>Sin pantalla o GPU</strong>, seguí «Alternativa sin pantalla ni GPU» en <a href="#p21">esa guía</a>. Dejá A en la PC y usá <code>make consola</code> en PC B en lugar de <code>make aula</code>. Esa variante tiene su propio servicio, compilación y cierre. Omití las órdenes de Make del escritorio, retomá en la comparación con B ya dentro y usá <code>ros2 node list</code> en el contenedor para consultar los nodos.</p>
+<h2>2 · ¿Qué nos dice realmente el diagnóstico?</h2>
+<p>🖥️ <strong>PC A · escritorio.</strong> Abrí la carpeta principal del proyecto en la terminal. Las dos primeras líneas te permiten verificar dónde estás. <code>pwd</code> imprime la ruta y <code>ls</code> muestra el contenido. Cuando veas <code>Makefile</code> y <code>compose.yaml</code>, seguí de a una línea. Make busca en el primero la receta de cada tarea.</p>
 <pre><code class="language-bash">pwd
 ls
-make pruebas
 make iniciar
 make estado
 make diagnostico
-make build
+</code></pre>
+<p><code>make iniciar</code> prepara el acceso a la pantalla, construye la imagen y levanta el servicio. La primera descarga puede llevar varios minutos. Cuando la terminal vuelva a aceptar órdenes, buscá en <code>make estado</code> una fila de <code>humble</code> con estado <code>Up</code>.</p>
+<p>Ya vemos que el servicio está en marcha. Nos queda la duda del comienzo. ¿Encontrará Python la biblioteca ahí adentro? Entre otras comprobaciones, <code>make diagnostico</code> intenta cargar <code>rclpy</code> en el contenedor y verifica que podamos escribir en la carpeta de trabajo. Buscá <strong>Comprobaciones fallidas: 0</strong>. Ante un error, guardá la primera línea que falló, consultá <a href="#p21">Resolución de problemas</a> y repetí el paso afectado antes de seguir.</p>
+<details>
+<summary>¿Cómo puede andar Docker si el diagnóstico se interrumpe?</summary>
+<p>En la sesión original Docker y Compose respondieron, pero el servicio <code>humble</code> estaba detenido. El diagnóstico se interrumpió allí. Las comprobaciones internas quedaron sin ejecutar. Después de iniciar el servicio y repetir el diagnóstico hubo cero fallos. Si tu servicio ya está funcionando, dejalo así.</p>
+</details>
+<details>
+<summary>¿Cómo funcionan las pruebas si no tengo ROS 2 instalado en la PC?</summary>
+<p>En 🖥️ PC A, desde la raíz, <code>make pruebas</code> ejecuta funciones de Python puro con entradas conocidas. Por ejemplo, se puede comprobar qué decide el control ante cierta distancia sin enviarle nada a un motor. También se prueban la supervisión y el movimiento en un eje. Pueden pasar con el contenedor detenido. Todavía queda por comprobar si podemos comunicarnos con ROS 2. Cuando estudiemos esos algoritmos vamos a volver a las pruebas unitarias.</p>
+</details>
+<p><a id="comparar01"></a></p>
+<h2>3 · Dos terminales y una ruta sospechosamente familiar</h2>
+<p>🖥️ <strong>PC A</strong> queda abierta en la raíz del proyecto. En 🖥️ <strong>PC B</strong> abrí una segunda terminal en esa misma carpeta. Para entrar al servicio de escritorio ejecutá en B solamente</p>
+<pre><code class="language-bash">make aula
+</code></pre>
+<p>Desde ahora tenemos 🖥️ <strong>PC A</strong> y 🐳 <strong>contenedor B</strong>. Si B no abrió, revisá el estado desde A antes de seguir. En B podés reconocer la carpeta de partida y el usuario con <code>pwd</code> y <code>whoami</code>.</p>
+<p>Vamos a hacerles las mismas preguntas a los dos entornos. La primera línea identifica la distribución de Linux, la segunda consulta el núcleo o <em>kernel</em> que atiende a los programas. Las últimas tres localizan Python, consultan su versión e intentan nuestra primera importación.</p>
+<p>🖥️ <strong>PC A</strong> y después 🐳 <strong>contenedor B</strong> · Probá las tres primeras líneas de cada lado. Si coincide la ruta, ¿apostarías a que va a coincidir la versión? Las dos últimas líneas te permiten comprobarlo y volver a la prueba del comienzo.</p>
+<pre><code class="language-bash">grep '^PRETTY_NAME=' /etc/os-release
+uname -r
+command -v python3
+python3 --version
+python3 -c &quot;import rclpy; print(rclpy.__file__)&quot;
+</code></pre>
+<p>Estos fueron los resultados de la sesión original. Los tuyos pueden variar.</p>
+<table>
+<thead>
+<tr>
+<th>Observación</th>
+<th>🖥️ PC A</th>
+<th>🐳 Contenedor B</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ubuntu</td>
+<td>24.04.5 LTS</td>
+<td>22.04.5 LTS</td>
+</tr>
+<tr>
+<td>Kernel</td>
+<td>6.8.0-163-generic</td>
+<td>6.8.0-163-generic</td>
+</tr>
+<tr>
+<td>Ruta de Python</td>
+<td><code>/usr/bin/python3</code></td>
+<td><code>/usr/bin/python3</code></td>
+</tr>
+<tr>
+<td>Versión</td>
+<td>3.12.3</td>
+<td>3.10.12</td>
+</tr>
+<tr>
+<td><code>import rclpy</code></td>
+<td><code>ModuleNotFoundError</code></td>
+<td>Disponible bajo <code>/opt/ros/humble</code></td>
+</tr>
+</tbody>
+</table>
+<p>La sorpresa está en las dos filas de Python. Podrías copiar la ruta de A, pegarla en B y terminar ejecutando otra versión. La barra inicial <code>/</code> apunta a la raíz del sistema de archivos que ve cada proceso. En B, buena parte de ese árbol viene de la imagen. En A, de tu instalación de Ubuntu.</p>
+<p>¿Y el kernel idéntico? Con Docker nativo sobre Linux, los procesos del contenedor usan el núcleo de la PC. Pueden compartirlo y tener herramientas distintas. Incluso si coinciden las versiones de Python y las rutas de la biblioteca, esos datos por sí solos no prueban que sea el mismo archivo.</p>
+<p>Si la importación falló en A y funcionó en B, ya sabés dónde ejecutar el programa. Si funcionó en ambas, compará las dos rutas y versiones y seguí en B para reproducir el entorno del curso. Si falló <strong>en B</strong>, vamos a comprobar qué cargó esa terminal.</p>
+<details>
+<summary>¿Qué cambiaría con una máquina virtual? ¿Y si el segundo inicio es más rápido?</summary>
+<p>Una máquina virtual puede arrancar su propio kernel. En nuestro escritorio Linux, Docker comparte el del anfitrión. Por otra parte, al reconstruir una imagen Docker puede reutilizar pasos anteriores si sus entradas siguen iguales. Esa caché ahorra tiempo de construcción. Para saber dónde quedaron tus archivos hace falta otra prueba.</p>
+</details>
+<h2>4 · ¿Qué cargó esta terminal?</h2>
+<p>Cuando entraste en B, no le indicaste a Python dónde buscar ROS 2. Sin embargo, en la sesión que acabamos de comparar, Python encontró la biblioteca bajo <code>/opt/ros/humble</code>. ¿De dónde salió esa información?</p>
+<p>🐳 <strong>Contenedor B</strong> · Bash guarda ajustes en variables. Con <code>echo</code> podemos leer las que nos interesan juntas.</p>
+<pre><code class="language-bash">echo &quot;$ROS_DISTRO $ROS_DOMAIN_ID $ROS_LOCALHOST_ONLY&quot;
+</code></pre>
+<p>Salida esperada en el aula</p>
+<pre><code class="language-text">humble 25 1
+</code></pre>
+<p><code>humble</code> identifica la distribución de ROS 2. El dominio <code>25</code> agrupa los participantes del curso y el <code>1</code> limita la comunicación de ROS al equipo local. Estos valores describen la configuración de esta sesión. Todavía no vimos a dos programas intercambiar un mensaje ni sabemos si un archivo nuestro va a sobrevivir.</p>
+<p>Al abrir B con <code>make aula</code>, Make pasa el dominio y la opción local. Bash lee su archivo de inicio <code>~/.bashrc</code>, donde <code>~</code> representa la carpeta personal. Estas son las dos líneas que agrega la imagen. <strong>Solo para leer</strong>.</p>
+<pre><code class="language-text">source /opt/ros/humble/setup.bash
+if [ -f ~/ros2_ws/install/local_setup.bash ]; then source ~/ros2_ws/install/local_setup.bash; fi
+</code></pre>
+<p><code>source</code> aplica los ajustes de un archivo a la sesión actual. La primera línea prepara ROS 2. La segunda carga nuestro espacio de trabajo (<em>workspace</em>) solo si ya existe el archivo indicado. En una instalación nueva es perfectamente posible que se ejecute la primera y se saltee la segunda.</p>
+<p>Si faltan variables, salí con <code>exit</code> y volvé a entrar desde 🖥️ PC B con <code>make aula</code> en escritorio o con la orden de la guía en consola. Repetí la importación en 🐳 B. Si sigue fallando, revisá «Python y rclpy» en el diagnóstico de A antes de compilar.</p>
+<p>Podemos poner a prueba esa segunda línea de <code>.bashrc</code>. Un paquete reúne programas o recursos que ROS 2 puede localizar por nombre. Vamos a pedirle la carpeta de instalación de dos paquetes, uno que viene con la imagen y otro del proyecto.</p>
+<p>🐳 <strong>Contenedor B</strong></p>
+<pre><code class="language-bash">ros2 pkg prefix turtlesim
+ros2 pkg prefix avances
+</code></pre>
+<p>Si el primero devuelve <code>/opt/ros/humble</code> y el segundo dice que no encuentra <code>avances</code>, ya tenemos una explicación posible. La imagen trae el simulador, pero todavía hay que preparar nuestros paquetes. Si ambos aparecen, fijate cuál apunta a <code>ros2_ws/install</code>.</p>
+<p>🖥️ <strong>PC A · escritorio.</strong> Con el servicio activo, prepará los paquetes de <code>ros2_ws/src</code> y consultá qué nodos se ven en el aula.</p>
+<pre><code class="language-bash">make build
 make nodos
 </code></pre>
-<p>Con <code>pwd</code> ves la carpeta actual y con <code>ls</code> su contenido. Buscá <code>Makefile</code> antes de ejecutar las pruebas. Si descargaste con Git, también podés ver tus cambios con <code>git status --short</code>.</p>
-<p>Las pruebas comprueban el control y la supervisión con Python. El primer inicio descarga y construye el entorno, así que puede tardar varios minutos. Antes de seguir, buscá el servicio <code>humble</code> en ejecución, cero fallos en el diagnóstico y dos paquetes compilados. Si aparecen nodos ajenos en la última orden, suspendé la práctica.</p>
-<h3>2. Entrá al contenedor</h3>
-<p>🖥️ <strong>PC · Terminal B.</strong> Abrí otra terminal en la misma carpeta y ejecutá <code>make aula</code>. Ahora las órdenes que escribas en B se ejecutan dentro del contenedor. En las demás clases vas a reconocerlo por el símbolo 🐳.</p>
-<p>🐳 <strong>Contenedor · B.</strong> Ejecutá</p>
-<pre><code class="language-bash">pwd
-whoami
-echo &quot;$ROS_DISTRO $ROS_DOMAIN_ID $ROS_LOCALHOST_ONLY&quot;
-cd ~/ros2_ws
-mkdir -p practicas
-mktemp practicas/prueba.XXXXXX
+<p><code>make build</code> invoca a Colcon dentro del contenedor para construir <code>avances</code> y <code>curso_interfaces</code>. La imagen ya se construyó con <code>make iniciar</code>. Buscá dos paquetes terminados en la copia original. Si falla alguno, revisá el primer error y los nombres en <code>ros2_ws/src</code> antes de repetir. <code>make nodos</code> puede volver sin listar nada porque aún no arrancamos aplicaciones. Si aparecen nodos ajenos, suspendé la práctica hasta identificar su origen.</p>
+<p>B estaba abierta mientras se construían los paquetes. Su archivo de inicio no se volvió a leer. Una vez terminada la compilación, podemos cargar el entorno del proyecto sin salir.</p>
+<p>🐳 <strong>Contenedor B</strong></p>
+<pre><code class="language-bash">source ~/ros2_ws/install/local_setup.bash
+ros2 pkg prefix avances
 </code></pre>
-<p>Anotá el nombre único que imprime mktemp. Las tres variables deberían indicar <code>humble 25 1</code>. Humble identifica la distribución de ROS, 25 es el dominio del aula y 1 restringe la comunicación de ROS a esta computadora.</p>
-<h3>3. Comprobá que tu trabajo se conserva</h3>
-<p>Salí de B con <code>exit</code>. En 🖥️ A ejecutá</p>
-<pre><code class="language-bash">ls ros2_ws/practicas
-make detener
-make iniciar
+<p>Si ahora aparece una ruta que termina en <code>ros2_ws/install/avances</code>, esta terminal ya puede localizar el paquete del proyecto. Si lo encontraba desde el principio, ya tenías una instalación previa a la vista. Si sigue faltando, verificá que la compilación terminó en el espacio de trabajo de esta misma sesión.</p>
+<p><a id="montaje01"></a></p>
+<h2>5 · ¿Dónde quedó mi trabajo?</h2>
+<p>Recién vimos que una misma ruta puede llevar a dos programas distintos. Ahora vamos a buscar lo contrario. <strong>Dos rutas distintas que llevan al mismo archivo.</strong></p>
+<p>En este esquema de <a href="../compose.yaml">Compose</a>, seguí la flecha que te permitiría editar desde la PC y leer el cambio en B.</p>
+<figure><table><thead><tr><th>Origen</th><th>Relación o mensaje</th><th>Destino</th></tr></thead><tbody><tr><td>PC ./curso</td><td>→ solo lectura →</td><td>Aula /curso</td></tr><tr><td>PC ./ros2_ws</td><td>→ lectura y escritura →</td><td>Aula /home/ubuntu/ros2_ws</td></tr><tr><td>Aula /home/ubuntu/ros2_ws</td><td>→ cambios visibles →</td><td>PC ./ros2_ws</td></tr></tbody></table></figure>
+
+<p>El material en <code>/curso</code> queda protegido contra escrituras desde B. Para experimentar tenemos <code>~/ros2_ws</code>. Vamos a crear un archivo vacío con un nombre único. <code>mktemp</code> reemplaza las seis X y Bash guarda la ruta en la variable <code>prueba</code>.</p>
+<p>🐳 <strong>Contenedor B</strong></p>
+<pre><code class="language-bash">mkdir -p ~/ros2_ws/practicas
+prueba=$(mktemp ~/ros2_ws/practicas/prueba.XXXXXX)
+echo &quot;$prueba&quot;
+basename &quot;$prueba&quot;
 </code></pre>
-<p>En 🖥️ B volvé a ejecutar <code>make aula</code>. Ya dentro de 🐳 B, repetí <code>echo "$ROS_DISTRO $ROS_DOMAIN_ID $ROS_LOCALHOST_ONLY"</code> y ejecutá <code>ls ~/ros2_ws/practicas</code>. Buscá el nombre que anotaste. El símbolo <code>~</code> representa la carpeta personal del usuario actual.</p>
-<p>El reinicio prueba que el archivo sigue visible. Para entender qué pasaría si se reemplazara el contenedor, buscá en <a href="../compose.yaml">Compose</a> el montaje de ./ros2_ws en /home/ubuntu/ros2_ws. Escribí desde la PC una palabra en el archivo vacío que acabás de crear con mktemp y leela desde B. Al recrear con el mismo montaje, los datos siguen en la PC. No hace falta recrear ni borrar nada para comprobar la ruta compartida.</p>
-<h3>Falla reversible</h3>
-<p>En B hacé <code>cd /tmp</code> y probá <code>ls ros2_ws</code>. Si falta la carpeta, comprobá <code>pwd</code> y volvé con <code>cd ~/ros2_ws</code>.</p>
-<h2>Para resolver</h2>
-<p>Con el editor de la PC creá <code>ros2_ws/practicas/entorno.py</code>. Escribí un programa que lea ROS_DISTRO con os.getenv y avise si falta. En 🐳 B probalo con <code>python3 ~/ros2_ws/practicas/entorno.py</code>. Si necesitás repasar Python, consultá la <a href="#p2">nivelación</a>.</p>
-<p><strong>Pista 1.</strong> Probá <code>printenv ROS_DISTRO</code>.</p>
-<p><strong>Pista 2.</strong> Luego explorá <code>python3 -c 'import os; print(os.getcwd())'</code>.</p>
-<h2>Cierre</h2>
-<p>¿Dónde corre Make? ¿Qué monta Compose? ¿Qué aísla el dominio?</p>
-<p><strong>Evidencia y criterio de logro</strong> — Dos rutas del mismo archivo y valores de las tres variables antes y después. Incluí tu código y explicá cómo verificaste el cambio. Cerrá cada proceso con Ctrl+C, salí de las aulas con exit y ejecutá <code>make detener</code> en la PC al terminar.</p>
+<p>Si hubo un error, detenete y revisá los permisos. Si salió bien, la última línea muestra solo el nombre. Copiá ese nombre. La variable de B no existe en A.</p>
+<p>🖥️ <strong>PC A · raíz del proyecto.</strong> Ejecutá esta línea sola, pegá el nombre que acabás de copiar y pulsá Enter.</p>
+<pre><code class="language-bash">read -r nombre
+</code></pre>
+<p>Vamos a dejar una señal fácil de reconocer. El bloque comprueba el formato del nombre, evita seguir un enlace en lugar del archivo y solo escribe si está vacío. Si te avisa que revises el nombre, volvé al paso de <code>read</code>.</p>
+<p>🖥️ <strong>PC A</strong></p>
+<pre><code class="language-bash">archivo=&quot;ros2_ws/practicas/$nombre&quot;
+if [[ $nombre =~ ^prueba\.[[:alnum:]]{6}$ &amp;&amp;
+      -f $archivo &amp;&amp; ! -L $archivo &amp;&amp; ! -s $archivo ]]; then
+    printf '%s\n' 'tres metros' &gt;&gt; &quot;$archivo&quot;
+    cat &quot;$archivo&quot;
+else
+    echo &quot;Revisá el nombre y la carpeta antes de continuar.&quot;
+fi
+</code></pre>
+<p>🐳 <strong>Contenedor B</strong> · Seguimos en la sesión que creó el archivo.</p>
+<pre><code class="language-bash">cat &quot;$prueba&quot;
+</code></pre>
+<p>Si leíste <code>tres metros</code>, acabás de comprobar los dos sentidos del montaje. B creó el archivo que encontró A y A escribió lo que leyó B. No hubo que sincronizar dos copias. Por eso mismo, una edición equivocada también se vería de ambos lados. Para tener un respaldo necesitás otra copia independiente.</p>
+<p>Probemos qué depende de la sesión. En 🐳 <strong>contenedor B</strong> salí con <code>exit</code>. En 🖥️ <strong>PC A</strong> repetí <code>cat "$archivo"</code>. Volvé a entrar desde 🖥️ <strong>PC B</strong> con <code>make aula</code> (en consola usá la segunda terminal de la guía). En 🐳 <strong>contenedor B</strong> repetí la consulta de las tres variables y ejecutá <code>ls ~/ros2_ws/practicas</code>. El nombre sigue ahí aunque la nueva sesión ya no recuerde <code>$prueba</code>.</p>
+<p>Cerrar B termina esa sesión. Detener el servicio interrumpe sus procesos y reiniciarlo puede volver a usar el mismo contenedor. <strong>Recrear</strong> significa reemplazarlo. Esperamos recuperar este archivo incluso en un contenedor nuevo porque vive en la PC y volveríamos a montar la misma carpeta. Esa predicción se apoya en Compose y en la edición cruzada. No necesitamos reemplazar el contenedor para hacerla.</p>
+<details>
+<summary>¿Por qué puedo ver una carpeta y aun así no escribir? ¿Y si me perdí de directorio?</summary>
+<p>En 🐳 B, <code>id</code> muestra los identificadores numéricos de usuario y grupo (UID y GID). Comparalos con los de 🖥️ A. Si solo puede escribir el propietario con UID 1000, otro usuario sin privilegios puede ver la ruta y recibir un error al crear archivos. Revisá el montaje y la <a href="#p21">configuración local</a> antes de tocar permisos.</p>
+<p>Para probar una confusión de rutas sin modificar nada, en 🐳 B hacé <code>cd /tmp</code> y luego <code>ls ros2_ws</code>. Si falla, <code>pwd</code> te muestra desde dónde buscaste. Volvé con <code>cd ~/ros2_ws</code>.</p>
+</details>
+<details>
+<summary>¿Una ventana abierta demuestra que estoy usando la GPU?</summary>
+<p>X11 conecta la aplicación con la pantalla. DRM es la interfaz del núcleo para los dispositivos gráficos. También se puede dibujar con la CPU. En 🖥️ PC A con escritorio, compará el renderizador de <code>make gpu</code> con lo que te permite concluir el simple hecho de ver una ventana.</p>
+</details>
+<h2>6 · ¿Y si mañana abrís otra terminal?</h2>
+<p>Hoy tenés A y B a la vista y sabés en cuál de las dos entraste al contenedor. Ahora imaginá que volvés al proyecto después de unas semanas. Abrís una terminal, ejecutás tu programa y algo falla.</p>
+<p>Antes de volver a revisar toda la instalación, vendría bien que el propio programa te avisara si falta <code>ROS_DISTRO</code>. Ya sabemos cómo consultarla desde Bash. ¿Cómo lo harías desde Python?</p>
+<p>En el editor de 🖥️ <strong>PC A</strong>, creá <code>ros2_ws/practicas/entorno.py</code>. Si ya existe, revisalo antes de editar. La función <code>os.getenv</code> te permite leer la variable. La idea es mostrar su valor si está presente y un aviso si falta. Si necesitás refrescar la sintaxis, tenés dos pistas y la <a href="#p2">nivelación de Python</a>.</p>
+<details>
+<summary>Pista 1 · ¿Qué valor puede leer el programa?</summary>
+<p>En 🐳 B, <code>printenv ROS_DISTRO</code> muestra el valor que Bash les pasa a los programas que inicia.</p>
+</details>
+<details>
+<summary>Pista 2 · ¿Cómo empiezo sin editar todavía?</summary>
+<p>En 🐳 B probá <code>python3 -c 'import os; print(os.getcwd())'</code>. Ahí le pediste al módulo <code>os</code> la carpeta actual. Para consultar una variable usá <code>os.getenv</code> con su nombre entre comillas. Si falta, devuelve <code>None</code>.</p>
+</details>
+<p>🐳 <strong>Contenedor B</strong> · La segunda ejecución omite la variable solo para ese proceso. Tu terminal conserva sus ajustes.</p>
+<pre><code class="language-bash">python3 ~/ros2_ws/practicas/entorno.py
+env -u ROS_DISTRO python3 ~/ros2_ws/practicas/entorno.py
+</code></pre>
+<p>Si primero leíste <code>humble</code> y después viste tu aviso, tu programa distinguió los dos casos. Si mostró lo mismo dos veces, revisá si imprimiste un texto fijo en vez de consultar la variable.</p>
+<p>Fijate en un detalle. Entre una ejecución y la otra no desinstalamos nada. El aviso te cuenta qué variable recibió el programa. La prueba del comienzo, en cambio, te cuenta si ese intérprete pudo cargar <code>rclpy</code>. Ahora tenés dos pistas distintas para investigar una falla.</p>
+<p><strong>Para tu bitácora</strong>, imaginá que mañana solo vas a tener a mano tus notas. ¿Te alcanzarían para repetir el experimento? Anotá cómo identificaste el Python de A y B, desde dónde se cargó la biblioteca y qué significó <code>humble 25 1</code> antes y después de reabrir B. Guardá las dos rutas del archivo donde leíste <code>tres metros</code>, tu programa y sus dos resultados.</p>
+<p>Al terminar, salí de 🐳 B con <code>exit</code>. Si nadie más está usando el servicio, en 🖥️ A ejecutá <code>make detener</code> para el escritorio o seguí el cierre de consola de la guía.</p>
+<p>Volvamos al desafío de los tres metros.</p>
+<p>Ya sabés dónde guardar tu programa, cómo ejecutarlo y cómo comprobar que Python puede cargar la biblioteca que vamos a usar para comunicarnos con ROS 2.</p>
+<p>Pero cargar la biblioteca es solo el primer paso. En la próxima clase vamos a usar dos programas. Uno va a leer el teclado y el otro va a simular el movimiento de la tortuga.</p>
+<p><strong>Cuando pulsemos una flecha y la tortuga empiece a moverse, ¿cómo podremos observar quién envía la orden y quién la recibe?</strong></p>
 <p><a href="#sol01">Contrastar mi respuesta</a> · <a href="#p3">← Anterior</a> · <a href="#p1">Índice</a> · <a href="#p5">Siguiente →</a></p><nav><a href="#p1">Índice general ↑</a></nav></section>
 <section id="p5"><h1>02 · Leer el grafo</h1>
 <p><a href="#p4">← Anterior</a> · <a href="#p1">Índice</a> · <a href="#p6">Siguiente →</a></p>
@@ -4080,10 +4227,16 @@ source install/setup.bash
 <p><a href="#p4">Actividad y consignas</a></p>
 <details>
 <summary>Ver solución, variante y comprobación</summary>
-<p>En la terminal de <code>make aula</code> se espera <code>humble 25 1</code>. Usá <code>import os</code> seguido de <code>print(os.getenv('ROS_DISTRO') or 'sin ROS')</code>. Comprobá que podés identificar el montaje aunque cambie el contenedor.</p>
-<p><strong>Variante y comprobación.</strong> Una copia en <code>~/ros2_ws/practicas</code> permite editar sin tocar /curso, que está montado en solo lectura. También vale verificar el mismo contenido con cat desde ambos lados. Reiniciar por sí solo no demuestra qué se montó.</p>
-<p><strong>Error frecuente.</strong> Busca el archivo en /tmp. Seguí el montaje desde la PC.</p>
-<p><strong>Aceptación.</strong> Compará el mismo nombre tras reiniciar y verificá el renderizador.</p>
+<p>En 🖥️ A y 🐳 B, <code>command -v python3</code> y <code>python3 --version</code> identifican ruta y versión. <code>python3 -c "import rclpy; print(rclpy.__file__)"</code> revela el archivo cargado cuando la importación funciona. Puede funcionar en ambas. Si solo funciona en B, ejecutá allí el programa que usa ROS 2.</p>
+<p>En 🐳 B, <code>humble 25 1</code> identifica la distribución, el dominio y el alcance local de la sesión. Esta es una solución para <code>entorno.py</code>.</p>
+<pre><code class="language-python">import os
+
+print(os.getenv(&quot;ROS_DISTRO&quot;) or &quot;Falta ROS_DISTRO&quot;)
+</code></pre>
+<p>Con las dos ejecuciones de la clase deberías leer <code>humble</code> y luego <code>Falta ROS_DISTRO</code>. Omitir esa variable en un proceso no desinstala la biblioteca.</p>
+<p><strong>Variante y comprobación.</strong> Para modificar un ejemplo de <code>/curso</code>, montado en solo lectura, haría una copia en <code>~/ros2_ws/practicas</code>. Allí vi en B la palabra escrita desde <code>ros2_ws/practicas</code> en la PC. El montaje explica por qué se conservaría al reemplazar el contenedor con la misma carpeta.</p>
+<p><strong>Error frecuente.</strong> Buscar el archivo en <code>/tmp</code>. Verificá la carpeta con <code>pwd</code> y seguí el montaje desde la PC.</p>
+<p><strong>Aceptación.</strong> Contrastá las rutas y versiones, el contenido compartido, las variables antes y después de reabrir B y las dos ramas del programa. Reiniciar por sí solo no demuestra qué se montó.</p>
 </details>
 <p><a id="sol02"></a></p>
 <h2>02 · Leer el grafo</h2>

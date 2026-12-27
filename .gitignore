@@ -1,5 +1,6 @@
 .xauth*
 .env
+.vscode
 
 # Solo versionar las fuentes del workspace ROS 2
 /ros2_ws/*
