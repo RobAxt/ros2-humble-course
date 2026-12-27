@@ -93,13 +93,23 @@ Tapá las demás columnas al intentar cada pregunta. Verificá tu razonamiento c
 <details>
 <summary>Ver solución, variante y comprobación</summary>
 
-En la terminal de `make aula` se espera `humble 25 1`. Usá `import os` seguido de `print(os.getenv('ROS_DISTRO') or 'sin ROS')`. Comprobá que podés identificar el montaje aunque cambie el contenedor.
+En 🖥️ A y 🐳 B, `command -v python3` y `python3 --version` identifican ruta y versión. `python3 -c "import rclpy; print(rclpy.__file__)"` revela el archivo cargado cuando la importación funciona. Puede funcionar en ambas. Si solo funciona en B, ejecutá allí el programa que usa ROS 2.
 
-**Variante y comprobación.** Una copia en `~/ros2_ws/practicas` permite editar sin tocar /curso, que está montado en solo lectura. También vale verificar el mismo contenido con cat desde ambos lados. Reiniciar por sí solo no demuestra qué se montó.
+En 🐳 B, `humble 25 1` identifica la distribución, el dominio y el alcance local de la sesión. Esta es una solución para `entorno.py`.
 
-**Error frecuente.** Busca el archivo en /tmp. Seguí el montaje desde la PC.
+```python
+import os
 
-**Aceptación.** Compará el mismo nombre tras reiniciar y verificá el renderizador.
+print(os.getenv("ROS_DISTRO") or "Falta ROS_DISTRO")
+```
+
+Con las dos ejecuciones de la clase deberías leer `humble` y luego `Falta ROS_DISTRO`. Omitir esa variable en un proceso no desinstala la biblioteca.
+
+**Variante y comprobación.** Para modificar un ejemplo de `/curso`, montado en solo lectura, haría una copia en `~/ros2_ws/practicas`. Allí vi en B la palabra escrita desde `ros2_ws/practicas` en la PC. El montaje explica por qué se conservaría al reemplazar el contenedor con la misma carpeta.
+
+**Error frecuente.** Buscar el archivo en `/tmp`. Verificá la carpeta con `pwd` y seguí el montaje desde la PC.
+
+**Aceptación.** Contrastá las rutas y versiones, el contenido compartido, las variables antes y después de reabrir B y las dos ramas del programa. Reiniciar por sí solo no demuestra qué se montó.
 
 </details>
 
