@@ -1,10 +1,20 @@
 # ROS 2 Humble · Índice de clases
 
-**[Empezá por la clase 00](clases/00.md)** con papel o un editor. Desde la clase 01 vas a usar el entorno de prácticas. Desde la 03 necesitás Python básico.
+## 📖 Autodidacta
 
-Son 15 encuentros de dos horas (30 horas en total). Estimá otras 18 horas de trabajo autónomo, incluidas lectura de guías, programación, análisis y preparación de entregas. Calculá 30 min por clase de 00 a 02, 1 h por clase de 03 a 12, 2 h para 13 y 4 h 30 para 14. Medí aparte la instalación y las compilaciones, que dependen del equipo y la conexión. La nivelación y los laboratorios quedan fuera de esas horas. Guardá en una copia de la [bitácora](../curso/plantillas/bitacora.md) tu predicción, lo que probaste y lo que observaste.
+Empezá por [00](clases/00.md) con papel o un editor. Probá tu hipótesis antes de consultar las [soluciones](soluciones.md) y contrastá tus evidencias con la [autoevaluación](evaluacion.md).
 
-[🟢 Nivelación](nivelacion.md) · [🟣 Laboratorio opcional](laboratorio.md) · [Pauta docente](docente.md) · [Inicio](../README.md)
+## 🤖 Con asistente de IA
+
+Pedile al asistente que lea [TUTOR.md](../TUTOR.md) y [00](clases/00.md) y empiece por una sola pregunta. Si no accede a los archivos, adjuntalos o pegá la sección correspondiente. [Mensajes para empezar y retomar](../README.md).
+
+## Organización
+
+Podés pasar de un recorrido al otro desde la última etapa registrada. Desde 01 usás el entorno de prácticas y desde 03 necesitás Python básico.
+
+Son 15 clases de dos horas (30 horas en total). Estimá otras 18 horas de trabajo autónomo, incluidas lectura de guías, programación, análisis y registro de evidencias. Calculá 30 min por clase de 00 a 02, 1 h por clase de 03 a 12, 2 h para 13 y 4 h 30 para 14. Medí aparte la instalación y las compilaciones, que dependen del equipo y la conexión. La nivelación y los laboratorios quedan fuera de esas horas. Guardá en una copia de la [bitácora](../curso/plantillas/bitacora.md) tu predicción, lo que probaste y lo que observaste.
+
+[🟢 Nivelación](nivelacion.md) · [🟣 Laboratorio opcional](laboratorio.md) · [Inicio](../README.md)
 
 ## 🔵 Secuencia principal
 

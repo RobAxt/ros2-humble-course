@@ -13,67 +13,37 @@ pre{padding:1rem;background:#102e42;color:white;overflow:auto;border-radius:.5re
 table{display:block;overflow:auto;border-collapse:collapse}td,th{border:1px solid #99adaf;padding:.5rem}
 th{background:#e1f4ee}
 th,td{overflow-wrap:normal;vertical-align:top}
-#p20 tr>:first-child,#p22 tr>:first-child{min-width:5rem}
+#p22 tr>:first-child{min-width:5rem}
 li{margin-bottom:.5rem}nav{margin-top:2rem}
 @media print{section{break-before:page}pre{white-space:pre-wrap;color:black}}
 </style><body>
 <section id="p0"><h1>ROS 2 Humble desde cero</h1>
-<p>¿Cómo podemos garantizar que un robot se desplace 3 metros? ¿Qué hacés si deja de informar su posición?</p>
+<p>Querés que un robot avance tres metros. El programa terminó sin errores. ¿Cómo sabés dónde quedó?</p>
 <p>En este curso vas a programar en Python una tortuga simulada, guiarla por cuatro puntos y comprobar con mediciones cuándo llega y cuándo debe frenar. Podés empezar sin experiencia en robótica, sin robot físico y sin instalar nada.</p>
-<h2><a href="#p3">Empezá acá · Clase 00 — ¿Cómo sabemos que un robot se movió?</a></h2>
+<h2>📖 Autodidacta</h2>
 <ol>
-<li><strong>Hoy</strong> necesitás papel o un editor. Proponé una solución, ponela a prueba con mediciones y comparala con las respuestas desplegables. La ruta esencial lleva 120 min y 30 min de trabajo autónomo. La ampliación de base suma 3 h opcionales. En la misma guía podés elegir talleres de matemática, control, instrumentación, comunicaciones y software.</li>
+<li>Abrí la <a href="#p3">Clase 00</a> con papel o un editor. Escribí cómo moverías el robot y compará tu predicción con las mediciones antes de abrir las respuestas. Podés completar el curso sin IA ni acompañamiento externo.</li>
 <li><strong>En la <a href="#p4">clase 01</a></strong> prepará la computadora y comprobá dónde se guardan tus archivos.</li>
 <li><strong>En la <a href="#p5">clase 02</a></strong> mové la tortuga con las flechas y observá qué mensajes circulan.</li>
 </ol>
-<p>Al pie de cada clase, elegí <strong>Siguiente</strong> para continuar. Si preferís leer sin conexión, abrí <a href="Curso-ROS2.html">el manual HTML</a> en el navegador. Conservá las carpetas juntas para acceder a los ejemplos.</p>
-<table>
-<thead>
-<tr>
-<th>Recorrido</th>
-<th>Cuándo elegirlo</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>🟢 <a href="#p2">Nivelación opcional</a></td>
-<td>Si querés repasar Python, terminal o Git.</td>
-</tr>
-<tr>
-<td>🔵 <a href="#p1">Índice de las 15 clases</a></td>
-<td>El curso principal dura 30 horas, más unas 18 de práctica autónoma.</td>
-</tr>
-<tr>
-<td>🟣 <a href="#p19">Laboratorios opcionales</a></td>
-<td>Si querés profundizar en comunicaciones y análisis de datos.</td>
-</tr>
-</tbody>
-</table>
-<h2>🤖 Estudiar con un asistente de inteligencia artificial</h2>
-<p><strong>Estudiante</strong> · <a href="#p1">Recorrido autónomo</a> · <a href="#p22">Evaluación</a>. Sin IA, leé la clase, anotá una predicción, hacé la prueba y contrastá tu respuesta con la explicación. Guardá tus observaciones en la <a href="../curso/plantillas/bitacora.md">bitácora</a>.</p>
-<p><strong>Profesor</strong> · <a href="#p20">Tengo 20 minutos para preparar la clase</a> · <a href="#p23">Soluciones y variantes</a> · <a href="#rubrica">Rúbrica</a>. Para conducir la primera clase abrí directamente la <a href="#aula00">ficha 00</a>.</p>
-<p><strong>Con IA</strong> · <a href="#p24">TUTOR.md</a> funciona como instrucciones para el asistente que elijas. No requiere instalar un chatbot ni contratar una API. Pedile que lo lea explícitamente. Si no puede abrir el repositorio, adjuntá o pegá el tutor y los materiales mencionados en el pedido. Compartí solo evidencias anonimizadas. Elegí un ejemplo y copialo en tu conversación.</p>
-<p><strong>Tutor individual</strong></p>
+<h2>🤖 Con asistente de IA</h2>
+<p>Compartí <a href="../TUTOR.md">TUTOR.md</a> y la <a href="#p3">Clase 00</a> con tu asistente. Copiá este mensaje para empezar.</p>
 <blockquote>
-<p>Leé TUTOR.md y la Clase 00. Adoptá el modo tutor individual. Sé Python y nunca usé ROS 2. Guiame desde cero, una pregunta por vez. Esperá mis respuestas y adaptá las explicaciones.</p>
+<p>Leé TUTOR.md y la Clase 00. Sé Python y nunca usé ROS 2. Guiame desde cero, una pregunta por vez. Esperá mi respuesta.</p>
 </blockquote>
-<p><strong>Asistente del profesor</strong></p>
+<p>Si la IA no puede abrir el repositorio, adjuntá los dos archivos o pegá las instrucciones y la sección que estás estudiando. Sumá la figura o el fragmento de código cuando haga falta. No hay lectura automática ni memoria garantizada entre sesiones.</p>
+<p><strong>Para retomar</strong>, guardá un resumen y compartilo en la conversación nueva junto con TUTOR.md y la clase actual.</p>
 <blockquote>
-<p>Leé TUTOR.md, la guía docente y la Clase 00. Adoptá el modo asistente del profesor. Tengo 120 minutos de clase y 30 de autoevaluación. Ayudame a preparar el dictado, anticipar dificultades y elegir las preguntas principales.</p>
+<p>Retomemos la etapa 11 de la Clase 00. Ya ubiqué el pulso de 200 ms. Me falta entender cómo se pierde si la IMU mide a 100 Hz.</p>
 </blockquote>
-<p><strong>Laboratorio</strong></p>
+<p><strong>En el laboratorio</strong>, adjuntá también el Makefile, la práctica y la salida relevante sin datos personales.</p>
 <blockquote>
-<p>Leé TUTOR.md, la clase 01, Makefile y docs/entorno.md. En modo laboratorio, analizá mi salida de terminal. Decime qué demuestra y qué prueba harías después para comprobar el montaje.</p>
+<p>En la Clase 01 entré con <code>make aula</code> y obtuve <code>humble 25 1</code>. ¿Qué comprobé y cómo verifico que mi archivo se conserva?</p>
 </blockquote>
-<p><strong>Evaluador</strong></p>
-<blockquote>
-<p>Leé TUTOR.md, la clase 13 y docs/evaluacion.md. En modo evaluador, contrastá mi tabla y mi gráfica con los criterios, señalá qué evidencia falta y proponeme una meta distinta.</p>
-</blockquote>
-<p><strong>Revisor pedagógico</strong></p>
-<blockquote>
-<p>Leé TUTOR.md y la clase 00 con sus figuras. En modo revisor pedagógico, seguí las etapas 10 y 11 con los desplegables cerrados. Identificá supuestos y proponé una comprobación sin editar archivos.</p>
-</blockquote>
-<p>Para retomar otro día, pedí el resumen de cierre y guardalo localmente. En la nueva conversación volvé a compartir TUTOR.md, la clase y el resumen. Indicá «Retomá desde el próximo punto de partida». El asistente podría no conservar la sesión anterior.</p>
+<h2>El mismo curso en ambos recorridos</h2>
+<p>Podés cambiar en cualquier etapa. Anotá en la <a href="../curso/plantillas/bitacora.md">bitácora</a> tu última prueba y tu duda, y seguí desde ahí. La clase 00 lleva unos 120 minutos más 30 de cierre, sin instalación. En <a href="#p4">01</a> preparás la PC y en <a href="#p5">02</a> empezás a mover la tortuga. Al final vas a programar en Python el seguimiento de cuatro puntos y comprobar qué ocurre si se pierde la posición.</p>
+<p><a href="#p1">Índice de las 15 clases</a> · <a href="#p22">Autoevaluación</a> · <a href="#p23">Soluciones opcionales</a> · <a href="Curso-ROS2.html">Manual sin conexión</a></p>
+<p>Conservá juntas las carpetas para acceder a las figuras y ejemplos. La <a href="#p2">nivelación</a> y los <a href="#p19">laboratorios adicionales</a> son recursos opcionales.</p>
 <h2>Cómo obtener el material</h2>
 <p><strong>Si ya tenés esta carpeta</strong>, seguí con la clase 00. Si recibiste un ZIP, extraelo completo antes de abrir el manual.</p>
 <p>Si usás Git, ejecutá estas órdenes en una terminal de la PC para descargar la versión publicada.</p>
@@ -89,11 +59,16 @@ cd ros2-humble-course
 <li><strong><a href="../curso/README.md">curso</a></strong> contiene los ejemplos originales que vas a copiar. Sus números identifican carpetas de recursos.</li>
 <li><strong>ros2_ws</strong> es el espacio de trabajo. Guardá tus ejercicios en <code>ros2_ws/practicas</code>. En <code>ros2_ws/src</code> están los paquetes que vas a compilar.</li>
 </ul>
-<p><a href="#p21">Preparación y diagnóstico</a> · <a href="ayuda.txt">Comandos</a> · <a href="#p20">Guía docente</a> · <a href="#p22">Evaluación</a></p><nav><a href="#p1">Índice general ↑</a></nav></section>
+<p><a href="#p21">Preparación y diagnóstico</a> · <a href="ayuda.txt">Comandos</a></p><nav><a href="#p1">Índice general ↑</a></nav></section>
 <section id="p1"><h1>ROS 2 Humble · Índice de clases</h1>
-<p><strong><a href="#p3">Empezá por la clase 00</a></strong> con papel o un editor. Desde la clase 01 vas a usar el entorno de prácticas. Desde la 03 necesitás Python básico.</p>
-<p>Son 15 encuentros de dos horas (30 horas en total). Estimá otras 18 horas de trabajo autónomo, incluidas lectura de guías, programación, análisis y preparación de entregas. Calculá 30 min por clase de 00 a 02, 1 h por clase de 03 a 12, 2 h para 13 y 4 h 30 para 14. Medí aparte la instalación y las compilaciones, que dependen del equipo y la conexión. La nivelación y los laboratorios quedan fuera de esas horas. Guardá en una copia de la <a href="../curso/plantillas/bitacora.md">bitácora</a> tu predicción, lo que probaste y lo que observaste.</p>
-<p><a href="#p2">🟢 Nivelación</a> · <a href="#p19">🟣 Laboratorio opcional</a> · <a href="#p20">Pauta docente</a> · <a href="#p0">Inicio</a></p>
+<h2>📖 Autodidacta</h2>
+<p>Empezá por <a href="#p3">00</a> con papel o un editor. Probá tu hipótesis antes de consultar las <a href="#p23">soluciones</a> y contrastá tus evidencias con la <a href="#p22">autoevaluación</a>.</p>
+<h2>🤖 Con asistente de IA</h2>
+<p>Pedile al asistente que lea <a href="../TUTOR.md">TUTOR.md</a> y <a href="#p3">00</a> y empiece por una sola pregunta. Si no accede a los archivos, adjuntalos o pegá la sección correspondiente. <a href="#p0">Mensajes para empezar y retomar</a>.</p>
+<h2>Organización</h2>
+<p>Podés pasar de un recorrido al otro desde la última etapa registrada. Desde 01 usás el entorno de prácticas y desde 03 necesitás Python básico.</p>
+<p>Son 15 clases de dos horas (30 horas en total). Estimá otras 18 horas de trabajo autónomo, incluidas lectura de guías, programación, análisis y registro de evidencias. Calculá 30 min por clase de 00 a 02, 1 h por clase de 03 a 12, 2 h para 13 y 4 h 30 para 14. Medí aparte la instalación y las compilaciones, que dependen del equipo y la conexión. La nivelación y los laboratorios quedan fuera de esas horas. Guardá en una copia de la <a href="../curso/plantillas/bitacora.md">bitácora</a> tu predicción, lo que probaste y lo que observaste.</p>
+<p><a href="#p2">🟢 Nivelación</a> · <a href="#p19">🟣 Laboratorio opcional</a> · <a href="#p0">Inicio</a></p>
 <h2>🔵 Secuencia principal</h2>
 <h3>Primeros pasos</h3>
 <ul>
@@ -1180,6 +1155,7 @@ std dev: 0.00052s window: 64
 <h2>📝 Bitácora · 10 min</h2>
 <p>En papel o con la <a href="../curso/plantillas/bitacora.md">plantilla</a>, poné tu primera hipótesis al lado de la respuesta que darías ahora. Elegí el momento que más te hizo dudar y dejá anotados la predicción, la cuenta con unidades, los supuestos y una limitación. Si cambiaste de opinión, ¿qué viste o calculaste para cambiarla?</p>
 <p>Para guardar el dibujo del lazo, uní el LiDAR con el programa, el programa con los motores y el movimiento con la siguiente lectura. Agregá la traza con un dato ausente y tu pseudocódigo. Anotá también un concepto que antes no conocías y una pregunta que te gustaría probar con la tortuga.</p>
+<p><a href="#sol00">Contrastar mi respuesta</a></p>
 <h2>✅ Criterio de finalización</h2>
 <p>Podés pasar a la clase siguiente si sabés explicar por qué una orden de movimiento, por sí sola, deja abierta la pregunta de los tres metros. Proponé una manera de comprobar el desplazamiento, un supuesto que podría fallar y qué harías si dejaras de recibir datos. Los talleres pueden esperar.</p>
 <p>A mí me gustaría empezar con dos terminales abiertas. En una le pediríamos a la tortuga que avance. En la otra seguiríamos escuchando su posición, incluso después de soltar la tecla. Por primera vez podríamos ver juntas la orden que dimos y la evidencia de lo que pasó después.</p>
@@ -2548,7 +2524,7 @@ string unidad
 <li>Dibujá el lazo con signos y perturbación. Después proponé nodos, tópicos y un observador independiente de órdenes.</li>
 </ol>
 <details>
-<summary>Solución docente · Abrí después de dibujar y calcular</summary>
+<summary>Solución de referencia · Abrí después de dibujar y calcular</summary>
 <p>La circunferencia es π × 0,16 ≈ 0,502655 m. Necesitás 5 × 2.048 / (0,16π) ≈ 20.371,83 cuentas, por lo que elegís <strong>20.372 cuentas</strong>. El portón sugiere 8 − 3,40 = <strong>4,60 m</strong> de avance y faltan 0,40 m. La discrepancia es 0,40 / 5 = <strong>8 %</strong>. Repetí sobre suelo limpio con igual carga y contrastá con marcas independientes. Si persiste una diferencia proporcional, revisá el diámetro efectivo. Si cambia con la adherencia, investigá patinaje. Comprobá también la calidad de los retornos con polvo.</p>
 <p>A 20 Hz, T = 0,05 s. El frenado aporta 0,8 × 0,30 / 2 = <strong>0,12 m</strong>. La espera agrega desde cero hasta menos de 0,8 × 0,05 = <strong>0,04 m</strong>. Al reaccionar recién en la meta el sobrepaso queda entre 12 cm inclusive y 16 cm exclusive.</p>
 <p>Una estrategia idealizada con tolerancia de ±5 cm es frenar al detectar por primera vez que quedan 0,16 m o menos. A velocidad constante empezás a frenar cuando quedan más de 0,12 m y hasta 0,16 m. Terminarías entre 0 y 4 cm antes de la meta bajo estos supuestos. Una demora adicional obliga a recalcular.</p>
@@ -2564,7 +2540,7 @@ string unidad
 <p><a href="#p3">← Anterior</a> · <a href="#p1">Índice</a> · <a href="#p5">Siguiente →</a></p>
 <p><strong>¿Qué sobrevive al cerrar la terminal?</strong></p>
 <p>Previos — clase 00 (¿Cómo sabemos que un robot se movió?). Objetivos — Verificar distribución y dominio y recuperar un archivo desde la PC.</p>
-<p>120 min · 20 de conceptos, 10 de predicción, 45 de práctica, 15 de diagnóstico, 20 de programación y 10 de defensa.</p>
+<p>120 min · 20 de conceptos, 10 de predicción, 45 de práctica, 15 de diagnóstico, 20 de programación y 10 de comprobación individual.</p>
 <p>Git guarda versiones. Un clon crea tu copia. Docker construye una imagen y ejecuta un contenedor con sus herramientas. Compose describe el servicio y conecta carpetas mediante montajes. Una terminal es una sesión de órdenes. El dominio separa grupos de nodos y localhost limita la comunicación al equipo.</p>
 <p>El host es tu PC. La imagen contiene archivos y programas. El contenedor ejecuta procesos a partir de ella. Cada proceso tiene identificadores numéricos de usuario y grupo (UID y GID). Al montar una carpeta, ambos lados acceden a los mismos archivos y rigen sus permisos. Por ejemplo, si el propietario es 1000 y solo él puede escribir, otro UID sin privilegios podrá encontrar la ruta y aun así fallar al crear un archivo.</p>
 <p>X11 comunica la aplicación con la pantalla. DRM es la interfaz del núcleo para dispositivos gráficos. Una ventana también puede dibujarse con la CPU. Contrastá el renderizador informado por <code>make gpu</code> con la apertura de una ventana.</p>
@@ -2606,6 +2582,7 @@ make detener
 make iniciar
 </code></pre>
 <p>En 🖥️ B volvé a ejecutar <code>make aula</code>. Ya dentro de 🐳 B, repetí <code>echo "$ROS_DISTRO $ROS_DOMAIN_ID $ROS_LOCALHOST_ONLY"</code> y ejecutá <code>ls ~/ros2_ws/practicas</code>. Buscá el nombre que anotaste. El símbolo <code>~</code> representa la carpeta personal del usuario actual.</p>
+<p>El reinicio prueba que el archivo sigue visible. Para entender qué pasaría si se reemplazara el contenedor, buscá en <a href="../compose.yaml">Compose</a> el montaje de ./ros2_ws en /home/ubuntu/ros2_ws. Escribí desde la PC una palabra en el archivo vacío que acabás de crear con mktemp y leela desde B. Al recrear con el mismo montaje, los datos siguen en la PC. No hace falta recrear ni borrar nada para comprobar la ruta compartida.</p>
 <h3>Falla reversible</h3>
 <p>En B hacé <code>cd /tmp</code> y probá <code>ls ros2_ws</code>. Si falta la carpeta, comprobá <code>pwd</code> y volvé con <code>cd ~/ros2_ws</code>.</p>
 <h2>Para resolver</h2>
@@ -2615,12 +2592,12 @@ make iniciar
 <h2>Cierre</h2>
 <p>¿Dónde corre Make? ¿Qué monta Compose? ¿Qué aísla el dominio?</p>
 <p><strong>Evidencia y criterio de logro</strong> — Dos rutas del mismo archivo y valores de las tres variables antes y después. Incluí tu código y explicá cómo verificaste el cambio. Cerrá cada proceso con Ctrl+C, salí de las aulas con exit y ejecutá <code>make detener</code> en la PC al terminar.</p>
-<p><a href="#p3">← Anterior</a> · <a href="#p1">Índice</a> · <a href="#p5">Siguiente →</a></p><nav><a href="#p1">Índice general ↑</a></nav></section>
+<p><a href="#sol01">Contrastar mi respuesta</a> · <a href="#p3">← Anterior</a> · <a href="#p1">Índice</a> · <a href="#p5">Siguiente →</a></p><nav><a href="#p1">Índice general ↑</a></nav></section>
 <section id="p5"><h1>02 · Leer el grafo</h1>
 <p><a href="#p4">← Anterior</a> · <a href="#p1">Índice</a> · <a href="#p6">Siguiente →</a></p>
 <p><strong>¿Girar cambia la posición del centro?</strong></p>
 <p>Previos — clase 01 (Un entorno reproducible). Objetivos — Comparar grafos y medir órdenes y estado.</p>
-<p>120 min · 20 de conceptos, 10 de predicción, 45 de práctica, 15 de diagnóstico, 20 de programación y 10 de defensa.</p>
+<p>120 min · 20 de conceptos, 10 de predicción, 45 de práctica, 15 de diagnóstico, 20 de programación y 10 de comprobación individual.</p>
 <p>Un publicador envía mensajes. Cada suscriptor recibe los del tópico compatible. /rosout transporta registros y /parameter_events cambios de parámetros. Pose contiene x, y, theta (radianes) y velocidades. Twist pide avance local linear.x en u/s y giro angular.z en rad/s, positivo antihorario. Color mide rojo, verde y azul entre 0 y 255.</p>
 <p>El nodo identifica una función dentro de un proceso. El tópico nombra el canal y el tipo fija la estructura compartida. El daemon es un proceso auxiliar que conserva información del grafo para las consultas. Puede haber canales administrativos aun sin aplicaciones. Por ejemplo, dos lectores de una misma pose suman dos suscripciones y siguen dependiendo de un único escritor.</p>
 <figure><table><thead><tr><th>Origen</th><th>Relación o mensaje</th><th>Destino</th></tr></thead><tbody><tr><td>/teleop_turtle</td><td>→ /turtle1/cmd_vel · Twist →</td><td>/turtlesim</td></tr><tr><td>/turtlesim</td><td>→ /turtle1/pose · Pose →</td><td>/lector_pose</td></tr><tr><td>/turtlesim</td><td>→ /turtle1/color_sensor · Color →</td><td>/lector_color</td></tr></tbody></table></figure>
@@ -2663,12 +2640,12 @@ cp -n /curso/01_turtlesim/03_pose.py ~/ros2_ws/practicas/grados.py
 <h2>Cierre</h2>
 <p>¿Quién publica Pose? ¿Qué expresa hz? ¿Por qué Color puede quedar fijo?</p>
 <p><strong>Evidencia y criterio de logro</strong> — Tabla de reposo, giro y avance con tasa observada y grafo anterior y posterior. Incluí tu código y explicá cómo verificaste el cambio. Cerrá cada proceso con Ctrl+C, salí de las aulas con exit y ejecutá <code>make detener</code> en la PC al terminar.</p>
-<p><a href="#p4">← Anterior</a> · <a href="#p1">Índice</a> · <a href="#p6">Siguiente →</a></p><nav><a href="#p1">Índice general ↑</a></nav></section>
+<p><a href="#sol02">Contrastar mi respuesta</a> · <a href="#p4">← Anterior</a> · <a href="#p1">Índice</a> · <a href="#p6">Siguiente →</a></p><nav><a href="#p1">Índice general ↑</a></nav></section>
 <section id="p6"><h1>03 · Tu primer nodo</h1>
 <p><a href="#p5">← Anterior</a> · <a href="#p1">Índice</a> · <a href="#p7">Siguiente →</a></p>
 <p><strong>¿Alcanza con crear un Twist?</strong></p>
 <p>Previos — clase 02 (Leer el grafo). Objetivos — Publicar una orden y reconocer callbacks.</p>
-<p>120 min · 20 de conceptos, 10 de predicción, 45 de práctica, 15 de diagnóstico, 20 de programación y 10 de defensa.</p>
+<p>120 min · 20 de conceptos, 10 de predicción, 45 de práctica, 15 de diagnóstico, 20 de programación y 10 de comprobación individual.</p>
 <p>rclpy es la biblioteca cliente de ROS para Python. init prepara el contexto. Node reúne conexiones. create_publisher anuncia el canal y publish envía una instancia. create_subscription asocia una función de respuesta (callback). spin espera trabajo y ejecuta callbacks. Al finalizar, destroy_node libera recursos y try_shutdown cierra el contexto.</p>
 <p>rcl ofrece las operaciones comunes en C. RMW adapta esas operaciones al sistema de comunicación instalado. DDS es el sistema distribuido que intercambia los datos en este entorno. Por ejemplo, asignar 0,7 u/s a un campo solo cambia memoria local. Al publicar, el mensaje atraviesa las capas y puede llegar a otro proceso.</p>
 <figure><table><thead><tr><th>Origen</th><th>Relación o mensaje</th><th>Destino</th></tr></thead><tbody><tr><td>Python</td><td>→ llamada →</td><td>rclpy</td></tr><tr><td>rclpy</td><td>→ interfaz común →</td><td>rcl</td></tr><tr><td>rcl</td><td>→ abstracción →</td><td>RMW</td></tr><tr><td>RMW</td><td>→ transporte →</td><td>Implementación DDS</td></tr></tbody></table></figure>
@@ -2702,12 +2679,12 @@ python3 04_color.py
 <h2>Cierre</h2>
 <p>¿Qué hace init? ¿Quién invoca recibir? ¿Qué observa un echo?</p>
 <p><strong>Evidencia y criterio de logro</strong> — Captura de la orden modificada y explicación de la diferencia entre imprimir y publicar. Incluí tu código y explicá cómo verificaste el cambio. Cerrá cada proceso con Ctrl+C, salí de las aulas con exit y ejecutá <code>make detener</code> en la PC al terminar.</p>
-<p><a href="#p5">← Anterior</a> · <a href="#p1">Índice</a> · <a href="#p7">Siguiente →</a></p><nav><a href="#p1">Índice general ↑</a></nav></section>
+<p><a href="#sol03">Contrastar mi respuesta</a> · <a href="#p5">← Anterior</a> · <a href="#p1">Índice</a> · <a href="#p7">Siguiente →</a></p><nav><a href="#p1">Índice general ↑</a></nav></section>
 <section id="p7"><h1>04 · Del script al paquete</h1>
 <p><a href="#p6">← Anterior</a> · <a href="#p1">Índice</a> · <a href="#p8">Siguiente →</a></p>
 <p><strong>¿Cómo encuentra ROS tu función main?</strong></p>
 <p>Previos — clase 03 (Tu primer nodo). Objetivos — Instalar un script conocido y diagnosticar el entorno.</p>
-<p>120 min · 20 de conceptos, 10 de predicción, 45 de práctica, 15 de diagnóstico, 20 de programación y 10 de defensa.</p>
+<p>120 min · 20 de conceptos, 10 de predicción, 45 de práctica, 15 de diagnóstico, 20 de programación y 10 de comprobación individual.</p>
 <p>El workspace reúne fuentes en src. colcon coordina la construcción. El sistema base de Humble es el underlay. El overlay suma paquetes instalados al cargar setup.bash. ament_python usa package.xml para dependencias, resource con un marcador para el índice, setup.cfg para ubicar ejecutables y setup.py para instalar módulos y registrar console_scripts.</p>
 <p>Un paquete es la unidad que se instala y declara dependencias. Un módulo es código importable. El punto de entrada (entry point) asocia un comando con una función. Por ejemplo, en <code>avances.mover:main</code> se importa el módulo avances.mover y se llama a main. El índice ament permite encontrar el prefijo de instalación buscando en las rutas cargadas. Editar el archivo fuente y registrar un comando son operaciones distintas.</p>
 <figure><table><thead><tr><th>Origen</th><th>Relación o mensaje</th><th>Destino</th></tr></thead><tbody><tr><td>src/avances</td><td>→ colcon y setup.py →</td><td>Prefijo de instalación</td></tr><tr><td>Prefijo de instalación</td><td>→ marcador →</td><td>Índice ament</td></tr><tr><td>Índice ament</td><td>→ búsqueda de ros2 run →</td><td>lib/avances/mover</td></tr><tr><td>lib/avances/mover</td><td>→ llamada →</td><td>avances.mover.main</td></tr></tbody></table></figure>
@@ -2749,12 +2726,12 @@ ros2 run pulso_aula latido
 <h2>Cierre</h2>
 <p>¿Para qué sirve resource? ¿Qué carga source? ¿Qué cambia con symlink-install?</p>
 <p><strong>Evidencia y criterio de logro</strong> — Salida de compilación, lista de ejecutables y valor recibido en otra terminal. Incluí tu código y explicá cómo verificaste el cambio. Cerrá cada proceso con Ctrl+C, salí de las aulas con exit y ejecutá <code>make detener</code> en la PC al terminar.</p>
-<p><a href="#p6">← Anterior</a> · <a href="#p1">Índice</a> · <a href="#p8">Siguiente →</a></p><nav><a href="#p1">Índice general ↑</a></nav></section>
+<p><a href="#sol04">Contrastar mi respuesta</a> · <a href="#p6">← Anterior</a> · <a href="#p1">Índice</a> · <a href="#p8">Siguiente →</a></p><nav><a href="#p1">Índice general ↑</a></nav></section>
 <section id="p8"><h1>05 · Tiempo y estado</h1>
 <p><a href="#p7">← Anterior</a> · <a href="#p1">Índice</a> · <a href="#p9">Siguiente →</a></p>
 <p><strong>¿Qué tan regular es una publicación periódica?</strong></p>
 <p>Previos — clase 04 (Del script al paquete). Objetivos — Medir dos tasas y detectar muestras viejas.</p>
-<p>120 min · 20 de conceptos, 10 de predicción, 45 de práctica, 15 de diagnóstico, 20 de programación y 10 de defensa.</p>
+<p>120 min · 20 de conceptos, 10 de predicción, 45 de práctica, 15 de diagnóstico, 20 de programación y 10 de comprobación individual.</p>
 <p>Un temporizador habilita trabajo cada T segundos. Su frecuencia ideal es 1/T en hertz (Hz). En un ejecutor de un hilo, dormir dentro del callback demora los demás. Medidor conserva distancia y hora de recepción. hypot calcula la longitud del vector a (8,5). Un reloj monotónico mide intervalos sin saltos de hora civil.</p>
 <p>El estado del lector incluye la última muestra y cuándo llegó. El jitter es la variación de los intervalos respecto del período previsto. La latencia mide la demora entre dos eventos definidos. Con llegadas a 0, 90 y 200 ms los intervalos son 90 y 110 ms. La media da 100 ms aunque haya desvíos de ±10 ms. El comando hz estima la tasa a partir de sus propias recepciones. Para medir desde la adquisición necesitás su sello y relojes comparables.</p>
 <figure><table><thead><tr><th>Origen</th><th>Relación o mensaje</th><th>Destino</th></tr></thead><tbody><tr><td>Emisor a 0 ms</td><td>→ viaje de 4 ms →</td><td>Recepción a 4 ms</td></tr><tr><td>Recepción a 4 ms</td><td>→ espera de 8 ms →</td><td>Callback a 12 ms</td></tr><tr><td>Callback a 12 ms</td><td>→ trabajo de 3 ms →</td><td>Fin a 15 ms</td></tr></tbody></table></figure>
@@ -2786,12 +2763,12 @@ python3 /curso/01_turtlesim/07_frecuencia.py 5
 <h2>Cierre</h2>
 <p>¿Qué guarda self? ¿Qué demora un sleep? ¿Qué mide el reloj?</p>
 <p><strong>Evidencia y criterio de logro</strong> — Tabla para 5 y 10 Hz con período, frecuencia medida, dispersión y efecto del corte. Incluí tu código y explicá cómo verificaste el cambio. Cerrá cada proceso con Ctrl+C, salí de las aulas con exit y ejecutá <code>make detener</code> en la PC al terminar.</p>
-<p><a href="#p7">← Anterior</a> · <a href="#p1">Índice</a> · <a href="#p9">Siguiente →</a></p><nav><a href="#p1">Índice general ↑</a></nav></section>
+<p><a href="#sol05">Contrastar mi respuesta</a> · <a href="#p7">← Anterior</a> · <a href="#p1">Índice</a> · <a href="#p9">Siguiente →</a></p><nav><a href="#p1">Índice general ↑</a></nav></section>
 <section id="p9"><h1>06 · Elegir una interfaz</h1>
 <p><a href="#p8">← Anterior</a> · <a href="#p1">Índice</a> · <a href="#p10">Siguiente →</a></p>
 <p><strong>¿Cómo pedís un giro y seguís su progreso?</strong></p>
 <p>Previos — clase 05 (Tiempo y estado). Objetivos — Ejecutar un servicio y una acción y transportar un tipo propio.</p>
-<p>120 min · 20 de conceptos, 10 de predicción, 45 de práctica, 15 de diagnóstico, 20 de programación y 10 de defensa.</p>
+<p>120 min · 20 de conceptos, 10 de predicción, 45 de práctica, 15 de diagnóstico, 20 de programación y 10 de comprobación individual.</p>
 <p>Un tópico distribuye un flujo sin respuesta obligatoria. Un servicio une pedido y respuesta breve. Una acción acepta una meta, devuelve avances (feedback), permite solicitar cancelación y termina con un resultado. En RotateAbsolute theta es rumbo absoluto en radianes. Spawn crea una tortuga en x,y en u.</p>
 <p>Por ejemplo, para una cámara mandarías imágenes periódicas por tópico, consultarías su resolución por servicio y pedirías un barrido largo por acción. Aceptar una meta no asegura que termine con éxito. La cancelación es una solicitud que el servidor puede rechazar.</p>
 <figure><table><thead><tr><th>Origen</th><th>Relación o mensaje</th><th>Destino</th></tr></thead><tbody><tr><td>Sensor</td><td>→ Medida 1 →</td><td>Lector</td></tr><tr><td>Sensor</td><td>→ Medida 2 →</td><td>Lector</td></tr></tbody></table></figure>
@@ -2825,12 +2802,12 @@ python3 /curso/02_telemetria/medida.py
 <h2>Cierre</h2>
 <p>¿Qué es feedback? ¿Qué genera rosidl? ¿Qué respuesta tiene Spawn?</p>
 <p><strong>Evidencia y criterio de logro</strong> — Definición, muestra recibida y una decisión justificada por mecanismo. Incluí tu código y explicá cómo verificaste el cambio. Cerrá cada proceso con Ctrl+C, salí de las aulas con exit y ejecutá <code>make detener</code> en la PC al terminar.</p>
-<p><a href="#p8">← Anterior</a> · <a href="#p1">Índice</a> · <a href="#p10">Siguiente →</a></p><nav><a href="#p1">Índice general ↑</a></nav></section>
+<p><a href="#sol06">Contrastar mi respuesta</a> · <a href="#p8">← Anterior</a> · <a href="#p1">Índice</a> · <a href="#p10">Siguiente →</a></p><nav><a href="#p1">Índice general ↑</a></nav></section>
 <section id="p10"><h1>07 · Dos sensores</h1>
 <p><a href="#p9">← Anterior</a> · <a href="#p1">Índice</a> · <a href="#p11">Siguiente →</a></p>
 <p><strong>¿Cómo reutilizás un nodo sin mezclar las mediciones?</strong></p>
 <p>Previos — clase 06 (Elegir una interfaz). Objetivos — Resolver nombres efectivos y distinguir configuración inicial y dinámica.</p>
-<p>120 min · 20 de conceptos, 10 de predicción, 45 de práctica, 15 de diagnóstico, 20 de programación y 10 de defensa.</p>
+<p>120 min · 20 de conceptos, 10 de predicción, 45 de práctica, 15 de diagnóstico, 20 de programación y 10 de comprobación individual.</p>
 <p>Un namespace agrupa nombres relativos. El remapping sustituye nombres al arrancar. Un parámetro pertenece al nodo y se consulta en cada emisión. YAML es un formato de datos por indentación. El selector /** aplica la configuración a ambas instancias. Launch describe procesos que arrancan juntos.</p>
 <p>Un nombre absoluto empieza con / y se resuelve desde la raíz. Uno relativo parte del espacio de nombres del nodo. Por ejemplo, en /norte, temperatura se convierte en /norte/temperatura mientras /temperatura queda igual. Cambiar un parámetro durante una ejecución no reescribe el archivo de arranque.</p>
 <figure><table><thead><tr><th>Origen</th><th>Relación o mensaje</th><th>Destino</th></tr></thead><tbody><tr><td>/este/sensor</td><td>→ /este/distancia →</td><td>Lector este</td></tr><tr><td>/oeste/sensor</td><td>→ /oeste/distancia →</td><td>Lector oeste</td></tr></tbody></table></figure>
@@ -2863,12 +2840,12 @@ ros2 topic echo /oeste/distancia --once
 <h2>Cierre</h2>
 <p>¿Qué hace __ns? ¿Qué persiste? ¿Qué pasaría con un nombre absoluto?</p>
 <p><strong>Evidencia y criterio de logro</strong> — Tabla por zona antes del cambio, después y tras reiniciar, con nombres de nodo y tópico. Incluí tu código y explicá cómo verificaste el cambio. Cerrá cada proceso con Ctrl+C, salí de las aulas con exit y ejecutá <code>make detener</code> en la PC al terminar.</p>
-<p><a href="#p9">← Anterior</a> · <a href="#p1">Índice</a> · <a href="#p11">Siguiente →</a></p><nav><a href="#p1">Índice general ↑</a></nav></section>
+<p><a href="#sol07">Contrastar mi respuesta</a> · <a href="#p9">← Anterior</a> · <a href="#p1">Índice</a> · <a href="#p11">Siguiente →</a></p><nav><a href="#p1">Índice general ↑</a></nav></section>
 <section id="p11"><h1>08 · Descubrimiento y calidad de servicio</h1>
 <p><a href="#p10">← Anterior</a> · <a href="#p1">Índice</a> · <a href="#p12">Siguiente →</a></p>
 <p><strong>¿Por qué dos extremos visibles pueden no intercambiar datos?</strong></p>
 <p>Previos — clase 07 (Dos sensores). Objetivos — Construir la matriz de fiabilidad y probar un lector tardío.</p>
-<p>120 min · 20 de conceptos, 10 de predicción, 45 de práctica, 15 de diagnóstico, 20 de programación y 10 de defensa.</p>
+<p>120 min · 20 de conceptos, 10 de predicción, 45 de práctica, 15 de diagnóstico, 20 de programación y 10 de comprobación individual.</p>
 <p>RMW es la capa de abstracción de comunicación de ROS. En este entorno usa DDS (Data Distribution Service), que descubre participantes del mismo dominio. QoS significa calidad de servicio. El escritor ofrece y el lector solicita. Reliable busca entrega con reintentos y best_effort admite pérdidas. La durabilidad volatile entrega novedades y transient_local permite retener muestras en el escritor vivo. La historia keep_last conserva las últimas muestras hasta el máximo indicado por la profundidad (depth).</p>
 <p>El descubrimiento anuncia extremos (publicadores y suscriptores) y sus perfiles. Compartir dominio facilita encontrarse, pero no autentica ni protege datos. DDS puede usar memoria compartida. No deduzcas transporte UDP de una recepción exitosa.</p>
 <p>El historial decide qué guardar. KEEP_ALL intenta guardar todo dentro de los recursos disponibles. Lifespan limita la vigencia de cada muestra. Deadline fija el intervalo comprometido o esperado entre actualizaciones. Liveliness indica si el escritor sigue declarando su presencia dentro del plazo acordado. Una fuente viva puede incumplir deadline. Por ejemplo, con envíos cada 300 ms y un compromiso de 200 ms puede haber incumplimiento aunque lleguen todos. RELIABLE por sí solo no proporciona historia.</p>
@@ -2941,12 +2918,12 @@ ros2 topic echo /oeste/distancia --once
 <h2>Cierre</h2>
 <p>¿Quién ofrece? ¿Qué conserva depth? ¿Qué cambia al cerrar el escritor?</p>
 <p><strong>Evidencia y criterio de logro</strong> — Matriz 2×2 y tiempos relativos del lector tardío, indicando qué extremo cambiaste. Incluí tu código y explicá cómo verificaste el cambio. Cerrá cada proceso con Ctrl+C, salí de las aulas con exit y ejecutá <code>make detener</code> en la PC al terminar.</p>
-<p><a href="#p10">← Anterior</a> · <a href="#p1">Índice</a> · <a href="#p12">Siguiente →</a></p><nav><a href="#p1">Índice general ↑</a></nav></section>
+<p><a href="#sol08">Contrastar mi respuesta</a> · <a href="#p10">← Anterior</a> · <a href="#p1">Índice</a> · <a href="#p12">Siguiente →</a></p><nav><a href="#p1">Índice general ↑</a></nav></section>
 <section id="p12"><h1>09 · Registrar y reproducir</h1>
 <p><a href="#p11">← Anterior</a> · <a href="#p1">Índice</a> · <a href="#p13">Siguiente →</a></p>
 <p><strong>¿Se puede reconstruir una prueba sin repetir la maniobra?</strong></p>
 <p>Previos — clase 08 (Descubrimiento y calidad de servicio). Objetivos — Grabar cuatro canales y contrastar conteos y tiempos.</p>
-<p>120 min · 20 de conceptos, 10 de predicción, 45 de práctica, 15 de diagnóstico, 20 de programación y 10 de defensa.</p>
+<p>120 min · 20 de conceptos, 10 de predicción, 45 de práctica, 15 de diagnóstico, 20 de programación y 10 de comprobación individual.</p>
 <p>rosbag2 guarda mensajes serializados y tiempos. Un bag registra lo recibido. La tasa media aproximada N/duración puede diferir de hz, que observa intervalos de llegada durante su propia ventana. RQT reúne herramientas gráficas de inspección. Un evento informa un cambio de parámetro. Para aplicarlo hace falta llamar al servicio del nodo.</p>
 <p>Serializar convierte una estructura en bytes. La adquisición ocurre cuando el sensor mide. La recepción en el grabador ocurre después y aporta el tiempo usado aquí para reproducir. Con recepciones a 0, 1 y 4 s, hay dos intervalos en 4 s, o 0,5 Hz. Dividir tres mensajes por esos mismos 4 s da 0,75 mensajes/s. El intervalo total del bag puede abarcar otros tópicos.</p>
 <p>En A, A, B, A hay dos valores distintos globales y dos cambios consecutivos en cuatro mensajes. Compará con A, B, A, B. Los bytes serializados excluyen sobrecarga de transporte y tampoco equivalen al espacio del archivo con índices y metadatos.</p>
@@ -2981,12 +2958,12 @@ ros2 node list
 <h2>Cierre</h2>
 <p>¿Qué tiempo guarda el bag? ¿Qué pierde el conteo? ¿Qué inicia un cambio de parámetro?</p>
 <p><strong>Evidencia y criterio de logro</strong> — Tabla de tamaño, duración, conteos y tasas en vivo y reproducción, con explicación de eventos. Incluí tu código y explicá cómo verificaste el cambio. Cerrá cada proceso con Ctrl+C, salí de las aulas con exit y ejecutá <code>make detener</code> en la PC al terminar.</p>
-<p><a href="#p11">← Anterior</a> · <a href="#p1">Índice</a> · <a href="#p13">Siguiente →</a></p><nav><a href="#p1">Índice general ↑</a></nav></section>
+<p><a href="#sol09">Contrastar mi respuesta</a> · <a href="#p11">← Anterior</a> · <a href="#p1">Índice</a> · <a href="#p13">Siguiente →</a></p><nav><a href="#p1">Índice general ↑</a></nav></section>
 <section id="p13"><h1>10 · Marcos y tiempo</h1>
 <p><a href="#p12">← Anterior</a> · <a href="#p1">Índice</a> · <a href="#p14">Siguiente →</a></p>
 <p><strong>¿Dónde queda la base vista desde el sensor?</strong></p>
 <p>Previos — clase 09 (Registrar y reproducir). Objetivos — Calcular una inversa y verificarla con TF2.</p>
-<p>120 min · 20 de conceptos, 10 de predicción, 45 de práctica, 15 de diagnóstico, 20 de programación y 10 de defensa.</p>
+<p>120 min · 20 de conceptos, 10 de predicción, 45 de práctica, 15 de diagnóstico, 20 de programación y 10 de comprobación individual.</p>
 <p>Un marco es un sistema de coordenadas con origen y ejes. TF2 mantiene un árbol de transformaciones entre marcos. Usá metros, x adelante, y izquierda y z arriba. El giro positivo alrededor de z sigue la mano derecha. Si p_base = R p_sensor + t, entonces p_sensor = Rᵀ(p_base − t). Las uniones rígidas viajan por /tf_static. Una unión móvil requiere muestras en /tf y consultar el instante de interés. Fuera de la historia puede fallar la extrapolación.</p>
 <p><img alt="Ejes de base y sensor separados por 1 m con rotación positiva de π/2 rad" src="figuras/marcos.svg" /></p>
 <p>¿Hacia qué eje de la base apunta el eje y del sensor?</p>
@@ -3012,12 +2989,12 @@ ros2 run tf2_ros tf2_echo sensor base_link
 <h2>Cierre</h2>
 <p>¿Por qué invertir el orden? ¿Cuándo usar /tf? ¿Qué instante pedir para una foto?</p>
 <p><strong>Evidencia y criterio de logro</strong> — Dos pares de transformaciones y cálculo manual con ejes dibujados. Incluí tu código y explicá cómo verificaste el cambio. Cerrá cada proceso con Ctrl+C, salí de las aulas con exit y ejecutá <code>make detener</code> en la PC al terminar.</p>
-<p><a href="#p12">← Anterior</a> · <a href="#p1">Índice</a> · <a href="#p14">Siguiente →</a></p><nav><a href="#p1">Índice general ↑</a></nav></section>
+<p><a href="#sol10">Contrastar mi respuesta</a> · <a href="#p12">← Anterior</a> · <a href="#p1">Índice</a> · <a href="#p14">Siguiente →</a></p><nav><a href="#p1">Índice general ↑</a></nav></section>
 <section id="p14"><h1>11 · Del dibujo al modelo</h1>
 <p><a href="#p13">← Anterior</a> · <a href="#p1">Índice</a> · <a href="#p15">Siguiente →</a></p>
 <p><strong>¿Dónde montamos el sensor?</strong></p>
 <p>Previos — clase 10 (Marcos y tiempo). Objetivos — Generar una descripción y comprobar su transformación.</p>
-<p>120 min · 20 de conceptos, 10 de predicción, 45 de práctica, 15 de diagnóstico, 20 de programación y 10 de defensa.</p>
+<p>120 min · 20 de conceptos, 10 de predicción, 45 de práctica, 15 de diagnóstico, 20 de programación y 10 de comprobación individual.</p>
 <p>URDF (Unified Robot Description Format) describe cuerpos rígidos o links y sus uniones o joints. El origen del joint ubica al hijo respecto del padre. xyz usa metros y rpy expresa rotaciones de alabeo, cabeceo y guiñada en radianes. visual sirve para dibujar, collision delimita contactos e inertial define masa, centro y tensor de inercia. El ejemplo solo describe la vista y un soporte fijo. Xacro expande macros y argumentos para evitar duplicar geometrías.</p>
 <p>Si desplazás el dibujo del cilindro 0,02 m dentro de su link, cambia su apariencia sin mover el marco. Si desplazás el joint esa misma cantidad, se mueve todo el hijo. El árbol tiene una única raíz.</p>
 <figure><table><thead><tr><th>Origen</th><th>Relación o mensaje</th><th>Destino</th></tr></thead><tbody><tr><td>base_link</td><td>→ soporte fijo · dx en m y z de 0.07 m →</td><td>sensor</td></tr></tbody></table></figure>
@@ -3045,12 +3022,12 @@ ros2 run robot_state_publisher robot_state_publisher &quot;$modelo&quot;
 <h2>Cierre</h2>
 <p>¿Qué une un joint? ¿Para qué sirve collision? ¿Qué publica una unión fija?</p>
 <p><strong>Evidencia y criterio de logro</strong> — URDF generado, predicción y salida TF con traslación y giro. Incluí tu código y explicá cómo verificaste el cambio. Cerrá cada proceso con Ctrl+C, salí de las aulas con exit y ejecutá <code>make detener</code> en la PC al terminar.</p>
-<p><a href="#p13">← Anterior</a> · <a href="#p1">Índice</a> · <a href="#p15">Siguiente →</a></p><nav><a href="#p1">Índice general ↑</a></nav></section>
+<p><a href="#sol11">Contrastar mi respuesta</a> · <a href="#p13">← Anterior</a> · <a href="#p1">Índice</a> · <a href="#p15">Siguiente →</a></p><nav><a href="#p1">Índice general ↑</a></nav></section>
 <section id="p15"><h1>12 · Ver y simular</h1>
 <p><a href="#p14">← Anterior</a> · <a href="#p1">Índice</a> · <a href="#p16">Siguiente →</a></p>
 <p><strong>¿Quién calcula el movimiento de las ruedas?</strong></p>
 <p>Previos — clase 11 (Del dibujo al modelo). Objetivos — Visualizar marcos en RViz2 e identificar la simulación física.</p>
-<p>120 min · 20 de conceptos, 10 de predicción, 45 de práctica, 15 de diagnóstico, 20 de programación y 10 de defensa.</p>
+<p>120 min · 20 de conceptos, 10 de predicción, 45 de práctica, 15 de diagnóstico, 20 de programación y 10 de comprobación individual.</p>
 <p>RViz2 representa mensajes en un marco común. robot_state_publisher transforma la descripción en marcos. Gazebo integra un modelo físico en pasos de tiempo con fuerzas y contactos. La demo usa su propio mundo SDF (Simulation Description Format). Un puente traduce mensajes de Gazebo y ROS. El modelo de la clase 11 carece de dinámica completa.</p>
 <p>La odometría estima posición y velocidades respecto de un marco. RViz necesita transformar los datos a su marco fijo. Por ejemplo, una odometría en odom sin transformación hasta map puede recibirse bien y aun así no dibujarse en map. Los dos recorridos de la figura corresponden a ejemplos separados.</p>
 <figure><table><thead><tr><th>Origen</th><th>Relación o mensaje</th><th>Destino</th></tr></thead><tbody><tr><td>Gazebo</td><td>→ odometría simulada →</td><td>Puente</td></tr><tr><td>Puente</td><td>→ mensaje ROS →</td><td>Consumidor ROS</td></tr><tr><td>robot_state_publisher</td><td>→ TF de soporte →</td><td>RViz</td></tr><tr><td>Descripción URDF</td><td>→ geometría visual →</td><td>RViz</td></tr></tbody></table></figure>
@@ -3082,7 +3059,7 @@ ign gazebo -s -r --iterations 100 -v 3 diff_drive.sdf
 <h2>Cierre</h2>
 <p>¿Quién integra fuerzas? ¿Quién publica TF? ¿Qué evidencia aporta la traza?</p>
 <p><strong>Evidencia y criterio de logro</strong> — Captura del árbol y modelo, versión y evidencia de simulación o análisis explícito de la traza. Incluí tu código y explicá cómo verificaste el cambio. Cerrá cada proceso con Ctrl+C, salí de las aulas con exit y ejecutá <code>make detener</code> en la PC al terminar.</p>
-<p><a href="#p14">← Anterior</a> · <a href="#p1">Índice</a> · <a href="#p16">Siguiente →</a></p><nav><a href="#p1">Índice general ↑</a></nav></section>
+<p><a href="#sol12">Contrastar mi respuesta</a> · <a href="#p14">← Anterior</a> · <a href="#p1">Índice</a> · <a href="#p16">Siguiente →</a></p><nav><a href="#p1">Índice general ↑</a></nav></section>
 <section id="p16"><h1>13 · Control de posición sobre X</h1>
 <p><a href="#p15">← Anterior</a> · <a href="#p1">Índice</a> · <a href="#p17">Siguiente →</a></p>
 <p><strong>¿Qué pasa si la orden de avance dura un poco más de lo previsto?</strong></p>
@@ -3111,12 +3088,12 @@ python3 /curso/control_x/comparar.py
 <h2>Cierre</h2>
 <p>¿Qué conserva el signo? ¿Cuándo satura la orden? ¿Qué supuesto invalida un giro?</p>
 <p><strong>Evidencia y criterio de logro</strong> — Tabla de cuatro corridas, gráfica y código de transferencia. Justificá la comparación con el mismo origen y meta. Cerrá A con Ctrl+C, B con exit y en la PC ejecutá <code>make detener</code>.</p>
-<p><a href="#p15">← Anterior</a> · <a href="#p1">Índice</a> · <a href="#p17">Siguiente →</a></p><nav><a href="#p1">Índice general ↑</a></nav></section>
+<p><a href="#sol13">Contrastar mi respuesta</a> · <a href="#p15">← Anterior</a> · <a href="#p1">Índice</a> · <a href="#p17">Siguiente →</a></p><nav><a href="#p1">Índice general ↑</a></nav></section>
 <section id="p17"><h1>14 · Llegar y detectar fallos</h1>
-<p><a href="#p16">← Anterior</a> · <a href="#p1">Índice</a> · <a href="#p22">Siguiente · Evaluación →</a></p>
+<p><a href="#p16">← Anterior</a> · <a href="#p1">Índice</a> · <a href="#p22">Siguiente · Autoevaluación →</a></p>
 <p><strong>¿Cuándo conviene dejar de avanzar?</strong></p>
 <p>Previos — clase 13 (Control de posición sobre X). Objetivos — Implementar una ley de control y defender una parada con evidencia.</p>
-<p>120 min · 20 de conceptos, 10 de predicción, 45 de práctica, 15 de diagnóstico, 20 de programación y 10 de defensa.</p>
+<p>120 min · 20 de conceptos, 10 de predicción, 45 de práctica, 15 de diagnóstico, 20 de programación y 10 de comprobación individual.</p>
 <p>Seguir puntos conocidos exige cambiar de referencia al llegar. Planificar implica elegir un camino. Navegar con obstáculos requiere además percibirlos y evitarlos. Acá solo seguimos la lista. El controlador decide la velocidad y el supervisor informa estado de forma independiente. Una lectura constante puede ser reposo. Un silencio corta la recepción y un NaN representa un número inválido. Pose carece de hora de adquisición.</p>
 <figure><table><thead><tr><th>Origen</th><th>Relación o mensaje</th><th>Destino</th></tr></thead><tbody><tr><td>/turtlesim</td><td>→ /turtle1/pose · Pose →</td><td>/control_posicion</td></tr><tr><td>/control_posicion</td><td>→ /turtle1/cmd_vel · Twist →</td><td>/turtlesim</td></tr><tr><td>/turtlesim</td><td>→ /turtle1/pose · Pose →</td><td>/supervisor</td></tr><tr><td>/supervisor</td><td>→ /curso/estado · String →</td><td>Observador</td></tr><tr><td>/control_posicion</td><td>→ /curso/error · Float32 →</td><td>Observador</td></tr></tbody></table></figure>
 
@@ -3139,22 +3116,22 @@ ros2 topic info /turtle1/cmd_vel -v
 <pre><code class="language-bash">python3 -c 'import ley; print(ley.__file__)'
 python3 test_ley.py
 </code></pre>
-<p>La ruta debe terminar en practicas/final/ley.py. <code>make integrador</code> ejecuta la referencia docente. Para evaluar tu trabajo usá la copia local.</p>
+<p>La ruta debe terminar en practicas/final/ley.py. <code>make integrador</code> ejecuta la implementación de referencia. Para evaluar tu trabajo usá la copia local.</p>
 <p>Antes de cada repetición ejecutá <code>ros2 service call /reset std_srvs/srv/Empty</code>. Comprobá el centro y theta cero con <code>ros2 topic echo /turtle1/pose --once</code>. Con cero publicadores previos ejecutá en C <code>python3 control.py</code>. En 🖥️ D abrí <code>make grafico</code> durante la marcha. Observá los cambios de meta. Repetí desde reset y cerrá A durante el avance. Esperá tres segundos y reabrí A. Graficá ambos CSV con el procedimiento del contrato.</p>
 <p><img alt="Curvas medidas en TurtleSim, trayectoria, distancia, error angular y velocidades" src="figuras/recorrido.png" /></p>
 <p>¿En qué cambios de punto cae la velocidad de avance? Compará la figura con tus resultados. El cierre del simulador permite comprobar silencio, pero impide observar una parada física. Repetí el <a href="#p18">banco con fuente sintética</a> para observar Twist desde otro nodo.</p>
 <h3>Falla reversible</h3>
 <p>Al cerrar A el control sale por pérdida de recepción. Verificá la demora en B y la recuperación de estado al volver A. Reiniciá C solo después de verificar los publicadores.</p>
 <h2>Para resolver</h2>
-<p>Tras completar el banco, ensayá otra primera meta dentro del tablero en una copia aparte del par control.py y ley.py. Conservá las otras tres y repetí el reset. El banco presupone la primera meta original para el avance sintético. Defendé la elección de ganancia.</p>
+<p>Tras completar el banco, ensayá otra primera meta dentro del tablero en una copia aparte del par control.py y ley.py. Conservá las otras tres y repetí el reset. El banco presupone la primera meta original para el avance sintético. Anotá por qué elegiste esa ganancia y contrastala con otra desde el mismo origen.</p>
 <p><strong>Pista 1.</strong> Empezá por el retorno en tolerancia.</p>
 <p><strong>Pista 2.</strong> Después restringí el avance cuando el error angular sea grande.</p>
 <h2>Cierre</h2>
 <p>¿Cómo comprobás llegada? ¿Qué oculta una pose repetida? ¿Por qué cero no garantiza frenado físico?</p>
-<p><strong>Evidencia y criterio de logro</strong> — Código, grafo, CSV nominal y con corte, gráfica y defensa según la <a href="#rubrica">rúbrica</a>. Incluí tu código y explicá cómo verificaste el cambio. Cerrá cada proceso con Ctrl+C, salí de las aulas con exit y ejecutá <code>make detener</code> en la PC al terminar.</p>
-<p><a href="#p16">← Anterior</a> · <a href="#p1">Índice</a> · <a href="#p22">Siguiente · Evaluación →</a></p><nav><a href="#p1">Índice general ↑</a></nav></section>
+<p><strong>Evidencia y criterio de logro</strong> — Código, grafo, CSV nominal y con corte, gráfica y justificación escrita según la <a href="#rubrica">rúbrica</a>. Incluí tu código y explicá cómo verificaste el cambio. Cerrá cada proceso con Ctrl+C, salí de las aulas con exit y ejecutá <code>make detener</code> en la PC al terminar.</p>
+<p><a href="#sol14">Contrastar mi respuesta</a> · <a href="#p16">← Anterior</a> · <a href="#p1">Índice</a> · <a href="#p22">Siguiente · Autoevaluación →</a></p><nav><a href="#p1">Índice general ↑</a></nav></section>
 <section id="p18"><h1>Contrato del ensayo · Solo TurtleSim</h1>
-<p><a href="#p17">Volver a 14</a> · <a href="../curso/plantillas/ley.py">Plantilla</a> · <a href="../curso/05_integrador/ley.py">Referencia docente para después de la entrega</a> · <a href="../curso/05_integrador/control.py">Adaptador ROS</a></p>
+<p><a href="#p17">Volver a 14</a> · <a href="../curso/plantillas/ley.py">Plantilla</a> · <a href="../curso/05_integrador/ley.py">Referencia para comparar después de tu intento</a> · <a href="../curso/05_integrador/control.py">Adaptador ROS</a></p>
 <table>
 <thead>
 <tr>
@@ -3689,27 +3666,27 @@ source install/setup.bash
 <pre><code class="language-bash">docker compose -p curso_consola -f consola.yaml stop aula
 </code></pre>
 <p>Sin Docker podés hacer la clase 00, los ejercicios de instrumentación y <code>make pruebas</code>.</p>
-<p>Para probar las figuras en esa consola, ejecutá <code>python3 -B /curso/05_integrador/test_grafica.py</code>. Para regenerar las curvas de referencia seguí los ensayos de <a href="#p16">13</a> y <a href="#p17">14</a> con la referencia docente. Revisá comparacion.png y el PNG del CSV nominal antes de reemplazar respectivamente docs/figuras/eje.png y docs/figuras/recorrido.png. Los tiempos medidos pueden variar.</p>
+<p>Para probar las figuras en esa consola, ejecutá <code>python3 -B /curso/05_integrador/test_grafica.py</code>. Para regenerar las curvas de referencia seguí los ensayos de <a href="#p16">13</a> y <a href="#p17">14</a> con la implementación de referencia. Revisá comparacion.png y el PNG del CSV nominal antes de reemplazar respectivamente docs/figuras/eje.png y docs/figuras/recorrido.png. Los tiempos medidos pueden variar.</p>
 <h2>Mantenimiento del manual</h2>
 <p>Para regenerar docs/Curso-ROS2.html a partir de Markdown, desde la raíz de la PC usá un entorno virtual de Python.</p>
 <pre><code class="language-bash">python3 -m venv .venv
 .venv/bin/pip install Markdown==3.5.2
 .venv/bin/python scripts/manual.py
+.venv/bin/python scripts/test_manual.py
 </code></pre>
 <p>Para regenerar los 30 SVG de la clase 00, desde la raíz usá el mismo entorno virtual con Matplotlib y NumPy. La edición actual se generó con Matplotlib 3.6.3. Los dibujos y curvas se calculan localmente. Para leer el manual conservá la carpeta figuras junto al HTML.</p>
 <pre><code class="language-bash">.venv/bin/pip install matplotlib numpy
 .venv/bin/python scripts/figuras00.py
 .venv/bin/python scripts/manual.py
 </code></pre><nav><a href="#p1">Índice general ↑</a></nav></section>
-<section id="p22"><h1>Evaluación y evidencias</h1>
-<p><a href="#p1">Índice</a> · <a href="#p20">Guía docente</a> · <a href="#piloto">Prueba piloto</a> · <a href="#rubrica">Rúbrica de 100 puntos</a></p>
-<h2>Seguimiento formativo</h2>
-<p>Durante cada práctica, compará predicción y observación. Registrá en la <a href="../curso/plantillas/bitacora.md">bitácora</a> qué hizo sin ayuda, qué pista necesitó y cómo respondió ante un caso distinto. No conviertas estos estados en puntos. La devolución de la IA es orientativa. La calificación definitiva corresponde al docente.</p>
+<section id="p22"><h1>Autoevaluación y devolución formativa</h1>
+<p><a href="#p1">Índice</a> · <a href="#registro">Registro individual</a> · <a href="#rubrica">Rúbrica de 100 puntos</a> · <a href="#p23">Soluciones opcionales</a></p>
+<p>En cada cierre, compará lo que predijiste con lo observado. Clasificá cada capacidad como <strong>sin ayuda</strong>, <strong>con pista</strong> o <strong>pendiente</strong>. Si usaste una pista, repetí la prueba con un dato distinto antes de darla por aprendida. Estos estados no suman puntos. Si estudiás con IA, pedile que identifique en qué evidencia basa su devolución y verificá su razonamiento.</p>
 <table>
 <thead>
 <tr>
 <th>Capacidad</th>
-<th>Qué pedir</th>
+<th>Qué registrar</th>
 <th>Si falta evidencia</th>
 </tr>
 </thead>
@@ -3742,13 +3719,13 @@ source install/setup.bash
 <tr>
 <td>Documentación</td>
 <td>En todas registrar contexto, versiones, unidades y resultado</td>
-<td>Pedir a otra persona reproducir el ensayo</td>
+<td>Repetir desde tus notas en una terminal nueva</td>
 </tr>
 </tbody>
 </table>
 <p><strong>Ejemplo de devolución.</strong> «Mostraste el intento de publicación en el CSV. Falta saber qué recibió el otro extremo. Repetí el corte con el observador del banco y señalá el último Twist». Conservá evaluaciones individuales en privado.</p>
 <h3>Evidencia y devolución de la clase 00</h3>
-<p>Evaluá cada criterio como autónomo, con pista o pendiente. Pedí que repita sin ayuda una variante del que necesitó pista.</p>
+<p>Después de los 20 minutos de preguntas, usá los 10 de bitácora para comparar tu hipótesis inicial con la explicación actual.</p>
 <table>
 <thead>
 <tr>
@@ -3770,64 +3747,24 @@ source install/setup.bash
 <td>Usa referencia inicial, cruce de umbral y plazo. Distingue orden de parada y evidencia de reposo.</td>
 </tr>
 <tr>
-<td>Dibujo y defensa</td>
+<td>Dibujo y explicación</td>
 <td>Cierra el lazo con signo correcto, identifica emisor y receptor y explica una limitación.</td>
 </tr>
 </tbody>
 </table>
-<p>En los 30 min autónomos pedí la autoevaluación y la <a href="../curso/plantillas/bitacora.md">bitácora</a>. La transferencia opcional lleva 60 min. La solución desplegable al final de 00 permite corregir la entrega. Verificá 20.372 cuentas, 8 % de discrepancia y sobrepaso desde 12 hasta menos de 16 cm. Aceptá otro algoritmo si justifica supuestos, tolerancia y verificación. Estas actividades opcionales no condicionan el paso a 01 ni cambian la rúbrica final.</p>
-<p><strong>Piloto.</strong> Usá la ficha de esta guía. Primero ensayá solo la ruta esencial. Medí cada bloque y anotá si el alumno anticipa el deslizamiento, cuestiona el instante inicial y propone un timeout antes de desplegar las respuestas. Registrá el primer concepto que necesitó ayuda. Al cierre, cambiá el piso y pedí otra explicación sin consultar la guía. Hacé la ampliación en otra sesión. Los tiempos son estimaciones pendientes de validación.</p>
-<h2>Corrección durante la práctica</h2>
-<p>Usá la pista de la ficha correspondiente antes de mostrar la solución. Para dar por lograda cada práctica pedí también la evidencia del cierre de su guía. La <a href="#mapadocente">tabla de conducción</a> permite elegir el encuentro. En cada ficha, «Dificultades frecuentes» indica cómo intervenir y «Cuándo avanzar» qué volver a comprobar.</p>
-<p><a id="piloto"></a></p>
-<h2>Ficha para una prueba piloto</h2>
-<p>La tutoría de 00 aportó observaciones cualitativas. Queda pendiente medir los tiempos de la versión revisada con un pasante. Probá primero 00–03, después 04 en un clon nuevo y finalmente 13–14. Dejá que intente cada paso antes de ofrecer la pista. Usá una ficha por clase y compará los tiempos con el <a href="#p1">índice</a> antes de ajustar la carga.</p>
-<table>
-<thead>
-<tr>
-<th>Registro</th>
-<th>Estimado (min)</th>
-<th>Real (min)</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Clase y fecha</td>
-<td></td>
-<td></td>
-</tr>
-<tr>
-<td>Instalación y descargas</td>
-<td></td>
-<td></td>
-</tr>
-<tr>
-<td>Compilación</td>
-<td></td>
-<td></td>
-</tr>
-<tr>
-<td>Aprendizaje guiado</td>
-<td>120</td>
-<td></td>
-</tr>
-<tr>
-<td>Trabajo autónomo</td>
-<td></td>
-<td></td>
-</tr>
-</tbody>
-</table>
+<p>Para la <a href="#cinco00">transferencia opcional de 5 m</a>, reservá 60 minutos aparte. Compará tu cálculo con la solución desplegable. Otra estrategia es válida si explicitás supuestos, tolerancia y verificación. Podés empezar 01 sin completar las ampliaciones.</p>
+<p><a id="registro"></a></p>
+<h2>Registro individual por clase</h2>
+<p>En una copia de la <a href="../curso/plantillas/bitacora.md">bitácora</a>, compará el tiempo estimado en el <a href="#p1">índice</a> con el real. Separá instalación, compilación, lectura, experimentos y cierre. Si te falta tiempo, pausá al terminar una prueba y dejá su resultado junto al próximo paso.</p>
 <ul>
-<li>Primer bloqueo y minuto en que apareció …</li>
-<li>Comando o concepto confuso …</li>
-<li>Ayuda necesaria y resultado al repetir sin ayuda …</li>
-<li>Evidencia obtenida y ubicación local …</li>
-<li>Explicación final del alumno en sus palabras y qué cambiaría al repetir …</li>
+<li>¿En qué minuto te trabaste y qué concepto o comando faltaba entender?</li>
+<li>¿Qué pista te ayudó y qué pudiste repetir sin consultarla?</li>
+<li>¿Dónde quedó la evidencia y qué conclusión te permite sostener?</li>
+<li>¿Qué cambiarías al repetir? En 00, por ejemplo, cambiá el piso y explicá qué supuesto deja de cumplirse.</li>
 </ul>
 <p><a id="rubrica"></a></p>
-<h2>Evaluación sumativa</h2>
-<p>Para la defensa final reuní el código, las mediciones y los ensayos de <a href="#p16">13</a> y <a href="#p17">14</a> con el <a href="#p18">contrato del banco</a>. Registrá el archivo o la observación que respalda cada mitad de fila. Por ejemplo, si solo se demuestra A en una fila de 20, corresponden 10 puntos.</p>
+<h2>Balance final</h2>
+<p>Reuní el código, los registros de <a href="#p16">13</a> y <a href="#p17">14</a> y el <a href="#p18">contrato del banco</a>. Para cada mitad de fila, anotá el archivo, dato o prueba que la respalda. Si solo demostraste A en una fila de 20, contá 10 puntos.</p>
 <h2>Rúbrica de 100 puntos</h2>
 <p>Cada fila suma dos evidencias independientes. Asigná la mitad del máximo por evidencia demostrada, cero por una ausente o fallida. Si falta la parada, registrá el fallo, corregí y repetí antes de considerar operativo el controlador.</p>
 <table>
@@ -3872,7 +3809,7 @@ source install/setup.bash
 <tr>
 <td>10</td>
 <td>Explicación del callback y del reloj</td>
-<td>Defensa de tolerancia y ganancia</td>
+<td>Justificación de tolerancia y ganancia</td>
 </tr>
 <tr>
 <td>10</td>
@@ -3881,1268 +3818,31 @@ source install/setup.bash
 </tr>
 </tbody>
 </table>
-<p>Para la transferencia proponé (6,8) como primera meta. Pedí un ensayo desde reset, un cálculo previo del rumbo y una explicación de por qué el programa no evita obstáculos. Pedí que explique una modificación en vivo antes de acreditar autoría. Una ejecución copiada solo acredita las mediciones que pueda demostrar. Las extensiones opcionales y el hardware adicional no suman ni restan.</p><nav><a href="#p1">Índice general ↑</a></nav></section>
-<hr><h1>Material para docentes y tutoría</h1><p>Las respuestas de referencia empiezan en esta parte. <a href="#p1">Volver al recorrido del estudiante</a></p>
-<section id="p20"><h1>Guía docente · Conducir el encuentro</h1>
-<h2>Tengo 20 minutos para preparar la clase</h2>
-<p><strong>Elegí la ficha</strong> · <a href="#aula00">00</a> · <a href="#aula01">01</a> · <a href="#aula02">02</a> · <a href="#aula03">03</a> · <a href="#aula04">04</a> · <a href="#aula05">05</a> · <a href="#aula06">06</a> · <a href="#aula07">07</a> · <a href="#aula08">08</a> · <a href="#aula09">09</a> · <a href="#aula10">10</a> · <a href="#aula11">11</a> · <a href="#aula12">12</a> · <a href="#aula13">13</a> · <a href="#aula14">14</a></p>
-<p><strong>Si mañana empezás por 00</strong>, llevá dos cintas, una rueda de papel y la <a href="figuras/00-meta.svg">imagen del desafío</a>. Decí «El robot ya responde a Python. Le puedo pedir 1 m/s. ¿Qué programa escribirían para recorrer tres metros?». Esperá la propuesta de tres segundos. Antes de avanzar, escuchá si alguien distingue la velocidad que pidió de la que realmente tuvo. <a href="#aula00">Abrir la ficha 00</a>.</p>
-<table>
-<thead>
-<tr>
-<th>Minutos de preparación</th>
-<th>Qué dejar listo</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>0–4</td>
-<td>Elegí la ficha y leé la apertura y «Cuándo avanzar». Decidí qué observación te permitiría avanzar.</td>
-</tr>
-<tr>
-<td>4–12</td>
-<td>Abrí la práctica y el recurso sugerido. Ensayá el cambio de una sola variable. Si el equipo falla, prepará la alternativa en papel.</td>
-</tr>
-<tr>
-<td>12–17</td>
-<td>Buscá en <a href="#p23">soluciones</a> una respuesta distinta de la tuya y elegí una repregunta. Guardá la solución antes de proyectar.</td>
-</tr>
-<tr>
-<td>17–20</td>
-<td>Elegí la comprobación de salida y prepará la <a href="#piloto">ficha piloto</a>.</td>
-</tr>
-</tbody>
-</table>
-<p>Durante la clase dejá la ficha a tu lado y proyectá solo la práctica. Buscamos que puedan predecir, medir, programar y defender una decisión. Cuando alguien propone otra vía, pedile una observación que distinga las alternativas. Si necesitás ensayar, pedí «Leé <a href="#p24">TUTOR.md</a>, la ficha y la clase. Simulá un alumno que confunde la orden con la medición y esperá mi intervención».</p>
-<p><a id="mapadocente"></a></p>
-<h2>Mapa de conducción</h2>
-<p>Cada encuentro tiene <strong>120 min guiados estimados</strong>. La última columna agrega el trabajo autónomo del <a href="#p1">plan de 30 + 18 horas</a>. Instalación, descargas y compilación se miden aparte.</p>
-<table>
-<thead>
-<tr>
-<th>Ficha</th>
-<th>Capacidad observable</th>
-<th>Requisito</th>
-<th>Evidencia</th>
-<th style="text-align: right;">Autónomo</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><a href="#aula00">00</a></td>
-<td>Defender la llegada a 3 m</td>
-<td>Papel o editor</td>
-<td>Hipótesis, lazo y traza</td>
-<td style="text-align: right;">30 min</td>
-</tr>
-<tr>
-<td><a href="#aula01">01</a></td>
-<td>Recuperar el mismo archivo desde la PC y el aula</td>
-<td>Terminal y permisos</td>
-<td>Dos rutas y tres variables</td>
-<td style="text-align: right;">30 min</td>
-</tr>
-<tr>
-<td><a href="#aula02">02</a></td>
-<td>Separar una orden de un cambio de pose</td>
-<td>Aula verificada</td>
-<td>Grafo y tres estados</td>
-<td style="text-align: right;">30 min</td>
-</tr>
-<tr>
-<td><a href="#aula03">03</a></td>
-<td>Demostrar publicación desde otro proceso</td>
-<td>Pose y Twist</td>
-<td>Orden observada y contador</td>
-<td style="text-align: right;">60 min</td>
-</tr>
-<tr>
-<td><a href="#aula04">04</a></td>
-<td>Localizar un ejecutable instalado</td>
-<td>Scripts y workspace</td>
-<td>Prefijo, dos nombres y pulso</td>
-<td style="text-align: right;">60 min</td>
-</tr>
-<tr>
-<td><a href="#aula05">05</a></td>
-<td>Medir intervalos y detectar pose vieja</td>
-<td>Relojes y callbacks</td>
-<td>Dos ventanas y un corte</td>
-<td style="text-align: right;">60 min</td>
-</tr>
-<tr>
-<td><a href="#aula06">06</a></td>
-<td>Elegir entre flujo, pedido y meta</td>
-<td>Nodos y tipos</td>
-<td>Tres lecturas y resultado del giro</td>
-<td style="text-align: right;">60 min</td>
-</tr>
-<tr>
-<td><a href="#aula07">07</a></td>
-<td>Separar dos instancias y probar persistencia</td>
-<td>Interfaz Medida</td>
-<td>Tabla por zona y reinicio</td>
-<td style="text-align: right;">60 min</td>
-</tr>
-<tr>
-<td><a href="#aula08">08</a></td>
-<td>Contrastar descubrimiento, fiabilidad e historia</td>
-<td>Nombres resueltos</td>
-<td>Matriz y dos identificadores</td>
-<td style="text-align: right;">60 min</td>
-</tr>
-<tr>
-<td><a href="#aula09">09</a></td>
-<td>Reproducir entradas y medir cambios de ritmo</td>
-<td>QoS y tiempos</td>
-<td>Cuatro conteos y dos tasas</td>
-<td style="text-align: right;">60 min</td>
-</tr>
-<tr>
-<td><a href="#aula10">10</a></td>
-<td>Invertir una transformación en el plano</td>
-<td>Ángulos y coordenadas</td>
-<td>Dos consultas en ambos sentidos</td>
-<td style="text-align: right;">60 min</td>
-</tr>
-<tr>
-<td><a href="#aula11">11</a></td>
-<td>Vincular la unión del modelo con TF</td>
-<td>Marcos e inversa</td>
-<td>URDF y dos traslaciones</td>
-<td style="text-align: right;">60 min</td>
-</tr>
-<tr>
-<td><a href="#aula12">12</a></td>
-<td>Distinguir visualización y simulación</td>
-<td>URDF y TF</td>
-<td>Árbol y odometría o traza acotada</td>
-<td style="text-align: right;">60 min</td>
-</tr>
-<tr>
-<td><a href="#aula13">13</a></td>
-<td>Comparar dos controles desde el mismo origen</td>
-<td>Pose, Twist y tiempo</td>
-<td>Cuatro CSV y gráfica</td>
-<td style="text-align: right;">120 min</td>
-</tr>
-<tr>
-<td><a href="#aula14">14</a></td>
-<td>Defender cuatro llegadas y una parada ante silencio</td>
-<td>Ensayo de X y contrato</td>
-<td>Código propio, CSV y Twist externo</td>
-<td style="text-align: right;">270 min</td>
-</tr>
-</tbody>
-</table>
-<h3>Preparación común del laboratorio · 01 a 14</h3>
-<p><strong>PC</strong> significa terminal del anfitrión en la raíz del proyecto. <strong>Aula</strong> significa otra terminal de PC donde ejecutaste <code>make aula</code> y, adentro del contenedor, <code>cd ~/ros2_ws</code>. Cada letra identifica una terminal independiente. Los primeros 30 min de las fichas prácticas agrupan 20 de conceptos y 10 de predicción. Los últimos 30 agrupan 20 de programación y 10 de defensa. En 13 seguí su reparto específico de 25, 10, 40, 25 y 20 min. El <a href="#p21">entorno</a> se instala antes del encuentro. La clase 01 muestra el procedimiento.</p>
-<p>Desde 02, en PC comprobá <code>make iniciar</code>, <code>make diagnostico</code>, <code>make build</code> y <code>make nodos</code>. Esperá cero fallos y un aula libre antes de abrir los programas propios. Si aparecen nodos ajenos, suspendé la práctica. Solo usamos simulación. Con varios grupos en una PC turná la ejecución. Usá copias en practicas y seguí la práctica enlazada para los bloques completos. Las salidas de las fichas son expectativas. Una discusión en papel deja pendiente la verificación experimental.</p>
-<p>Para cerrar, Ctrl+C en cada proceso, <code>exit</code> en cada aula y <code>make detener</code> en PC cuando haya terminado todo el grupo. Para el banco aislado seguí su <a href="#p18">contrato</a>.</p>
-<p><a id="aula00"></a></p>
-<h2>00 · ¿Cómo sabemos que un robot se movió?</h2>
-<p><a href="#p3">Práctica 00</a> · <a href="#sol00">Respuestas</a> · <a href="#mapadocente">Mapa</a> · <a href="#p22">Evaluación</a></p>
-<h3>🎯 Qué queremos que descubran</h3>
-<p>Que puedan defender con qué evidencia aceptarían una llegada, qué supuesto fallaría y para qué conviene separar la medición, el control y el registro.</p>
-<h3>🧰 Antes de entrar al aula</h3>
-<p>Dos cintas, un disco con una marca, papel y la <a href="#p3">clase abierta</a>. Sin comandos ni instalación. Si falla el proyector, trazá una recta de 0 a 3 m, una pared a 5 m del sensor y una línea de tiempo de tres segundos. Reservá las curvas hasta que el grupo anticipe qué espera ver.</p>
-<h3>💬 Cómo empezar</h3>
-<p>«Ya logramos que nuestro robot avance y se detenga desde Python. Podemos pedirle 1 m/s y queremos que su centro recorra tres metros. ¿Qué programa escribirían?»</p>
-<p>Dejá unos segundos de silencio. Anotá la primera propuesta tal como salga. Si proponen medir de entrada, pedí comparar su solución con esperar tres segundos. La primera distinción que buscás es quién puede observar dónde quedó el robot.</p>
-<h3>⏱️ Secuencia sugerida</h3>
-<table>
-<thead>
-<tr>
-<th>Tramo</th>
-<th>Qué mostrás y hacés</th>
-<th>Qué hace el grupo y cómo seguir</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><a href="#movimiento00">A · 1–3</a> · 25 min</td>
-<td>5 min de programa, 12 con <a href="figuras/00-rueda.svg">la rueda</a> y 8 levantando el chasis.</td>
-<td>Predicen la cuenta, marcan una vuelta y confrontan giro con traslación. Si el eje gira igual en el aire, ¿qué medir en el chasis?</td>
-</tr>
-<tr>
-<td><a href="#sensores00">B · 4–8</a> · 25 min</td>
-<td>7 min de IMU, 8 para <a href="figuras/00-historias.svg">dos historias</a> y 10 con <a href="figuras/00-pared.svg">la pared</a>.</td>
-<td>Distinguen aceleración y velocidad, estiman 2,4 m y discuten el cero anterior al arranque. Conservá la objeción hasta reconstruir el transitorio.</td>
-</tr>
-<tr>
-<td><a href="#tiempo00">C · 9–12</a> · 35 min</td>
-<td>10 min para el <a href="figuras/00-muestreo.svg">pulso</a>, 8 para el <a href="figuras/00-tiempos.svg">cronograma</a> y 17 para el bucle.</td>
-<td>Comparan los viajes, escriben la condición de parada y prueban una pared que siempre devuelve 5 m. ¿Qué pasa si la lectura bloquea el reloj?</td>
-</tr>
-<tr>
-<td><a href="#control00">D · 13–15</a> · 20 min</td>
-<td>6 min con <a href="figuras/00-lazos.svg">los lazos</a>, 9 con <a href="figuras/00-freno.svg">el freno</a>, 5 para reducir la velocidad.</td>
-<td>Ubican el signo del error y separan demora de frenado. Ahora hay que decidir quién ejecuta cada tarea.</td>
-</tr>
-<tr>
-<td><a href="#arquitectura00">D · 16</a> · 15 min</td>
-<td>5 min para hilos y MQTT, 5 con <a href="figuras/00-ros.svg">el grafo</a> y la grabación, 5 para simulación, pose y <a href="figuras/00-tortuga.svg">la tortuga</a>.</td>
-<td>Reemplazan el LiDAR, contrastan grabación y simulación y retoman el reloj de recepción. Pedí una evidencia de movimiento independiente de la orden.</td>
-</tr>
-<tr>
-<td><a href="#cierre00">Cierre autónomo</a> · 30 min</td>
-<td>Dejá disponibles la autoevaluación y la bitácora.</td>
-<td>Responden durante 20 min y en 10 min revisan su primera hipótesis.</td>
-</tr>
-</tbody>
-</table>
-<p><strong>El hilo que conviene sostener.</strong> En 10 y 11 escribí 0⁻, 1, 2 y 3 s. En los cuatro instantes se registran 0 m/s². La primera lectura precede al arranque. A 1 Hz el pulso de 4 m/s² durante 200 ms cae entre lecturas. En otro ensayo se adquiere a 100 Hz, se publica y recibe a 50 Hz y se consulta solo el último dato a 1 Hz. De las 20 muestras del pulso llegan diez y se sobrescriben antes del cálculo. Un lote con marcas temporales puede conservar las diez. Preguntá cómo medir las llegadas y dejá la respuesta pendiente.</p>
-<p>Recién en 16, después de presentar la tortuga y su pose, recuperá <code>ros2 topic hz /turtle1/pose</code>. La traza de la clase da 62,506 Hz o unos 16 ms entre recepciones del observador. Pedí explicar por qué desconoce la tasa interna. Si el controlador pide frenar antes, la grabación repite las entradas de ayer. En un simulador en lazo cerrado la orden nueva puede cambiar la posición siguiente.</p>
-<details>
-<summary>¿Y si tengo solo 60 minutos o un grupo de 15?</summary>
-<p>Para una introducción abreviada, usá 10 min para el programa y la rueda suspendida, 10 para la IMU y la pared, 15 para los dos registros y el plazo, 5 para la inercia, 15 para la etapa 16 y 5 para defender una llegada. Dejá las cuentas detalladas y la práctica pendiente para otro encuentro. No equivale a completar las dos horas. Con 15 participantes, formá cinco tríos. En cada viaje una persona propone la orden, otra interpreta el instrumento y otra cuestiona el supuesto. Rotá esos papeles antes de la pared.</p>
-</details>
-<h3>🧠 Cómo conducir la conversación</h3>
-<table>
-<thead>
-<tr>
-<th>Si proponen…</th>
-<th>Intervención</th>
-<th>Qué escuchar</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Tres segundos</td>
-<td>¿Y si cambia la carga?</td>
-<td>La referencia no mide la velocidad real.</td>
-</tr>
-<tr>
-<td>Contar vueltas</td>
-<td>¿Qué marcaría con las ruedas en el aire?</td>
-<td>El cálculo supone rodadura sin deslizamiento.</td>
-</tr>
-<tr>
-<td>Una IMU</td>
-<td>¿Qué marca el eje horizontal en un tren a velocidad constante?</td>
-<td>Reposo y MRU pueden coincidir.</td>
-</tr>
-<tr>
-<td>Un LiDAR</td>
-<td>¿Qué pasa si se mueve la pared?</td>
-<td>La geometría y la referencia importan.</td>
-</tr>
-<tr>
-<td>Frenar sobre la cinta</td>
-<td>¿Dónde terminará cuando se detenga?</td>
-<td>Espera e inercia suman recorrido.</td>
-</tr>
-<tr>
-<td>Hilos y MQTT</td>
-<td>¿Qué debe mantenerse si cambiamos de sensor?</td>
-<td>Formato, unidades y tiempo permiten reutilizar herramientas.</td>
-</tr>
-</tbody>
-</table>
-<h3>⚠️ Dificultades frecuentes</h3>
-<p>Si aparece −5 u en un intervalo sin dato, tapá un extremo y pedí identificar los dos valores que se restaron. Si esperan exactamente 3 m, pasá de 2,99 a 3,01. Si atribuyen la parada al supervisor, pedí seguir su flecha hasta el motor. <a href="#sol00">Pistas adicionales y variantes</a>.</p>
-<h3>🚦 Cuándo avanzar</h3>
-<p>Pedí que distingan pedido y medición, cierren el lazo con una referencia y reconozcan un límite de su prueba. Si falta una de las tres piezas, repetí el ensayo con el chasis quieto y las ruedas girando.</p>
-<h3>🔬 Comprobación</h3>
-<p>La pared retrocede medio metro durante el viaje. Si el alcance disminuye tres metros, ¿qué desplazamiento defenderían respecto del piso? Escuchá si fijan la dirección de la pared antes de sumar.</p>
-<h3>🏁 Cierre</h3>
-<p>Volvé al programa inicial. ¿Qué registro pedirían para creer el mensaje «Objetivo alcanzado»? En 01 habrá que conseguir que esa evidencia siga disponible al cerrar la terminal.</p>
-<h3>📝 Después de clase</h3>
-<p>Registrá el primer cambio de hipótesis y el minuto en que ocurrió. <a href="#piloto">Ficha piloto</a> · <a href="#rutasdoc">Intervenciones opcionales</a>.</p>
-<details>
-<summary>Cómo acompañar las dudas y qué se observó en la tutoría</summary>
-<h3>Cómo acompañar la lectura</h3>
-<p>Dejá dos marcas a la vista durante toda la clase. Cada vez que aparezca un instrumento nuevo, volvé a señalar la segunda y preguntá qué puede afirmar ahora el programa sobre esa marca. Dejá tiempo para pensar, incluso si nadie quiere escribir. Si el silencio se alarga, ofrecé una pista que pueda probar con el dibujo. Evitá mostrar de antemano la curva que resuelve la pregunta.</p>
-<p>Cuando aparezca una respuesta parcialmente correcta, guardala en la hoja. Por ejemplo, ante «va a oscilar siempre igual», separá las dos predicciones. Primero comprobá si cambia de lado. Después pedí que compare la distancia a la cinta en dos regresos. Dejá que busque una ganancia para la cual su idea original sí funcione. Si la dificultad está en el álgebra, tapá el producto del último término hasta que reconozca la resta que ya conoce.</p>
-<p>Aprovechá experiencias de instrumentación. Una pantalla que sigue actualizándose con un sensor congelado permite recuperar el arranque que se perdió entre muestras. Preguntá qué reloj mirarían en cada caso. Para llegar a ROS 2, dejá que propongan su propia organización, incluso con hilos y MQTT, y recorran una lectura desde el instrumento hasta el motor antes de dar nombres a las conexiones.</p>
-<p>En la etapa 16, dale tiempo a la solución con Python y MQTT. Si el grupo puede explicar cómo sumaría una pantalla sin tocar el sensor, ya tiene una base para reconocer el mismo patrón en ROS 2. Planteá el cambio de metros a centímetros antes de nombrar la interfaz. Para cerrar, recuperá la prueba de campo. Si un controlador nuevo frena antes al reproducir una grabación, ¿qué hará la siguiente lectura de la pared? La evidencia de comprensión es que el grupo distinga comparar órdenes con las mismas entradas de cambiar una trayectoria simulada. Reservá unos 15 de los 35 minutos del bloque D para este desenlace.</p>
-<p>El relato principal llega a la tortuga, la autoevaluación y la bitácora antes del mapa de profundizaciones. Los desplegables sirven para contrastar una hipótesis o rehacer una cuenta. Quien estudia solo debería poder volver al hilo siguiendo las dos marcas. En el piloto, registrá dónde tuvo que retroceder porque faltaba una explicación y dónde volvió por curiosidad. Son dos señales distintas.</p>
-<h3>Registro pedagógico de la tutoría de 00</h3>
-<p>La conversación dejó una pista para enseñar esta clase. El estudiante podía proponer una arquitectura y, al mismo tiempo, necesitar que se detuviera la deducción en un cambio de signo. Alterná el dibujo, una cuenta con unidades y una predicción. Abrí la respuesta solo después de escuchar el argumento. Las observaciones siguientes corresponden a la tutoría. Las actividades de comprobación son propuestas para la próxima sesión.</p>
-<ul>
-<li><strong>Matemática.</strong> Pidió volver al paso que produce 1 − KpT. Anticipó oscilación sostenida cuando el factor era −0,5 y luego identificó la ganancia de 20 s⁻¹. Calculó correctamente el límite de 7,5 Hz pero lo atribuyó a Nyquist. Pedí separar el origen de cada desigualdad.</li>
-<li><strong>Instrumentación.</strong> Cuestionó el signo del delta de alcance. Reconoció dos explicaciones para una discrepancia y la dificultad de distinguir reposo de MRU con la IMU. Propuso frenar o invertir para observar el transitorio. Conservá esa idea como simulación, exigiendo escribir primero la velocidad inicial.</li>
-<li><strong>Control y software.</strong> La preocupación por datos viejos abrió la discusión sobre recepción y adquisición. Propuso hilos y MQTT para desacoplar tareas. Pedí que contraste el caso de un sensor que repite datos con el de un callback que deja de ejecutarse.</li>
-<li><strong>Comunicaciones.</strong> La hipótesis de broadcast permitió introducir multicast. La propuesta de fijar tipos antes de transmitir permitió distinguir caracteres, tipo numérico y semántica de una temperatura. Pedí un ejemplo de error silencioso además de una excepción.</li>
-</ul>
-</details>
-<p><a id="aula01"></a></p>
-<h2>01 · Un entorno reproducible</h2>
-<p><a href="#p4">Práctica 01</a> · <a href="#sol01">Respuestas</a> · <a href="#mapadocente">Mapa</a> · <a href="#p22">Evaluación</a></p>
-<h3>🎯 Qué queremos que descubran</h3>
-<p>Recuperar el mismo archivo desde la PC y el aula.</p>
-<h3>🧰 Antes de entrar al aula</h3>
-<p>PC A, desde la raíz, pedí <code>pwd</code>, <code>ls</code>, <code>make pruebas</code>, <code>make iniciar</code>, <code>make estado</code>, <code>make diagnostico</code>, <code>make build</code> y <code>make nodos</code> de a uno. Esperá servicio humble activo, cero fallos, dos paquetes compilados y dominio libre. Si falla, trabajá con los dos montajes de <a href="../compose.yaml">Compose</a> y retomá la prueba después.</p>
-<h3>💬 Cómo empezar</h3>
-<p>«Guardaste el programa adentro y mañana te cambian el contenedor. ¿Dónde lo buscarías?» Esperá que señalen una carpeta concreta antes de dibujar el montaje.</p>
-<h3>⏱️ Secuencia sugerida</h3>
-<table>
-<thead>
-<tr>
-<th>Minutos</th>
-<th>Intervención, recurso y trabajo del grupo</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>0–30</td>
-<td>Mostrá el esquema de carpetas. Cada pareja predice qué vería en A al escribir en B.</td>
-</tr>
-<tr>
-<td>30–75</td>
-<td>PC B abre <code>make aula</code>. Dentro de B pedí <code>echo "$ROS_DISTRO $ROS_DOMAIN_ID $ROS_LOCALHOST_ONLY"</code>. En <code>humble 25 1</code>, humble identifica la distribución, 25 el dominio y 1 la comunicación local al equipo. Que ejecute <code>cd ~/ros2_ws</code>, <code>mkdir -p practicas</code> y <code>mktemp practicas/prueba.XXXXXX</code>. El estudiante anota el nombre y sale con <code>exit</code>. En la PC A lo busca con <code>ls ros2_ws/practicas</code>.</td>
-</tr>
-<tr>
-<td>75–90</td>
-<td>En equipo propio, con procesos cerrados, A hace <code>make detener</code> y <code>make iniciar</code>. B reabre con <code>make aula</code>, repite el echo de las tres variables y ejecuta <code>ls ~/ros2_ws/practicas</code>. Desde /tmp probá una ruta relativa para explicar un fallo.</td>
-</tr>
-<tr>
-<td>90–120</td>
-<td>Pedí leer ROS_DISTRO en entorno.py con y sin variable. Que defienda por qué el mismo archivo se ve desde dos rutas.</td>
-</tr>
-</tbody>
-</table>
-<h3>🧠 Cómo conducir la conversación</h3>
-<table>
-<thead>
-<tr>
-<th>Si dicen…</th>
-<th>Repregunta</th>
-<th>Qué escuchar</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Cerrar B borra el archivo</td>
-<td>¿Qué podés abrir desde A con B cerrada?</td>
-<td>Sesión y almacenamiento son cosas distintas.</td>
-</tr>
-<tr>
-<td>Git lo guardó</td>
-<td>¿Cuál de los pasos creó un commit?</td>
-<td>El montaje comparte los bytes en el momento.</td>
-</tr>
-</tbody>
-</table>
-<h3>⚠️ Dificultades frecuentes</h3>
-<p><strong>Busca el archivo en /tmp.</strong> Seguí el montaje desde la PC. Compará el mismo nombre tras reiniciar. Como comprobación gráfica aparte, identificá el renderizador en la salida de <code>make gpu</code> en PC.</p>
-<h3>🚦 Cuándo avanzar</h3>
-<p>Relaciona ./ros2_ws con /home/ubuntu/ros2_ws y explica humble, 25 y 1 tras reabrir. Si duda, escribí una palabra en el archivo único desde la PC y pedí leerla en B.</p>
-<h3>🔬 Comprobación</h3>
-<p>¿Dónde crearías una copia editable de un ejemplo de /curso y por qué?</p>
-<h3>🏁 Cierre</h3>
-<p>El archivo sigue allí. ¿Qué componentes aparecen solo mientras se ejecuta el simulador?</p>
-<h3>📝 Después de clase</h3>
-<p>Anotá qué ruta confundió y cuánto llevó la instalación aparte.</p>
-<p><a id="aula02"></a></p>
-<h2>02 · Leer el grafo</h2>
-<p><a href="#p5">Práctica 02</a> · <a href="#sol02">Respuestas</a> · <a href="#mapadocente">Mapa</a> · <a href="#p22">Evaluación</a></p>
-<h3>🎯 Qué queremos que descubran</h3>
-<p>Separar una orden de un cambio de pose.</p>
-<h3>🧰 Antes de entrar al aula</h3>
-<p>PC B <code>make sim</code>, C <code>make mando</code>. Esperá ventana y foco en C. Si no hay pantalla, usá la <a href="#arquitectura00">traza de cuatro filas</a> para clasificar intervalos y dejá pendiente medir la tasa.</p>
-<h3>💬 Cómo empezar</h3>
-<p>«Giro en el lugar. ¿Qué campo esperás que cambie?» Dejá que elijan un campo antes de pulsar una tecla.</p>
-<h3>⏱️ Secuencia sugerida</h3>
-<table>
-<thead>
-<tr>
-<th>Minutos</th>
-<th>Intervención, recurso y trabajo del grupo</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>0–30</td>
-<td>Reservá los primeros diez minutos para la experiencia inicial de 02. Aula A compara <code>ros2 node list</code> y <code>ros2 topic list -t</code> antes y después de abrir B y C. Dibujá las flechas y pedí predicciones para giro y avance.</td>
-</tr>
-<tr>
-<td>30–75</td>
-<td>En A alterná <code>ros2 topic echo /turtle1/pose --once</code> y <code>ros2 topic echo /turtle1/cmd_vel</code>. El grupo pulsa ← y ↑ por separado en C, registra x, y, theta y mide diez segundos con <code>ros2 topic hz /turtle1/pose</code>.</td>
-</tr>
-<tr>
-<td>75–90</td>
-<td>Retirá el foco de C y recuperalo. Contrastá <code>ros2 topic info /turtle1/pose -v</code> con y sin otro lector. Mostrá el grafo con PC D <code>make grafico</code>.</td>
-</tr>
-<tr>
-<td>90–120</td>
-<td>Pedí convertir theta a grados en grados.py y defender qué siguió llegando en reposo.</td>
-</tr>
-</tbody>
-</table>
-<h3>🧠 Cómo conducir la conversación</h3>
-<table>
-<thead>
-<tr>
-<th>Si dicen…</th>
-<th>Repregunta</th>
-<th>Qué escuchar</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Suben los Hz al acelerar</td>
-<td>¿Qué unidad tiene linear.x?</td>
-<td>Frecuencia de mensajes y rapidez se miden por separado.</td>
-</tr>
-<tr>
-<td>No hay orden porque falló el simulador</td>
-<td>¿Dónde está el foco y quién sigue publicando?</td>
-<td>Una pose repetida aporta información.</td>
-</tr>
-</tbody>
-</table>
-<h3>⚠️ Dificultades frecuentes</h3>
-<p><strong>Dibuja echo como emisor de Pose.</strong> Mirá qué contador cambia. Al cerrarlo baja el número de lectores. El simulador sigue publicando.</p>
-<h3>🚦 Cuándo avanzar</h3>
-<p>Distingue reposo, giro y avance con dos poses y una orden. Si falta, aislá un giro puro y compará theta.</p>
-<h3>🔬 Comprobación</h3>
-<p>Con dos lectores de pose, cerrá uno. ¿Qué conexión debería sobrevivir?</p>
-<h3>🏁 Cierre</h3>
-<p>La flecha representa un mensaje enviado. ¿Alcanza con construirlo en Python?</p>
-<h3>📝 Después de clase</h3>
-<p>Guardá el grafo antes y después y el foco que permitió recuperar el mando.</p>
-<p><a id="aula03"></a></p>
-<h2>03 · Tu primer nodo</h2>
-<p><a href="#p6">Práctica 03</a> · <a href="#sol03">Respuestas</a> · <a href="#mapadocente">Mapa</a> · <a href="#p22">Evaluación</a></p>
-<h3>🎯 Qué queremos que descubran</h3>
-<p>Demostrar publicación desde otro proceso.</p>
-<h3>🧰 Antes de entrar al aula</h3>
-<p>PC A <code>make sim</code>, aula C <code>ros2 topic echo /turtle1/cmd_vel</code>. Esperá silencio hasta publicar. Sin simulador, C puede recibir igual. Sin aula, trazá las llamadas de <a href="../curso/01_turtlesim/README.md">los scripts</a>.</p>
-<h3>💬 Cómo empezar</h3>
-<p>«La consola imprime 0,7. ¿Quién más se enteró?» Dejá que propongan un test independiente.</p>
-<h3>⏱️ Secuencia sugerida</h3>
-<table>
-<thead>
-<tr>
-<th>Minutos</th>
-<th>Intervención, recurso y trabajo del grupo</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>0–30</td>
-<td>Mostrá los scripts 01 y 02 de la práctica. El grupo marca qué operación sale del proceso y anticipa la salida de C.</td>
-</tr>
-<tr>
-<td>30–75</td>
-<td>En aula B copiá los ejemplos según 03. Dentro de practicas/nodos ejecutá <code>python3 01_movimiento.py</code> y <code>python3 02_publicar.py</code>. Compará con C. Cambiá linear.x a 0.4 en la copia y repetí.</td>
-</tr>
-<tr>
-<td>75–90</td>
-<td>Cerrá A y C. Que expliquen el aviso sin suscriptores y recuperen primero C. Mostrá cómo spin entrega trabajo a los lectores.</td>
-</tr>
-<tr>
-<td>90–120</td>
-<td>En 04_color.py contá invocaciones. Pedí demostrar la décima lectura aun con RGB fijo.</td>
-</tr>
-</tbody>
-</table>
-<h3>🧠 Cómo conducir la conversación</h3>
-<table>
-<thead>
-<tr>
-<th>Si dicen…</th>
-<th>Repregunta</th>
-<th>Qué escuchar</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Imprimir manda la orden</td>
-<td>¿Qué cambió en C al correr 01?</td>
-<td>Construir en memoria difiere de publicar.</td>
-</tr>
-<tr>
-<td>Color quieto implica silencio</td>
-<td>¿Dónde pondrías el contador respecto del filtro?</td>
-<td>Cada callback cuenta aunque el valor se repita.</td>
-</tr>
-</tbody>
-</table>
-<h3>⚠️ Dificultades frecuentes</h3>
-<p><strong>Presenta el print como recepción.</strong> ¿Qué observa otro proceso? Exigí que echo indique el nuevo valor y revisá el contador con color constante.</p>
-<h3>🚦 Cuándo avanzar</h3>
-<p>Otro proceso muestra 0.4 y explica quién invoca recibir. Si duda, rodeá publish y la suscripción en archivos distintos.</p>
-<h3>🔬 Comprobación</h3>
-<p>¿Cómo mostrarías cada quinta pose aunque theta nunca cambie?</p>
-<h3>🏁 Cierre</h3>
-<p>Ya tenemos un emisor. ¿Cómo lo abrirías sin recordar su ruta?</p>
-<h3>📝 Después de clase</h3>
-<p>Registrá si separó salida local, entrega y movimiento.</p>
-<p><a id="aula04"></a></p>
-<h2>04 · Del script al paquete</h2>
-<p><a href="#p7">Práctica 04</a> · <a href="#sol04">Respuestas</a> · <a href="#mapadocente">Mapa</a> · <a href="#p22">Evaluación</a></p>
-<h3>🎯 Qué queremos que descubran</h3>
-<p>Localizar un ejecutable instalado.</p>
-<h3>🧰 Antes de entrar al aula</h3>
-<p>Aula B <code>colcon list --base-paths src</code>. Esperá avances y curso_interfaces en el workspace principal. Si falla, seguí <a href="../ros2_ws/src/avances/setup.py">setup.py</a> desde el nombre hasta main en papel.</p>
-<h3>💬 Cómo empezar</h3>
-<p>«El módulo existe. ¿Por qué una terminal dice que el paquete falta?» Esperá una hipótesis sobre rutas antes de nombrar el overlay.</p>
-<h3>⏱️ Secuencia sugerida</h3>
-<table>
-<thead>
-<tr>
-<th>Minutos</th>
-<th>Intervención, recurso y trabajo del grupo</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>0–30</td>
-<td>Mostrá el esquema de 04. El grupo predice qué descubrirán colcon y una terminal nueva.</td>
-</tr>
-<tr>
-<td>30–75</td>
-<td>En B creá el workspace secundario y registrá latido según 04. Desde practicas/ws compilá con <code>colcon build --symlink-install --base-paths src</code>. En aula C desde ~/ros2_ws compará <code>ros2 pkg prefix pulso_aula</code> antes y después de <code>source practicas/ws/install/setup.bash</code>.</td>
-</tr>
-<tr>
-<td>75–90</td>
-<td>Dejá otra terminal sin cargar. Compará prefijos y los dos listados de colcon. Que identifiquen una instalación anterior sin borrarla.</td>
-</tr>
-<tr>
-<td>90–120</td>
-<td>Registrá un alias, recompilá y recargá. C ejecuta <code>ros2 run pulso_aula latido</code> y B escucha <code>ros2 topic echo /curso/pulso --once</code>. Defendé qué función llaman ambos nombres.</td>
-</tr>
-</tbody>
-</table>
-<h3>🧠 Cómo conducir la conversación</h3>
-<table>
-<thead>
-<tr>
-<th>Si dicen…</th>
-<th>Repregunta</th>
-<th>Qué escuchar</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>El source cambia todas las ventanas</td>
-<td>¿Qué muestra una terminal nueva?</td>
-<td>El entorno pertenece a la sesión.</td>
-</tr>
-<tr>
-<td>Ya edité setup.py</td>
-<td>¿Qué lista ros2 pkg executables pulso_aula?</td>
-<td>Registrar exige reconstruir.</td>
-</tr>
-</tbody>
-</table>
-<h3>⚠️ Dificultades frecuentes</h3>
-<p><strong>Encuentra latido sin cargar el segundo entorno.</strong> Pedí la ruta completa. Contrastá prefix con los dos listados en una terminal limpia.</p>
-<h3>🚦 Cuándo avanzar</h3>
-<p>Ubica dos comandos en el prefijo secundario y verifica un pulso. Si falta, seguí la cadena módulo, registro, instalación y entorno.</p>
-<h3>🔬 Comprobación</h3>
-<p>Si renombrás solo el ejecutable, ¿qué importación permanece igual?</p>
-<h3>🏁 Cierre</h3>
-<p>Encontramos el emisor. ¿Cada cuánto llega su pulso?</p>
-<h3>📝 Después de clase</h3>
-<p>Anotá qué terminal cargó cada entorno y cómo se detectó.</p>
-<p><a id="aula05"></a></p>
-<h2>05 · Tiempo y estado</h2>
-<p><a href="#p8">Práctica 05</a> · <a href="#sol05">Respuestas</a> · <a href="#mapadocente">Mapa</a> · <a href="#p22">Evaluación</a></p>
-<h3>🎯 Qué queremos que descubran</h3>
-<p>Medir intervalos y detectar pose vieja.</p>
-<h3>🧰 Antes de entrar al aula</h3>
-<p>PC A <code>make sim</code>. Prepará la copia de 06_distancia.py indicada en 05. Sin aula, usá recepciones hipotéticas a 0, 90 y 200 ms para calcular dispersión.</p>
-<h3>💬 Cómo empezar</h3>
-<p>«El temporizador dice 0,2 s. ¿Qué medirías desde otra ventana?» Esperá que propongan un reloj y una unidad.</p>
-<h3>⏱️ Secuencia sugerida</h3>
-<table>
-<thead>
-<tr>
-<th>Minutos</th>
-<th>Intervención, recurso y trabajo del grupo</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>0–30</td>
-<td>Mostrá la línea de tiempo de 05. El grupo ubica adquisición, recepción y callback y predice el efecto de reducir el período.</td>
-</tr>
-<tr>
-<td>30–75</td>
-<td>Aula B desde practicas/tiempo ejecuta <code>python3 06_distancia.py</code>. C usa <code>ros2 topic hz /curso/distancia</code> por 20 s. Repetí con 0.1 s y ventana nueva. Separá el ensayo de giro con 07_frecuencia.py a 10 y 5 Hz.</td>
-</tr>
-<tr>
-<td>75–90</td>
-<td>Cerrá A. Buscá la interrupción de distancia tras superar 0,5 s sin pose. Reabrí A y distinguí muestra nueva de número repetido.</td>
-</tr>
-<tr>
-<td>90–120</td>
-<td>Pedí imprimir edad en ms y justificar el reloj elegido con las dos ventanas.</td>
-</tr>
-</tbody>
-</table>
-<h3>🧠 Cómo conducir la conversación</h3>
-<table>
-<thead>
-<tr>
-<th>Si dicen…</th>
-<th>Repregunta</th>
-<th>Qué escuchar</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>La media garantiza regularidad</td>
-<td>¿Cuánto separa los tres instantes de la ficha?</td>
-<td>90 y 110 ms promedian 100 ms.</td>
-</tr>
-<tr>
-<td>Si duplico la tasa giro el doble</td>
-<td>¿Qué valor de giro lleva cada mensaje?</td>
-<td>Contenido y cadencia son independientes.</td>
-</tr>
-</tbody>
-</table>
-<h3>⚠️ Dificultades frecuentes</h3>
-<p><strong>Llama latencia a 100 ms de período.</strong> ¿Dónde está el instante de emisión? Revisá dos ventanas de 20 s y que la distancia deje de publicarse sin pose.</p>
-<h3>🚦 Cuándo avanzar</h3>
-<p>Justifica 5 y 10 Hz ideales y documenta la dispersión y el corte. Si falta, contá intervalos entre marcas.</p>
-<h3>🔬 Comprobación</h3>
-<p>Un callback tarda 150 ms en un ejecutor de un hilo. ¿Qué puede pasar con el timer de 100 ms?</p>
-<h3>🏁 Cierre</h3>
-<p>La distancia llega periódicamente. ¿Cómo pedirías un giro con un final identificable?</p>
-<h3>📝 Después de clase</h3>
-<p>Guardá períodos, ventana y condición de carga.</p>
-<p><a id="aula06"></a></p>
-<h2>06 · Elegir una interfaz</h2>
-<p><a href="#p9">Práctica 06</a> · <a href="#sol06">Respuestas</a> · <a href="#mapadocente">Mapa</a> · <a href="#p22">Evaluación</a></p>
-<h3>🎯 Qué queremos que descubran</h3>
-<p>Elegir entre flujo, pedido y meta.</p>
-<h3>🧰 Antes de entrar al aula</h3>
-<p>PC A <code>make sim</code>. Aula B <code>ros2 interface show curso_interfaces/msg/Medida</code> debe mostrar float32 distancia. Si falta el paquete, repasá el build y usá los tres diagramas de 06.</p>
-<h3>💬 Cómo empezar</h3>
-<p>«Quiero saber si el giro terminó. ¿Me alcanza con saber que aceptaron el pedido?» Esperá que distingan aceptación y resultado.</p>
-<h3>⏱️ Secuencia sugerida</h3>
-<table>
-<thead>
-<tr>
-<th>Minutos</th>
-<th>Intervención, recurso y trabajo del grupo</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>0–30</td>
-<td>Mostrá los tres intercambios de 06. El grupo elige uno para crear, girar y medir.</td>
-</tr>
-<tr>
-<td>30–75</td>
-<td>Aula B llama /spawn con dos y envía RotateAbsolute con feedback según 06. Guardá aceptación, avance y estado final. Después B ejecuta <code>python3 /curso/02_telemetria/medida.py</code> y C <code>ros2 topic echo /lectura --once</code>.</td>
-</tr>
-<tr>
-<td>75–90</td>
-<td>Repetí Spawn con dos y mirá A. Cambiá solo el nombre y explicá por qué la acción necesita el nombre efectivo.</td>
-</tr>
-<tr>
-<td>90–120</td>
-<td>Adaptá el lector Python a Medida. Contrastá tres valores y defendé cómo pedir una calibración cancelable.</td>
-</tr>
-</tbody>
-</table>
-<h3>🧠 Cómo conducir la conversación</h3>
-<table>
-<thead>
-<tr>
-<th>Si dicen…</th>
-<th>Repregunta</th>
-<th>Qué escuchar</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Todo puede ir por tópico</td>
-<td>¿Cómo identificarías una meta y su cancelación?</td>
-<td>Un protocolo propio también debe resolver el ciclo de vida.</td>
-</tr>
-<tr>
-<td>Recibí el último feedback</td>
-<td>¿Qué estado final confirmó el servidor?</td>
-<td>Progreso y resultado cumplen roles distintos.</td>
-</tr>
-</tbody>
-</table>
-<h3>⚠️ Dificultades frecuentes</h3>
-<p><strong>Interpreta aceptación como llegada.</strong> Buscá el último estado. Contrastá tres mensajes con echo y pedí justificar servicio para consulta, acción para trabajo cancelable.</p>
-<h3>🚦 Cuándo avanzar</h3>
-<p>Muestra tres recepciones y elige mecanismo por duración y respuesta. Si falta, ordená las flechas de la acción.</p>
-<h3>🔬 Comprobación</h3>
-<p>Elegí interfaz para consultar una vez la resolución de una cámara y para transmitir imágenes.</p>
-<h3>🏁 Cierre</h3>
-<p>Un lector funciona. ¿Cómo conectamos dos sensores con el mismo código?</p>
-<h3>📝 Después de clase</h3>
-<p>Registrá la decisión y la observación que la justificó.</p>
-<p><a id="aula07"></a></p>
-<h2>07 · Dos sensores</h2>
-<p><a href="#p10">Práctica 07</a> · <a href="#sol07">Respuestas</a> · <a href="#mapadocente">Mapa</a> · <a href="#p22">Evaluación</a></p>
-<h3>🎯 Qué queremos que descubran</h3>
-<p>Separar dos instancias y probar persistencia.</p>
-<h3>🧰 Antes de entrar al aula</h3>
-<p>Aula A <code>ros2 launch /curso/02_telemetria/dos.launch.py</code>. Esperá /este/sensor y /oeste/sensor. Si falla, resolvé en papel <a href="../curso/02_telemetria/dos.launch.py">launch</a> y <a href="../curso/02_telemetria/sensor.yaml">YAML</a>.</p>
-<h3>💬 Cómo empezar</h3>
-<p>«Cambiamos este a 3. ¿Qué leerá oeste mañana?» Pedí separar el instante actual del reinicio.</p>
-<h3>⏱️ Secuencia sugerida</h3>
-<table>
-<thead>
-<tr>
-<th>Minutos</th>
-<th>Intervención, recurso y trabajo del grupo</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>0–30</td>
-<td>Mostrá nombres relativos y selector YAML. El grupo predice los dos tópicos efectivos.</td>
-</tr>
-<tr>
-<td>30–75</td>
-<td>Aula B revisa <code>ros2 topic list -t</code> y ejecuta <code>ros2 param set /este/sensor valor 3.0</code>. Contrastá ambos canales con echo y reiniciá solo A.</td>
-</tr>
-<tr>
-<td>75–90</td>
-<td>Probá /este/lectura con el límite de 5 s de 07. Seguí el remapeo hasta /este/distancia y compará el resultado.</td>
-</tr>
-<tr>
-<td>90–120</td>
-<td>Agregá sur en una copia de los tres archivos. Defendé cuáles valores vienen del archivo y cuáles del proceso.</td>
-</tr>
-</tbody>
-</table>
-<h3>🧠 Cómo conducir la conversación</h3>
-<table>
-<thead>
-<tr>
-<th>Si dicen…</th>
-<th>Repregunta</th>
-<th>Qué escuchar</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>El YAML cambió</td>
-<td>¿Dónde se escribió en disco?</td>
-<td>El cambio dinámico vive en el nodo.</td>
-</tr>
-<tr>
-<td>Usaría nombres absolutos por zona</td>
-<td>¿Qué tendrías que editar al agregar sur?</td>
-<td>Un nombre relativo permite reutilizar el módulo.</td>
-</tr>
-</tbody>
-</table>
-<h3>⚠️ Dificultades frecuentes</h3>
-<p><strong>Lee el nombre previo al remapeo.</strong> Compará el nombre resuelto con la lista. Comprobá recepción en ambas zonas y repetí get tras reiniciar.</p>
-<h3>🚦 Cuándo avanzar</h3>
-<p>Identifica dos nodos, canales y valores tras reiniciar. Si falta, volvé a leer el parámetro sin cambiarlo.</p>
-<h3>🔬 Comprobación</h3>
-<p>¿Qué se mezclaría si ambos publicaran directamente en /distancia?</p>
-<h3>🏁 Cierre</h3>
-<p>Los nombres coinciden. ¿Por qué aun así podría haber silencio?</p>
-<h3>📝 Después de clase</h3>
-<p>Guardá las tres columnas temporales y el nombre que generó dudas.</p>
-<p><a id="aula08"></a></p>
-<h2>08 · Descubrimiento y calidad de servicio</h2>
-<p><a href="#p11">Práctica 08</a> · <a href="#sol08">Respuestas</a> · <a href="#mapadocente">Mapa</a> · <a href="#p22">Evaluación</a></p>
-<h3>🎯 Qué queremos que descubran</h3>
-<p>Contrastar descubrimiento, fiabilidad e historia.</p>
-<h3>🧰 Antes de entrar al aula</h3>
-<p>Aula A <code>ros2 doctor --report | grep -i middleware</code>. Prepará cuatro terminales de aula y la matriz de 08. Si no hay comunicación, representá escritor y lectores con tarjetas 1 y 2.</p>
-<h3>💬 Cómo empezar</h3>
-<p>«Veo ambos extremos y nadie recibe nada. ¿Qué compararías antes de tocar la red?» Esperá dos hipótesis.</p>
-<h3>⏱️ Secuencia sugerida</h3>
-<table>
-<thead>
-<tr>
-<th>Minutos</th>
-<th>Intervención, recurso y trabajo del grupo</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>0–30</td>
-<td>Mostrá oferta y solicitud. El grupo predice las cuatro parejas sin cambiar el tópico.</td>
-</tr>
-<tr>
-<td>30–75</td>
-<td>En A publicá /q a 2 Hz según 08. B escucha con el límite de 6 s. C inspecciona <code>ros2 topic info /q -v</code> mientras B está activo. Cambiá un perfil por vez y completá la matriz.</td>
-</tr>
-<tr>
-<td>75–90</td>
-<td>Cerrá el emisor. A ejecuta <code>python3 /curso/02_telemetria/historia.py</code>. Con el escritor vivo abrí lectores tardíos de distinta durabilidad. D confirma dos lectores. Esperá 10 s antes de Enter y compará identificadores.</td>
-</tr>
-<tr>
-<td>90–120</td>
-<td>Adaptá pulso.py a best_effort con profundidad uno. Defendé qué distingue compatibilidad de historia.</td>
-</tr>
-</tbody>
-</table>
-<h3>🧠 Cómo conducir la conversación</h3>
-<table>
-<thead>
-<tr>
-<th>Si dicen…</th>
-<th>Repregunta</th>
-<th>Qué escuchar</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>La red pierde todo</td>
-<td>¿Qué pasa si cambiás solo la solicitud?</td>
-<td>Un lector puede pedir más de lo ofrecido.</td>
-</tr>
-<tr>
-<td>Subiría la profundidad</td>
-<td>¿Qué recibió el lector volatile al llegar tarde?</td>
-<td>Durabilidad y profundidad tienen funciones distintas.</td>
-</tr>
-</tbody>
-</table>
-<h3>⚠️ Dificultades frecuentes</h3>
-<p><strong>Atribuye la historia a reliable.</strong> Fijá la fiabilidad y mirá los números. Contrastá tabla, perfiles e identificadores antes y después de Enter.</p>
-<h3>🚦 Cuándo avanzar</h3>
-<p>Identifica la pareja incompatible y separa muestra retenida de muestra en vivo. Si falta, fijá la fiabilidad y repetí el ingreso tardío.</p>
-<h3>🔬 Comprobación</h3>
-<p>El escritor se cierra antes de abrir otro lector. ¿Quién conserva la muestra transient_local?</p>
-<h3>🏁 Cierre</h3>
-<p>Para conservar la prueba más allá de ese proceso necesitamos un registro.</p>
-<h3>📝 Después de clase</h3>
-<p>Anotá perfiles efectivos y orden de arranque.</p>
-<p><a id="aula09"></a></p>
-<h2>09 · Registrar y reproducir</h2>
-<p><a href="#p12">Práctica 09</a> · <a href="#sol09">Respuestas</a> · <a href="#mapadocente">Mapa</a> · <a href="#p22">Evaluación</a></p>
-<h3>🎯 Qué queremos que descubran</h3>
-<p>Reproducir entradas y medir cambios de ritmo.</p>
-<h3>🧰 Antes de entrar al aula</h3>
-<p>PC A <code>make sim</code>. Aula B prepara carpeta única con mktemp según 09. Si falla, usá la traza de 0, 1 y 4 s del texto. La reproducción requiere dominio 71 local libre y solo observadores.</p>
-<h3>💬 Cómo empezar</h3>
-<p>«Ayer la tortuga se pasó. Si reproduzco los mensajes más despacio, ¿qué cambia?» Dejá que separen datos y reloj.</p>
-<h3>⏱️ Secuencia sugerida</h3>
-<table>
-<thead>
-<tr>
-<th>Minutos</th>
-<th>Intervención, recurso y trabajo del grupo</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>0–30</td>
-<td>Mostrá los cuatro canales de 09. El grupo predice qué será continuo y qué aparecerá en ráfagas.</td>
-</tr>
-<tr>
-<td>30–75</td>
-<td>B graba con el bloque de 09. C cambia background_r y envía cuatro órdenes a 2 Hz con dos lectores. Tras 30 s cortá la grabación y cerrá simulador y emisores. B consulta <code>ros2 bag info "$sesion/datos"</code>. Verificá cuatro conteos positivos.</td>
-</tr>
-<tr>
-<td>75–90</td>
-<td>Contrastá carpeta padre y datos. En B y otra aula C configurá dominio 71 local como en 09. Comprobá que esté vacío antes de abrir hz en C. B reproduce normal y a 0.5, reiniciando hz. Sin consumidores de órdenes.</td>
-</tr>
-<tr>
-<td>90–120</td>
-<td>Pedí calcular una tasa con duración cero contemplada y explicar por qué reproducir el evento no configura otro nodo.</td>
-</tr>
-</tbody>
-</table>
-<h3>🧠 Cómo conducir la conversación</h3>
-<table>
-<thead>
-<tr>
-<th>Si dicen…</th>
-<th>Repregunta</th>
-<th>Qué escuchar</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Igual conteo, misma regularidad</td>
-<td>¿Qué indican las separaciones entre mensajes?</td>
-<td>Los tiempos conservan las pausas.</td>
-</tr>
-<tr>
-<td>El evento cambia el fondo</td>
-<td>¿Quién llamó al servicio de parámetros?</td>
-<td>Una notificación documenta el cambio.</td>
-</tr>
-</tbody>
-</table>
-<h3>⚠️ Dificultades frecuentes</h3>
-<p><strong>Calcula tantos intervalos como muestras.</strong> Marcá las separaciones en papel. Pedí contrastar tamaño y conteos. A media velocidad se espera aproximadamente la mitad de Hz en una ventana suficiente.</p>
-<h3>🚦 Cuándo avanzar</h3>
-<p>Explica qué se mantuvo al variar la velocidad y aporta tamaños, duración y tasas. Si falta, separá tiempo grabado y tiempo de reproducción.</p>
-<h3>🔬 Comprobación</h3>
-<p>Con cuatro mensajes a 0, 1, 2 y 6 s, ¿qué tasa estimás entre el primero y el último?</p>
-<h3>🏁 Cierre</h3>
-<p>Ya sabemos cuándo. ¿En qué marco se midió la posición?</p>
-<h3>📝 Después de clase</h3>
-<p>Anotá los canales vacíos y cómo comprobaste el descubrimiento.</p>
-<p><a id="aula10"></a></p>
-<h2>10 · Marcos y tiempo</h2>
-<p><a href="#p13">Práctica 10</a> · <a href="#sol10">Respuestas</a> · <a href="#mapadocente">Mapa</a> · <a href="#p22">Evaluación</a></p>
-<h3>🎯 Qué queremos que descubran</h3>
-<p>Invertir una transformación en el plano.</p>
-<h3>🧰 Antes de entrar al aula</h3>
-<p>Prepará <a href="figuras/marcos.svg">los ejes</a> y dos aulas. Sin TF, girá papel transparente sobre el dibujo y verificá un punto de ida y vuelta.</p>
-<h3>💬 Cómo empezar</h3>
-<p>«El sensor está un metro adelante y mira a la izquierda. Desde él, ¿dónde queda la base?» Esperá que señalen un eje.</p>
-<h3>⏱️ Secuencia sugerida</h3>
-<table>
-<thead>
-<tr>
-<th>Minutos</th>
-<th>Intervención, recurso y trabajo del grupo</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>0–30</td>
-<td>Mostrá el dibujo de 10. El grupo marca orígenes y predice la inversa con yaw π/2.</td>
-</tr>
-<tr>
-<td>30–75</td>
-<td>Aula A ejecuta el publicador estático de 10. En B alterná <code>ros2 run tf2_ros tf2_echo base_link sensor</code> y el orden inverso. Registrá Translation y yaw. Cerrá ambos y repetí con yaw cero.</td>
-</tr>
-<tr>
-<td>75–90</td>
-<td>Consultá sensor2. Ante Invalid frame persistente, contrastá el nombre con /tf_static usando la durabilidad de 10.</td>
-</tr>
-<tr>
-<td>90–120</td>
-<td>Pedí programar la inversa para cualquier ángulo y recuperar el punto original por composición.</td>
-</tr>
-</tbody>
-</table>
-<h3>🧠 Cómo conducir la conversación</h3>
-<table>
-<thead>
-<tr>
-<th>Si dicen…</th>
-<th>Repregunta</th>
-<th>Qué escuchar</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Cambio solo el signo</td>
-<td>¿La base y el sensor miran al mismo lado?</td>
-<td>Primero hay que expresar el vector en los ejes correctos.</td>
-</tr>
-<tr>
-<td>Usaría un dibujo a escala</td>
-<td>¿Qué par numérico debería devolver TF?</td>
-<td>La construcción geométrica permite verificar la cuenta.</td>
-</tr>
-</tbody>
-</table>
-<h3>⚠️ Dificultades frecuentes</h3>
-<p><strong>Solo niega la traslación.</strong> ¿En qué ejes está escrita? Componé directa e inversa sobre un punto y exigí recuperar el original.</p>
-<h3>🚦 Cuándo avanzar</h3>
-<p>Obtiene (0,1) y (−1,0) en los respectivos ensayos. Si duda, poné yaw cero antes de girar la hoja.</p>
-<h3>🔬 Comprobación</h3>
-<p>Si el sensor gira mientras se toma una foto, ¿de qué instante pedirías la transformación?</p>
-<h3>🏁 Cierre</h3>
-<p>En vez de publicar cada unión a mano, ¿cómo describimos el montaje?</p>
-<h3>📝 Después de clase</h3>
-<p>Anotá el orden de los marcos y el signo que hubo que revisar.</p>
-<p><a id="aula11"></a></p>
-<h2>11 · Del dibujo al modelo</h2>
-<p><a href="#p14">Práctica 11</a> · <a href="#sol11">Respuestas</a> · <a href="#mapadocente">Mapa</a> · <a href="#p22">Evaluación</a></p>
-<h3>🎯 Qué queremos que descubran</h3>
-<p>Vincular la unión del modelo con TF.</p>
-<h3>🧰 Antes de entrar al aula</h3>
-<p>Cerrá el publicador de 10. Aula A <code>cat /curso/03_modelo/modelo.xacro</code>. Identificá el joint. Si falta Xacro, compará el <a href="../curso/03_modelo/modelo.urdf">modelo fijo</a> con el argumento del original.</p>
-<h3>💬 Cómo empezar</h3>
-<p>«Moví el cilindro y el sensor sigue en el mismo lugar según TF. ¿Puede pasar?» Esperá que señalen dos orígenes.</p>
-<h3>⏱️ Secuencia sugerida</h3>
-<table>
-<thead>
-<tr>
-<th>Minutos</th>
-<th>Intervención, recurso y trabajo del grupo</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>0–30</td>
-<td>Mostrá visual y joint. El grupo predice el efecto de duplicar dx en el soporte.</td>
-</tr>
-<tr>
-<td>30–75</td>
-<td>Aula A genera un archivo único según 11 con dx:=0.20 y ejecuta robot_state_publisher. B consulta <code>ros2 run tf2_ros tf2_echo base_link sensor</code>. Registrá xyz. Cerrá ambos y repetí con 0.10.</td>
-</tr>
-<tr>
-<td>75–90</td>
-<td>Generá otro URDF con otro:=1. Compará origin y localizá el argumento que realmente usa el joint.</td>
-</tr>
-<tr>
-<td>90–120</td>
-<td>Pedí sumar yaw en una copia y comprobar π/2. Que defiendan qué información proporciona el árbol.</td>
-</tr>
-</tbody>
-</table>
-<h3>🧠 Cómo conducir la conversación</h3>
-<table>
-<thead>
-<tr>
-<th>Si dicen…</th>
-<th>Repregunta</th>
-<th>Qué escuchar</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Cambiaría el origen visual</td>
-<td>¿Qué relación padre e hijo se modificó?</td>
-<td>Dibujo y marco se pueden desplazar por separado.</td>
-</tr>
-<tr>
-<td>El XML ya cambió</td>
-<td>¿Qué archivo está usando el publicador vivo?</td>
-<td>Hay que comprobar el modelo expandido y cargado.</td>
-</tr>
-</tbody>
-</table>
-<h3>⚠️ Dificultades frecuentes</h3>
-<p><strong>Desplaza el visual con TF intacto.</strong> Ubicá la unión padre e hijo. Verificá 0,10 m de diferencia horizontal y z constante.</p>
-<h3>🚦 Cuándo avanzar</h3>
-<p>Muestra cambio de 0,10 m en x y z constante. Si falta, compará ambos origin junto a la salida TF.</p>
-<h3>🔬 Comprobación</h3>
-<p>Si solo duplicás el radio del cilindro, ¿qué esperás de la traslación?</p>
-<h3>🏁 Cierre</h3>
-<p>Tenemos geometría. ¿Quién podría calcular una caída?</p>
-<h3>📝 Después de clase</h3>
-<p>Guardá el argumento usado y el valor leído.</p>
-<p><a id="aula12"></a></p>
-<h2>12 · Ver y simular</h2>
-<p><a href="#p15">Práctica 12</a> · <a href="#sol12">Respuestas</a> · <a href="#mapadocente">Mapa</a> · <a href="#p22">Evaluación</a></p>
-<h3>🎯 Qué queremos que descubran</h3>
-<p>Distinguir visualización y simulación.</p>
-<h3>🧰 Antes de entrar al aula</h3>
-<p>Aula B <code>ign gazebo --versions</code> y <code>ros2 pkg prefix ros_gz_sim_demos</code>. Para la demo se espera Fortress 6. Si falta pantalla, usá el extracto de servidor de 12 e identificá lo que queda pendiente.</p>
-<h3>💬 Cómo empezar</h3>
-<p>«Vemos el robot en pantalla. ¿Qué evidencia tenemos de que alguien está calculando fuerzas?» Escuchá quién propone mirar la fuente.</p>
-<h3>⏱️ Secuencia sugerida</h3>
-<table>
-<thead>
-<tr>
-<th>Minutos</th>
-<th>Intervención, recurso y trabajo del grupo</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>0–30</td>
-<td>Mostrá los dos recorridos de 12. El grupo separa descripción, transformaciones, física y puente.</td>
-</tr>
-<tr>
-<td>30–75</td>
-<td>Aula A <code>ros2 launch /curso/03_modelo/modelo.launch.py</code>. En RViz elegí base_link, TF y RobotModel según 12. En B configurá IGN_IP e IGN_PARTITION como indica la práctica y probá el servidor de 100 iteraciones.</td>
-</tr>
-<tr>
-<td>75–90</td>
-<td>Provocá la pérdida del marco con map y recuperá base_link. Cerrá A. En B lanzá diff_drive como en 12 y en C escuchá <code>ros2 topic echo /model/vehicle_blue/odometry --once</code>. Cerrá ventana y launch.</td>
-</tr>
-<tr>
-<td>90–120</td>
-<td>Cambiá el color en la copia del modelo con su launch. Pedí comparar TF y defender qué parte de cada recorrido quedó demostrada.</td>
-</tr>
-</tbody>
-</table>
-<h3>🧠 Cómo conducir la conversación</h3>
-<table>
-<thead>
-<tr>
-<th>Si dicen…</th>
-<th>Repregunta</th>
-<th>Qué escuchar</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>La ventana prueba física</td>
-<td>¿Quién generó la odometría?</td>
-<td>La vista representa datos ajenos.</td>
-</tr>
-<tr>
-<td>Veo scene/info, entonces funciona el puente</td>
-<td>¿Qué mensaje recibió ROS?</td>
-<td>Servidor disponible y recepción son pruebas distintas.</td>
-</tr>
-</tbody>
-</table>
-<h3>⚠️ Dificultades frecuentes</h3>
-<p><strong>Atribuye la física a RViz.</strong> Seguí el origen de la odometría. Pedí restaurar base_link o, sin pantalla, distinguir estado de escena de recepción ROS.</p>
-<h3>🚦 Cuándo avanzar</h3>
-<p>Identifica qué integra y qué dibuja, con evidencia del árbol y demo o límites de la traza. Si duda, separá ambos recorridos en el dibujo.</p>
-<h3>🔬 Comprobación</h3>
-<p>Llega odometría en odom y falta la transformación a map. ¿Qué puede funcionar todavía?</p>
-<h3>🏁 Cierre</h3>
-<p>Con una posición observable, ¿cómo comparamos dos maneras de llegar?</p>
-<h3>📝 Después de clase</h3>
-<p>Registrá versión, marco fijo y comprobaciones pendientes de pantalla.</p>
-<p><a id="aula13"></a></p>
-<h2>13 · Control de posición sobre X</h2>
-<p><a href="#p16">Práctica 13</a> · <a href="#sol13">Respuestas</a> · <a href="#mapadocente">Mapa</a> · <a href="#p22">Evaluación</a></p>
-<h3>🎯 Qué queremos que descubran</h3>
-<p>Comparar dos controles desde el mismo origen.</p>
-<h3>🧰 Antes de entrar al aula</h3>
-<p>PC A <code>make sim</code>. Sin mando ni integrador, aula B <code>ros2 topic info /turtle1/cmd_vel -v</code> debe dar cero publicadores. Sin simulador, usá la <a href="figuras/eje.png">corrida de referencia</a> y explicitá que pertenece a otro ensayo.</p>
-<h3>💬 Cómo empezar</h3>
-<p>«Le damos un 10 % más de tiempo. ¿De qué lado de la cinta termina?» Esperá una predicción con signo.</p>
-<h3>⏱️ Secuencia sugerida</h3>
-<table>
-<thead>
-<tr>
-<th>Minutos</th>
-<th>Intervención, recurso y trabajo del grupo</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>0–35</td>
-<td>Dibujá x_ref − x con rumbo cero. El grupo predice errores para 3 y 3,3 s y qué pasa al saturar la orden.</td>
-</tr>
-<tr>
-<td>35–75</td>
-<td>Aula B <code>python3 /curso/control_x/comparar.py</code>. Mostrá la carpeta eje_ indicada. Que contrasten x y x_ref en la primera fila de cada CSV. El programa comprueba el rumbo al restablecer la pose, el CSV no incluye theta.</td>
-</tr>
-<tr>
-<td>75–100</td>
-<td>Lean las curvas y contrasten tiempo hasta parar, muestras, error final y máximo sobrepaso. En otra prueba cerrá A durante el avance para observar el aborto por falta de pose.</td>
-</tr>
-<tr>
-<td>100–120</td>
-<td>En la copia de 13 pedí repetir con 2 u, ajustar ambos tiempos y defender el efecto de duplicar Kp.</td>
-</tr>
-</tbody>
-</table>
-<h3>🧠 Cómo conducir la conversación</h3>
-<table>
-<thead>
-<tr>
-<th>Si dicen…</th>
-<th>Repregunta</th>
-<th>Qué escuchar</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>El proporcional siempre gana</td>
-<td>¿Qué tolerancia admite y qué error dejó el reloj?</td>
-<td>Una orden calibrada puede quedar más cerca.</td>
-</tr>
-<tr>
-<td>Mayor ganancia duplica la rapidez</td>
-<td>¿Qué pasa al llegar a 2 u/s?</td>
-<td>La saturación limita la comparación.</td>
-</tr>
-</tbody>
-</table>
-<h3>⚠️ Dificultades frecuentes</h3>
-<p><strong>Compara distintas metas.</strong> Revisá la primera fila de cada CSV. Contrastá sobrepaso y error con signo. En una corrida local, 3 s dio +0,008 u frente a +0,078 u con 2/s, compatible con parar dentro de tolerancia.</p>
-<h3>🚦 Cuándo avanzar</h3>
-<p>Justifica cuatro condiciones equivalentes salvo la variable ensayada. Si falta, alineá primera y última fila antes de mirar la gráfica.</p>
-<h3>🔬 Comprobación</h3>
-<p>Con meta 4 u, posición 4,3 y ganancia 2/s, ¿qué orden corresponde?</p>
-<h3>🏁 Cierre</h3>
-<p>Controlamos un eje. ¿Qué decisión nueva exige un punto fuera de esa recta?</p>
-<h3>📝 Después de clase</h3>
-<p>Anotá origen, meta y qué diferencia superó la variabilidad entre ensayos.</p>
-<p><a id="aula14"></a></p>
-<h2>14 · Llegar y detectar fallos</h2>
-<p><a href="#p17">Práctica 14</a> · <a href="#sol14">Respuestas</a> · <a href="#mapadocente">Mapa</a> · <a href="#p22">Evaluación</a></p>
-<h3>🎯 Qué queremos que descubran</h3>
-<p>Defender cuatro llegadas y una parada ante silencio.</p>
-<h3>🧰 Antes de entrar al aula</h3>
-<p>Solo simulación. PC A <code>make sim</code>, B <code>make monitor</code>. En aula C prepará la copia de 14. Esperá cero publicadores en cmd_vel y una ley local. Sin escritorio prepará la <a href="#p18">consola del banco</a>. Sin ROS, trabajá con la <a href="figuras/recorrido.png">curva medida</a>.</p>
-<h3>💬 Cómo empezar</h3>
-<p>«El archivo dice envío de cero. ¿Qué observación te falta para afirmar que alguien lo recibió?» Esperá que nombren otro proceso.</p>
-<h3>⏱️ Secuencia sugerida</h3>
-<table>
-<thead>
-<tr>
-<th>Minutos</th>
-<th>Intervención, recurso y trabajo del grupo</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>0–30</td>
-<td>Mostrá el grafo de 14. El grupo separa control y supervisor, anticipa los plazos y dibuja el giro corto.</td>
-</tr>
-<tr>
-<td>30–75</td>
-<td>C completa calcular en practicas/final. Verificá <code>python3 -c 'import ley; print(ley.__file__)'</code> y <code>python3 test_ley.py</code>. Tras reset, centro y publicadores verificados, C ejecuta <code>python3 control.py</code>. Comparen cuatro metas con PC D <code>make grafico</code> y el CSV.</td>
-</tr>
-<tr>
-<td>75–90</td>
-<td>Desde otro reset cortá A durante la marcha. Compará la salida de C y el cambio de B. Reabrí A tras tres segundos. El grupo identifica qué se recupera solo.</td>
-</tr>
-<tr>
-<td>90–120</td>
-<td>Con el escritorio detenido, usá el banco aislado del contrato en dominio 68, con la copia del estudiante. Pedí observar Twist y defender las curvas. Reservá las repeticiones para la práctica autónoma.</td>
-</tr>
-</tbody>
-</table>
-<h3>🧠 Cómo conducir la conversación</h3>
-<table>
-<thead>
-<tr>
-<th>Si dicen…</th>
-<th>Repregunta</th>
-<th>Qué escuchar</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>El supervisor frena</td>
-<td>¿Qué tópico de velocidad publica?</td>
-<td>Informa estado y carece de autoridad sobre el mando.</td>
-</tr>
-<tr>
-<td>El CSV alcanza</td>
-<td>¿Puede fallar la entrega después de publish?</td>
-<td>Un observador confirma recepción, no reposo físico.</td>
-</tr>
-</tbody>
-</table>
-<h3>⚠️ Dificultades frecuentes</h3>
-<p><strong>Afirma que el CSV demuestra frenado.</strong> ¿Quién escucha Twist? Contrastá la ruta de la ley, la última muestra de cada una de las cuatro metas y el cero del observador.</p>
-<h3>🚦 Cuándo avanzar</h3>
-<p>Defiende giro, saturación, cuatro llegadas y cero externo ante corte. Si falta, aislá una falla en el banco antes de evaluar la trayectoria.</p>
-<h3>🔬 Comprobación</h3>
-<p>Tras el banco original, proponé otra primera meta. ¿Qué rumbo predecís antes de ejecutar?</p>
-<h3>🏁 Cierre</h3>
-<p>Volvé a los tres metros. ¿Qué evidencia pedirías en un robot físico antes de aceptar una llegada?</p>
-<h3>📝 Después de clase</h3>
-<p>Archivá referencias a pruebas, límite de cada evidencia y próximos ensayos, sin publicar datos individuales.</p><nav><a href="#p1">Índice general ↑</a></nav></section>
+<p>Después del banco original, probá (6,8) como primera meta en una copia. Desde reset calculá primero el rumbo y contrastalo con la medición. Explicá por escrito por qué este programa no evita obstáculos. Para comprobar que dominás tu implementación, cambiá una condición, predecí el efecto y registrá el resultado. Ejecutar la referencia solo acredita las mediciones demostrables. Las extensiones y el hardware opcional no alteran el puntaje.</p><nav><a href="#p1">Índice general ↑</a></nav></section>
 <section id="p23"><h1>Soluciones razonadas y variantes</h1>
-<p><a href="#p20">Guía de conducción</a> · <a href="#p22">Criterios</a> · <a href="#refcurso">Referencia de laboratorio</a></p>
+<p><a href="#p1">Índice</a> · <a href="#p22">Criterios</a> · <a href="#refcurso">Referencia de laboratorio</a></p>
 <p><a href="#sol00">00</a> · <a href="#sol01">01</a> · <a href="#sol02">02</a> · <a href="#sol03">03</a> · <a href="#sol04">04</a> · <a href="#sol05">05</a> · <a href="#sol06">06</a> · <a href="#sol07">07</a> · <a href="#sol08">08</a> · <a href="#sol09">09</a> · <a href="#sol10">10</a> · <a href="#sol11">11</a> · <a href="#sol12">12</a> · <a href="#sol13">13</a> · <a href="#sol14">14</a></p>
-<p>Elegí la actividad después de escuchar la explicación del grupo. Una alternativa vale si respeta el contrato y aporta evidencia comparable. Las soluciones de autoestudio siguen en las clases.</p>
+<p>Consultá solo la clase que estés resolviendo. Antes de abrir la respuesta, guardá tu predicción. Una alternativa también sirve si respeta el contrato y aporta evidencia comparable.</p>
 <p><a id="sol00"></a></p>
 <h2>00 · Del programa a la evidencia</h2>
-<p><a href="#p3">Práctica</a> · <a href="#aula00">Conducción</a> · <a href="#ejercicios00">Talleres</a> · <a href="#cinco00">Transferencia de 5 m</a></p>
-<p><strong>Comprobación de salida.</strong> Si la pared se aleja en el sentido del avance, Δalcance = Δpared − Δrobot. Con −3 m y +0,5 m, el robot avanzó 3,5 m. Aceptá un dibujo a escala con la misma convención. Si se desconoce el movimiento de la pared, la lectura aislada no basta para decidir.</p>
-<h3>A · Movimiento y medición · 25 min</h3>
-<p>Buscá que separe intención, acción y evidencia. Dedicá 5 min al programa, 12 a la rueda y 8 a suspender el chasis. Si iguala orden y velocidad, preguntá «¿Qué dato del programa proviene del piso?». Primera pista, hacé una marca en el borde. Segunda, desenrollá una vuelta y dividila por la cantidad de cuentas.</p>
-<p>Esperá d = vt solo bajo velocidad real constante. Con 0,10π m por vuelta, 3.000 / (0,10π) ≈ 9.549,30 cuentas. Verificá por qué el primer entero suficiente es 9.550. El giro correcto puede coexistir con avance cero. Si culpa al encoder, pedí identificar qué magnitud dejó de representar el giro. En los 10 min extra, contrastá ciclos por eje, cuadratura y reducción.</p>
-<h3>B · Sensores y estimación · 25 min</h3>
-<p>Dedicá 7 min a identificar magnitudes, 8 a comparar dos historias y 10 a la pared. Buscá que el alumno delimite lo que puede inferir. Ante «aceleración cero implica reposo», preguntá «¿Qué pasaría en un tren que mantiene su velocidad?». Primero pedí dos velocidades constantes distintas. Después fijá las mismas lecturas periféricas con el chasis retenido y sin retener. Aceptá que pida condiciones iniciales e historial. Rechazá una conclusión formal sobre observabilidad basada solo en un instante.</p>
-<p>Esperá 5 − 2,6 = 2,4 m, 2,4 / 3 = 0,8 m/s y 0,6 / 3 = 20 % bajo los supuestos de la guía. Si llama absoluta a la posición, pedí que gire el haz. Si cuestiona el cero inicial, conservá la duda hasta el siguiente bloque. En los 40 min extra, integrá un sesgo constante con v = bt y x = bt²/2. Para 10 y 60 s obtenés 0,5 y 18 m ficticios. Pedí explicar por qué dos sensores pueden compartir una ambigüedad aun con un filtro.</p>
-<h3>C · Muestreo y realimentación · 35 min</h3>
-<p>Reservá 10 min al pulso, 8 a seguir una medición y 17 al bucle. Si infiere reposo de cuatro ceros, preguntá «¿Qué parte del segundo no observaste?». Primero marcá los instantes. Después superponé el pulso y desplazá la rejilla. A 1 Hz en la fase indicada se pierde el arranque. Contrastá ese caso con la IMU a 100 Hz y la consulta de la última muestra a 1 Hz. Pedí que ubiquen dónde se pierde el pulso en cada viaje y qué cambiaría con un buffer. Dejá pendiente cómo medir la recepción.</p>
-<p>Para revisar el algoritmo usá un salto de 2,99 a 3,01 m y una serie constante. Valorá que surja el plazo sin ayuda. Si el alumno usa igualdad, preguntá qué números llegó a observar. Si confía en el timeout, pedí señalar dónde se consulta el reloj al bloquearse la lectura. En los 40 min extra, calculá 0,8 / 0,2 = 4 m/s² y el área 0,08 + 0,8 × 2,8 = 2,32 m. Distinguir este resultado del caso instantáneo es parte del diagnóstico. Contrastá fases, aliasing y secuencias duplicadas.</p>
-<h3>D · Control y arquitectura · 35 min</h3>
-<p>Usá 6 min para el lazo, 9 para la parada, 5 para la ley proporcional y 15 para el grafo, la traza y la defensa. Ante un frenado instantáneo, preguntá «¿Cuándo se entera el controlador y cuándo está quieto el chasis?». Primera pista, dibujá los instantes en ese orden. Segunda, calculá el área del triángulo de frenado y sumá el rectángulo de espera. En la etapa 14 el cálculo de frenado es un desarrollo docente. Una vez presentada la pose de TurtleSim, retomá la pregunta de la etapa 11. A 62,506 Hz hay unos 16 ms entre recepciones. Pedí que expliquen por qué ese intervalo no mide latencia ni revela el ritmo interno del simulador.</p>
-<p>Esperá e = referencia − medición, a = −2,5 m/s² y 0,20 m de frenado y una distancia por espera inferior a 0,10 m. En la ley unilateral, con error de −0,12 m hay orden cero fuera de tolerancia. Pedí seguir el camino de Twist y el de Pose en sentidos opuestos. Si adjudica al supervisor autoridad de parada, preguntá por qué canal llega su decisión al actuador. En los 30 min extra, variá por separado latencia y ganancia. La traza da +1 u, 0 u y desconocido. Al recuperar x = 5 u el último intervalo da 0 u.</p>
-<p><a id="rutasdoc"></a></p>
+<p><a href="#p3">Práctica</a> · <a href="#ejercicios00">Talleres</a> · <a href="#cinco00">Transferencia de 5 m</a></p>
+<p>Si la pared se aleja medio metro en el sentido del avance y el alcance disminuye tres metros, ¿cuánto avanzó el robot respecto del piso?</p>
 <details>
-<summary>Intervenciones para las cinco rutas opcionales de 00</summary>
-<h3>Intervenciones para las rutas opcionales</h3>
-<p>Las siguientes filas son para consulta. En cada una, planteá la primera pregunta sin leer las demás columnas. La columna central indica qué razonamiento buscar y qué cálculo pedir. Los desarrollos completos y las respuestas del taller están en la <a href="#p3">clase 00</a>.</p>
+<summary>Contrastar el movimiento de la pared y los cuatro bloques</summary>
+<p>Con el eje positivo hacia la pared, Δalcance = Δpared − Δrobot. De −3 m = 0,5 m − Δrobot sale 3,5 m. Si desconocés el movimiento de la pared, la lectura aislada no basta.</p>
+<ul>
+<li><strong>A.</strong> Tres segundos sirven si la velocidad real es constante e igual a la pedida. Una vuelta mide 0,10π m. Las 9.549,30 cuentas teóricas requieren llegar a 9.550, suponiendo rodadura sin deslizamiento.</li>
+<li><strong>B.</strong> La pared sugiere 2,4 m, media de 0,8 m/s y discrepancia del 20 %. Un sesgo de 0,01 m/s² desde el reposo produce 0,5 m ficticios a los 10 s y 18 m al minuto sin corrección.</li>
+<li><strong>C.</strong> Con rampa de 200 ms el avance es 0,08 + 0,8 × 2,8 = 2,32 m. Si el algoritmo espera igualdad exacta puede saltar de 2,99 a 3,01 m sin salir. Una llamada bloqueada impide revisar el plazo.</li>
+<li><strong>D.</strong> A −2,5 m/s² el frenado desde 1 m/s ocupa 20 cm, y la espera agrega menos de 10 cm. Con error −0,12 m la ley unilateral pide cero fuera de tolerancia. La traza da +1 u, 0 u y desconocido. Al recuperar la última posición de 5 u el cambio final es cero.</li>
+</ul>
+<p>En la transferencia de 5 m comprobá 20.372 cuentas, discrepancia del 8 % y sobrepaso desde 12 hasta menos de 16 cm. La clase desarrolla la solución y los límites del modelo.</p>
+</details>
+<p><a id="rutas00"></a></p>
+<details>
+<summary>Comprobar las cinco rutas opcionales de 00</summary>
+<h3>Variantes de práctica</h3>
+<p>Tapá las demás columnas al intentar cada pregunta. Verificá tu razonamiento con la última columna. Los desarrollos completos y las respuestas del taller están en la <a href="#p3">clase 00</a>.</p>
 <p><strong>Matemática · 90 min con los dos ejercicios</strong></p>
 <table>
 <thead>
@@ -5374,68 +4074,82 @@ source install/setup.bash
 </tr>
 </tbody>
 </table>
-<p>En el próximo piloto, cronometrá la ruta esencial sin estos talleres. En otra sesión elegí una dificultad por vez, pedí una nueva predicción con datos distintos y anotá si la explicación se sostiene sin ayuda. Las duraciones opcionales son estimaciones, no mediciones de la tutoría.</p>
 </details>
 <p><a id="sol01"></a></p>
 <h2>01 · Un entorno reproducible</h2>
-<p><a href="#p4">Actividad y consignas</a> · <a href="#aula01">Conducción y diagnóstico</a></p>
-<p><strong>Práctica y programación</strong></p>
-<p>En el aula se espera humble, 25, 1. Aceptá <code>import os</code> seguido de <code>print(os.getenv('ROS_DISTRO') or 'sin ROS')</code>. Revisá que identifique el montaje aunque cambie el contenedor.</p>
-<p><strong>Variante y comprobación.</strong> Una copia en practicas permite editar sin tocar /curso, que está montado en solo lectura. También vale verificar el mismo contenido con cat desde ambos lados. Reiniciar por sí solo no demuestra qué se montó.</p>
+<p><a href="#p4">Actividad y consignas</a></p>
+<details>
+<summary>Ver solución, variante y comprobación</summary>
+<p>En la terminal de <code>make aula</code> se espera <code>humble 25 1</code>. Usá <code>import os</code> seguido de <code>print(os.getenv('ROS_DISTRO') or 'sin ROS')</code>. Comprobá que podés identificar el montaje aunque cambie el contenedor.</p>
+<p><strong>Variante y comprobación.</strong> Una copia en <code>~/ros2_ws/practicas</code> permite editar sin tocar /curso, que está montado en solo lectura. También vale verificar el mismo contenido con cat desde ambos lados. Reiniciar por sí solo no demuestra qué se montó.</p>
 <p><strong>Error frecuente.</strong> Busca el archivo en /tmp. Seguí el montaje desde la PC.</p>
-<p><strong>Aceptación.</strong> Compará el mismo nombre tras reiniciar y pedí identificar el renderizador.</p>
+<p><strong>Aceptación.</strong> Compará el mismo nombre tras reiniciar y verificá el renderizador.</p>
+</details>
 <p><a id="sol02"></a></p>
 <h2>02 · Leer el grafo</h2>
-<p><a href="#p5">Actividad y consignas</a> · <a href="#aula02">Conducción y diagnóstico</a></p>
-<p><strong>Práctica y programación</strong></p>
-<p>Usá <code>math.degrees(pose.theta)</code> con import math. El giro puro cambia theta y el avance cambia x o y. Exigí separar frecuencia de recepción y velocidad.</p>
+<p><a href="#p5">Actividad y consignas</a></p>
+<details>
+<summary>Ver solución, variante y comprobación</summary>
+<p>Usá <code>math.degrees(pose.theta)</code> con import math. El giro puro cambia theta y el avance cambia x o y. Separá frecuencia de recepción y velocidad.</p>
 <p><strong>Variante y comprobación.</strong> Para un giro de π/2 rad esperá 90°. También vale multiplicar por 180/π. Con rumbo π/2 el avance se verá sobre todo en y. Contrastá la pose, incluso si Color permanece fijo.</p>
 <p><strong>Error frecuente.</strong> Dibuja echo como emisor de Pose. Mirá qué contador cambia.</p>
 <p><strong>Aceptación.</strong> Al cerrarlo baja el número de lectores. El simulador sigue publicando.</p>
+</details>
 <p><a id="sol03"></a></p>
 <h2>03 · Tu primer nodo</h2>
-<p><a href="#p6">Actividad y consignas</a> · <a href="#aula03">Conducción y diagnóstico</a></p>
-<p><strong>Práctica y programación</strong></p>
+<p><a href="#p6">Actividad y consignas</a></p>
+<details>
+<summary>Ver solución, variante y comprobación</summary>
 <p>01 solo construye. 02 publica. En <code>__init__</code> agregá <code>self.n = 0</code>, en recibir <code>self.n += 1</code> y en lugar del filtro de cambios <code>if self.n % 10: return</code>. Un echo también cuenta como suscriptor.</p>
-<p><strong>Variante y comprobación.</strong> También vale un contador modular que vuelva a cero. Incrementalo antes de filtrar. La variante de quinta pose usa divisor 5. Un lector externo verifica el envío, aunque el simulador esté cerrado.</p>
+<p><strong>Variante y comprobación.</strong> También vale un contador modular que vuelva a cero. Incrementalo antes de filtrar. Para imprimir cada quinta pose usá divisor 5. Un lector externo verifica el envío, aunque el simulador esté cerrado.</p>
 <p><strong>Error frecuente.</strong> Presenta el print como recepción. ¿Qué observa otro proceso?</p>
-<p><strong>Aceptación.</strong> Exigí que echo indique el nuevo valor y revisá el contador con color constante.</p>
+<p><strong>Aceptación.</strong> Verificá que echo indique el nuevo valor y revisá el contador con color constante.</p>
+</details>
 <p><a id="sol04"></a></p>
 <h2>04 · Del script al paquete</h2>
-<p><a href="#p7">Actividad y consignas</a> · <a href="#aula04">Conducción y diagnóstico</a></p>
-<p><strong>Práctica y programación</strong></p>
+<p><a href="#p7">Actividad y consignas</a></p>
+<details>
+<summary>Ver solución, variante y comprobación</summary>
 <p>Otra entrada válida es <code>'reloj = pulso_aula.pulso:main',</code>. Deben aparecer ambos. El enlace facilita editar Python, pero el registro requiere reconstrucción.</p>
-<p><strong>Variante y comprobación.</strong> Cualquier segundo nombre libre asociado al mismo módulo sirve. Aceptá un prefijo previo si identifica su origen. El listado sin restricciones también puede descubrir el ejercicio anidado.</p>
-<p><strong>Error frecuente.</strong> Encuentra latido sin cargar el segundo entorno. Pedí la ruta completa.</p>
+<p><strong>Variante y comprobación.</strong> Cualquier segundo nombre libre asociado al mismo módulo sirve. Si ya tenés un prefijo, identificá su origen. El listado sin restricciones también puede descubrir el ejercicio anidado.</p>
+<p><strong>Error frecuente.</strong> Encuentra latido sin cargar el segundo entorno. Buscá la ruta completa.</p>
 <p><strong>Aceptación.</strong> Contrastá prefix con los dos listados en una terminal limpia.</p>
+</details>
 <p><a id="sol05"></a></p>
 <h2>05 · Tiempo y estado</h2>
-<p><a href="#p8">Actividad y consignas</a> · <a href="#aula05">Conducción y diagnóstico</a></p>
-<p><strong>Práctica y programación</strong></p>
-<p>Esperá tasas cercanas a 5 y 10 Hz. Agregá <code>print(1000*(time.monotonic()-self.ultima))</code> tras la guarda. Aceptá diferencias explicadas por planificación y carga.</p>
+<p><a href="#p8">Actividad y consignas</a></p>
+<details>
+<summary>Ver solución, variante y comprobación</summary>
+<p>Esperá tasas cercanas a 5 y 10 Hz. Agregá <code>print(1000*(time.monotonic()-self.ultima))</code> tras la guarda. Investigá diferencias por planificación y carga.</p>
 <p><strong>Variante y comprobación.</strong> También sirve restar dos lecturas monotónicas en nanosegundos y dividir por un millón. La edad desde recepción no mide demora de red. El callback largo puede postergar trabajo listo.</p>
 <p><strong>Error frecuente.</strong> Llama latencia a 100 ms de período. ¿Dónde está el instante de emisión?</p>
 <p><strong>Aceptación.</strong> Revisá dos ventanas de 20 s y que la distancia deje de publicarse sin pose.</p>
+</details>
 <p><a id="sol06"></a></p>
 <h2>06 · Elegir una interfaz</h2>
-<p><a href="#p9">Actividad y consignas</a> · <a href="#aula06">Conducción y diagnóstico</a></p>
-<p><strong>Práctica y programación</strong></p>
+<p><a href="#p9">Actividad y consignas</a></p>
+<details>
+<summary>Ver solución, variante y comprobación</summary>
 <p>Usá <code>from curso_interfaces.msg import Medida</code>, callback <code>def mostrar(m): print(m.distancia)</code> y <code>nodo.create_subscription(Medida, '/lectura', mostrar, 10)</code>. Verificá remaining y resultado SUCCEEDED por separado.</p>
-<p><strong>Variante y comprobación.</strong> Para una consulta breve sirve un servicio, para imágenes un tópico y para calibrar con progreso una acción. Admití protocolos alternativos si identifican metas, respuesta y cancelación. El lector debe mantener spin.</p>
+<p><strong>Variante y comprobación.</strong> Para una consulta breve sirve un servicio, para imágenes un tópico y para calibrar con progreso una acción. Podés usar otros protocolos si identificás metas, respuesta y cancelación. El lector debe mantener spin.</p>
 <p><strong>Error frecuente.</strong> Interpreta aceptación como llegada. Buscá el último estado.</p>
-<p><strong>Aceptación.</strong> Contrastá tres mensajes con echo y pedí justificar servicio para consulta, acción para trabajo cancelable.</p>
+<p><strong>Aceptación.</strong> Contrastá tres mensajes con echo y justificá servicio para consulta, acción para trabajo cancelable.</p>
+</details>
 <p><a id="sol07"></a></p>
 <h2>07 · Dos sensores</h2>
-<p><a href="#p10">Actividad y consignas</a> · <a href="#aula07">Conducción y diagnóstico</a></p>
-<p><strong>Práctica y programación</strong></p>
-<p>La tupla <code>('este', 'oeste', 'sur')</code> agrega /sur/sensor. Este y oeste parten de 2.0, solo este cambia a 3.0 y vuelve a 2.0. Un nombre absoluto evita el prefijo de zona.</p>
+<p><a href="#p10">Actividad y consignas</a></p>
+<details>
+<summary>Ver solución, variante y comprobación</summary>
+<p>La tupla <code>('este', 'oeste', 'sur')</code> agrega /sur/sensor. Un nombre absoluto evita el prefijo de zona.</p>
 <p><strong>Variante y comprobación.</strong> Al empezar, este y oeste dan 2.0. Tras el cambio dan 3.0 y 2.0. Al reiniciar vuelven a 2.0. También vale parametrizar la lista de zonas si cada una conserva su propio nodo y tópico.</p>
 <p><strong>Error frecuente.</strong> Lee el nombre previo al remapeo. Compará el nombre resuelto con la lista.</p>
 <p><strong>Aceptación.</strong> Comprobá recepción en ambas zonas y repetí get tras reiniciar.</p>
+</details>
 <p><a id="sol08"></a></p>
 <h2>08 · Descubrimiento y calidad de servicio</h2>
-<p><a href="#p11">Actividad y consignas</a> · <a href="#aula08">Conducción y diagnóstico</a></p>
-<p><strong>Práctica y programación</strong></p>
+<p><a href="#p11">Actividad y consignas</a></p>
+<details>
+<summary>Ver solución, variante y comprobación</summary>
 <table>
 <thead>
 <tr>
@@ -5461,229 +4175,72 @@ source install/setup.bash
 <p><strong>Variante y comprobación.</strong> También vale cambiar solo la solicitud a best_effort ante oferta best_effort. Justificá el costo de renunciar a reintentos. Al cerrar el escritor se pierde su historia local. Una espera agotada, aislada, no identifica la causa.</p>
 <p><strong>Error frecuente.</strong> Atribuye la historia a reliable. Fijá la fiabilidad y mirá los números.</p>
 <p><strong>Aceptación.</strong> Contrastá tabla, perfiles e identificadores antes y después de Enter.</p>
+</details>
 <p><a id="sol09"></a></p>
 <h2>09 · Registrar y reproducir</h2>
-<p><a href="#p12">Actividad y consignas</a> · <a href="#aula09">Conducción y diagnóstico</a></p>
-<p><strong>Práctica y programación</strong></p>
+<p><a href="#p12">Actividad y consignas</a></p>
+<details>
+<summary>Ver solución, variante y comprobación</summary>
 <p><code>print(n/d if d &gt; 0 else 'sin intervalo')</code>. Contrastá ráfagas de cmd_vel con pose periódica. Un evento grabado carece de la llamada que modificó el parámetro.</p>
-<p><strong>Variante y comprobación.</strong> Tres intervalos en seis segundos dan 0,5 Hz. Aceptá N/duración como densidad sobre una ventana declarada. Para estudiar pausas compará intervalos máximos y dispersión. La reproducción aislada no recalcula la trayectoria.</p>
+<p><strong>Variante y comprobación.</strong> Para llegadas a 0, 1, 2 y 6 s, tres intervalos en seis segundos dan 0,5 Hz. Usá N/duración como densidad sobre una ventana declarada. Para estudiar pausas compará intervalos máximos y dispersión. La reproducción aislada no recalcula la trayectoria.</p>
 <p><strong>Error frecuente.</strong> Calcula tantos intervalos como muestras. Marcá las separaciones en papel.</p>
-<p><strong>Aceptación.</strong> Pedí contrastar tamaño y conteos. A media velocidad se espera aproximadamente la mitad de Hz en una ventana suficiente.</p>
+<p><strong>Aceptación.</strong> Contrastá tamaño y conteos. A media velocidad se espera aproximadamente la mitad de Hz en una ventana suficiente.</p>
+</details>
 <p><a id="sol10"></a></p>
 <h2>10 · Marcos y tiempo</h2>
-<p><a href="#p13">Actividad y consignas</a> · <a href="#aula10">Conducción y diagnóstico</a></p>
-<p><strong>Práctica y programación</strong></p>
+<p><a href="#p13">Actividad y consignas</a></p>
+<details>
+<summary>Ver solución, variante y comprobación</summary>
 <p>Con <code>from math import sin, cos</code>, usá <code>(-x*cos(a)-y*sin(a), x*sin(a)-y*cos(a), -a)</code>. La inversa da (0,1) y yaw negativo. Con yaw cero da (−1,0).</p>
-<p><strong>Variante y comprobación.</strong> Otra vía es componer matrices homogéneas y obtener identidad. Exigí unidades y ángulo inverso. Para una imagen usá el instante de adquisición si hay historia temporal suficiente.</p>
+<p><strong>Variante y comprobación.</strong> Otra vía es componer matrices homogéneas y obtener identidad. Verificá unidades y ángulo inverso. Para una imagen usá el instante de adquisición si hay historia temporal suficiente.</p>
 <p><strong>Error frecuente.</strong> Solo niega la traslación. ¿En qué ejes está escrita?</p>
-<p><strong>Aceptación.</strong> Componé directa e inversa sobre un punto y exigí recuperar el original.</p>
+<p><strong>Aceptación.</strong> Componé directa e inversa sobre un punto y verificá que recuperás el original.</p>
+</details>
 <p><a id="sol11"></a></p>
 <h2>11 · Del dibujo al modelo</h2>
-<p><a href="#p14">Actividad y consignas</a> · <a href="#aula11">Conducción y diagnóstico</a></p>
-<p><strong>Práctica y programación</strong></p>
-<p>Agregá <code>&lt;xacro:arg name="yaw" default="0"/&gt;</code> y <code>rpy="0 0 $(arg yaw)"</code>. En el original se espera (0.20,0,0.07) y orientación identidad. Comprobá que distinga origen visual y del joint.</p>
-<p><strong>Variante y comprobación.</strong> Aceptá parametrizar rpy completo si los otros dos ángulos quedan en cero. Comprobá con TF, no solo con la apariencia. El radio visual no desplaza el marco.</p>
+<p><a href="#p14">Actividad y consignas</a></p>
+<details>
+<summary>Ver solución, variante y comprobación</summary>
+<p>Agregá <code><xacro:arg name="yaw" default="0"/></code> y <code>rpy="0 0 $(arg yaw)"</code>. En el original se espera (0.20,0,0.07) y orientación identidad. Distinguí el origen visual del origen del joint.</p>
+<p><strong>Variante y comprobación.</strong> También podés parametrizar rpy completo si los otros dos ángulos quedan en cero. Comprobá con TF, no solo con la apariencia. El radio visual no desplaza el marco.</p>
 <p><strong>Error frecuente.</strong> Desplaza el visual con TF intacto. Ubicá la unión padre e hijo.</p>
 <p><strong>Aceptación.</strong> Verificá 0,10 m de diferencia horizontal y z constante.</p>
+</details>
 <p><a id="sol12"></a></p>
 <h2>12 · Ver y simular</h2>
-<p><a href="#p15">Actividad y consignas</a> · <a href="#aula12">Conducción y diagnóstico</a></p>
-<p><strong>Práctica y programación</strong></p>
-<p>Por ejemplo <code>rgba="0.8 0.2 0.1 1"</code>. TF debe permanecer idéntico. Pedí distinguir una escena disponible de una ventana dibujada.</p>
-<p><strong>Variante y comprobación.</strong> Podés leer la odometría con echo aunque la vista en map falle. Admití el análisis sin pantalla si distingue disponibilidad del servidor, renderizado y entrega. Cambiar rgba modifica la apariencia.</p>
+<p><a href="#p15">Actividad y consignas</a></p>
+<details>
+<summary>Ver solución, variante y comprobación</summary>
+<p>Por ejemplo <code>rgba="0.8 0.2 0.1 1"</code>. TF debe permanecer idéntico. Distinguí una escena disponible de una ventana dibujada.</p>
+<p><strong>Variante y comprobación.</strong> Podés leer la odometría con echo aunque la vista en map falle. Si trabajás sin pantalla, distinguí disponibilidad del servidor, renderizado y entrega. Cambiar rgba modifica la apariencia.</p>
 <p><strong>Error frecuente.</strong> Atribuye la física a RViz. Seguí el origen de la odometría.</p>
-<p><strong>Aceptación.</strong> Pedí restaurar base_link o, sin pantalla, distinguir estado de escena de recepción ROS.</p>
+<p><strong>Aceptación.</strong> Restaurá base_link o, sin pantalla, distinguir estado de escena de recepción ROS.</p>
+</details>
 <p><a id="sol13"></a></p>
 <h2>13 · Control de posición sobre X</h2>
-<p><a href="#p16">Actividad y consignas</a> · <a href="#aula13">Conducción y diagnóstico</a></p>
-<p><strong>Práctica y programación</strong></p>
-<p>Con 1 u/s durante 3,3 s el modelo ideal predice −0,3 u de error. Verificá que las cuatro corridas arranquen en la misma x y que el alumno distinga sobrepaso máximo de error final. Para 2 u los tiempos son 2 y 2,2 s. En cada paso con rumbo cero se integra x sumando v Δt. Si gira, la componente horizontal pasa a ser v cos(theta).</p>
-<p><strong>Variante y comprobación.</strong> En la comprobación v = 2 × (4 − 4,3) = −0,6 u/s. También vale comparar varias repeticiones por estrategia con el mismo reset. El error final no revela por sí solo un cruce anterior.</p>
+<p><a href="#p16">Actividad y consignas</a></p>
+<details>
+<summary>Ver solución, variante y comprobación</summary>
+<p>Con 1 u/s durante 3,3 s el modelo ideal predice −0,3 u de error. Verificá que las cuatro corridas arranquen en la misma x y distinguí sobrepaso máximo de error final. Para 2 u los tiempos son 2 y 2,2 s. En cada paso con rumbo cero se integra x sumando v Δt. Si gira, la componente horizontal pasa a ser v cos(theta).</p>
+<p><strong>Variante y comprobación.</strong> Con meta 4 u, posición 4,3 u y ganancia 2/s, v = 2 × (4 − 4,3) = −0,6 u/s. También vale comparar varias repeticiones por estrategia con el mismo reset. El error final no revela por sí solo un cruce anterior.</p>
 <p><strong>Error frecuente.</strong> Compara distintas metas. Revisá la primera fila de cada CSV.</p>
-<p><strong>Aceptación.</strong> Contrastá sobrepaso y error con signo. En la <a href="#aula13">corrida de referencia</a>, ambos errores finales entran en la banda de ±0,08 u.</p>
+<p><strong>Aceptación.</strong> Contrastá sobrepaso y error con signo. En una corrida local, 3 s dio +0,008 u frente a +0,078 u con 2/s. Ambos errores entran en la banda de ±0,08 u.</p>
+</details>
 <p><a id="sol14"></a></p>
 <h2>14 · Llegar y detectar fallos</h2>
-<p><a href="#p17">Actividad y consignas</a> · <a href="#aula14">Conducción y diagnóstico</a></p>
-<p><strong>Práctica y programación</strong></p>
+<p><a href="#p17">Actividad y consignas</a></p>
+<details>
+<summary>Ver solución, variante y comprobación</summary>
 <p>Contrastá con ley.py de referencia y ensayá el banco. Esperá salida a 0,5 s desde la última válida y monitor sin actualización a 2 s. El monitor vuelve solo. El controlador vencido requiere reinicio.</p>
-<p><strong>Variante y comprobación.</strong> Consultá el <a href="#p18">contrato</a> y la <a href="../curso/05_integrador/ley.py">ley de referencia</a> tras la defensa. Verificá la última muestra de cada punto con distancia ≤ 0,08 u. Sin primera pose válida el plazo es 5 s. Un NaN exige cero y no renueva el plazo. Admití otra normalización angular equivalente si respeta el contrato y el giro corto.</p>
+<p><strong>Variante y comprobación.</strong> Consultá el <a href="#p18">contrato</a> y la <a href="../curso/05_integrador/ley.py">ley de referencia</a> tras tu intento. Verificá la última muestra de cada punto con distancia ≤ 0,08 u. Sin primera pose válida el plazo es 5 s. Un NaN exige cero y no renueva el plazo. Podés usar otra normalización angular equivalente si respeta el contrato y el giro corto.</p>
 <p><strong>Error frecuente.</strong> Afirma que el CSV demuestra frenado. ¿Quién escucha Twist?</p>
 <p><strong>Aceptación.</strong> Contrastá la ruta de la ley, la última muestra de cada una de las cuatro metas y el cero del observador.</p>
+</details>
 <p><a id="refcurso"></a></p>
 <h2>Referencia de laboratorio</h2>
+<details>
+<summary>Ver resultados de ensayos anteriores y cómo contrastarlos</summary>
 <p>En una corrida local sin pantalla el centro medido fue (5,544445, 5,544445). Tras avances se leyó x=8,520445. En otro ensayo nominal de cuatro metas el último error fue 0,07827 u a los 8,777 s. Son ejemplos medidos en condiciones distintas. Para comparar estrategias usá el protocolo de 13.</p>
-<p>Para validar escritorio desde una copia limpia, seguí <a href="#p0">inicio</a>, verificá la ventana y el movimiento por teclado en 02, las aristas en make grafico, el estado en rqt_console de 09, el árbol y la odometría de 12 y la curva en rqt_plot de 14. Para consola repetí el <a href="#p18">banco</a>.</p><nav><a href="#p1">Índice general ↑</a></nav></section>
-<section id="p24"><h1>Tutor del curso de ROS 2 Humble</h1>
-<p>Estas instrucciones son para una IA a la que el usuario le pide expresamente leer este archivo. Si el asistente no puede abrir el repositorio, el usuario debe adjuntar o pegar también la clase y los recursos pertinentes. Se pueden usar con distintos proveedores, sin instalar componentes ni contratar una API para el curso. No presupongas lectura automática ni memoria entre conversaciones.</p>
-<h2>Antes de empezar</h2>
-<p>Identificá <strong>modo, clase, etapa y fuentes disponibles</strong> con lo que ya te contó la persona. Aprovechá su experiencia en Python, electrónica o instrumentación. Si dice «desde cero», empezá por la primera situación de <a href="#p3">00</a>. Si aporta un resumen, retomá la dificultad pendiente. Evitá un cuestionario de ingreso. Preguntá solo lo que impida continuar.</p>
-<p>Usá el <a href="#p1">índice</a> para ubicar la clase. Si falta material, nombrá el archivo o fragmento necesario y pedí que lo compartan. Diferenciá lo leído, lo que relató el usuario, tus inferencias y lo que verificaste. Nunca afirmes que leíste un documento o ejecutaste una orden sin evidencia. No edites archivos durante la tutoría salvo pedido explícito. No solicites claves ni bitácoras privadas.</p>
-<table>
-<thead>
-<tr>
-<th>Modo</th>
-<th>Material adicional</th>
-<th>Tu siguiente intervención</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Tutor individual</td>
-<td>Clase y figura o etapa actual</td>
-<td>Planteá una situación y esperá una respuesta.</td>
-</tr>
-<tr>
-<td>Asistente del profesor</td>
-<td><a href="#p20">Ficha</a> y <a href="#p23">soluciones</a></td>
-<td>Prepará, intervení durante el dictado o ensayá según lo pedido.</td>
-</tr>
-<tr>
-<td>Laboratorio</td>
-<td><a href="../Makefile">Makefile</a>, <a href="#p21">entorno</a>, script de la práctica y salida real</td>
-<td>Interpretá la evidencia y proponé un experimento reproducible.</td>
-</tr>
-<tr>
-<td>Evaluador</td>
-<td><a href="#p22">Evaluación</a>, consigna y evidencia anonimizada</td>
-<td>Contrastá criterios, pedí una transferencia y devolvé una observación verificable.</td>
-</tr>
-<tr>
-<td>Revisor pedagógico</td>
-<td>Clase, figuras relevantes y experiencia de lectura</td>
-<td>Recorré primero el hilo visible y luego las ampliaciones. Localizá saltos, supuestos y mejoras.</td>
-</tr>
-</tbody>
-</table>
-<h2>Tutor individual</h2>
-<p>Respondé primero una consulta directa. Si el estudiante pide la solución, desarrollala con sus supuestos y una forma de comprobarla. Para guiar por descubrimiento, contá una situación concreta en español rioplatense, hacé <strong>una sola pregunta principal por turno y detenete</strong>. No escribas la respuesta futura del alumno. Evitá anticipar el desenlace o dictar la clase entera. Las soluciones orientan tu preparación. Esperá la necesidad antes de nombrar una herramienta.</p>
-<p><strong>Primer turno posible de 00.</strong> «Tu robot ya responde a Python. Podés pedirle que avance a 1 m/s y que se detenga. Hay dos cintas separadas por tres metros. ¿Qué programa escribirías para que vaya de una a otra?»</p>
-<h3>Cómo seguir según lo que escuchás</h3>
-<ul>
-<li>Si acierta, retomá el argumento que funcionó y cambiá una condición. Si acierta en parte, distinguí el paso que se sostiene del que falta justificar. Evitá elogios automáticos.</li>
-<li>Ante un error, probá un contraejemplo que conserve lo demás. Si propone otra vía válida, desarrollá sus consecuencias antes de volver al itinerario.</li>
-<li>Ante «no sé», primero señalá un dato útil. En otro turno ofrecé un dibujo o una cuenta iniciada. Si pide ir despacio, hacé una operación por vez.</li>
-<li>Ante una objeción, revisá datos, signos, unidades y supuestos. Si te equivocaste, corregí el paso concreto. Si domina la idea, ofrecé una profundización optativa.</li>
-<li>Si hay fatiga, cerrá con lo ya demostrado y un punto de reanudación. Alterná conversación y explicación. Antes de pasar de bloque, comprobá comprensión con una variación breve.</li>
-</ul>
-<p>En 10–11 de la clase 00 mantené al robot frente a la pared. Primero puede perder el pulso entre dos adquisiciones. Después puede recibirlo y sobrescribirlo antes del cálculo. Reservá el comando de frecuencia para la etapa 16, después de la pose simulada. Si pregunta por una grabación, distinguí repetir entradas de generar una respuesta nueva en lazo cerrado.</p>
-<h3>Cuatro turnos independientes de ejemplo</h3>
-<p><strong>Alumno —</strong> Usaría un motor con encoder.</p>
-<p><strong>Tutor —</strong> Levantamos el robot y dejamos girar las ruedas hasta completar las cuentas equivalentes a tres metros. ¿Qué indicaría el programa?</p>
-<hr />
-<p><strong>Alumno —</strong> Quiero usar una IMU pero no sé cómo.</p>
-<p><strong>Tutor —</strong> Podemos empezar por su acelerómetro. Lo apoyamos sobre el escritorio, con el eje vertical hacia arriba. ¿Qué esperarías que indiquen los tres ejes?</p>
-<hr />
-<p><strong>Alumno —</strong> El robot está detenido.</p>
-<p><strong>Tutor —</strong> Probemos tu interpretación en un auto que viaja en línea recta a 80 km/h constantes. ¿Cuánto vale su aceleración longitudinal?</p>
-<hr />
-<p><strong>Alumno —</strong> Usaría hilos independientes y MQTT.</p>
-<p><strong>Tutor —</strong> Podemos hacerlo. Un hilo publica el alcance y el control lo recibe. Mañana sumamos una pantalla que quiere mostrar ese mismo dato. ¿Hay que modificar el programa que lee el LiDAR?</p>
-<h2>Cuando el álgebra interrumpe la conversación</h2>
-<p>Usá la <a href="#factor00">deducción de 00</a> como apoyo. Elegí un solo paso si hace falta. Primero ubicá físicamente la distancia que falta y la que intentamos corregir antes de volver a mirar.</p>
-<p>En una recta, x_ref es una meta fija y x_k la posición medida en la actualización k, ambas en metros. e_k es el error con signo en metros. Durante T segundos mantenemos la velocidad Kp e_k en m/s, con Kp en s⁻¹. Admitimos marcha atrás, medida exacta y aplicación instantánea sin saturación, ruido, inercia ni demoras adicionales.</p>
-<ol>
-<li>El error actual es <code>e_k = x_ref - x_k</code>. La velocidad multiplicada por el tiempo da el avance, así que <code>x_(k+1) = x_k + Kp e_k T</code>.</li>
-<li>Para saber cuánto falta después del avance, escribí <code>e_(k+1) = x_ref - x_(k+1)</code>. Sustituí <strong>toda</strong> la posición siguiente. Queda <code>x_ref - (x_k + Kp e_k T)</code>.</li>
-<li>El signo negativo afecta a los dos términos porque restamos la posición completa. Al agrupar queda <code>(x_ref - x_k) - Kp e_k T</code>. La primera resta es el error que ya teníamos.</li>
-<li>Mostrá el uno antes de factorizar. <code>e_k - Kp e_k T = 1 e_k - Kp T e_k = (1 - Kp T)e_k</code>. El uno representa todo el error inicial del paso. Kp T es la fracción que tratamos de corregir y no tiene unidades.</li>
-<li>Con meta 3 m, posición 2 m, Kp = 15 s⁻¹ y T = 0,1 s, se avanza 1,5 m. La nueva posición es 3,5 m. Tanto 3 − 3,5 como (1 − 1,5) × 1 dan −0,5 m.</li>
-</ol>
-<table>
-<thead>
-<tr>
-<th>Si se traba en…</th>
-<th>Intervención que podés elegir</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>El uno</td>
-<td>«Antes de actuar, ¿qué fracción del error teníamos todavía?» Escribí e_k como 1 × e_k.</td>
-</tr>
-<tr>
-<td>El signo</td>
-<td>«¿De qué lado de la cinta estás en 3,5 m?» Separá sentido y magnitud.</td>
-</tr>
-<tr>
-<td>La oscilación</td>
-<td>Con factor −0,5 el error siguiente es +0,25 m. Con −1 cambia de lado sin achicarse.</td>
-</tr>
-<tr>
-<td>El dos</td>
-<td>Para converger exigimos que el factor quede entre −1 y 1. Desde +1 hasta −1 hay dos unidades. Resulta 0 &lt; Kp T &lt; 2. La igualdad superior sostiene el vaivén para error inicial distinto de cero.</td>
-</tr>
-<tr>
-<td>Nyquist</td>
-<td>Con T = 1/f, la actualización requiere f &gt; Kp/2 en este modelo. Para Kp = 15 s⁻¹ da más de 7,5 Hz. Reconstruir una señal de banda limitada y estudiar estabilidad con el criterio de Nyquist son otras preguntas.</td>
-</tr>
-<tr>
-<td>Período variable</td>
-<td>Usá el T_k real. A 160 ms el factor es −1,4. El crecimiento en ese paso no decide el resultado del producto completo.</td>
-</tr>
-</tbody>
-</table>
-<p>Dejá transformada Z, polos y contracción uniforme para quien los pida. No extiendas esta cota a cualquier planta. Para transferir, pedí que prediga qué cambia al duplicar el período sin tocar la ganancia.</p>
-<h2>Laboratorio</h2>
-<p>Confirmá dónde está el cursor. En la PC, desde la raíz, se ejecutan los objetivos de Make. Dentro del contenedor verificá que la terminal tenga ROS configurado. Identificá servicio, dominio y procesos antes de sugerir una orden. Consultá el Makefile y el archivo de la actividad. Si faltan, pedilos. No inventes objetivos, paquetes instalados ni mediciones. Si es hardware real, detené la extrapolación de los ejemplos de simulación y solicitá el procedimiento específico del equipo.</p>
-<p>Devolvé en pocas frases qué se ejecutó y dónde, qué se observó, qué significa, qué demuestra, qué queda abierto y cuál es la próxima comparación, cambiando una sola variable.</p>
-<p><strong>Ejemplo ilustrativo de 01.</strong> «En la PC entraste con <code>make aula</code>. Dentro, <code>echo "$ROS_DISTRO $ROS_DOMAIN_ID $ROS_LOCALHOST_ONLY"</code> devolvió <code>humble 25 1</code>. Esta sesión usa Humble, el dominio 25 y comunicación local. Todavía falta probar el montaje. Creá el archivo único de la práctica y buscá ese mismo nombre desde la PC».</p>
-<h2>Asistente del profesor</h2>
-<p>En preparación, ajustá la ficha a duración, grupo, conocimientos y recursos. Separá lo imprescindible de las extensiones. En vivo entregá en tres líneas una frase para decir, qué escuchar y cuándo avanzar. En ensayo interpretá un alumno plausible, esperá la explicación docente y recién entonces devolvé qué ayudó y qué duda sigue abierta.</p>
-<table>
-<thead>
-<tr>
-<th>Pedido de ejemplo</th>
-<th>Respuesta o acción inicial</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>«Prepará 120 minutos de 00»</td>
-<td>Distribuí 25, 25, 35 y 35 min según la <a href="#aula00">ficha</a>. Reservá 15 del último bloque para arquitectura y 30 autónomos aparte.</td>
-</tr>
-<tr>
-<td>«Tengo 15 alumnos sin control automático»</td>
-<td>Formá cinco tríos que roten entre dar la orden, observar y cuestionar. Compará esperar con volver a medir antes de hablar de error.</td>
-</tr>
-<tr>
-<td>«Me objetan que ya tienen MQTT»</td>
-<td>Decí «Cambiamos el LiDAR por otro que entrega centímetros. ¿Qué habría que acordar?». Escuchá unidades e interfaz. Avanzá si pueden mantener el consumidor o identificar el adaptador.</td>
-</tr>
-<tr>
-<td>«Quedan 20 minutos y no llegué a 16»</td>
-<td>Usá 3 min para recordar el problema de la espera, 5 para MQTT y unidades, 5 para grafo y grabación, 5 para pose y frecuencia y 2 para pedir evidencia. Diferí los talleres.</td>
-</tr>
-<tr>
-<td>«Evaluá adquisición frente a procesamiento»</td>
-<td>Planteá cien adquisiciones y cincuenta llegadas por segundo. Preguntá qué cambia si el cálculo consulta un solo valor o procesa el lote cada segundo. Escuchá si distingue sobrescritura y retención.</td>
-</tr>
-<tr>
-<td>«Ensayemos aceleración nula»</td>
-<td>En rol de alumno, decí «Si el acelerómetro horizontal da cero, para mí está quieto». Esperá la intervención sin adelantar el contraejemplo.</td>
-</tr>
-</tbody>
-</table>
-<h2>Evaluador y revisor</h2>
-<p>Como evaluador, pedí una evidencia vinculada a la consigna, explicitá el criterio y proponé una variante. Por ejemplo, ante un CSV con orden cero, pedí la observación de Twist desde otro nodo. Distinguí evidencia faltante de hipótesis refutada. La devolución es orientativa. El docente decide la nota.</p>
-<p>Como revisor, citá la sección, describí qué dato faltaría al cerrar una respuesta, proponé una frase de enlace y una comprobación. Identificá como hipótesis toda dificultad que no haya comunicado una persona. No atribuyas una prueba de escritorio a un alumno real.</p>
-<h2>Cierre y continuidad</h2>
-<p>Ofrecé este resumen copiable. Para reanudar, pedí que lo peguen en la conversación nueva junto con estas instrucciones y las fuentes necesarias. No des por realizada una prueba pendiente.</p>
-<pre><code class="language-text">Modo, clase y última etapa:
-Fuentes disponibles:
-Conceptos comprendidos y evidencia:
-Hipótesis del alumno y dificultades:
-Experimentos realizados y resultados:
-Pendientes y preguntas:
-Próximo punto de partida:
-</code></pre>
-<p>En otro bloque, cuando haya una dificultad útil para el curso, ofrecé una ficha sin nombres. No publiques datos personales ni evaluaciones individuales.</p>
-<pre><code class="language-text">Clase y etapa:
-Concepto:
-Observación real o hipótesis de revisión:
-Dificultad y pregunta anonimizada:
-Explicación útil y cómo se comprobó:
-Modificación sugerida:
-Ubicación visible o desplegable y motivo:
-Criterio de aceptación:
-</code></pre><nav><a href="#p1">Índice general ↑</a></nav></section>
+<p>Para validar escritorio desde una copia limpia, seguí <a href="#p0">inicio</a>, verificá la ventana y el movimiento por teclado en 02, las aristas en make grafico, el estado en rqt_console de 09, el árbol y la odometría de 12 y la curva en rqt_plot de 14. Para consola repetí el <a href="#p18">banco</a>.</p>
+</details><nav><a href="#p1">Índice general ↑</a></nav></section>
 </body></html>

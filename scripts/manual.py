@@ -12,12 +12,12 @@ clases = sorted((docs / 'clases').glob('*.md'))
 assert clases == [docs / f'clases/{i:02}.md' for i in range(15)]
 paginas = [raiz / 'README.md', docs / 'CURSO.md', docs / 'nivelacion.md',
            *clases, raiz / 'curso/05_integrador/README.md',
-           docs / 'laboratorio.md', docs / 'docente.md', docs / 'entorno.md',
-           docs / 'evaluacion.md', docs / 'soluciones.md', raiz / 'TUTOR.md']
-# Conservá los destinos p20 y p21 de los enlaces guardados en versiones anteriores.
+           docs / 'laboratorio.md']
 ids = {ruta: f'p{i}' for i, ruta in enumerate(paginas)}
-paginas.remove(docs / 'docente.md')
-paginas.insert(paginas.index(docs / 'soluciones.md'), docs / 'docente.md')
+# Mantené los destinos publicados de los anexos aunque cambie su orden.
+ids.update({docs / 'entorno.md': 'p21', docs / 'evaluacion.md': 'p22',
+            docs / 'soluciones.md': 'p23'})
+paginas = list(ids)
 salida = ['''<!doctype html><html lang="es"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ROS 2 Humble · Laboratorio de posición</title>
@@ -33,7 +33,7 @@ pre{padding:1rem;background:#102e42;color:white;overflow:auto;border-radius:.5re
 table{display:block;overflow:auto;border-collapse:collapse}td,th{border:1px solid #99adaf;padding:.5rem}
 th{background:#e1f4ee}
 th,td{overflow-wrap:normal;vertical-align:top}
-#p20 tr>:first-child,#p22 tr>:first-child{min-width:5rem}
+#p22 tr>:first-child{min-width:5rem}
 li{margin-bottom:.5rem}nav{margin-top:2rem}
 @media print{section{break-before:page}pre{white-space:pre-wrap;color:black}}
 </style><body>''']
@@ -59,6 +59,8 @@ def diagrama(match):
 
 def enlace(m):
     atributo, destino = m.groups()
+    if destino.startswith('#') and f'id="{destino[1:]}"' not in pagina.read_text():
+        raise ValueError(f'Ancla local inexistente en {pagina}: {destino}')
     if destino.startswith(('https:', 'http:', '#')):
         return m[0]
     archivo, _, ancla = destino.partition('#')
@@ -75,10 +77,6 @@ def enlace(m):
 
 
 for pagina in paginas:
-    if pagina == docs / 'docente.md':
-        salida.append('<hr><h1>Material para docentes y tutoría</h1>'
-                      '<p>Las respuestas de referencia empiezan en esta parte. '
-                      '<a href="#p1">Volver al recorrido del estudiante</a></p>')
     fuente = re.sub(r'```mermaid(.*?)```', diagrama, pagina.read_text(), flags=re.S)
     # GitHub procesa Markdown dentro de details. Python-Markdown requiere
     # activar expresamente ese comportamiento para cada bloque.
