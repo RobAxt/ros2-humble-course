@@ -18,6 +18,36 @@ Al pie de cada clase, elegí **Siguiente** para continuar. Si preferís leer sin
 | 🔵 [Índice de las 15 clases](docs/CURSO.md) | El curso principal dura 30 horas, más unas 18 de práctica autónoma. |
 | 🟣 [Laboratorios opcionales](docs/laboratorio.md) | Si querés profundizar en comunicaciones y análisis de datos. |
 
+## 🤖 Estudiar con un asistente de inteligencia artificial
+
+**Estudiante** · [Recorrido autónomo](docs/CURSO.md) · [Evaluación](docs/evaluacion.md). Sin IA, leé la clase, anotá una predicción, hacé la prueba y contrastá tu respuesta con la explicación. Guardá tus observaciones en la [bitácora](curso/plantillas/bitacora.md).
+
+**Profesor** · [Tengo 20 minutos para preparar la clase](docs/docente.md) · [Soluciones y variantes](docs/soluciones.md) · [Rúbrica](docs/evaluacion.md#rubrica). Para conducir la primera clase abrí directamente la [ficha 00](docs/docente.md#aula00).
+
+**Con IA** · [TUTOR.md](TUTOR.md) funciona como instrucciones para el asistente que elijas. No requiere instalar un chatbot ni contratar una API. Pedile que lo lea explícitamente. Si no puede abrir el repositorio, adjuntá o pegá el tutor y los materiales mencionados en el pedido. Compartí solo evidencias anonimizadas. Elegí un ejemplo y copialo en tu conversación.
+
+**Tutor individual**
+
+> Leé TUTOR.md y la Clase 00. Adoptá el modo tutor individual. Sé Python y nunca usé ROS 2. Guiame desde cero, una pregunta por vez. Esperá mis respuestas y adaptá las explicaciones.
+
+**Asistente del profesor**
+
+> Leé TUTOR.md, la guía docente y la Clase 00. Adoptá el modo asistente del profesor. Tengo 120 minutos de clase y 30 de autoevaluación. Ayudame a preparar el dictado, anticipar dificultades y elegir las preguntas principales.
+
+**Laboratorio**
+
+> Leé TUTOR.md, la clase 01, Makefile y docs/entorno.md. En modo laboratorio, analizá mi salida de terminal. Decime qué demuestra y qué prueba harías después para comprobar el montaje.
+
+**Evaluador**
+
+> Leé TUTOR.md, la clase 13 y docs/evaluacion.md. En modo evaluador, contrastá mi tabla y mi gráfica con los criterios, señalá qué evidencia falta y proponeme una meta distinta.
+
+**Revisor pedagógico**
+
+> Leé TUTOR.md y la clase 00 con sus figuras. En modo revisor pedagógico, seguí las etapas 10 y 11 con los desplegables cerrados. Identificá supuestos y proponé una comprobación sin editar archivos.
+
+Para retomar otro día, pedí el resumen de cierre y guardalo localmente. En la nueva conversación volvé a compartir TUTOR.md, la clase y el resumen. Indicá «Retomá desde el próximo punto de partida». El asistente podría no conservar la sesión anterior.
+
 ## Cómo obtener el material
 
 **Si ya tenés esta carpeta**, seguí con la clase 00. Si recibiste un ZIP, extraelo completo antes de abrir el manual.
@@ -41,4 +71,4 @@ Si ya preparaste la PC, probá la [primera experiencia de diez minutos](docs/cla
 - **[curso](curso/README.md)** contiene los ejemplos originales que vas a copiar. Sus números identifican carpetas de recursos.
 - **ros2_ws** es el espacio de trabajo. Guardá tus ejercicios en `ros2_ws/practicas`. En `ros2_ws/src` están los paquetes que vas a compilar.
 
-[Preparación y diagnóstico](docs/entorno.md) · [Comandos](docs/ayuda.txt) · [Guía docente y evaluación](docs/docente.md)
+[Preparación y diagnóstico](docs/entorno.md) · [Comandos](docs/ayuda.txt) · [Guía docente](docs/docente.md) · [Evaluación](docs/evaluacion.md)

@@ -12,8 +12,12 @@ clases = sorted((docs / 'clases').glob('*.md'))
 assert clases == [docs / f'clases/{i:02}.md' for i in range(15)]
 paginas = [raiz / 'README.md', docs / 'CURSO.md', docs / 'nivelacion.md',
            *clases, raiz / 'curso/05_integrador/README.md',
-           docs / 'laboratorio.md', docs / 'docente.md', docs / 'entorno.md']
+           docs / 'laboratorio.md', docs / 'docente.md', docs / 'entorno.md',
+           docs / 'evaluacion.md', docs / 'soluciones.md', raiz / 'TUTOR.md']
+# Conservá los destinos p20 y p21 de los enlaces guardados en versiones anteriores.
 ids = {ruta: f'p{i}' for i, ruta in enumerate(paginas)}
+paginas.remove(docs / 'docente.md')
+paginas.insert(paginas.index(docs / 'soluciones.md'), docs / 'docente.md')
 salida = ['''<!doctype html><html lang="es"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ROS 2 Humble · Laboratorio de posición</title>
@@ -27,7 +31,10 @@ summary{cursor:pointer;font-weight:650;color:#07534f}
 summary:focus-visible{outline:3px solid #bc5500}
 pre{padding:1rem;background:#102e42;color:white;overflow:auto;border-radius:.5rem}
 table{display:block;overflow:auto;border-collapse:collapse}td,th{border:1px solid #99adaf;padding:.5rem}
-th{background:#e1f4ee}li{margin-bottom:.5rem}nav{margin-top:2rem}
+th{background:#e1f4ee}
+th,td{overflow-wrap:normal;vertical-align:top}
+#p20 tr>:first-child,#p22 tr>:first-child{min-width:5rem}
+li{margin-bottom:.5rem}nav{margin-top:2rem}
 @media print{section{break-before:page}pre{white-space:pre-wrap;color:black}}
 </style><body>''']
 
@@ -54,14 +61,24 @@ def enlace(m):
     atributo, destino = m.groups()
     if destino.startswith(('https:', 'http:', '#')):
         return m[0]
-    ruta = (pagina.parent / destino).resolve()
+    archivo, _, ancla = destino.partition('#')
+    ruta = (pagina.parent / archivo).resolve()
     if not ruta.exists():
         raise FileNotFoundError(ruta)
-    href = '#' + ids[ruta] if ruta in ids else quote(os.path.relpath(ruta, docs))
+    if ruta in ids:
+        if ancla and f'id="{ancla}"' not in ruta.read_text():
+            raise ValueError(f'Ancla inexistente desde {pagina}: {destino}')
+        href = '#' + (ancla or ids[ruta])
+    else:
+        href = quote(os.path.relpath(ruta, docs)) + ('#' + ancla if ancla else '')
     return f'{atributo}="{href}"'
 
 
 for pagina in paginas:
+    if pagina == docs / 'docente.md':
+        salida.append('<hr><h1>Material para docentes y tutoría</h1>'
+                      '<p>Las respuestas de referencia empiezan en esta parte. '
+                      '<a href="#p1">Volver al recorrido del estudiante</a></p>')
     fuente = re.sub(r'```mermaid(.*?)```', diagrama, pagina.read_text(), flags=re.S)
     # GitHub procesa Markdown dentro de details. Python-Markdown requiere
     # activar expresamente ese comportamiento para cada bloque.
@@ -70,4 +87,9 @@ for pagina in paginas:
     html = re.sub(r'(href|src)="([^"]+)"', enlace, html)
     salida.append(f'<section id="{ids[pagina]}">{html}<nav><a href="#p1">Índice general ↑</a></nav></section>')
 salida.append('</body></html>')
-(docs / 'Curso-ROS2.html').write_text('\n'.join(salida) + '\n')
+manual = '\n'.join(salida) + '\n'
+anclas = re.findall(r' id="([^"]+)"', manual)
+assert len(anclas) == len(set(anclas)), 'Anclas duplicadas'
+faltantes = set(re.findall(r'href="#([^"]+)"', manual)) - set(anclas)
+assert not faltantes, f'Enlaces internos sin destino: {faltantes}'
+(docs / 'Curso-ROS2.html').write_text(manual)
