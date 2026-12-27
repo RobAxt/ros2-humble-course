@@ -19,7 +19,7 @@ th{background:#e1f4ee}li{margin-bottom:.5rem}nav{margin-top:2rem}
 <p>En este curso vas a programar en Python una tortuga simulada, guiarla por cuatro puntos y comprobar con mediciones cuándo llega y cuándo debe frenar. Podés empezar sin experiencia en robótica, sin robot físico y sin instalar nada.</p>
 <h2><a href="#p3">Empezá acá · Clase 00 — ¿Cómo sabemos que un robot se movió?</a></h2>
 <ol>
-<li><strong>Hoy</strong> necesitás papel o un editor. Proponé una solución, ponela a prueba con mediciones y comparala con las respuestas desplegables. La ruta esencial lleva 120 min y 30 min de trabajo autónomo. La ampliada opcional suma otras 3 h.</li>
+<li><strong>Hoy</strong> necesitás papel o un editor. Proponé una solución, ponela a prueba con mediciones y comparala con las respuestas desplegables. La ruta esencial lleva 120 min y 30 min de trabajo autónomo. La ampliación de base suma 3 h opcionales. En la misma guía podés elegir talleres de matemática, control, instrumentación, comunicaciones y software.</li>
 <li><strong>En la <a href="#p4">clase 01</a></strong> prepará la computadora y comprobá dónde se guardan tus archivos.</li>
 <li><strong>En la <a href="#p5">clase 02</a></strong> mové la tortuga con las flechas y observá qué mensajes circulan.</li>
 </ol>
@@ -69,7 +69,7 @@ cd ros2-humble-course
 <h2>🔵 Secuencia principal</h2>
 <h3>Primeros pasos</h3>
 <ul>
-<li><a href="#p3">00 · ¿Cómo sabemos que un robot se movió?</a> — Defender un desplazamiento de 3 m desde la medición hasta el grafo de ROS 2. Cuatro bloques esenciales de 25, 25, 35 y 35 min más 30 min autónomos. La profundización opcional agrega 2 h guiadas y 1 h de transferencia fuera de la carga principal.</li>
+<li><a href="#p3">00 · ¿Cómo sabemos que un robot se movió?</a> — Defender un desplazamiento de 3 m desde la medición hasta el grafo de ROS 2. Cuatro bloques esenciales de 25, 25, 35 y 35 min más 30 min autónomos. Fuera de la carga principal podés sumar 2 h de ampliación de base y 1 h de transferencia. Elegí también rutas opcionales de matemática (90 min), control (75), instrumentación (75), comunicaciones (60) y software (45), con ejercicios incluidos.</li>
 <li><a href="#p4">01 · Un entorno reproducible</a> — Verificar distribución y dominio y recuperar un archivo desde la PC.</li>
 <li><a href="#p5">02 · Leer el grafo</a> — Comparar grafos y medir órdenes y estado.</li>
 </ul>
@@ -140,7 +140,7 @@ print(monotonic() - inicio, &quot;s&quot;)
 <tr>
 <th>Bloque</th>
 <th>Esencial · 120 min</th>
-<th>Profundización opcional · 120 min más</th>
+<th>Ampliación de base · opcional</th>
 </tr>
 </thead>
 <tbody>
@@ -172,7 +172,51 @@ print(monotonic() - inicio, &quot;s&quot;)
 </tbody>
 </table>
 <p><strong>Esencial.</strong> Vas a distinguir consigna, orden, actuación y medición. Vas a poner a prueba una estimación, razonar sobre deslizamiento, demoras e inercia, usar el error y un plazo para decidir cuándo parar y repartir tareas entre componentes que se comunican.</p>
-<p><strong>Para profundizar.</strong> Podés cuantificar deriva, estudiar qué estados se distinguen, combinar sensores y reconstruir un arranque. Si seguís la ruta ampliada, hacé las etapas en orden. Reservá 4 h guiadas y 1 h 30 autónoma en total. El glosario queda para consulta. Ningún extra es requisito para <a href="#p4">01</a>.</p>
+<p><strong>Para profundizar.</strong> Podés cuantificar deriva, estudiar qué estados se distinguen, combinar sensores y reconstruir un arranque. Si hacés la ampliación de base, sumá 120 min guiados y 60 min de transferencia a los tiempos esenciales. El glosario queda para consulta. Ningún extra es requisito para <a href="#p4">01</a>.</p>
+<p><strong>Rutas a elección</strong></p>
+<p>En la introducción abrí las respuestas centrales y usá los saltos de las etapas 14 a 16. Las preguntas de tutoría quedan disponibles para otra sesión. Las cinco rutas temáticas se suman solo si las elegís. Incluyen lectura, predicción, cálculo y su parte del <a href="#ejercicios00">banco opcional</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Ruta</th>
+<th>Dónde entrar</th>
+<th>Tiempo estimado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Introducción</td>
+<td><a href="#movimiento00">A</a>, <a href="#sensores00">B</a>, <a href="#tiempo00">C</a>, <a href="#control00">D</a> y <a href="#cierre00">cierre</a></td>
+<td>120 min guiados + 30 autónomos</td>
+</tr>
+<tr>
+<td>Matemática</td>
+<td><a href="#matematica00">Del modelo continuo al discreto</a> y ejercicios 1–2</td>
+<td>90 min</td>
+</tr>
+<tr>
+<td>Control</td>
+<td><a href="#parada00">Frenado</a>, <a href="#digital00">jitter y vigilancia</a> y ejercicios 1–2</td>
+<td>75 min</td>
+</tr>
+<tr>
+<td>Instrumentación</td>
+<td><a href="#instrumentos00">Calidad, residuos y diagnóstico activo</a> y ejercicios 1–3</td>
+<td>75 min</td>
+</tr>
+<tr>
+<td>Comunicaciones</td>
+<td><a href="#comunicaciones00">MQTT, DDS y flotas</a> y ejercicio de nombres</td>
+<td>60 min</td>
+</tr>
+<tr>
+<td>Software</td>
+<td><a href="#software00">Concurrencia y contratos</a> y ejercicio de conversión</td>
+<td>45 min</td>
+</tr>
+</tbody>
+</table>
+<p>Para control alcanza con conocer el factor de un paso. Si te falta, consultá la deducción de la ruta matemática. Hacer todo, incluida la ampliación de base y los talleres, demanda unas <strong>11 h 15 min</strong> repartidas en varias sesiones. Los enlaces a documentación externa son de consulta voluntaria. La clase funciona sin conexión.</p>
 <p><a id="movimiento00"></a></p>
 <h2>A · Movimiento y medición</h2>
 <h3>1 · Tres segundos de marcha</h3>
@@ -780,12 +824,80 @@ finally:
 <p><img alt="Ejemplo con cruce en 3 m, detección 8 cm después y reposo tras otros 20 cm" src="figuras/00-freno.svg" /></p>
 <p>Los límites suponen muestreo periódico sin pérdidas y ninguna otra demora de comunicación, procesamiento o actuación. Para reducir el sobrepaso podés anticipar el frenado o bajar la velocidad de aproximación. Adelantar una distancia fija puede dejarte corto si cambia el piso.</p>
 </details>
+<p><a href="#p00">Continuar por la etapa 15</a></p>
 <details>
 <summary>Profundización D · Cambiá una sola variable</summary>
 <p>Si mantenés v durante la latencia total y luego frenás con aceleración constante opuesta al avance, el tiempo de frenado es v / |a| y la velocidad media v/2. Así obtenés</p>
 <p><strong>d_parada = v · t_latencia + v² / (2 · |a|)</strong>.</p>
 <p>Sumá a la espera de muestreo 30 ms de procesamiento. A 1 m/s agregás 3 cm. ¿Qué término se reduce a un cuarto si bajás v a la mitad sin cambiar la desaceleración? Una rueda que pierde adherencia también puede cambiar la desaceleración disponible.</p>
 </details>
+<p><a id="parada00"></a></p>
+<p><strong>Opcional · Frenado.</strong> ¿Te conviene anticipar una orden de parada o ir bajando la velocidad? Elegí una estrategia antes de seguir. <a href="#p00">Saltar a la etapa 15</a>.</p>
+<details>
+<summary>🧮 Aclaración matemática — ¿Por qué aparece un cuadrado al frenar?</summary>
+<p><strong>Estudiante —</strong> Como conocemos teóricamente los datos de frenado, deberíamos ordenar la parada antes. Me parece que disminuir progresivamente la velocidad podría hacer que nos pasemos todavía más.</p>
+<p><strong>Profesora —</strong> Anticipar tiene sentido si podés estimar cuánto camino queda hasta detenerte. Para la segunda parte, marcá en el dibujo dónde empezarías a reducir la velocidad. ¿Ya cruzaste la meta?</p>
+<p>Tomá positivo el avance. En una recta y con aceleración constante a, la velocidad cambia de vᵢ a vf en un tiempo t. Pasá primero 400 ms a 0,4 s.</p>
+<ol>
+<li>Dividí la variación de velocidad por la duración. <strong>a = (vf − vᵢ) / t = (0 − 1) / 0,4 = −2,5 m/s²</strong>. El signo indica que la aceleración se opone al avance.</li>
+<li>La velocidad baja en línea recta. El área bajo esa recta equivale a un rectángulo de la misma base y altura media. <strong>vm = (vᵢ + vf) / 2 = (1 + 0) / 2 = 0,5 m/s</strong>.</li>
+<li>Multiplicá la velocidad media por el tiempo. <strong>d = vm · t = 0,5 m/s × 0,4 s = 0,20 m</strong>.</li>
+<li>Para eliminar el tiempo, llamá v a la rapidez inicial y b = |a| a la magnitud positiva de la desaceleración. Al parar, 0 = v − bt. Pasá bt al otro lado y dividí por b. Queda t = v/b.</li>
+<li>Reemplazá t en d = (v/2)t. Así <strong>d = (v/2)(v/b) = v²/(2|a|)</strong>. Con v = 1 m/s, d = 1/(2 × 2,5) m = 0,20 m. Al dividir m²/s² por m/s² quedan metros.</li>
+</ol>
+<p>El LiDAR entrega f = 10 muestras por segundo. En un segundo caben diez períodos iguales, así que <strong>T = 1/f = 0,1 s</strong>. Si cruzás justo en una lectura, la espera τ vale cero. En otro caso faltará menos de un período. Como seguís a 1 m/s, 0 ≤ d_muestreo = vτ &lt; 0,10 m. Sumá los 20 cm de frenado. El sobrepaso ideal va de <strong>20 cm a casi 30 cm</strong>.</p>
+<p>Ambos caminos describen el mismo frenado hasta reposo. Si cambia la aceleración, la media de los extremos puede dejar de representar el área. Si se pierde una muestra, tampoco vale el límite de espera.</p>
+</details>
+<details>
+<summary>🔬 ¿Qué cambia si llegás a la zona de frenado a otra velocidad?</summary>
+<p>Mantené b = 2,5 m/s², T = 0,1 s y ninguna otra latencia. El tiempo de frenado cambia con v. Los dos últimos valores de cada fila son cotas usando un período completo, que podés aproximar sin alcanzarlo en el modelo de muestreo ideal.</p>
+<table>
+<thead>
+<tr>
+<th>v (m/s)</th>
+<th>Frenado (cm)</th>
+<th>Espera máxima aproximada (cm)</th>
+<th>Total límite (cm)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1,0</td>
+<td>20</td>
+<td>10</td>
+<td>30</td>
+</tr>
+<tr>
+<td>0,8</td>
+<td>12,8</td>
+<td>8</td>
+<td>20,8</td>
+</tr>
+<tr>
+<td>0,5</td>
+<td>5</td>
+<td>5</td>
+<td>10</td>
+</tr>
+<tr>
+<td>0,2</td>
+<td>0,8</td>
+<td>2</td>
+<td>2,8</td>
+</tr>
+<tr>
+<td>0,1</td>
+<td>0,2</td>
+<td>1</td>
+<td>1,2</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="Frenado cuadrático, avance lineal en 100 ms y suma de ambas distancias en función de la velocidad" src="figuras/00-velocidad.svg" /></p>
+<p>A 0,8 m/s, 0,8²/5 = 0,128 m y 0,8 × 0,1 = 0,08 m. Al dividir la velocidad por dos, el frenado se divide por cuatro y el avance durante una latencia fija se divide por dos.</p>
+<p>Si a 1 m/s empezás a pedir la parada al detectar que quedan 30 cm y justo hay una muestra en ese umbral, frenás en 20 cm y quedás <strong>10 cm corto</strong>. En cambio, si ya llegaste más despacio al umbral, tenés menos distancia residual que compensar. Reducir gradualmente <strong>después</strong> de la meta, con una desaceleración menor que la disponible, sí puede alargar el sobrepaso. Podés combinar aproximación lenta con anticipación. Compará siempre desde el mismo lugar y contá también el tramo de reducción.</p>
+</details>
+<p><a id="p00"></a></p>
 <h3>15 · ¿A fondo hasta el último centímetro?</h3>
 <p>¿Tiene sentido pedir la misma velocidad a 3 m del objetivo que a 5 cm? Proponé velocidades para errores de 3 m, 0,5 m y 0,05 m. Decidí si permitirías retroceder.</p>
 <details>
@@ -844,7 +956,969 @@ finally:
 <summary>Profundización D · Comparar sin cambiar la planta</summary>
 <p>Tomá errores sucesivos de 1,2 m, 0,4 m y 0,1 m. Compará las órdenes ON/OFF con las proporcionales. Después duplicá solo Kp. ¿Por qué la primera orden no cambia? Porque ya alcanzó el límite. Una tabla de órdenes no determina el tiempo de llegada. Para eso hace falta observar cómo responde la planta. Lo vas a medir en la clase 13.</p>
 </details>
+<p><strong>Recorrido introductorio → <a href="#arquitectura00">Pasá a la etapa 16</a>.</strong> Las siguientes preguntas son opcionales. Todos los ensayos son de escritorio con modelos hipotéticos.</p>
+<p><a id="matematica00"></a></p>
+<h4>Matemática · ¿Si disminuimos continuamente la velocidad al acercarnos al objetivo, llegaremos alguna vez exactamente?</h4>
+<details>
+<summary>🧮 Del error a la curva continua, paso a paso</summary>
+<p>Imaginá que a cada instante el robot copia exactamente la velocidad pedida. Quitá el umbral y la saturación del ejemplo anterior. Sin inercia, demoras, ruido ni perturbaciones, usá una referencia x_ref fija en metros, posición x(t) en metros y tiempo t en segundos. La diferencia inicial es e₀. Antes de calcular, dibujá qué esperás que ocurra al reducir a la mitad el error.</p>
+<ol>
+<li><strong>e(t) = x_ref − x(t)</strong>. Si la referencia es 3 m y partís de 2 m, e₀ = 1 m.</li>
+<li><strong>v(t) = Kp · e(t)</strong>. La ganancia positiva Kp convierte metros en m/s, por eso su unidad es (m/s)/m = s⁻¹.</li>
+<li>La derivada describe cuánto cambia una magnitud por unidad de tiempo. Acá dx/dt = v. Al derivar la diferencia, la referencia fija aporta cero. Queda <strong>de/dt = 0 − dx/dt = −v = −Kp · e</strong>.</li>
+<li>Si e₀ es distinto de cero, dividí por e mientras conserve el signo y multiplicá por dt. Queda <strong>de/e = −Kp dt</strong>. Es una tasa de cambio relativa constante.</li>
+<li>Acumulá ambos lados desde el inicio. La integral de 1/e entre e₀ y e(t) da el logaritmo natural del cociente de sus magnitudes. Así <strong>ln(|e(t)|/|e₀|) = −Kp(t − 0)</strong>. Tanto el cociente como Kp · t son adimensionales.</li>
+<li>La exponencial deshace el logaritmo. El cociente vale exp(−Kp · t). Multiplicá por la magnitud inicial y conservá el signo. <strong>e(t) = e₀ · exp(−Kp · t)</strong>. Esta solución mantiene el signo para todo tiempo finito. Si arrancás con error cero, se mantiene en cero sin dividir por él.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>t (s)</th>
+<th>e (m) con Kp = 1 s⁻¹ y e₀ = 1 m</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>1,000000</td>
+</tr>
+<tr>
+<td>1</td>
+<td>0,367879</td>
+</tr>
+<tr>
+<td>2</td>
+<td>0,135335</td>
+</tr>
+<tr>
+<td>3</td>
+<td>0,049787</td>
+</tr>
+<tr>
+<td>5</td>
+<td>0,006738</td>
+</tr>
+<tr>
+<td>10</td>
+<td>0,000045</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="Error ideal continuo y cruce de la tolerancia de 2 cm, ampliado cerca del umbral" src="figuras/00-exponencial.svg" /></p>
+<p>En cada segundo queda aproximadamente el 36,8 % del error anterior. Desde 1 m el error se acerca a cero sin alcanzarlo en tiempo finito. Su límite, el <strong>error estacionario</strong>, es cero en este modelo.</p>
+<p>¿Qué pasa si aceptás una banda simétrica de radio ε = 0,02 m? Para |e₀| &gt; ε, imponé |e₀| exp(−Kp t) = ε. Dividí por |e₀|, aplicá ln y dividí por −Kp. El primer instante es <strong>t = ln(|e₀|/ε)/Kp = ln(50)/1 ≈ 3,912 s</strong>. Si ya estás en banda, t = 0. En una implementación discreta solo comprobás la condición cuando ejecutás la comparación.</p>
+<pre><code class="language-python">if abs(error) &lt;= 0.02:
+    detener()
+</code></pre>
+<p>Esta prueba conceptual usa metros y acepta dos centímetros a ambos lados. Ordenar cero fuera de banda por no permitir retroceso, como en la primera ley unilateral, no acredita llegada.</p>
+</details>
+<details>
+<summary>💡 ¿Hace falta agregar algo para eliminar el error?</summary>
+<p><strong>Estudiante —</strong> Me parece que ahora vamos a introducir las ganancias integrativa y derivativa.</p>
+<p>La intuición de mirar historia y tendencia es útil. Primero, ¿qué le falta resolver al modelo que acabás de analizar?</p>
+<table>
+<thead>
+<tr>
+<th>Acción</th>
+<th>Información</th>
+<th>Pregunta física</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P · proporcional</td>
+<td>Error actual (m)</td>
+<td>¿Cuánto falta ahora?</td>
+</tr>
+<tr>
+<td>I · integral</td>
+<td>Error acumulado en el tiempo (m·s)</td>
+<td>¿Persiste una desviación?</td>
+</tr>
+<tr>
+<td>D · derivativa</td>
+<td>Variación del error por segundo (m/s)</td>
+<td>¿A qué ritmo cambia?</td>
+</tr>
+</tbody>
+</table>
+<p>En el modelo ideal de posición anterior, P ya da error estacionario nulo. Una perturbación persistente puede cambiar esa conclusión. I puede ayudar a compensarla, pero si el actuador satura y la integral sigue creciendo aparece <em>windup</em>. La orden puede tardar en salir de saturación. D puede aportar amortiguamiento, es decir, reducir oscilaciones, y también amplificar ruido. Cada acción necesita una ganancia con unidades acordes a la salida. Agregarlas sin analizar la planta puede empeorar la respuesta.</p>
+</details>
+<h4>¿Puede un programa matemáticamente correcto volver inestable a un robot?</h4>
+<details>
+<summary>🔬 Una orden sostenida entre actualizaciones</summary>
+<p>Ahora el reloj avanza de a pasos. ¿Cuánto cambia la posición si sostenés una velocidad durante un período entero?</p>
+<p>Usá una recta, referencia fija y una consigna de velocidad que el chasis adopta instantáneamente y mantiene hasta la orden siguiente. Permití invertir la marcha. Quitá saturación, umbral, inercia, ruido y retardos adicionales. Medís exactamente al actualizar. Al principio el período es constante. Este modelo <strong>difiere de la ley unilateral</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Símbolo</th>
+<th>Qué representa</th>
+<th>Unidad</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>k, k+1</td>
+<td>Índice de la actualización actual y la siguiente, contando desde 0</td>
+<td>sin unidad</td>
+</tr>
+<tr>
+<td>x_ref</td>
+<td>Posición deseada</td>
+<td>m</td>
+</tr>
+<tr>
+<td>xₖ, xₖ₊₁</td>
+<td>Posición al inicio y al final del paso</td>
+<td>m</td>
+</tr>
+<tr>
+<td>eₖ, eₖ₊₁</td>
+<td>Errores con signo en esos instantes</td>
+<td>m</td>
+</tr>
+<tr>
+<td>vₖ</td>
+<td>Velocidad mantenida durante el paso k</td>
+<td>m/s</td>
+</tr>
+<tr>
+<td>Kp</td>
+<td>Ganancia proporcional</td>
+<td>s⁻¹</td>
+</tr>
+<tr>
+<td>T</td>
+<td>Tiempo entre actualizaciones del controlador</td>
+<td>s</td>
+</tr>
+</tbody>
+</table>
+<p>Primero restá <strong>eₖ = x_ref − xₖ</strong>. Luego pedí <strong>vₖ = Kp · eₖ</strong>. En T segundos el avance con signo es vₖ · T, así que <strong>xₖ₊₁ = xₖ + vₖ · T = xₖ + Kp · eₖ · T</strong>.</p>
+<p>Tomá x_ref = 3 m, x₀ = 2 m, Kp = 1 s⁻¹ y T = 0,1 s. La primera orden vale 1 m/s. Sumá 1 × 0,1 m a 2 m y usá ese resultado en la próxima fila.</p>
+<table>
+<thead>
+<tr>
+<th>k</th>
+<th>xₖ (m)</th>
+<th>eₖ (m)</th>
+<th>vₖ (m/s)</th>
+<th>xₖ₊₁ (m)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>2</td>
+<td>1</td>
+<td>1</td>
+<td>2,1</td>
+</tr>
+<tr>
+<td>1</td>
+<td>2,1</td>
+<td>0,9</td>
+<td>0,9</td>
+<td>2,19</td>
+</tr>
+<tr>
+<td>2</td>
+<td>2,19</td>
+<td>0,81</td>
+<td>0,81</td>
+<td>2,271</td>
+</tr>
+<tr>
+<td>3</td>
+<td>2,271</td>
+<td>0,729</td>
+<td>0,729</td>
+<td>2,3439</td>
+</tr>
+<tr>
+<td>4</td>
+<td>2,3439</td>
+<td>0,6561</td>
+<td>0,6561</td>
+<td>2,40951</td>
+</tr>
+<tr>
+<td>5</td>
+<td>2,40951</td>
+<td>0,59049</td>
+<td>0,59049</td>
+<td>2,468559</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="Seis pasos de control, posición en los instantes de cálculo y error restante" src="figuras/00-pasos.svg" /></p>
+<p>El índice 6 corresponde a 0,6 s. En cada paso corregís una décima del error que quedaba. ¿Qué fracción quedaría con otra ganancia?</p>
+</details>
+<details>
+<summary>🧮 ¿De dónde aparece el término 1 − KpT?</summary>
+<p>Escribí la resta al final de un paso. Mantené los símbolos de la tabla anterior. El truco es identificar una cantidad que ya calculaste.</p>
+<ol>
+<li>Por definición, <strong>eₖ₊₁ = x_ref − xₖ₊₁</strong>.</li>
+<li>Sustituí toda la posición siguiente, incluidos los paréntesis. <strong>eₖ₊₁ = x_ref − (xₖ + Kp · eₖ · T)</strong>.</li>
+<li>El signo menos afecta a los dos sumandos. <strong>eₖ₊₁ = x_ref − xₖ − Kp · eₖ · T</strong>.</li>
+<li>
+<p>Agrupá los dos primeros términos. <strong>eₖ₊₁ = (x_ref − xₖ) − Kp · eₖ · T</strong>.</p>
+<blockquote>
+<p>Reconocé la misma resta que hiciste al comenzar. <strong>x_ref − xₖ = eₖ</strong>.</p>
+</blockquote>
+</li>
+<li>
+<p>Reemplazá solo ese grupo. <strong>eₖ₊₁ = eₖ − Kp · eₖ · T</strong>.</p>
+</li>
+<li>El primer eₖ equivale a 1 · eₖ. En el segundo término también está eₖ. Sacalo como factor común. <strong>eₖ₊₁ = eₖ · (1 − Kp · T)</strong>.</li>
+<li>El orden de los factores no altera el producto. <strong>eₖ₊₁ = (1 − Kp · T) · eₖ</strong>.</li>
+</ol>
+<p>El 1 representa todo el error actual. Le restás la fracción corregida en el paso. KpT tiene unidades s⁻¹ × s = 1, de modo que podés restarlo de 1. El resultado sigue multiplicando metros.</p>
+<p><strong>Comprobación por dos caminos.</strong> Usá x_ref = 3 m, xₖ = 2 m, eₖ = 1 m, Kp = 15 s⁻¹ y T = 0,1 s.</p>
+<ul>
+<li>Desde la posición, vₖ = 15 × 1 = 15 m/s. Entonces xₖ₊₁ = 2 + 15 × 0,1 = <strong>3,5 m</strong> y eₖ₊₁ = 3 − 3,5 = <strong>−0,5 m</strong>.</li>
+<li>Desde el error, eₖ₊₁ = (1 − 15 × 0,1) × 1 = <strong>−0,5 m</strong>. Despejá la posición, xₖ₊₁ = 3 − (−0,5) = <strong>3,5 m</strong>.</li>
+</ul>
+<p>La velocidad grande es consecuencia de omitir los límites del actuador. El signo indica que cruzaste la meta. ¿Qué sucede en el paso siguiente?</p>
+</details>
+<p><strong>Predicción opcional.</strong> Con Kp = 15 s⁻¹ y T = 0,1 s, elegí antes de mirar la serie. A. Divergencia. B. Oscilación amortiguada. C. Oscilación sostenida. D. Detención en 3,5 m.</p>
+<details>
+<summary>💡 ¿Alcanza con cambiar de signo para repetir la misma amplitud?</summary>
+<p><strong>Estudiante —</strong> Creo que oscilará indefinidamente con la misma amplitud.</p>
+<p>Acertaste al prever el cambio de lado. Probá multiplicar cada error por 1 − 15 × 0,1 = −0,5, con referencia 3 m y error inicial 1 m.</p>
+<table>
+<thead>
+<tr>
+<th>k</th>
+<th>eₖ (m)</th>
+<th>Magnitud (m)</th>
+<th>xₖ = 3 − eₖ (m)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>2</td>
+</tr>
+<tr>
+<td>1</td>
+<td>−0,5</td>
+<td>0,5</td>
+<td>3,5</td>
+</tr>
+<tr>
+<td>2</td>
+<td>0,25</td>
+<td>0,25</td>
+<td>2,75</td>
+</tr>
+<tr>
+<td>3</td>
+<td>−0,125</td>
+<td>0,125</td>
+<td>3,125</td>
+</tr>
+<tr>
+<td>4</td>
+<td>0,0625</td>
+<td>0,0625</td>
+<td>2,9375</td>
+</tr>
+<tr>
+<td>5</td>
+<td>−0,03125</td>
+<td>0,03125</td>
+<td>3,03125</td>
+</tr>
+</tbody>
+</table>
+<p>La respuesta es <strong>B</strong>. Cada actualización invierte el signo y reduce la magnitud a la mitad. La posibilidad de invertir la marcha es decisiva. El algoritmo unilateral de esta etapa habría pedido cero al pasarse.</p>
+</details>
+<details>
+<summary>¿Qué ganancia produciría la oscilación sostenida que habías anticipado?</summary>
+<p><strong>Respuesta del estudiante, expresada en unidades del modelo — 20 s⁻¹.</strong></p>
+<p>Para cambiar de lado sin cambiar la magnitud necesitás multiplicar por −1. Con T = 0,1 s planteá 1 − Kp · 0,1 = −1. Restá 1, queda −Kp · 0,1 = −2. Cambiá ambos signos y dividí por 0,1 s. Así Kp = 2 / 0,1 s = 20 s⁻¹. Desde e₀ = 1 m se alternan +1 y −1 m, posiciones 2 y 4 m. No hay amortiguación.</p>
+</details>
+<details>
+<summary>🧮 ¿Cómo predecís el error después de muchos pasos?</summary>
+<p>En este apartado <strong>a es un factor sin unidades</strong>, distinto de la aceleración del frenado. Para Kp y T constantes, llamá a = 1 − KpT. La regla eₖ₊₁ = a · eₖ produce una progresión geométrica, una sucesión en la que cada valor es el anterior multiplicado por un factor fijo.</p>
+<ul>
+<li>e₁ = a · e₀.</li>
+<li>e₂ = a · e₁ = a · (a · e₀) = a² · e₀.</li>
+<li>e₃ = a · e₂ = a³ · e₀.</li>
+<li>Después de n pasos hay n factores. <strong>eₙ = aⁿ · e₀</strong>, en metros, para n ≥ 1.</li>
+</ul>
+<p>Por ejemplo, con a = −0,5 y e₀ = 1 m, e₃ = (−0,5)³ × 1 m = −0,125 m. El signo de a decide si hay alternancia. Su módulo decide si la magnitud crece, se mantiene o disminuye.</p>
+<table>
+<thead>
+<tr>
+<th>Factor</th>
+<th>Con error inicial distinto de cero</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>a &gt; 1</td>
+<td>Divergencia monótona, posible con ganancia negativa</td>
+</tr>
+<tr>
+<td>a = 1</td>
+<td>Error constante</td>
+</tr>
+<tr>
+<td>0 &lt; a &lt; 1</td>
+<td>Convergencia monótona</td>
+</tr>
+<tr>
+<td>a = 0</td>
+<td>Llegada en un paso</td>
+</tr>
+<tr>
+<td>−1 &lt; a &lt; 0</td>
+<td>Oscilación amortiguada</td>
+</tr>
+<tr>
+<td>a = −1</td>
+<td>Oscilación sostenida</td>
+</tr>
+<tr>
+<td>a &lt; −1</td>
+<td>Oscilación divergente</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="Muestras separadas por régimen para error inicial de 1 m, con escala propia para la divergencia" src="figuras/00-regimenes.svg" /></p>
+<p>Compará los puntos en k = 2 antes de mirar el último. Una gráfica con escala común ocultaría la caída de los casos convergentes.</p>
+</details>
+<details>
+<summary>🧮 ¿De dónde sale el número 2?</summary>
+<p>Queremos que el error tienda a cero para cualquier estado inicial. En una progresión geométrica eso exige que el módulo del factor sea menor que uno. Seguí las dos desigualdades a la vez.</p>
+<ol>
+<li><strong>|a| &lt; 1</strong> exige <strong>|1 − KpT| &lt; 1</strong> al sustituir el factor.</li>
+<li>Estar a menos de una unidad de cero significa <strong>−1 &lt; 1 − KpT &lt; 1</strong>.</li>
+<li>Restá 1 a los tres miembros. <strong>−2 &lt; −KpT &lt; 0</strong>.</li>
+<li>Multiplicá los tres por −1. La recta se refleja y se invierten las dos desigualdades. Así como −2 &lt; −1 pasa a 2 &gt; 1, acá queda <strong>2 &gt; KpT &gt; 0</strong>.</li>
+<li>Leé de menor a mayor. <strong>0 &lt; KpT &lt; 2</strong>.</li>
+<li>Dividí por el período positivo T en segundos. <strong>0 &lt; Kp &lt; 2/T</strong>. Como f = 1/T en Hz, <strong>0 &lt; Kp &lt; 2f</strong>, con Kp en s⁻¹.</li>
+</ol>
+<p>A 10 Hz el extremo es 20 s⁻¹. En el extremo hay oscilación sostenida para error inicial no nulo. Con Kp &gt; 2f el error no nulo diverge. Solo vale para esta dinámica ideal de posición con velocidad sostenida entre instantes.</p>
+<p><img alt="Plano Z con círculo de radio uno y factores reales dentro, sobre y fuera del círculo" src="figuras/00-polos.svg" /></p>
+<p>Si conocés la transformada Z, al transformar la recurrencia unilateral aparece z(E(z) − e₀) = aE(z), donde E representa la sucesión de errores y z es complejo y adimensional. Agrupá (z − a)E(z) = ze₀. El modo de la actualización tiene polo z = a. Para a = −0,5 está dentro del círculo unitario. En a = 0 el estado se borra en un paso y la expresión de E se simplifica. En sistemas de mayor orden puede haber varios modos. No extrapoles el límite 2f a otra planta ni a un PID.</p>
+</details>
+<details>
+<summary>🌐 ¿Qué frecuencia elegirías para Kp = 15 s⁻¹? ¿Usarías Nyquist?</summary>
+<p><strong>Estudiante —</strong> La frecuencia debe ser mayor que 7,5 Hz. Por Nyquist deberíamos dejar un margen.</p>
+<p>El valor es correcto. De Kp &lt; 2f dividí por 2 y obtenés <strong>f &gt; Kp/2 = 7,5 Hz</strong>. En 7,5 Hz el factor es −1. Conviene dejar margen ante variaciones de período y dinámica omitida. Revisemos de dónde sale cada criterio.</p>
+<table>
+<thead>
+<tr>
+<th>Pregunta</th>
+<th>Supuestos y criterio</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>¿Puedo reconstruir una señal?</td>
+<td>Nyquist-Shannon para muestreo uniforme ideal de banda base limitada a fmax. Separar las réplicas espectrales requiere que el borde fmax quede por debajo de fs − fmax, es decir <strong>fs &gt; 2 fmax</strong>. Para 5 Hz de banda, más de 10 muestras/s bajo esos supuestos.</td>
+</tr>
+<tr>
+<td>¿Converge este error?</td>
+<td>El factor por actualización debe quedar entre −1 y 1. Aquí f es la frecuencia del control y Kp es una ganancia, no el ancho de banda de una señal.</td>
+</tr>
+<tr>
+<td>¿Es estable un lazo por su respuesta en frecuencia?</td>
+<td>El criterio de estabilidad de Nyquist relaciona los rodeos del punto crítico −1 por el lazo abierto con sus polos inestables. Es otro análisis.</td>
+</tr>
+</tbody>
+</table>
+<p>Una IMU que adquiere a 200 Hz no hace que el controlador ejecute a 200 Hz. ¿Qué pasa si tampoco ejecuta a intervalos regulares?</p>
+</details>
+<p><a id="digital00"></a></p>
+<h4>Control · ¿Alcanza con una buena frecuencia media?</h4>
+<details>
+<summary>🔬 Jitter y períodos variables — ¿qué mirarías en este registro?</summary>
+<p>Registro <strong>hipotético</strong> de intervalos de actualización del controlador, distinto de la medición real de recepción de la etapa 11.</p>
+<pre><code class="language-text">average rate: 10 Hz
+min: 0.080 s
+max: 0.160 s
+std dev: 0.025 s
+</code></pre>
+<p><strong>Estudiante —</strong> Con 10 Hz y una frecuencia que no caiga por debajo de 8 Hz estaríamos bien.</p>
+<p>El razonamiento impone una condición adicional. A 8 Hz cada período dura 1/8 s = 125 ms. La ventana incluye 160 ms, equivalentes a 1/0,160 = <strong>6,25 Hz</strong> para ese intervalo. La media de 10 Hz corresponde a un período medio de 100 ms. La desviación estándar, 25 ms, describe la dispersión. El máximo observado no garantiza el peor caso futuro.</p>
+<p>Mantengamos el modelo ideal de velocidad constante entre decisiones y medición actual en cada decisión. Reemplazá T por la duración real Tₖ en segundos. De xₖ₊₁ = xₖ + Kp · eₖ · Tₖ, al restar de la referencia fija queda <strong>eₖ₊₁ = (1 − Kp · Tₖ) · eₖ</strong>.</p>
+<p>Con Kp = 15 s⁻¹ los factores son 1 − 15 × 0,080 = −0,2, 1 − 15 × 0,100 = −0,5 y <strong>1 − 15 × 0,160 = −1,4</strong>. Cada paso tiene ahora su propio factor aₖ. Sustituí e₁ = a₀e₀ en e₂ = a₁e₁. Obtenés e₂ = a₁a₀e₀. Tras n pasos, <strong>eₙ = e₀ · ∏ (1 − Kp · Tₖ)</strong>, multiplicando desde k = 0 hasta n − 1.</p>
+<p>Usá otra serie breve para aislar un atraso. No intenta reproducir las estadísticas de la ventana anterior.</p>
+<table>
+<thead>
+<tr>
+<th>Tₖ (ms)</th>
+<th>Factor</th>
+<th>Error al final del paso (m), desde 1 m</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>100</td>
+<td>−0,5</td>
+<td>−0,5</td>
+</tr>
+<tr>
+<td>100</td>
+<td>−0,5</td>
+<td>0,25</td>
+</tr>
+<tr>
+<td>160</td>
+<td>−1,4</td>
+<td>−0,35</td>
+</tr>
+<tr>
+<td>100</td>
+<td>−0,5</td>
+<td>0,175</td>
+</tr>
+<tr>
+<td>100</td>
+<td>−0,5</td>
+<td>−0,0875</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="Un intervalo de 160 ms amplifica el error localmente entre pasos de 100 ms" src="figuras/00-jitter.svg" /></p>
+<p>En el paso largo la magnitud crece de 0,25 a 0,35 m. El producto total aún reduce el error. Una amplificación aislada no prueba divergencia y cinco pasos tampoco prueban convergencia futura.</p>
+<p>Una garantía suficiente de contracción uniforme es encontrar un mismo número 0 ≤ q &lt; 1 tal que <strong>|1 − KpTₖ| ≤ q</strong> en todos los pasos. Al multiplicar las cotas, |eₙ| ≤ qⁿ|e₀| tiende a cero. Por ejemplo, si garantizás entre 80 y 125 ms, los extremos dan −0,2 y −0,875 y sirve q = 0,875. Es conservador. Repetir factores −1,4 y −0,5 también converge porque cada par multiplica por 0,7. No supongas este modelo si se reutilizan mediciones atrasadas.</p>
+</details>
+<details>
+<summary>⚙️ ¿Qué ejecuta el control si el sensor se calla?</summary>
+<p>Elegí A, B o C. En A cada mensaje dispara una función de respuesta (<em>callback</em>). En B un temporizador vuelve a calcular con la última lectura disponible. En C el cálculo periódico también comprueba la antigüedad de la última medición válida.</p>
+<p><strong>Estudiante —</strong> Elegiría A manteniendo un período de 100 ms o menos. B me preocupa porque podría operar con datos viejos. C me parece demasiado brusco.</p>
+<p><img alt="Durante un silencio desaparecen los eventos de entrada mientras siguen venciendo los temporizadores de B y C" src="figuras/00-eventos.svg" /></p>
+<p>A reacciona al evento y puede aprovechar datos recién llegados. El publicador no garantiza el momento de ejecución del callback. Si desaparece el flujo, ese callback deja de revisar incluso su propio plazo. B permite elegir el ritmo de decisión pero puede repetir indefinidamente el mismo dato. C permite decidir qué hacer ante pérdida de frescura. Detectar tarde y frenar bruscamente son decisiones diferentes.</p>
+<p>En el dibujo, el reloj arranca en 0 ms y la última medición antes del hueco corresponde a 100 ms. A los 300 ms tiene 200 ms de edad. El límite ilustrativo de 150 ms permite marcarla como vieja. Es un ejemplo de escritorio, sin valor universal.</p>
+<ul>
+<li><strong>Período</strong> es el intervalo entre ejecuciones. Su variación es jitter. Una frecuencia promedio resume muchos intervalos.</li>
+<li><strong>Latencia</strong> puede medirse de adquisición a recepción. La <strong>edad</strong> al decidir incluye también las esperas posteriores.</li>
+<li>Un <strong>deadline</strong> es un plazo comprometido. Distinguí el plazo de ejecución del cálculo del intervalo esperado de actualizaciones en QoS de DDS. Una notificación de incumplimiento por sí sola no frena nada.</li>
+</ul>
+<p><img alt="Controlador y vigilancia independiente envían propuestas al árbitro, único emisor hacia la actuación local" src="figuras/00-vigilancia.svg" /></p>
+<p>En una arquitectura híbrida el callback actualiza una copia coherente del estado y el temporizador calcula. Un vigilante independiente (<em>watchdog</em>) controla la vigencia de datos y comandos. El árbitro selecciona entre orden normal y pedido de parada controlada según prioridades y vencimientos. Solo su salida manda al actuador. La protección local debe contemplar también el silencio del árbitro. La independencia real depende de qué recursos comparten. Un supervisor de software no equivale a una función de seguridad certificada.</p>
+</details>
+<p><a id="instrumentos00"></a></p>
+<h4>Instrumentación · ¿Llegó otro mensaje o hay una medición nueva?</h4>
+<details>
+<summary>🔍 Cinco explicaciones para una pantalla que no cambia</summary>
+<p>En una pantalla SCADA ves 3,80 m cada 100 ms. ¿Qué mirarías antes de declarar una falla?</p>
+<table>
+<thead>
+<tr>
+<th>Caso posible</th>
+<th>Indicio</th>
+<th>Qué contrastar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Robot detenido</td>
+<td>Posición constante con orden cero</td>
+<td>Nuevas adquisiciones y una referencia independiente</td>
+</tr>
+<tr>
+<td>Robot bloqueado</td>
+<td>Hay pedido de avance sin cambio de posición</td>
+<td>Actuación efectiva, giro de rueda y obstáculos en la simulación</td>
+</tr>
+<tr>
+<td>Sensor congelado que sigue publicando</td>
+<td>Llegan mensajes con valores idénticos</td>
+<td>Sello de origen, contador de adquisición y otra fuente</td>
+</tr>
+<tr>
+<td>Sensor desconectado</td>
+<td>No llegan nuevas lecturas</td>
+<td>Estado del proceso, canal y conectividad</td>
+</tr>
+<tr>
+<td>Valores no finitos</td>
+<td>Hay mensajes con NaN o infinito</td>
+<td>Validez antes de actualizar la estimación</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Disponibilidad</strong> pregunta si hay datos. <strong>Frescura</strong> pregunta si siguen siendo oportunos. <strong>Validez</strong> exige formato, finitud y rango admisible. <strong>Coherencia</strong> contrasta esas lecturas con otros sensores, instantes y el modelo. Guardá por separado la última recepción y la última medición válida. Recibir basura no debería rejuvenecerla.</p>
+<p>Con sellos comparables en segundos, llamá tₐ al instante de adquisición, tᵣ a la recepción y tᵤ al uso. Si tₐ = 2,00, tᵣ = 2,03 y tᵤ = 2,10, la latencia hasta recepción es tᵣ − tₐ = 0,03 s. La edad es tᵤ − tₐ = (tᵤ − tᵣ) + (tᵣ − tₐ) = 0,07 + 0,03 = 0,10 s.</p>
+<p>La cabecera <a href="https://github.com/ros2/common_interfaces/blob/humble/std_msgs/msg/Header.msg">std_msgs/msg/Header</a> incluye <code>stamp</code> y <code>frame_id</code>. Acordá si el sello representa adquisición o publicación y qué reloj usa. No restes directamente tiempo simulado y reloj monotónico local. Un emisor puede volver a sellar una lectura vieja con la hora actual. Pose de TurtleSim carece de cabecera. Con su recepción local solo podés medir cuánto pasó desde que la recibiste.</p>
+</details>
+<details>
+<summary>🔬 ¿Cuál de los dos instrumentos falla?</summary>
+<p>En esta traza sintética el encoder ya está convertido a posición odométrica. El LiDAR informa distancia a la pared. Señalá la primera discrepancia.</p>
+<table>
+<thead>
+<tr>
+<th>Tiempo (ms)</th>
+<th>Encoder (m)</th>
+<th>LiDAR (m)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>1,00</td>
+<td>4,00</td>
+</tr>
+<tr>
+<td>100</td>
+<td>1,10</td>
+<td>3,90</td>
+</tr>
+<tr>
+<td>200</td>
+<td>1,20</td>
+<td>3,80</td>
+</tr>
+<tr>
+<td>300</td>
+<td>1,30</td>
+<td>3,80</td>
+</tr>
+<tr>
+<td>400</td>
+<td>1,40</td>
+<td>3,80</td>
+</tr>
+<tr>
+<td>500</td>
+<td>1,50</td>
+<td>3,80</td>
+</tr>
+</tbody>
+</table>
+</details>
+<details>
+<summary>💡 ¿Qué podés afirmar a los 300 ms?</summary>
+<p><strong>Estudiante —</strong> Se congeló el LiDAR o la rueda está resbalando.</p>
+<p>Es una buena pareja de hipótesis. Hasta 200 ms el alcance cae lo que crece la odometría. A los 300 ms dejan de concordar. Verlo es <strong>detección</strong>. Distinguir qué fuente, supuesto o mecanismo explica la diferencia es <strong>aislamiento</strong>. Juntos forman FDI (<em>Fault Detection and Isolation</em>). Para aislar, contrastá tiempos y una tercera referencia. <strong>Recuperar</strong> exige restablecer una estimación confiable, comprobar su coherencia y decidir si corresponde reanudar. Dos señales discrepantes por sí solas no identifican al culpable.</p>
+</details>
+<details>
+<summary>🧮 ¿No está al revés el cálculo del delta del LiDAR?</summary>
+<p><strong>Estudiante —</strong> ¿No está al revés el cálculo del delta del LiDAR?</p>
+<p>Conservá siempre «actual menos inicial». Marcá x positiva hacia la pared y el origen en el piso. Tomá como punto del robot el sensor, con rumbo perpendicular constante, sin cambiar de blanco. Todas las longitudes están en metros.</p>
+<p><img alt="Eje x hacia la derecha, posiciones 1 y 1,2 m con alcances 4 y 3,8 m hasta una pared en 5 m" src="figuras/00-signos.svg" /></p>
+<p>En cada instante <strong>x_robot + d_lidar = x_pared</strong>. Restá la igualdad inicial de la final. A la derecha, la misma posición fija menos sí misma da cero. A la izquierda queda (x_actual − x_inicial) + (d_actual − d_inicial) = 0. Por eso <strong>Δx_robot + Δd_lidar = 0</strong>, es decir <strong>Δx_robot = −Δd_lidar</strong>. El signo menos aparece al convertir alcance en avance.</p>
+<pre><code class="language-python">encoder_inicial, encoder_actual = 1.00, 1.50
+lidar_inicial, lidar_actual = 4.00, 3.80
+delta_encoder = encoder_actual - encoder_inicial
+delta_lidar = lidar_actual - lidar_inicial
+desplazamiento_encoder = delta_encoder
+desplazamiento_lidar = -delta_lidar
+residuo = desplazamiento_encoder - desplazamiento_lidar
+print(round(residuo, 2))
+</code></pre>
+<p>A los 500 ms, el encoder da 1,50 − 1,00 = <strong>0,50 m</strong>. El cambio de alcance es 3,80 − 4,00 = −0,20 m. El avance inferido es <strong>+0,20 m</strong>. Llamamos residuo a la diferencia entre avances, 0,50 − 0,20 = <strong>0,30 m</strong>. El signo positivo indica que la odometría estima más avance. Si cambia la orientación, ya no alcanza con invertir un signo. En <a href="#p13">10</a> vas a usar TF2 para expresar datos en marcos compatibles.</p>
+</details>
+<details>
+<summary>📘 ¿Por qué sigue habiendo error si la rueda recuperó adherencia?</summary>
+<p>Ensayá una de las hipótesis. Entre 200 y 500 ms el chasis queda quieto y la rueda patina. Después recupera adherencia y ambos estiman 0,10 m de avance cada 100 ms. En esta extensión ideal suponemos muestras sincronizadas y la misma geometría.</p>
+<p>Para una posición x en metros, el acumulado es xₖ − x₀ y el incremento es xₖ − xₖ₋₁. Para alcance d aplicá el signo anterior en ambas restas. Llamá E al avance por encoder y L al inferido por LiDAR. En cada par de columnas r = E − L. La primera fila no tiene intervalo previo.</p>
+<table>
+<thead>
+<tr>
+<th>ms</th>
+<th>E acum. (m)</th>
+<th>L acum. (m)</th>
+<th>r acum. (m)</th>
+<th>E paso (m)</th>
+<th>L paso (m)</th>
+<th>r paso (m)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>100</td>
+<td>0,10</td>
+<td>0,10</td>
+<td>0</td>
+<td>0,10</td>
+<td>0,10</td>
+<td>0</td>
+</tr>
+<tr>
+<td>200</td>
+<td>0,20</td>
+<td>0,20</td>
+<td>0</td>
+<td>0,10</td>
+<td>0,10</td>
+<td>0</td>
+</tr>
+<tr>
+<td>300</td>
+<td>0,30</td>
+<td>0,20</td>
+<td>0,10</td>
+<td>0,10</td>
+<td>0</td>
+<td>0,10</td>
+</tr>
+<tr>
+<td>400</td>
+<td>0,40</td>
+<td>0,20</td>
+<td>0,20</td>
+<td>0,10</td>
+<td>0</td>
+<td>0,10</td>
+</tr>
+<tr>
+<td>500</td>
+<td>0,50</td>
+<td>0,20</td>
+<td>0,30</td>
+<td>0,10</td>
+<td>0</td>
+<td>0,10</td>
+</tr>
+<tr>
+<td>600</td>
+<td>0,60</td>
+<td>0,30</td>
+<td>0,30</td>
+<td>0,10</td>
+<td>0,10</td>
+<td>0</td>
+</tr>
+<tr>
+<td>700</td>
+<td>0,70</td>
+<td>0,40</td>
+<td>0,30</td>
+<td>0,10</td>
+<td>0,10</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="Después de 500 ms el residuo incremental vuelve a cero y el acumulado permanece en 0,30 m" src="figuras/00-residuos.svg" /></p>
+<p>A 600 ms, el alcance bajó de 3,80 a 3,70 m. El residuo del paso es 0,10 − (−(3,70 − 3,80)) = 0 m. El acumulado conserva 0,60 − 0,30 = 0,30 m. Al sumar incrementos se cancelan los términos intermedios. El acumulado conserva la historia y el incremental localiza cambios recientes, aunque las diferencias pueden resaltar ruido. Un desfase de relojes o de marcos también crea residuos.</p>
+</details>
+<details>
+<summary>🔬 ¿Podría una IMU desempatar? Solo experimento mental</summary>
+<p><strong>Estudiante —</strong> La IMU detecta aceleraciones. Si estamos detenidos o en MRU, no hay diferencia.</p>
+<p>Con gravedad compensada y sin giro, una instantánea de aceleración horizontal nula es compatible con reposo y movimiento rectilíneo uniforme. En régimen permanente pueden repetirse esas observaciones. El historial del arranque, si se capturó bien, ofrece información adicional. ¿Cómo harías que dos hipótesis predigan señales diferentes?</p>
+</details>
+<details>
+<summary>🔬 ¿Qué pasaría si cambiáramos deliberadamente la entrada?</summary>
+<p><strong>Estudiante —</strong> Podríamos frenar o invertir el motor para detectar la aceleración.</p>
+<p>La idea de elegir una entrada que haga más fácil distinguir modelos se llama <strong>diagnóstico activo de fallas</strong> (<em>Active Fault Diagnosis</em>, AFD). En una simulación ideal, una desaceleración controlada del chasis en marcha produce un transitorio que no esperarías si siguiera inmóvil y desacoplado de las ruedas. Esa entrada deliberada es una excitación del sistema. Compará las predicciones con el historial, sin ejecutar maniobras físicas.</p>
+<p>Recuperar adherencia puede producir un tirón. Una pendiente, ruido, orientación mal estimada o la dinámica del actuador también alteran la lectura. Ni un pico ni su ausencia aíslan por sí solos una falla. ¿Qué velocidad inicial estás suponiendo?</p>
+</details>
+<details>
+<summary>🧮 ¿Frenar durante 500 ms implica quedar en reposo?</summary>
+<p>En una simulación unidimensional suponé aceleración horizontal constante a = −2 m/s² durante t = 500 ms = 0,5 s. La integral de aceleración es el área del rectángulo. <strong>Δv = a · t = −2 × 0,5 = −1 m/s</strong>. Como Δv = vf − v₀, sumá v₀ para obtener vf = v₀ + Δv.</p>
+<p>La velocidad media es (v₀ + vf)/2 = (2v₀ + at)/2 = v₀ + at/2. Multiplicá por t. <strong>Δx = v₀t + ½at²</strong>. Para v₀ = 1 m/s, Δx = 1 × 0,5 + ½ × (−2) × 0,5² = 0,50 − 0,25 = <strong>0,25 m</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>v₀ (m/s)</th>
+<th>Δv (m/s)</th>
+<th>vf (m/s)</th>
+<th>Δx (m)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0,8</td>
+<td>−1</td>
+<td>−0,2</td>
+<td>0,15</td>
+</tr>
+<tr>
+<td>1,0</td>
+<td>−1</td>
+<td>0</td>
+<td>0,25</td>
+</tr>
+<tr>
+<td>1,2</td>
+<td>−1</td>
+<td>0,2</td>
+<td>0,35</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="Una misma aceleración durante medio segundo permite tres velocidades finales, incluida una inversión" src="figuras/00-transitorio.svg" /></p>
+<p>En el primer caso llegás a cero a los 0,8/2 = 0,4 s y luego invertís el sentido. La última columna mide desplazamiento con signo, no camino total. Si un freno deja de desacelerar al llegar a cero, ese modelo por tramos cambia el resultado. Integrar solo la aceleración da una variación. Sin la condición inicial no conocés la velocidad final.</p>
+</details>
+<p><a href="#ruta00">Volver a las rutas</a></p>
+<p><a id="arquitectura00"></a></p>
 <h3>16 · 🤖 ¿Por qué necesitamos ROS 2?</h3>
+<p><strong>Profesora —</strong> Antes de elegir una herramienta, seguí con el dedo una vuelta de este programa Python hipotético. Si una llamada demora 100 ms, ¿qué otras tareas quedan esperando?</p>
+<pre><code class="language-python">while True:
+    imu = leer_imu()
+    rueda = leer_encoder()
+    scan = leer_lidar()
+    estado = estimar(imu, rueda, scan)
+    propuesta = controlar(estado)
+    decision = supervisar(estado, propuesta)
+    enviar(decision)
+    registrar(estado, decision)
+    dibujar(estado)
+</code></pre>
+<p>Es un boceto de dependencias para discutir en papel. <a href="#grafo00">Seguí por la arquitectura esencial</a> o elegí una profundización. Las dos rutas opcionales son independientes del programa de prácticas.</p>
+<p><a id="software00"></a></p>
+<h4>Software · ¿Quién espera a quién?</h4>
+<details>
+<summary>⚙️ ¿Una pantalla lenta puede atrasar al controlador?</summary>
+<p>Requisitos hipotéticos. Para obtener el período ideal de una tarea a f Hz, dividí los 1.000 ms de un segundo por f.</p>
+<table>
+<thead>
+<tr>
+<th>Tarea</th>
+<th>Hz</th>
+<th>Período (ms)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>IMU</td>
+<td>200</td>
+<td>5</td>
+</tr>
+<tr>
+<td>Encoder</td>
+<td>100</td>
+<td>10</td>
+</tr>
+<tr>
+<td>LiDAR</td>
+<td>10</td>
+<td>100</td>
+</tr>
+<tr>
+<td>Estimador</td>
+<td>50</td>
+<td>20</td>
+</tr>
+<tr>
+<td>Controlador</td>
+<td>20</td>
+<td>50</td>
+</tr>
+<tr>
+<td>Supervisor</td>
+<td>10</td>
+<td>100</td>
+</tr>
+<tr>
+<td>Interfaz gráfica</td>
+<td>5</td>
+<td>200</td>
+</tr>
+<tr>
+<td>Registro</td>
+<td>10</td>
+<td>100</td>
+</tr>
+</tbody>
+</table>
+<p>Si el LiDAR bloquea el único hilo desde el inicio de un período de la IMU, ¿cuántos turnos de adquisición y control abarca esa espera?</p>
+</details>
+<details>
+<summary>💡 ¿Cuántas lecturas perdemos realmente?</summary>
+<p><strong>Estudiante —</strong> Podríamos perder 20 lecturas de la IMU esperando al LiDAR.</p>
+<p>La IMU pide 1.000 / 200 = 5 ms por adquisición. Por lo tanto 100 ms / 5 ms = <strong>20 períodos</strong>. También pasan 100 / 50 = <strong>dos períodos de control</strong>. Si el programa debe iniciar cada adquisición, puede perder oportunidades. Si el dispositivo adquiere por su cuenta y encola las muestras, podrías recuperarlas después, con más demora o con pérdidas si se llena la cola. Una fuente a 10 Hz no necesariamente bloquea 100 ms en cada lectura.</p>
+<p><img alt="Una espera de 100 ms abarca veinte intervalos de IMU y dos del controlador en un programa de un solo hilo" src="figuras/00-bloqueo.svg" /></p>
+<p><strong>Estudiante —</strong> La demora de la interfaz gráfica no me preocupa tanto como la demora del controlador.</p>
+<p>Es razonable priorizar la decisión de movimiento. Pero si dibujar bloquea el mismo hilo, el siguiente cálculo espera. El tiempo de vuelta suma todas las tareas. Una pantalla independiente podría omitir cuadros antiguos mientras el registro conserva la secuencia que requiera el experimento. ¿Qué sucede si dibujar lanza una excepción?</p>
+</details>
+<details>
+<summary>⚙️ ¿Qué separarías con hilos y qué separarías con procesos?</summary>
+<p><strong>Estudiante —</strong> Una excepción sería un desastre. Utilizaría hilos independientes que publiquen los datos mediante MQTT.</p>
+<p>Una excepción sin manejar en la única vuelta puede detener todas las tareas del programa. El estado del actuador dependerá de cómo se reciban y venzan las órdenes. La propuesta separa dos decisiones distintas.</p>
+<ul>
+<li><strong>Concurrencia.</strong> Los hilos permiten solapar esperas. Comparten memoria dentro del proceso. Si uno escribe un valor y otro lee su hora anterior, la pareja puede resultar incoherente. Una cola de muestras completas o una copia protegida evita mezclar campos. Una excepción sin manejar puede terminar un hilo mientras los otros siguen usando datos viejos.</li>
+<li><strong>Aislamiento.</strong> Procesos separados tienen espacios de memoria propios y pueden reiniciarse por separado. Pueden comunicarse mediante mensajes o memoria compartida explícita con sincronización. Una caída del equipo o un recurso común todavía puede afectar a todos.</li>
+<li><strong>Desacoplamiento.</strong> Con mensajes, un productor puede alimentar estimación, registro y vista sin invocar sus funciones. Para distribuir procesos entre computadoras acordá contratos, relojes, política de colas y detección de silencio.</li>
+</ul>
+<p>Un nodo ROS 2 es una división lógica. Varios nodos pueden compartir proceso. Un ejecutor organiza callbacks de mensajes y temporizadores. Su planificación, la carga y las esperas influyen en el tiempo de respuesta. <a href="https://github.com/ros2/ros2_documentation/blob/humble/source/Concepts/Intermediate/About-Executors.rst">ROS 2 Humble y sus ejecutores</a> no garantizan automáticamente ejecución en tiempo real.</p>
+</details>
+<details>
+<summary>🐍 ¿Quién detecta que el campo de temperatura cambió?</summary>
+<p>Un equipo publica estos dos mensajes en el mismo tópico MQTT.</p>
+<pre><code class="language-json">{&quot;temperatura&quot;: 25.4, &quot;unidad&quot;: &quot;°C&quot;}
+</code></pre>
+<pre><code class="language-json">{&quot;temperatura&quot;: &quot;25.4&quot;, &quot;unidad&quot;: &quot;°C&quot;}
+</code></pre>
+<p>¿Un broker convencional rechazaría el segundo? ¿Qué imprimirá Python si multiplicás cada temperatura por 2? ¿Y si le sumás 1? Pensá dónde acordarías el tipo antes de transmitir.</p>
+</details>
+<details>
+<summary>💡 De los caracteres a un contrato de datos</summary>
+<p>La propuesta del estudiante de definir los tipos de antemano evita que emisor y receptor interpreten de manera diferente un campo. Un broker MQTT convencional sin validación de esquema distribuye el contenido, llamado <em>payload</em>, como bytes. Ambos documentos tienen sintaxis JSON válida.</p>
+<p>Los dígitos y el punto pertenecen a ASCII. En UTF-8 esos caracteres usan los mismos bytes que en ASCII, pero el símbolo ° queda fuera de ASCII. Las comillas forman parte de la sintaxis JSON. El analizador las usa para distinguir cadena y número. Python no calcula con los códigos ASCII de los dígitos.</p>
+<pre><code class="language-python">import json
+
+a = json.loads('{&quot;temperatura&quot;: 25.4, &quot;unidad&quot;: &quot;°C&quot;}')
+b = json.loads('{&quot;temperatura&quot;: &quot;25.4&quot;, &quot;unidad&quot;: &quot;°C&quot;}')
+print(a[&quot;temperatura&quot;] * 2)  # 50.8
+print(b[&quot;temperatura&quot;] * 2)  # 25.425.4
+try:
+    print(b[&quot;temperatura&quot;] + 1)
+except TypeError as error:
+    print(type(error).__name__)  # TypeError
+</code></pre>
+<p>Con <a href="https://docs.python.org/es/3/library/json.html">json.loads</a> el primer valor es float y el segundo str. Para una <a href="https://docs.python.org/3.10/library/stdtypes.html#common-sequence-operations">secuencia de Python</a>, multiplicar por un entero repite el contenido. El programa puede seguir con un valor incorrecto sin lanzar excepción. Sumar str e int sí falla. Es una prueba de tipos, sin interpretación termodinámica del doble de una temperatura en Celsius.</p>
+<p>En MQTT podrías acordar y validar un esquema en ambos extremos. En ROS 2 una interfaz se describe, por ejemplo, en un archivo <code>Temperatura.msg</code>.</p>
+<pre><code class="language-text">float64 temperatura
+string unidad
+</code></pre>
+<p>Durante la construcción del paquete, las herramientas de generación de <a href="https://github.com/ros2/ros2_documentation/blob/humble/source/Concepts/Basic/About-Interfaces.rst">interfaces de Humble</a> producen representaciones para los lenguajes usados. En <a href="#p9">06</a> vas a ver ese camino con Medida.</p>
+<p>¿Qué hace falta además del tipo? Tanto 25,4 °C como 25,4 °F admiten un número y una cadena, y representan temperaturas distintas. Separá <strong>sintaxis</strong> del documento, <strong>tipo</strong> de cada campo y <strong>semántica</strong> de la magnitud. Acordá unidad, rango del instrumento, finitud y validez física. Un valor de −300 °C pasa como float pero cae por debajo del cero absoluto.</p>
+<p>Una alternativa didáctica es <code>float64 temperatura_celsius</code>. Explicita la unidad sin obligar al emisor a convertir bien. Antes de crear otra interfaz, revisá la estándar <a href="https://github.com/ros2/common_interfaces/blob/humble/sensor_msgs/msg/Temperature.msg">sensor_msgs/msg/Temperature</a>, que ya contempla grados Celsius, cabecera y varianza.</p>
+</details>
+<p><a id="comunicaciones00"></a></p>
+<h4>Comunicaciones · ¿Cómo llevarías un dato a control y a SCADA?</h4>
+<details>
+<summary>🌐 ¿Dónde queda el broker en cada dibujo?</summary>
+<p>Elegí una temperatura, dos consumidores y un registrador. ¿Quién debe conocer la ubicación de cada uno?</p>
+<p><img alt="Dos diseños para la misma medición, MQTT mediante broker y ROS 2 con extremos DDS emparejados" src="figuras/00-mqtt.svg" /></p>
+<table>
+<thead>
+<tr>
+<th>Decisión</th>
+<th>MQTT convencional</th>
+<th>ROS 2 sobre DDS en este ejemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Productor</td>
+<td>Cliente que publica al broker</td>
+<td>Nodo con publicador y escritor DDS asociado</td>
+</tr>
+<tr>
+<td>Consumidores</td>
+<td>Clientes suscriptos mediante filtros</td>
+<td>Nodos con suscripciones y lectores DDS</td>
+</tr>
+<tr>
+<td>Tópico y contenido</td>
+<td>Nombre y payload de bytes, esquema acordado</td>
+<td>Nombre resuelto y tipo de interfaz, datos serializados</td>
+</tr>
+<tr>
+<td>Descubrimiento</td>
+<td>Cada cliente debe localizar un broker. Este organiza las suscripciones.</td>
+<td>DDS descubre participantes y extremos compatibles. En SIMPLE no hace falta un broker central de datos.</td>
+</tr>
+<tr>
+<td>QoS</td>
+<td>Niveles 0, 1 y 2 para entrega como máximo una vez, al menos una vez y exactamente una vez en cada intercambio del protocolo</td>
+<td>Políticas ofrecidas y solicitadas de fiabilidad, durabilidad, historial y otros plazos</td>
+</tr>
+<tr>
+<td>Registro</td>
+<td>Un cliente puede almacenar la serie. Un mensaje retenido por tópico no es un histórico.</td>
+<td>ROS Bag puede suscribirse, guardar y reproducir mensajes.</td>
+</tr>
+<tr>
+<td>Distribución</td>
+<td>El broker reenvía a suscriptores en red</td>
+<td>Los extremos emparejados intercambian datos según transporte y configuración</td>
+</tr>
+</tbody>
+</table>
+<p>No traduzcas QoS 1 directamente a RELIABLE. Son contratos diferentes. Incluso la entrega exactamente una vez en un intercambio MQTT no demuestra que una operación física se haya ejecutado una sola vez. Consultá <a href="https://docs.oasis-open.org/mqtt/mqtt/v5.0/os/mqtt-v5.0-os.html">MQTT 5.0</a> y <a href="https://github.com/ros2/ros2_documentation/blob/humble/source/Concepts/Intermediate/About-Quality-of-Service-Settings.rst">perfiles ROS 2 Humble</a>.</p>
+<p>Para telemetría hacia un SCADA con broker existente, MQTT puede aprovechar la infraestructura disponible. En el robot, ROS 2 aporta interfaces, herramientas de inspección y reproducción. Un puente puede convertir unidades, traducir esquemas y preservar sellos para enviar solo telemetría seleccionada. Decidí qué hacer ante duplicados, desconexión o datos viejos. ¿Cómo se encuentran los extremos sin ese broker?</p>
+</details>
+<details>
+<summary>🌐 ¿A qué dirección enviarías el primer anuncio?</summary>
+<p><strong>Estudiante —</strong> ¿Mensajes UDP a la dirección IP de broadcast?</p>
+<p>Acertaste al pensar en un anuncio. UDP transporta datagramas sin exigir una conexión previa. La elección del destinatario IP es otra cuestión.</p>
+<ul>
+<li><strong>Unicast</strong> dirige el envío a una dirección individual.</li>
+<li><strong>Broadcast</strong> en IPv4 lo dirige a todos los equipos del ámbito de difusión correspondiente.</li>
+<li><strong>Multicast</strong> usa una dirección de grupo. Los receptores interesados se unen al grupo. La entrega depende también de la configuración de red.</li>
+</ul>
+<p>RMW es la capa con la que ROS 2 abstrae la implementación de comunicaciones. DDS (<em>Data Distribution Service</em>) organiza publicación y suscripción tipadas. RTPS (<em>Real-Time Publish-Subscribe</em>) especifica el intercambio interoperable que usa aquí Fast DDS. Considerá dos computadoras hipotéticas que sí tienen comunicación entre ellas, en el mismo dominio.</p>
+<p><img alt="Secuencia entre dos participantes con anuncios SPDP, intercambio SEDP, compatibilidad y datos de aplicación" src="figuras/00-dds.svg" /></p>
+<ol>
+<li>Un <strong>DomainParticipant</strong> representa la participación de una aplicación en el dominio DDS. Puede agrupar varios extremos y no tiene por qué corresponder a un único nodo ROS 2.</li>
+<li>En el descubrimiento SIMPLE habitual, <strong>SPDP</strong> (<em>Simple Participant Discovery Protocol</em>) anuncia participantes y cómo localizarlos. Con UDP/IP se suelen usar anuncios multicast iniciales.</li>
+<li><strong>SEDP</strong> (<em>Simple Endpoint Discovery Protocol</em>) intercambia información de los extremos, incluidos escritores (<em>DataWriter</em>) y lectores (<em>DataReader</em>). Se comprueban tópico, tipos y compatibilidad entre las políticas de QoS ofrecidas y solicitadas.</li>
+<li>Una vez emparejados pueden intercambiar muestras de aplicación. Descubrir al participante no prueba que ya recibiste una muestra. Tampoco todo el tráfico es multicast o UDP. Entre procesos locales puede usarse memoria compartida.</li>
+</ol>
+<p>Con <code>ROS_DOMAIN_ID=25</code> seleccionás el dominio del aula. Con <code>ROS_LOCALHOST_ONLY=1</code> en el entorno Humble del curso restringís la comunicación al host local. El dibujo de dos equipos explica otro escenario. No cambies la red ni captures tráfico para esta clase. Un dominio separa descubrimiento lógico, sin constituir una barrera de seguridad.</p>
+<p>Para consultar después, revisá <a href="https://github.com/ros2/ros2_documentation/blob/humble/source/Concepts/Intermediate/About-Different-Middleware-Vendors.rst">RMW en Humble</a>, <a href="https://github.com/ros2/ros2_documentation/blob/humble/source/Tutorials/Beginner-CLI-Tools/Configuring-ROS2-Environment.rst">entorno</a> y <a href="https://fast-dds.docs.eprosima.com/en/2.6.x/fastdds/discovery/simple.html">descubrimiento SIMPLE</a>.</p>
+</details>
+<details>
+<summary>⚙️ ¿Y si la red no transporta multicast?</summary>
+<p>En Fast DDS se pueden configurar pares iniciales conocidos para los anuncios de participantes. El descubrimiento estático permite predefinir información de extremos. Con <a href="https://github.com/ros2/ros2_documentation/blob/humble/source/Tutorials/Advanced/Discovery-Server/Discovery-Server.rst">Discovery Server</a> los clientes intercambian información de descubrimiento mediante servidores. Esa función no convierte automáticamente al servidor en intermediario de todas las muestras de aplicación. Compará los <a href="https://fast-dds.docs.eprosima.com/en/2.6.x/fastdds/discovery/discovery.html">mecanismos de Fast DDS</a> según el despliegue.</p>
+</details>
+<details>
+<summary>🌐 Dos robots escuchan /cmd_vel. ¿Quién recibe la orden?</summary>
+<p>Suponé que son alcanzables, comparten dominio, tópico y tipo, y tienen QoS compatible. Decidí si querés conservar un supervisor común.</p>
+<p><strong>Estudiante —</strong> Ambos podrían recibir la orden. Para separarlos utilizaría distintos ROS_DOMAIN_ID.</p>
+<p>Es una separación lógica posible. Un supervisor en un único dominio no descubrirá automáticamente los otros. Si necesitás una vista común, podés organizar los nombres dentro de un mismo dominio.</p>
+<table>
+<thead>
+<tr>
+<th>Namespace del nodo</th>
+<th>Nombre escrito</th>
+<th>Nombre resuelto sin remapeo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>/robot_01</td>
+<td>cmd_vel</td>
+<td>/robot_01/cmd_vel</td>
+</tr>
+<tr>
+<td>/robot_02</td>
+<td>cmd_vel</td>
+<td>/robot_02/cmd_vel</td>
+</tr>
+<tr>
+<td>/robot_01</td>
+<td>/cmd_vel</td>
+<td>/cmd_vel</td>
+</tr>
+<tr>
+<td>/robot_02</td>
+<td>/cmd_vel</td>
+<td>/cmd_vel</td>
+</tr>
+<tr>
+<td>/turtle1</td>
+<td>cmd_vel</td>
+<td>/turtle1/cmd_vel</td>
+</tr>
+<tr>
+<td>/turtle2</td>
+<td>cmd_vel</td>
+<td>/turtle2/cmd_vel</td>
+</tr>
+</tbody>
+</table>
+<p>El nombre relativo toma el prefijo del nodo. El absoluto comienza en la raíz y conserva el mismo destino en ambas instancias. El <strong>remapeo</strong> sustituye nombres al iniciar, útil si un programa existente usa un nombre fijo. Comprobá los nombres efectivos en ambos extremos. Ver <a href="https://design.ros2.org/articles/topic_and_service_names.html">reglas de nombres</a> y <a href="#p10">07</a>.</p>
+<p><strong>Estudiante —</strong> Separaría físicamente o mediante redes independientes el laboratorio y producción. Dentro de producción podría utilizar distintos dominios o prefijos por robot.</p>
+<p><img alt="Red de producción con tres robots y supervisor central, separada del entorno de simulación" src="figuras/00-flota.svg" /></p>
+<p>En el diseño ilustrativo cada robot de producción tiene su propio prefijo y el supervisor central escucha diagnósticos. La simulación usa una red independiente. Un namespace organiza nombres, un dominio delimita descubrimiento y la segmentación de red limita conectividad según su configuración. Ni los prefijos ni el dominio autentican identidades o autorizan comandos. La política de acceso requiere mecanismos adicionales.</p>
+</details>
+<p><a href="#ruta00">Volver a las rutas</a></p>
+<p><a id="grafo00"></a></p>
+<p><strong>Volvé al problema de los 3 m.</strong></p>
 <p>Ya hay encoders, IMU, LiDAR, motores, estimador y controlador. Querés sumar supervisión de fallas, registro y visualización. Repartí las tareas en papel y anotá junto a cada flecha qué información pasa.</p>
 <ol>
 <li>¿Conviene implementar todo en un solo programa?</li>
@@ -1116,6 +2190,55 @@ finally:
 <summary>Ver explicación 10</summary>
 <p>Interrumpí una fuente simulada, registrá tiempos y observá Twist desde otro suscriptor. Para verificar reposo necesitás además una medición independiente del movimiento.</p>
 </details>
+<p><a id="ejercicios00"></a></p>
+<h2>Talleres opcionales · elegí según tu ruta</h2>
+<p>Los tiempos de cada ruta incluyen sus ejercicios. Resolvé primero en papel. <a href="#cinco00">Ir a la transferencia</a> · <a href="#bitacora00">Ir a la bitácora</a>.</p>
+<p><strong>Matemática 1.</strong> Con Kp = 24 s⁻¹, ¿existe una frecuencia mínima admisible? Compará 12 y 16 Hz en el modelo discreto ideal.</p>
+<details>
+<summary>Ver solución · límite de frecuencia</summary>
+<p>De 0 &lt; Kp &lt; 2f, dividí ambos extremos relevantes por 2. Necesitás f &gt; 12 Hz. Hay un límite inferior estricto, sin mínimo real incluido. A 12 Hz, a = 1 − 24/12 = −1 y la oscilación se sostiene. A 16 Hz, a = 1 − 24/16 = −0,5 y se amortigua. La frecuencia tiene que ser la del control efectivo con las hipótesis del modelo.</p>
+</details>
+<p><strong>Matemática 2.</strong> Una traza de error empieza en 0,20 m, −0,24 m y 0,288 m. Si el factor es constante, ¿cómo sigue?</p>
+<details>
+<summary>Ver solución · clasificación</summary>
+<p>Dividí cada muestra por la anterior. −0,24/0,20 y 0,288/(−0,24) dan −1,2, sin unidades. El signo invierte el lado y el módulo mayor que uno aumenta la magnitud. El próximo error es −1,2 × 0,288 = −0,3456 m. El modelo predice oscilación divergente. Tres observaciones por sí solas no prueban que el factor sea fijo.</p>
+</details>
+<p><strong>Control 1.</strong> Un controlador ideal actualiza a 0, 90, 200 y 300 ms. ¿Hay jitter aunque la media sea 10 Hz? Usá Kp = 15 s⁻¹.</p>
+<details>
+<summary>Ver solución · intervalos reales</summary>
+<p>Las diferencias son 90, 110 y 100 ms. En 0,3 s hubo tres intervalos, así que 3/0,3 = 10 Hz. Se desvían −10, +10 y 0 ms del período nominal. Al convertir a segundos y aplicar 1 − 15Tₖ obtenés −0,35, −0,65 y −0,50. El producto es −0,11375. Un error inicial de 1 m termina en −0,11375 m. La media sola habría predicho (−0,5)³ m = −0,125 m.</p>
+</details>
+<p><strong>Control 2.</strong> La última lectura llegó a 100 ms y fue adquirida a 80 ms. Compará A, B y C a los 250 ms sin nuevos mensajes. En C usá un límite hipotético de 150 ms y suponé relojes compatibles.</p>
+<details>
+<summary>Ver solución · cuál sigue decidiendo</summary>
+<p>La edad es 250 − 80 = 170 ms. A no recibe evento nuevo. Si justo vence el temporizador, B puede reutilizar el dato y C detecta 170 &gt; 150 ms y aplica la política prevista. El tiempo desde recepción es solo 150 ms. Pedí además un vigilante independiente si se bloquea el cálculo.</p>
+</details>
+<p><strong>Instrumentación 1.</strong> Una aceleración de −1,5 m/s² dura 0,4 s desde 0,9 m/s. ¿Qué cambia al partir de 0,3 m/s?</p>
+<details>
+<summary>Ver solución · condiciones iniciales</summary>
+<p>Sin limitar la inversión, Δv = −1,5 × 0,4 = −0,6 m/s en ambos casos. Al sumar la velocidad inicial terminás en 0,3 y −0,3 m/s respectivamente. La velocidad media por 0,4 s da (0,9 + 0,3) × 0,4/2 = 0,24 m y (0,3 − 0,3) × 0,4/2 = 0 m. El segundo desplazamiento nulo incluye ida y vuelta.</p>
+</details>
+<p><strong>Instrumentación 2.</strong> En tres instantes simultáneos el encoder da 2,00, 2,20 y 2,40 m y el alcance 6,00, 5,90 y 5,70 m. ¿Volvieron a concordar?</p>
+<details>
+<summary>Ver solución · dos residuos</summary>
+<p>El avance por ruedas fue 0,20 m en ambos intervalos. Los cambios de alcance fueron −0,10 y −0,20 m. Al invertirlos y restar, los residuos incrementales son 0,10 y 0 m. El acumulado final es 0,40 − 0,30 = 0,10 m. Hay acuerdo reciente, sin evidencia suficiente para aislar la causa pasada.</p>
+</details>
+<p><strong>Instrumentación 3.</strong> Dos mensajes traen el mismo sello de adquisición 8,00 s. Llegan a 8,04 y 8,12 s. ¿Qué edad tiene el segundo al usarlo en 8,15 s?</p>
+<details>
+<summary>Ver solución · una recepción reciente</summary>
+<p>Con reloj común y sello confiable, la edad es 8,15 − 8,00 = 0,15 s. Desde la segunda recepción pasaron solo 0,03 s. Revisá resolución de reloj, secuencia y repetición antes de afirmar que se congeló el sensor.</p>
+</details>
+<p><strong>Comunicaciones.</strong> Dos instancias en /norte y /sur publican en /cmd_vel. ¿Qué cambiarías para dirigir cada orden a un solo robot y conservar un registro común?</p>
+<details>
+<summary>Ver solución · nombres efectivos</summary>
+<p>El nombre absoluto queda igual en ambas. Usá cmd_vel relativo con el namespace correspondiente en emisor y receptor, o remapeá explícitamente. Verificá /norte/cmd_vel y /sur/cmd_vel. Un registrador puede suscribirse a ambos en el mismo dominio. Esa organización no impide accesos ajenos.</p>
+</details>
+<p><strong>Software.</strong> En una pasarela llega una temperatura numérica 77 y unidad °F. El consumidor espera °C. ¿Alcanza con validar float64?</p>
+<details>
+<summary>Ver solución · contrato semántico</summary>
+<p>El tipo numérico admite ambas escalas. Si el contrato permite conversión, restá el origen de congelación de la escala Fahrenheit, 32 °F, y convertí intervalos usando 100 grados Celsius por 180 Fahrenheit. Así (77 − 32) × 100/180 = 25 °C. Registrá unidad de origen y conversión, comprobá rango y finitud. Si no reconocés la unidad, rechazá el dato en vez de etiquetarlo como Celsius.</p>
+</details>
+<p><a id="cinco00"></a></p>
 <h2>Transferencia opcional · 5 m en un depósito · 60 min</h2>
 <p>Un carro avanza por un pasillo con polvo hacia un portón fijo. Debe desplazarse <strong>5 m</strong>. Ruedas de 16 cm de diámetro, 2.048 cuentas efectivas por vuelta. El telémetro apunta perpendicularmente al portón a 20 Hz. Al comienzo marca 8,00 m. Cuando la odometría indica 5,00 m redondeados, marca 3,40 m. En ese instante el carro viaja a 0,8 m/s y frena uniformemente hasta cero en 0,30 s. Despreciá otras demoras.</p>
 <ol>
@@ -1137,6 +2260,7 @@ finally:
 <li>Usá un lector de ruedas en /wheel/odometry y un lector del portón en /scan. Un estimador publica /odom para el controlador. El controlador publica /cmd_vel para motores y un registrador independiente. Un supervisor escucha /odom y publica /diagnostics. Solo observar la orden no verifica el reposo.</li>
 </ul>
 </details>
+<p><a id="bitacora00"></a></p>
 <h2>📝 Bitácora · 10 min</h2>
 <p>En papel o con la <a href="../curso/plantillas/bitacora.md">plantilla</a>, guardá tu hipótesis inicial, una predicción, la cuenta con unidades, los supuestos y una limitación. Incluí el dibujo del lazo, la traza con un dato ausente y tu pseudocódigo. ¿Qué concepto desconocías? ¿Qué observación te hizo cambiar de opinión? ¿Qué pregunta queda abierta?</p>
 <h2>✅ Criterio de finalización</h2>
@@ -1903,6 +3027,248 @@ db.close()
 </table>
 <p>En los 30 min autónomos pedí la autoevaluación y la <a href="../curso/plantillas/bitacora.md">bitácora</a>. La transferencia opcional lleva 60 min. La solución desplegable al final de 00 permite corregir la entrega. Verificá 20.372 cuentas, 8 % de discrepancia y sobrepaso desde 12 hasta menos de 16 cm. Aceptá otro algoritmo si justifica supuestos, tolerancia y verificación. Estas actividades opcionales no condicionan el paso a 01 ni cambian la rúbrica final.</p>
 <p><strong>Piloto.</strong> Usá la ficha de esta guía. Primero ensayá solo la ruta esencial. Medí cada bloque y anotá si el alumno anticipa el deslizamiento, cuestiona el instante inicial y propone un timeout antes de desplegar las respuestas. Registrá el primer concepto que necesitó ayuda. Al cierre, cambiá el piso y pedí otra explicación sin consultar la guía. Hacé la ampliación en otra sesión. Los tiempos son estimaciones pendientes de validación.</p>
+<h3>Registro pedagógico de la tutoría de 00</h3>
+<p>La conversación dejó una pista para enseñar esta clase. El estudiante podía proponer una arquitectura y, al mismo tiempo, necesitar que se detuviera la deducción en un cambio de signo. Alterná el dibujo, una cuenta con unidades y una predicción. Abrí la respuesta solo después de escuchar el argumento. Las observaciones siguientes corresponden a la tutoría. Las actividades de comprobación son propuestas para la próxima sesión.</p>
+<ul>
+<li><strong>Matemática.</strong> Pidió volver al paso que produce 1 − KpT. Anticipó oscilación sostenida cuando el factor era −0,5 y luego identificó la ganancia de 20 s⁻¹. Calculó correctamente el límite de 7,5 Hz pero lo atribuyó a Nyquist. Pedí separar el origen de cada desigualdad.</li>
+<li><strong>Instrumentación.</strong> Cuestionó el signo del delta de alcance. Reconoció dos explicaciones para una discrepancia y la dificultad de distinguir reposo de MRU con la IMU. Propuso frenar o invertir para observar el transitorio. Conservá esa idea como simulación, exigiendo escribir primero la velocidad inicial.</li>
+<li><strong>Control y software.</strong> La preocupación por datos viejos abrió la discusión sobre recepción y adquisición. Propuso hilos y MQTT para desacoplar tareas. Pedí que contraste el caso de un sensor que repite datos con el de un callback que deja de ejecutarse.</li>
+<li><strong>Comunicaciones.</strong> La hipótesis de broadcast permitió introducir multicast. La propuesta de fijar tipos antes de transmitir permitió distinguir caracteres, tipo numérico y semántica de una temperatura. Pedí un ejemplo de error silencioso además de una excepción.</li>
+</ul>
+<h3>Intervenciones para las rutas opcionales</h3>
+<p>Las siguientes filas son para consulta. En cada una, planteá la primera pregunta sin leer las demás columnas. La columna central indica qué razonamiento buscar y qué cálculo pedir. Los desarrollos completos y las respuestas del taller están en la <a href="#p3">clase 00</a>.</p>
+<p><strong>Matemática · 90 min con los dos ejercicios</strong></p>
+<table>
+<thead>
+<tr>
+<th>Pregunta disparadora</th>
+<th>Respuesta esperable</th>
+<th>Error frecuente</th>
+<th>Seguimiento</th>
+<th>Evidencia</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>¿Se acaba el error continuo?</td>
+<td>Con referencia fija, de/dt = −Kp e. Desde 1 m y 1 s⁻¹, el error alcanza 0,02 m a ln(50) s.</td>
+<td>Confundir límite cero con llegada exacta finita</td>
+<td>¿Qué valor tiene la exponencial a 10 s?</td>
+<td>Distingue cruce de tolerancia y límite.</td>
+</tr>
+<tr>
+<td>¿Hace falta integral?</td>
+<td>P ya converge en este modelo. I acumula y D responde a la tendencia.</td>
+<td>Agregar acciones sin hipótesis</td>
+<td>¿Qué ocurre si sigue acumulando en saturación?</td>
+<td>Explica windup y ruido en D.</td>
+</tr>
+<tr>
+<td>¿Qué mantenés entre muestras?</td>
+<td>vₖ fija durante T, avance vₖT.</td>
+<td>Actualizar la orden a mitad del paso</td>
+<td>¿Cuál es x₁ con 1 m/s por 0,1 s desde 2 m?</td>
+<td>Obtiene 2,1 m y continúa seis filas.</td>
+</tr>
+<tr>
+<td>¿De dónde viene el 1?</td>
+<td>Es el coeficiente de eₖ en eₖ − KpTeₖ.</td>
+<td>Perder el menos al sustituir</td>
+<td>¿Podés marcar la resta x_ref − xₖ antes de factorizar?</td>
+<td>Reconstruye 3,5 m y −0,5 m por ambos caminos.</td>
+</tr>
+<tr>
+<td>¿Qué se conserva al oscilar?</td>
+<td>a negativo alterna el signo. Solo a = −1 conserva la amplitud alternando.</td>
+<td>Equiparar alternancia y persistencia</td>
+<td>¿Cuánto vale e₂ con a = −0,5?</td>
+<td>Da 0,25 m desde 1 m y deduce 20 s⁻¹ para T = 0,1 s.</td>
+</tr>
+<tr>
+<td>¿Dónde está el polo?</td>
+<td>La repetición produce aⁿe₀. Dentro del círculo unitario decae.</td>
+<td>Creer que todo polo negativo es estable</td>
+<td>¿Qué pasa con −2 y con +1?</td>
+<td>Clasifica los siete casos y usa escalas separadas.</td>
+</tr>
+<tr>
+<td>¿Por qué 2f?</td>
+<td>Restar 1 a la desigualdad doble y multiplicar por −1 invierte los signos.</td>
+<td>Incluir la igualdad en la convergencia</td>
+<td>¿Cómo queda el factor en el límite?</td>
+<td>Obtiene 0 &lt; KpT &lt; 2 y explica sus hipótesis.</td>
+</tr>
+<tr>
+<td>¿Qué criterio usa la frecuencia de una señal?</td>
+<td>Muestreo de banda limitada y estabilidad del error resuelven preguntas distintas.</td>
+<td>Identificar la ganancia con una frecuencia máxima</td>
+<td>¿Qué analiza el criterio de Nyquist de lazo abierto?</td>
+<td>Justifica f &gt; 7,5 Hz sin recurrir a Shannon.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Control · 75 min con los dos ejercicios</strong></p>
+<table>
+<thead>
+<tr>
+<th>Pregunta disparadora</th>
+<th>Respuesta esperable</th>
+<th>Error frecuente</th>
+<th>Seguimiento</th>
+<th>Evidencia</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>¿Dónde empezás a frenar?</td>
+<td>Área triangular v²/(2b) más vτ para demora τ y magnitud de desaceleración b.</td>
+<td>Mantener 400 ms y b fijos al variar v</td>
+<td>¿Qué tiempo de frenado queda a 0,5 m/s?</td>
+<td>Calcula 0,2 s, 5 cm y explica la llegada corta al anticipar.</td>
+</tr>
+<tr>
+<td>¿Alcanza la tasa media?</td>
+<td>Para 160 ms y 15 s⁻¹, a = −1,4.</td>
+<td>Deducir divergencia de un atraso</td>
+<td>¿Cuánto vale el producto de los cinco factores?</td>
+<td>Obtiene −0,0875 y distingue cota suficiente de necesidad.</td>
+</tr>
+<tr>
+<td>¿Quién actúa sin mensajes?</td>
+<td>El callback de datos deja de correr. El temporizador puede verificar edad.</td>
+<td>Suponer frescura por periodicidad</td>
+<td>¿Dónde se revisa el deadline?</td>
+<td>Dibuja A, B y C ante el mismo silencio.</td>
+</tr>
+<tr>
+<td>¿Quién manda al motor?</td>
+<td>El árbitro selecciona una propuesta. El watchdog vigila vigencia.</td>
+<td>Confiar en un diagnóstico para detener</td>
+<td>¿Qué pasa si cae el árbitro?</td>
+<td>Señala la salida única y separa protección local de supervisión.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Instrumentación · 75 min con los tres ejercicios</strong></p>
+<table>
+<thead>
+<tr>
+<th>Pregunta disparadora</th>
+<th>Respuesta esperable</th>
+<th>Error frecuente</th>
+<th>Seguimiento</th>
+<th>Evidencia</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>¿Cuándo se midió?</td>
+<td>Edad = uso − adquisición en reloj compatible.</td>
+<td>Tomar cualquier stamp como adquisición</td>
+<td>¿Qué significa un nuevo sello sobre el mismo dato?</td>
+<td>Distingue disponibilidad, frescura, validez y coherencia en cinco casos.</td>
+</tr>
+<tr>
+<td>¿Qué falla a los 300 ms?</td>
+<td>Se detecta desacuerdo, quedan varias causas.</td>
+<td>Aislar sin evidencia</td>
+<td>¿Qué tercera referencia pedirías?</td>
+<td>Propone prueba discriminante y criterio de recuperación.</td>
+</tr>
+<tr>
+<td>¿Está invertido el delta?</td>
+<td>Ambas diferencias son actual menos inicial. Con pared fija, Δx = −Δd.</td>
+<td>Negar dos veces o mezclar marcos</td>
+<td>¿Dónde está el eje positivo?</td>
+<td>Calcula 0,50 − 0,20 = 0,30 m.</td>
+</tr>
+<tr>
+<td>¿Qué pasa al recuperar adherencia?</td>
+<td>A 600 ms r del paso es cero y el acumulado 0,30 m.</td>
+<td>Borrar el historial</td>
+<td>¿Están alineados los tiempos?</td>
+<td>Completa dos intervalos nuevos y explica qué conserva cada residuo.</td>
+</tr>
+<tr>
+<td>¿Qué aporta una excitación?</td>
+<td>En simulación, un transitorio puede distinguir hipótesis compatibles en régimen.</td>
+<td>Considerar un pico prueba inequívoca</td>
+<td>¿Cómo cambia la lectura al recuperar adherencia?</td>
+<td>Formula dos predicciones y una explicación alternativa.</td>
+</tr>
+<tr>
+<td>¿Qué significa integrar durante 0,5 s?</td>
+<td>Δv = −1 m/s, vf = v₀ − 1 m/s.</td>
+<td>Suponer reposo final</td>
+<td>¿Qué inicial produce inversión?</td>
+<td>Calcula las tres velocidades finales y el desplazamiento desde 1 m/s.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Software · 45 min y comunicaciones · 60 min, con sus ejercicios</strong></p>
+<table>
+<thead>
+<tr>
+<th>Pregunta disparadora</th>
+<th>Respuesta esperable</th>
+<th>Error frecuente</th>
+<th>Seguimiento</th>
+<th>Evidencia</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>¿Qué bloquea la pantalla?</td>
+<td>En un hilo todo espera. 100 ms abarcan 20 períodos de IMU.</td>
+<td>Afirmar 20 pérdidas seguras</td>
+<td>¿Hay cola en el dispositivo?</td>
+<td>Compara dos diseños y separa espera de pérdida.</td>
+</tr>
+<tr>
+<td>¿Qué aísla un hilo?</td>
+<td>Comparte memoria. Otro proceso aporta separación adicional.</td>
+<td>Suponer tiempo real por usar ROS</td>
+<td>¿Qué pasa si se rompe el registro?</td>
+<td>Traza qué tareas siguen y quién detecta el fallo.</td>
+</tr>
+<tr>
+<td>¿Qué valida el broker?</td>
+<td>Un JSON válido admite cadena o número.</td>
+<td>Operar sobre supuestos códigos ASCII</td>
+<td>¿Por qué una multiplicación no falla?</td>
+<td>Predice 50.8, repetición y TypeError.</td>
+</tr>
+<tr>
+<td>¿Basta el tipo?</td>
+<td>El contrato incluye unidad, rango, sello y significado.</td>
+<td>Confiar en un float sin unidad</td>
+<td>¿Cómo interpretarías 77 °F?</td>
+<td>Convierte a 25 °C y propone una interfaz estándar.</td>
+</tr>
+<tr>
+<td>¿Quién distribuye los mensajes?</td>
+<td>MQTT usa broker. En SIMPLE los extremos DDS se emparejan.</td>
+<td>Traducir QoS nivel por nivel</td>
+<td>¿Qué conservaría un puente a SCADA?</td>
+<td>Dibuja dos recorridos del mismo dato y define registro.</td>
+</tr>
+<tr>
+<td>¿A quién se anuncia un participante?</td>
+<td>En la configuración habitual se usa multicast de grupo en SPDP. SEDP presenta extremos.</td>
+<td>Confundir broadcast, descubrimiento y entrega</td>
+<td>¿Qué cambia con pares conocidos o servidor?</td>
+<td>Separa anuncios, compatibilidad y datos en un diagrama.</td>
+</tr>
+<tr>
+<td>¿Quién recibe /cmd_vel?</td>
+<td>Ambos receptores compatibles podrían recibir.</td>
+<td>Creer que el prefijo cambia nombres absolutos o protege acceso</td>
+<td>¿Qué cambiaría al quitar la barra inicial?</td>
+<td>Resuelve los nombres y distingue dominio, remapeo y segmentación.</td>
+</tr>
+</tbody>
+</table>
+<p>En el próximo piloto, cronometrá la ruta esencial sin estos talleres. En otra sesión elegí una dificultad por vez, pedí una nueva predicción con datos distintos y anotá si la explicación se sostiene sin ayuda. Las duraciones opcionales son estimaciones, no mediciones de la tutoría.</p>
 <h2>01 · Un entorno reproducible</h2>
 <p>En el aula se espera humble, 25, 1. Aceptá <code>import os</code> seguido de <code>print(os.getenv('ROS_DISTRO') or 'sin ROS')</code>. Revisá que identifique el montaje aunque cambie el contenedor.</p>
 <h2>02 · Leer el grafo</h2>
@@ -2057,7 +3423,7 @@ db.close()
 </tbody>
 </table>
 <h2>Ficha para una prueba piloto</h2>
-<p>Validación con pasante pendiente. Probá primero 00–03, después 04 en un clon nuevo y finalmente 13–14. Dejá que intente cada paso antes de ofrecer la pista. Usá una ficha por clase y compará los tiempos con el <a href="#p1">índice</a> antes de ajustar la carga.</p>
+<p>La tutoría de 00 aportó observaciones cualitativas. Queda pendiente medir los tiempos de la versión revisada con un pasante. Probá primero 00–03, después 04 en un clon nuevo y finalmente 13–14. Dejá que intente cada paso antes de ofrecer la pista. Usá una ficha por clase y compará los tiempos con el <a href="#p1">índice</a> antes de ajustar la carga.</p>
 <table>
 <thead>
 <tr>
@@ -2579,7 +3945,7 @@ source install/setup.bash
 .venv/bin/pip install Markdown==3.5.2
 .venv/bin/python scripts/manual.py
 </code></pre>
-<p>Para regenerar los 15 SVG de la clase 00, desde la raíz usá el mismo entorno virtual con Matplotlib y NumPy. La edición actual se generó con Matplotlib 3.6.3. Los dibujos y curvas se calculan localmente. Para leer el manual conservá la carpeta figuras junto al HTML.</p>
+<p>Para regenerar los 30 SVG de la clase 00, desde la raíz usá el mismo entorno virtual con Matplotlib y NumPy. La edición actual se generó con Matplotlib 3.6.3. Los dibujos y curvas se calculan localmente. Para leer el manual conservá la carpeta figuras junto al HTML.</p>
 <pre><code class="language-bash">.venv/bin/pip install matplotlib numpy
 .venv/bin/python scripts/figuras00.py
 .venv/bin/python scripts/manual.py

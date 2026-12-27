@@ -45,6 +45,66 @@ En los 30 min autónomos pedí la autoevaluación y la [bitácora](../curso/plan
 
 **Piloto.** Usá la ficha de esta guía. Primero ensayá solo la ruta esencial. Medí cada bloque y anotá si el alumno anticipa el deslizamiento, cuestiona el instante inicial y propone un timeout antes de desplegar las respuestas. Registrá el primer concepto que necesitó ayuda. Al cierre, cambiá el piso y pedí otra explicación sin consultar la guía. Hacé la ampliación en otra sesión. Los tiempos son estimaciones pendientes de validación.
 
+### Registro pedagógico de la tutoría de 00
+
+La conversación dejó una pista para enseñar esta clase. El estudiante podía proponer una arquitectura y, al mismo tiempo, necesitar que se detuviera la deducción en un cambio de signo. Alterná el dibujo, una cuenta con unidades y una predicción. Abrí la respuesta solo después de escuchar el argumento. Las observaciones siguientes corresponden a la tutoría. Las actividades de comprobación son propuestas para la próxima sesión.
+
+- **Matemática.** Pidió volver al paso que produce 1 − KpT. Anticipó oscilación sostenida cuando el factor era −0,5 y luego identificó la ganancia de 20 s⁻¹. Calculó correctamente el límite de 7,5 Hz pero lo atribuyó a Nyquist. Pedí separar el origen de cada desigualdad.
+- **Instrumentación.** Cuestionó el signo del delta de alcance. Reconoció dos explicaciones para una discrepancia y la dificultad de distinguir reposo de MRU con la IMU. Propuso frenar o invertir para observar el transitorio. Conservá esa idea como simulación, exigiendo escribir primero la velocidad inicial.
+- **Control y software.** La preocupación por datos viejos abrió la discusión sobre recepción y adquisición. Propuso hilos y MQTT para desacoplar tareas. Pedí que contraste el caso de un sensor que repite datos con el de un callback que deja de ejecutarse.
+- **Comunicaciones.** La hipótesis de broadcast permitió introducir multicast. La propuesta de fijar tipos antes de transmitir permitió distinguir caracteres, tipo numérico y semántica de una temperatura. Pedí un ejemplo de error silencioso además de una excepción.
+
+### Intervenciones para las rutas opcionales
+
+Las siguientes filas son para consulta. En cada una, planteá la primera pregunta sin leer las demás columnas. La columna central indica qué razonamiento buscar y qué cálculo pedir. Los desarrollos completos y las respuestas del taller están en la [clase 00](clases/00.md).
+
+**Matemática · 90 min con los dos ejercicios**
+
+| Pregunta disparadora | Respuesta esperable | Error frecuente | Seguimiento | Evidencia |
+|---|---|---|---|---|
+| ¿Se acaba el error continuo? | Con referencia fija, de/dt = −Kp e. Desde 1 m y 1 s⁻¹, el error alcanza 0,02 m a ln(50) s. | Confundir límite cero con llegada exacta finita | ¿Qué valor tiene la exponencial a 10 s? | Distingue cruce de tolerancia y límite. |
+| ¿Hace falta integral? | P ya converge en este modelo. I acumula y D responde a la tendencia. | Agregar acciones sin hipótesis | ¿Qué ocurre si sigue acumulando en saturación? | Explica windup y ruido en D. |
+| ¿Qué mantenés entre muestras? | vₖ fija durante T, avance vₖT. | Actualizar la orden a mitad del paso | ¿Cuál es x₁ con 1 m/s por 0,1 s desde 2 m? | Obtiene 2,1 m y continúa seis filas. |
+| ¿De dónde viene el 1? | Es el coeficiente de eₖ en eₖ − KpTeₖ. | Perder el menos al sustituir | ¿Podés marcar la resta x_ref − xₖ antes de factorizar? | Reconstruye 3,5 m y −0,5 m por ambos caminos. |
+| ¿Qué se conserva al oscilar? | a negativo alterna el signo. Solo a = −1 conserva la amplitud alternando. | Equiparar alternancia y persistencia | ¿Cuánto vale e₂ con a = −0,5? | Da 0,25 m desde 1 m y deduce 20 s⁻¹ para T = 0,1 s. |
+| ¿Dónde está el polo? | La repetición produce aⁿe₀. Dentro del círculo unitario decae. | Creer que todo polo negativo es estable | ¿Qué pasa con −2 y con +1? | Clasifica los siete casos y usa escalas separadas. |
+| ¿Por qué 2f? | Restar 1 a la desigualdad doble y multiplicar por −1 invierte los signos. | Incluir la igualdad en la convergencia | ¿Cómo queda el factor en el límite? | Obtiene 0 < KpT < 2 y explica sus hipótesis. |
+| ¿Qué criterio usa la frecuencia de una señal? | Muestreo de banda limitada y estabilidad del error resuelven preguntas distintas. | Identificar la ganancia con una frecuencia máxima | ¿Qué analiza el criterio de Nyquist de lazo abierto? | Justifica f > 7,5 Hz sin recurrir a Shannon. |
+
+**Control · 75 min con los dos ejercicios**
+
+| Pregunta disparadora | Respuesta esperable | Error frecuente | Seguimiento | Evidencia |
+|---|---|---|---|---|
+| ¿Dónde empezás a frenar? | Área triangular v²/(2b) más vτ para demora τ y magnitud de desaceleración b. | Mantener 400 ms y b fijos al variar v | ¿Qué tiempo de frenado queda a 0,5 m/s? | Calcula 0,2 s, 5 cm y explica la llegada corta al anticipar. |
+| ¿Alcanza la tasa media? | Para 160 ms y 15 s⁻¹, a = −1,4. | Deducir divergencia de un atraso | ¿Cuánto vale el producto de los cinco factores? | Obtiene −0,0875 y distingue cota suficiente de necesidad. |
+| ¿Quién actúa sin mensajes? | El callback de datos deja de correr. El temporizador puede verificar edad. | Suponer frescura por periodicidad | ¿Dónde se revisa el deadline? | Dibuja A, B y C ante el mismo silencio. |
+| ¿Quién manda al motor? | El árbitro selecciona una propuesta. El watchdog vigila vigencia. | Confiar en un diagnóstico para detener | ¿Qué pasa si cae el árbitro? | Señala la salida única y separa protección local de supervisión. |
+
+**Instrumentación · 75 min con los tres ejercicios**
+
+| Pregunta disparadora | Respuesta esperable | Error frecuente | Seguimiento | Evidencia |
+|---|---|---|---|---|
+| ¿Cuándo se midió? | Edad = uso − adquisición en reloj compatible. | Tomar cualquier stamp como adquisición | ¿Qué significa un nuevo sello sobre el mismo dato? | Distingue disponibilidad, frescura, validez y coherencia en cinco casos. |
+| ¿Qué falla a los 300 ms? | Se detecta desacuerdo, quedan varias causas. | Aislar sin evidencia | ¿Qué tercera referencia pedirías? | Propone prueba discriminante y criterio de recuperación. |
+| ¿Está invertido el delta? | Ambas diferencias son actual menos inicial. Con pared fija, Δx = −Δd. | Negar dos veces o mezclar marcos | ¿Dónde está el eje positivo? | Calcula 0,50 − 0,20 = 0,30 m. |
+| ¿Qué pasa al recuperar adherencia? | A 600 ms r del paso es cero y el acumulado 0,30 m. | Borrar el historial | ¿Están alineados los tiempos? | Completa dos intervalos nuevos y explica qué conserva cada residuo. |
+| ¿Qué aporta una excitación? | En simulación, un transitorio puede distinguir hipótesis compatibles en régimen. | Considerar un pico prueba inequívoca | ¿Cómo cambia la lectura al recuperar adherencia? | Formula dos predicciones y una explicación alternativa. |
+| ¿Qué significa integrar durante 0,5 s? | Δv = −1 m/s, vf = v₀ − 1 m/s. | Suponer reposo final | ¿Qué inicial produce inversión? | Calcula las tres velocidades finales y el desplazamiento desde 1 m/s. |
+
+**Software · 45 min y comunicaciones · 60 min, con sus ejercicios**
+
+| Pregunta disparadora | Respuesta esperable | Error frecuente | Seguimiento | Evidencia |
+|---|---|---|---|---|
+| ¿Qué bloquea la pantalla? | En un hilo todo espera. 100 ms abarcan 20 períodos de IMU. | Afirmar 20 pérdidas seguras | ¿Hay cola en el dispositivo? | Compara dos diseños y separa espera de pérdida. |
+| ¿Qué aísla un hilo? | Comparte memoria. Otro proceso aporta separación adicional. | Suponer tiempo real por usar ROS | ¿Qué pasa si se rompe el registro? | Traza qué tareas siguen y quién detecta el fallo. |
+| ¿Qué valida el broker? | Un JSON válido admite cadena o número. | Operar sobre supuestos códigos ASCII | ¿Por qué una multiplicación no falla? | Predice 50.8, repetición y TypeError. |
+| ¿Basta el tipo? | El contrato incluye unidad, rango, sello y significado. | Confiar en un float sin unidad | ¿Cómo interpretarías 77 °F? | Convierte a 25 °C y propone una interfaz estándar. |
+| ¿Quién distribuye los mensajes? | MQTT usa broker. En SIMPLE los extremos DDS se emparejan. | Traducir QoS nivel por nivel | ¿Qué conservaría un puente a SCADA? | Dibuja dos recorridos del mismo dato y define registro. |
+| ¿A quién se anuncia un participante? | En la configuración habitual se usa multicast de grupo en SPDP. SEDP presenta extremos. | Confundir broadcast, descubrimiento y entrega | ¿Qué cambia con pares conocidos o servidor? | Separa anuncios, compatibilidad y datos en un diagrama. |
+| ¿Quién recibe /cmd_vel? | Ambos receptores compatibles podrían recibir. | Creer que el prefijo cambia nombres absolutos o protege acceso | ¿Qué cambiaría al quitar la barra inicial? | Resuelve los nombres y distingue dominio, remapeo y segmentación. |
+
+En el próximo piloto, cronometrá la ruta esencial sin estos talleres. En otra sesión elegí una dificultad por vez, pedí una nueva predicción con datos distintos y anotá si la explicación se sostiene sin ayuda. Las duraciones opcionales son estimaciones, no mediciones de la tutoría.
+
 ## 01 · Un entorno reproducible
 
 En el aula se espera humble, 25, 1. Aceptá `import os` seguido de `print(os.getenv('ROS_DISTRO') or 'sin ROS')`. Revisá que identifique el montaje aunque cambie el contenedor.
@@ -131,7 +191,7 @@ Usá la pista antes de compartir las respuestas. Para aprobar cada práctica ped
 
 ## Ficha para una prueba piloto
 
-Validación con pasante pendiente. Probá primero 00–03, después 04 en un clon nuevo y finalmente 13–14. Dejá que intente cada paso antes de ofrecer la pista. Usá una ficha por clase y compará los tiempos con el [índice](CURSO.md) antes de ajustar la carga.
+La tutoría de 00 aportó observaciones cualitativas. Queda pendiente medir los tiempos de la versión revisada con un pasante. Probá primero 00–03, después 04 en un clon nuevo y finalmente 13–14. Dejá que intente cada paso antes de ofrecer la pista. Usá una ficha por clase y compará los tiempos con el [índice](CURSO.md) antes de ajustar la carga.
 
 | Registro | Estimado (min) | Real (min) |
 |---|---|---|

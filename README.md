@@ -6,7 +6,7 @@ En este curso vas a programar en Python una tortuga simulada, guiarla por cuatro
 
 ## [Empezá acá · Clase 00 — ¿Cómo sabemos que un robot se movió?](docs/clases/00.md)
 
-1. **Hoy** necesitás papel o un editor. Proponé una solución, ponela a prueba con mediciones y comparala con las respuestas desplegables. La ruta esencial lleva 120 min y 30 min de trabajo autónomo. La ampliada opcional suma otras 3 h.
+1. **Hoy** necesitás papel o un editor. Proponé una solución, ponela a prueba con mediciones y comparala con las respuestas desplegables. La ruta esencial lleva 120 min y 30 min de trabajo autónomo. La ampliación de base suma 3 h opcionales. En la misma guía podés elegir talleres de matemática, control, instrumentación, comunicaciones y software.
 2. **En la [clase 01](docs/clases/01.md)** prepará la computadora y comprobá dónde se guardan tus archivos.
 3. **En la [clase 02](docs/clases/02.md)** mové la tortuga con las flechas y observá qué mensajes circulan.
 

@@ -272,8 +272,214 @@ def curvas():
     exportar(fig, "tiempos")
 
 
+def grafico(titulo, x, y, alto=4):
+    fig, ax = plt.subplots(figsize=(10, alto), constrained_layout=True)
+    ax.set(title=titulo, xlabel=x, ylabel=y)
+    ax.grid(alpha=.22)
+    return fig, ax
+
+
+def control_digital():
+    fig, ax = grafico("Desaceleración de 2,5 m/s² · demora de 100 ms",
+                      "Velocidad inicial (m/s)", "Distancia (cm)")
+    v = np.linspace(0, 1, 101)
+    freno, espera = 100*v**2/5, 10*v
+    for serie, estilo, color, texto in [(freno, "--", VERDE, "Frenado"),
+                                        (espera, ":", OCRE, "Demora"),
+                                        (freno+espera, "-", AZUL, "Total")]:
+        ax.plot(v, serie, estilo, lw=3, color=color, label=texto)
+    ax.legend()
+    exportar(fig, "velocidad")
+
+    fig, axs = paneles(2, 5)
+    t = np.linspace(0, 6, 601)
+    fig.suptitle("Aproximación continua · Kp = 1 s⁻¹")
+    for ax, alto in zip(axs, [1.05, .065]):
+        ax.plot(t, np.exp(-t), color=AZUL, lw=2.5, label="Error")
+        ax.axhline(.02, color=OCRE, ls="--", label="Tolerancia")
+        ax.axvline(np.log(50), color=VERDE, ls=":", lw=2)
+        ax.set(ylabel="Error (m)", ylim=(0, alto))
+    axs[0].legend()
+    axs[1].text(4.05, .045, "3,912 s", color=VERDE)
+    axs[1].set_xlabel("Tiempo (s) · detalle vertical en el segundo panel")
+    exportar(fig, "exponencial")
+
+    fig, axs = paneles(2, 5)
+    k = np.arange(7)
+    for ax, serie, nombre in zip(axs, [3-.9**k, .9**k], ["Posición (m)", "Error (m)"]):
+        ax.scatter(k, serie, color=AZUL, s=70)
+        ax.set(ylabel=nombre, ylim=(0, 3.25) if ax is axs[0] else (0, 1.1))
+    axs[0].axhline(3, color=OCRE, ls="--", label="Meta")
+    axs[0].legend(loc="lower right")
+    axs[1].set_xlabel("Actualización k · 100 ms por paso")
+    exportar(fig, "pasos")
+
+    fig, axs = plt.subplots(4, 2, figsize=(10, 10), constrained_layout=True)
+    fig.suptitle("Error en metros · cada punto es una actualización")
+    for ax, a in zip(axs.flat, (1.5, 1., .5, 0., -.5, -1., -2.)):
+        ax.axhline(0, color=AZUL, lw=1)
+        ax.grid(alpha=.2)
+        ax.scatter(k, a**k, s=48, color=VERDE if abs(a) < 1 else OCRE)
+        ax.set(title=f"a = {a:g}".replace(".", ","), xticks=k,
+               ylim=(-1.2, 1.2) if abs(a) <= 1 else None)
+    axs[-1,-1].axis("off")
+    axs[-1,-1].text(.08,.4,"Verde · converge a cero\nNaranja · no converge a cero\n\nRevisá la escala para |a| > 1.")
+    fig.supxlabel("Índice de actualización k")
+    exportar(fig, "regimenes")
+
+    fig, ax = grafico("Plano Z · factores reales", "Parte real", "Parte imaginaria", 5)
+    ax.add_patch(plt.Circle((0, 0), 1, facecolor=CLARO, ec=VERDE, fill=True, alpha=.85))
+    ax.axhline(0, color=AZUL, lw=.8)
+    for a in (-2., -1., -.5, 0., .5, 1., 1.5):
+        ax.scatter(a, 0, s=70, color=VERDE if abs(a)<1 else OCRE, zorder=4)
+    ax.set(xlim=(-2.25, 2), ylim=(-1.2, 1.2), aspect="equal")
+    ax.text(0, .45, "|z| < 1", ha="center", color=VERDE)
+    exportar(fig, "polos")
+
+    fig, axs = paneles(2, 5)
+    ms = np.array([100,100,160,100,100])
+    indices = np.arange(1,6)
+    axs[0].bar(indices, ms, color=[AZUL, AZUL, OCRE, AZUL, AZUL])
+    axs[0].set(ylabel="Período (ms)", title="Kp = 15 s⁻¹ · atraso en el tercer paso")
+    axs[1].axhline(0, color=AZUL, lw=1)
+    axs[1].scatter(np.arange(6), np.r_[1, np.cumprod(1-15*ms/1000)], color=VERDE, s=70)
+    axs[1].set(xlabel="Paso completado · 0 indica el estado inicial", ylabel="Error (m)")
+    exportar(fig, "jitter")
+
+
+def instrumentacion():
+    fig, ax = grafico("Muestras sincronizadas · modelo con patinaje temporal",
+                      "Tiempo (ms)", "Residuo (m)")
+    t = np.arange(0, 701, 100)
+    rueda = 1+t/1000
+    alcance = np.array([4,3.9,3.8,3.8,3.8,3.8,3.7,3.6])
+    r = (rueda-rueda[0])+(alcance-alcance[0])
+    ax.plot(t, r, "o-", color=AZUL, label="Acumulado", lw=2)
+    ax.plot(t[1:], np.diff(r), "s--", color=OCRE, label="Por intervalo", lw=2)
+    ax.axvspan(500,700,color=CLARO, zorder=-1)
+    ax.text(600,.16,"Adherencia\nrecuperada",ha="center",color=VERDE)
+    ax.legend()
+    exportar(fig, "residuos")
+
+    fig, ax = grafico("Simulación · a = −2 m/s² durante 0,5 s", "Tiempo (s)", "Velocidad (m/s)")
+    t = np.linspace(0,.5,101)
+    ax.axhline(0, color=AZUL, lw=.8)
+    for v,c,estilo in zip([.8,1.,1.2],[OCRE,AZUL,VERDE],["--","-",":"]):
+        ax.plot(t,v-2*t,estilo,lw=3,color=c,label=f"Inicio a {v:g} m/s".replace(".",","))
+    ax.legend()
+    exportar(fig,"transitorio")
+
+    fig, ax = grafico("Silencio entre recepciones · límite de edad ilustrativo de 150 ms",
+                      "Tiempo (ms)", "", 4)
+    lecturas = [0,100,400,500]
+    for fila in [3,2]:
+        ax.scatter(lecturas,[fila]*4,s=70,color=AZUL)
+    reloj = np.arange(0,501,100)
+    ax.scatter(reloj,np.ones(6),s=70,color=VERDE)
+    ax.scatter(reloj,np.zeros(6),s=70,color=VERDE)
+    ax.scatter(300,0,marker="X",s=180,color=OCRE,label="Dato viejo",zorder=5)
+    ax.set(yticks=range(4),yticklabels=["C · verifica edad","B · temporizador",
+                                         "A · callback","Medición"],ylim=(-.6,3.5))
+    ax.legend(loc="center")
+    exportar(fig, "eventos")
+
+    fig, ax = grafico("Una espera del LiDAR de 100 ms en el único hilo",
+                      "Tiempo desde el inicio de la espera (ms)", "", 3.3)
+    ax.broken_barh([(0,100)],(1.8,.4),facecolors=OCRE)
+    for fila,paso in [(1,5),(0,50)]:
+        for j in range(0,100,paso):
+            ax.broken_barh([(j,paso)],(fila-.2,.4),facecolors=VERDE if fila else AZUL,
+                           edgecolors="white",lw=2)
+    ax.set(yticks=[0,1,2],yticklabels=["Control · 20 Hz","IMU · 200 Hz","Bloqueo"],
+           xticks=np.arange(0,101,10),ylim=(-.5,2.5))
+    exportar(fig, "bloqueo")
+
+    d = Dibujo(335, "Marco fijo y alcance decreciente")
+    d.linea("M755 40V265", AZUL, False)
+    d.texto(755,27,"Pared · x = 5 m")
+    for x,y,etiqueta,distancia in [(235,87,"Inicio · 1 m","4 m"),(261,204,"Final · 1,2 m","3,8 m")]:
+        d.robot(x-50,y)
+        d.texto(x-52,y-36,etiqueta)
+        d.linea(f"M{x} {y}H752", OCRE)
+        d.texto(520,y-12,"Alcance · "+distancia,OCRE)
+    d.linea("M105 275H850",VERDE)
+    for i in range(6):
+        x = 105+130*i
+        d.linea(f"M{x} 270v10",VERDE,False)
+        d.texto(x,309,str(i))
+    d.texto(842,308,"+x (m)",VERDE)
+    d.guardar("signos")
+
+
+def redes():
+    d = Dibujo(378,"Una sola salida hacia los motores")
+    for x,y,w,n in [(115,120,190,"Entrada válida"),(420,120,216,"Último estado"),
+                     (420,43,216,"Temporizador"),(738,120,235,"Controlador"),
+                     (420,236,216,"Watchdog"),(738,236,235,"Árbitro"),
+                     (738,334,295,"Protección local y motor")]:
+        d.caja(x,y,w,n)
+    d.linea("M210 120H309")
+    d.linea("M528 120H618")
+    d.linea("M528 43H738V93")
+    d.linea("M115 143V236H309")
+    d.linea("M738 143V210")
+    d.texto(804,181,"Orden")
+    d.linea("M528 236H618",OCRE)
+    d.texto(573,222,"Parada",OCRE,17)
+    d.linea("M738 259V308")
+    d.texto(310,338,"Solo el árbitro selecciona la orden final.",VERDE,18)
+    d.guardar("vigilancia")
+
+    d = Dibujo(500,"La misma temperatura hacia tres consumidores")
+    for y,titulo in [(130,"MQTT · tópico planta/temperatura"),(380,"ROS 2 sobre DDS · tópico /temperatura")]:
+        d.texto(450,y-100,titulo,VERDE)
+        d.caja(120,y,192,"Publicador")
+        for dy,n in [(-64,"Control"),(0,"Vista"),(64,"Registro")]:
+            d.caja(770,y+dy,192,n)
+            d.linea(f"M{540 if y==130 else 216} {y+dy//5}L671 {y+dy}")
+    d.caja(445,130,190,"Broker")
+    d.linea("M216 130H347")
+    d.texto(450,479,"Solo se muestran datos de aplicación.",tam=17)
+    d.guardar("mqtt")
+
+    d = Dibujo(482,"Descubrimiento SIMPLE entre dos equipos")
+    for x,letra in [(144,"A"),(756,"B")]:
+        d.caja(x,43,248,"Participante "+letra)
+        d.linea(f"M{x} 67V460",AZUL,False)
+    for i,etiqueta in enumerate(["SPDP · anuncio de A al grupo","SPDP · información de B",
+                                  "SEDP · escritor y perfil ofrecido","SEDP · lector y perfil solicitado",
+                                  "Datos · muestra de temperatura"]):
+        y = 128+79*i
+        c = VERDE if i==4 else AZUL
+        d.texto(450,y-12,etiqueta,c)
+        d.linea(f"M756 {y}H147" if i%2 else f"M144 {y}H753",c)
+    d.texto(450,397,"Coinciden tópico, tipo y QoS compatibles",OCRE,17)
+    d.texto(65,275,"Tiempo",tam=17)
+    d.linea("M65 292V371")
+    d.guardar("dds")
+
+    d = Dibujo(412,"Producción y simulación en redes independientes")
+    d.texto(450,36,"Red de producción · dominio compartido",VERDE)
+    for y,n,p in [(95,"Robot móvil","/movil"),(168,"Cuadrúpedo","/cuadrupedo"),
+                  (241,"Humanoide","/humanoide")]:
+        d.caja(118,y,191,n)
+        d.texto(402,y-15,p+"/diagnostics",tam=17)
+        d.linea(f"M214 {y}H574L635 {168+(y-168)//5}")
+    d.caja(756,168,236,"Supervisor central")
+    d.linea("M30 285H870",OCRE,False)
+    d.texto(450,324,"Red de laboratorio · simulación independiente",OCRE)
+    d.caja(217,373,264,"Control simulado")
+    d.caja(702,373,264,"Robot simulado")
+    d.linea("M349 373H567")
+    d.texto(458,360,"/sim/cmd_vel",tam=17)
+    d.guardar("flota")
+
+
 if __name__ == "__main__":
     movimiento()
     ejes()
     bloques()
     curvas()
+    control_digital()
+    instrumentacion()
+    redes()
