@@ -4,7 +4,19 @@
 
 ## 00 · ¿Cómo sabemos que un robot se movió?
 
-[Clase del estudiante](clases/00.md) · Prepará papel, una regla y un círculo recortado si querés representar la rueda. La pregunta inicial es cómo garantizar 3 m. Pedí una decisión por escrito antes de abrir cada respuesta. Recuperá las propias palabras del alumno y preguntá qué observación lo haría cambiar de opinión.
+[Clase del estudiante](clases/00.md) · Prepará papel, una regla y un círculo recortado si querés representar la rueda. La pregunta inicial es cómo garantizar 3 m. Reservá las predicciones escritas para los momentos en que dos explicaciones compiten. Recuperá las propias palabras del alumno y preguntá qué observación lo haría cambiar de opinión.
+
+### Cómo acompañar la lectura
+
+Dejá dos marcas a la vista durante toda la clase. Cada vez que aparezca un instrumento nuevo, volvé a señalar la segunda y preguntá qué puede afirmar ahora el programa sobre esa marca. Dejá tiempo para pensar, incluso si nadie quiere escribir. Si el silencio se alarga, ofrecé una pista que pueda probar con el dibujo. Evitá mostrar de antemano la curva que resuelve la pregunta.
+
+Cuando aparezca una respuesta parcialmente correcta, guardala en la hoja. Por ejemplo, ante «va a oscilar siempre igual», separá las dos predicciones. Primero comprobá si cambia de lado. Después pedí que compare la distancia a la cinta en dos regresos. Dejá que busque una ganancia para la cual su idea original sí funcione. Si la dificultad está en el álgebra, tapá el producto del último término hasta que reconozca la resta que ya conoce.
+
+Aprovechá experiencias de instrumentación. Una pantalla que sigue actualizándose con un sensor congelado permite recuperar el arranque que se perdió entre muestras. Preguntá qué reloj mirarían en cada caso. Para llegar a ROS 2, dejá que propongan su propia organización, incluso con hilos y MQTT, y recorran una lectura desde el instrumento hasta el motor antes de dar nombres a las conexiones.
+
+En la etapa 16, dale tiempo a la solución con Python y MQTT. Si el grupo puede explicar cómo sumaría una pantalla sin tocar el sensor, ya tiene una base para reconocer el mismo patrón en ROS 2. Planteá el cambio de metros a centímetros antes de nombrar la interfaz. Para cerrar, recuperá la prueba de campo. Si un controlador nuevo frena antes al reproducir una grabación, ¿qué hará la siguiente lectura de la pared? La evidencia de comprensión es que el grupo distinga comparar órdenes con las mismas entradas de cambiar una trayectoria simulada. Reservá unos 15 de los 35 minutos del bloque D para este desenlace.
+
+El relato principal llega a la tortuga, la autoevaluación y la bitácora antes del mapa de profundizaciones. Los desplegables sirven para contrastar una hipótesis o rehacer una cuenta. Quien estudia solo debería poder volver al hilo siguiendo las dos marcas. En el piloto, registrá dónde tuvo que retroceder porque faltaba una explicación y dónde volvió por curiosidad. Son dos señales distintas.
 
 ### A · Movimiento y medición · 25 min
 
@@ -26,7 +38,7 @@ Para revisar el algoritmo usá un salto de 2,99 a 3,01 m y una serie constante. 
 
 ### D · Control y arquitectura · 35 min
 
-Usá 7 min para el lazo, 10 para la parada, 5 para la ley proporcional y 13 para el grafo, la traza y la defensa. Ante un frenado instantáneo, preguntá «¿Cuándo se entera el controlador y cuándo está quieto el chasis?». Primera pista, dibujá los instantes en ese orden. Segunda, calculá el área del triángulo de frenado y sumá el rectángulo de espera. El desarrollo de la etapa 14 corresponde a la docente.
+Usá 6 min para el lazo, 9 para la parada, 5 para la ley proporcional y 15 para el grafo, la traza y la defensa. Ante un frenado instantáneo, preguntá «¿Cuándo se entera el controlador y cuándo está quieto el chasis?». Primera pista, dibujá los instantes en ese orden. Segunda, calculá el área del triángulo de frenado y sumá el rectángulo de espera. El desarrollo de la etapa 14 corresponde a la docente.
 
 Esperá e = referencia − medición, a = −2,5 m/s² y 0,20 m de frenado y una distancia por espera inferior a 0,10 m. En la ley unilateral, con error de −0,12 m hay orden cero fuera de tolerancia. Pedí seguir el camino de Twist y el de Pose en sentidos opuestos. Si adjudica al supervisor autoridad de parada, preguntá por qué canal llega su decisión al actuador. En los 30 min extra, variá por separado latencia y ganancia. La traza da +1 u, 0 u y desconocido. Al recuperar x = 5 u el último intervalo da 0 u.
 

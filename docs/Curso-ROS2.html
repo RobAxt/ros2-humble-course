@@ -129,124 +129,49 @@ print(monotonic() - inicio, &quot;s&quot;)
 <section id="p3"><h1>00 · ¿Cómo sabemos que un robot se movió?</h1>
 <p><em>Del comando de movimiento a la medición, la realimentación y la arquitectura de ROS 2.</em></p>
 <p><a href="#p0">Inicio</a> · <a href="#p1">Índice</a> · <a href="#p4">Siguiente →</a></p>
-<p><strong>Profesora — ¿Cómo podemos garantizar que un robot se desplace 3 metros?</strong></p>
-<p>Imaginá un robot con ruedas sobre un piso plano. Marcá en papel dónde empieza y dónde debería quedar detenido, exactamente 3 m más adelante. Queremos el desplazamiento del centro del robot sobre una recta. ¿Qué aceptarías como prueba de que llegó?</p>
-<p><img alt="Vista lateral del robot en x igual a cero y trayectoria prevista hasta la marca de 3 m" src="figuras/00-meta.svg" /></p>
-<p>Guardá esa primera hipótesis. En cada etapa escribí una predicción y su motivo <strong>antes de abrir la respuesta</strong>. Al abrirla, compará los supuestos con los tuyos. Las intervenciones del estudiante son posibles razonamientos, incluso cuando contienen errores. Solo necesitás papel o un editor. Todo el código se puede leer sin ejecutarlo.</p>
-<p><a id="ruta00"></a></p>
-<h2>🎯 Elegí tu recorrido</h2>
-<table>
-<thead>
-<tr>
-<th>Bloque</th>
-<th>Esencial · 120 min</th>
-<th>Ampliación de base · opcional</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><a href="#movimiento00">A · Movimiento y medición</a></td>
-<td>25 min · 1–3</td>
-<td>10 min · resolución y transmisión</td>
-</tr>
-<tr>
-<td><a href="#sensores00">B · Sensores y estimación</a></td>
-<td>25 min · 4, 6, 7 y 8</td>
-<td>40 min · integración, 5 y filtros</td>
-</tr>
-<tr>
-<td><a href="#tiempo00">C · Muestreo y realimentación</a></td>
-<td>35 min · 10–12</td>
-<td>40 min · 9, aliasing y código con validación</td>
-</tr>
-<tr>
-<td><a href="#control00">D · Control y arquitectura</a></td>
-<td>35 min · 13–16 y síntesis</td>
-<td>30 min · modelo de parada y comparación de controles</td>
-</tr>
-<tr>
-<td><a href="#cierre00">Trabajo autónomo</a></td>
-<td>30 min · autoevaluación y bitácora</td>
-<td>60 min · transferencia de 5 m</td>
-</tr>
-</tbody>
-</table>
-<p><strong>Esencial.</strong> Vas a distinguir consigna, orden, actuación y medición. Vas a poner a prueba una estimación, razonar sobre deslizamiento, demoras e inercia, usar el error y un plazo para decidir cuándo parar y repartir tareas entre componentes que se comunican.</p>
-<p><strong>Para profundizar.</strong> Podés cuantificar deriva, estudiar qué estados se distinguen, combinar sensores y reconstruir un arranque. Si hacés la ampliación de base, sumá 120 min guiados y 60 min de transferencia a los tiempos esenciales. El glosario queda para consulta. Ningún extra es requisito para <a href="#p4">01</a>.</p>
-<p><strong>Rutas a elección</strong></p>
-<p>En la introducción abrí las respuestas centrales y usá los saltos de las etapas 14 a 16. Las preguntas de tutoría quedan disponibles para otra sesión. Las cinco rutas temáticas se suman solo si las elegís. Incluyen lectura, predicción, cálculo y su parte del <a href="#ejercicios00">banco opcional</a>.</p>
-<table>
-<thead>
-<tr>
-<th>Ruta</th>
-<th>Dónde entrar</th>
-<th>Tiempo estimado</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Introducción</td>
-<td><a href="#movimiento00">A</a>, <a href="#sensores00">B</a>, <a href="#tiempo00">C</a>, <a href="#control00">D</a> y <a href="#cierre00">cierre</a></td>
-<td>120 min guiados + 30 autónomos</td>
-</tr>
-<tr>
-<td>Matemática</td>
-<td><a href="#matematica00">Del modelo continuo al discreto</a> y ejercicios 1–2</td>
-<td>90 min</td>
-</tr>
-<tr>
-<td>Control</td>
-<td><a href="#parada00">Frenado</a>, <a href="#digital00">jitter y vigilancia</a> y ejercicios 1–2</td>
-<td>75 min</td>
-</tr>
-<tr>
-<td>Instrumentación</td>
-<td><a href="#instrumentos00">Calidad, residuos y diagnóstico activo</a> y ejercicios 1–3</td>
-<td>75 min</td>
-</tr>
-<tr>
-<td>Comunicaciones</td>
-<td><a href="#comunicaciones00">MQTT, DDS y flotas</a> y ejercicio de nombres</td>
-<td>60 min</td>
-</tr>
-<tr>
-<td>Software</td>
-<td><a href="#software00">Concurrencia y contratos</a> y ejercicio de conversión</td>
-<td>45 min</td>
-</tr>
-</tbody>
-</table>
-<p>Para control alcanza con conocer el factor de un paso. Si te falta, consultá la deducción de la ruta matemática. Hacer todo, incluida la ampliación de base y los talleres, demanda unas <strong>11 h 15 min</strong> repartidas en varias sesiones. Los enlaces a documentación externa son de consulta voluntaria. La clase funciona sin conexión.</p>
 <p><a id="movimiento00"></a></p>
+<p>Imaginá que acabás de terminar de armar tu primer robot móvil. Después de unas cuantas pruebas, los motores responden a las órdenes de tu programa en Python.</p>
+<p>Le pedís que avance. Avanza. Le pedís que se detenga. Se detiene.</p>
+<p>Parece que todo funciona. Ahora querés hacer algo un poco más preciso.</p>
+<p>Pegás dos tiras de cinta en el piso, separadas exactamente tres metros. El centro del robot está sobre la primera. Querés que termine sobre la segunda.</p>
+<p><img alt="Vista lateral del robot en x igual a cero y trayectoria prevista hasta la marca de 3 m" src="figuras/00-meta.svg" /></p>
+<p>Con lápiz y papel alcanza. Hoy no necesitás instalar nada. Para retomar la lectura otro día, tenés un <a href="#ruta00">mapa de los cuatro bloques y las rutas opcionales</a>.</p>
 <h2>A · Movimiento y medición</h2>
 <h3>1 · Tres segundos de marcha</h3>
-<p><strong>Profesora —</strong> Solo podés pedir una velocidad a los motores. Una compañera propone esto.</p>
+<p>Sabés que podés pedirle una velocidad de un metro por segundo. <strong>¿Qué programa escribirías?</strong></p>
+<p>Si pensaste en mantener los motores en marcha durante tres segundos, tu primera versión podría parecerse a esta.</p>
 <pre><code class="language-python">import time
 
 avanzar(velocidad=1.0)
 time.sleep(3)
 detener()
 </code></pre>
-<p>La velocidad pedida está en m/s. Las funciones avanzar y detener son hipotéticas. El fragmento es pseudocódigo y todavía no se puede ejecutar.</p>
-<p>🧠 ¿Podemos garantizar que recorrió 3 m? ¿Qué fenómenos podrían cambiar la distancia? ¿Qué incorporarías para comprobar la llegada? Anotá una cuenta, un supuesto y una prueba que podría refutarlo.</p>
-<details>
-<summary>💡 Ver una posible respuesta y su explicación</summary>
+<p>Por ahora, <code>avanzar</code> y <code>detener</code> son funciones imaginarias. Supongamos que el programa terminó sin errores. El robot arrancó, avanzó y se detuvo.</p>
+<p>Antes de guardar el programa, me queda una duda.</p>
+<p><strong>¿Cómo sabés que realmente avanzó tres metros?</strong></p>
+<p>Vale la pena anotar tu primera respuesta. Al final de la clase vamos a volver a ella. ¿Qué podría cambiar la distancia recorrida y cómo lo comprobarías?</p>
+<p>Los desplegables te dejan pensar antes de comparar tu idea con la de otro estudiante. A veces su respuesta abre una duda mejor que la pregunta original.</p>
 <p><strong>Estudiante —</strong> Necesitamos un motor con encoder para comprobar que la rueda haya recorrido los 3 metros.</p>
-<p><strong>Profesora —</strong> Elegiste observar algo físico. Antes de decidir qué medir, miremos la cuenta. En movimiento rectilíneo uniforme la velocidad real es constante y el desplazamiento es el área bajo la curva de velocidad.</p>
-<p><strong>d = v · t = 1 m/s · 3 s = 3 m.</strong></p>
-<p>Esto supone que el robot toma esa velocidad de inmediato, mantiene el rumbo y se detiene instantáneamente. Una batería descargada, una pendiente o un arranque lento pueden cambiar el resultado. Incluso la pausa del programa podría durar más de lo previsto.</p>
-<p>Los 3 m son la <strong>consigna</strong>, el resultado deseado. El pedido de 1 m/s es una <strong>orden</strong>. El motor es un <strong>actuador</strong> que convierte energía eléctrica en acción mecánica. El desplazamiento es una <strong>magnitud física</strong>, una cantidad que podemos expresar en una unidad.</p>
-<p>Un <strong>sensor</strong> responde a una magnitud. La <strong>medición</strong> es el valor que obtenés mediante un procedimiento, por ejemplo un ángulo de giro. Una <strong>estimación</strong> usa datos y un modelo para inferir otra cantidad, como el avance. La <strong>incertidumbre</strong> expresa cuánto desconocemos del valor atribuido. Una regla con marcas cada centímetro ya te obliga a pensar cómo informar una llegada entre dos marcas.</p>
-<p>¿Qué mide realmente el dispositivo que propusiste?</p>
-</details>
-<h3>2 · Una marca en la rueda</h3>
-<p><strong>Profesora —</strong> Pintá una marca donde la rueda toca el piso. Hacela rodar en línea recta hasta que la marca vuelva a tocarlo. El diámetro D es 10 cm y el radio 5 cm. Un encoder incremental detecta pasos angulares del eje. El contador entrega 1.000 cuentas efectivas por vuelta de rueda.</p>
-<p>¿Cuánto avanza por vuelta y por cuenta? ¿Cuántas vueltas y cuántas cuentas pedirías para llegar como mínimo a 3 m? Antes de redondear decidí hacia qué lado hacerlo.</p>
 <details>
-<summary>💡 Desenrollar la circunferencia</summary>
-<p><strong>Una posibilidad —</strong> Si desarrollo el borde de la rueda sobre el piso, cada vuelta deja una longitud igual a la circunferencia.</p>
+<summary>¿Dónde aparecen los tres metros en el programa?</summary>
+<p><strong>Profesora —</strong> Me interesa que hayas elegido mirar la rueda. Antes de agregarle algo, fijate en una palabra de la pregunta inicial. Dijimos que podíamos <em>pedir</em> 1 m/s. En la cuenta mental usamos ese número como si conociéramos la velocidad <em>real</em> del robot.</p>
+<p>Si la velocidad real se mantiene constante en línea recta, estás ante un movimiento rectilíneo uniforme. En cada segundo avanzás un metro. El área bajo la curva de velocidad durante esos tres segundos es un rectángulo.</p>
+<p><strong>d = v · t = 1 m/s · 3 s = 3 m.</strong></p>
+<p>¿Te convence el resultado si el motor tarda medio segundo en tomar velocidad? Durante ese arranque recorrés menos de medio metro. También pueden influir la carga de la batería, una pendiente, un cambio de rumbo o lo que el robot tarde en frenar. Hasta la pausa del programa podría durar más de lo previsto.</p>
+<p>Conviene ponerle un nombre a cada cosa que acabamos de separar. La segunda cinta fija la <strong>consigna</strong> de 3 m. El pedido de 1 m/s es la <strong>orden</strong>. El motor, nuestro <strong>actuador</strong>, convierte energía eléctrica en acción mecánica.</p>
+<p>Si apoyás una regla en el piso, elegís una <strong>magnitud física</strong>, el desplazamiento, y una unidad para expresarla. Ahora imaginá que el centro del robot quedó entre dos divisiones de la regla. ¿Con qué precisión te animarías a decir dónde se detuvo? Esa duda sobre el valor que podés atribuirle es parte de la <strong>incertidumbre</strong>.</p>
+<p>El estudiante propone usar un <strong>sensor</strong> que responde al giro del eje. El ángulo que obtenemos con él es una <strong>medición</strong>. Para decir cuánto avanzó el robot a partir de ese ángulo necesitamos un modelo. Ahí ya estamos haciendo una <strong>estimación</strong>.</p>
+</details>
+<p>La cuenta da 3 m si el robot mantiene de verdad 1 m/s durante 3 s. En el programa hay una orden y un reloj. El motor es el actuador que intenta cumplir la orden. Ninguna de esas líneas observa el resultado. La propuesta del encoder le daría al programa una primera medición.</p>
+<h3>2 · Una marca en la rueda</h3>
+<p>Probemos con la rueda. Pintá una marca justo donde toca el piso y hacela rodar en línea recta hasta que la marca vuelva a tocarlo. Si pudieras despegar la banda de goma y estirarla sobre el piso, ¿qué longitud tendría?</p>
+<p>La rueda mide 10 cm de diámetro y 5 cm de radio. Para seguir la marca sin tener que mirarla, le agregamos un <strong>encoder incremental</strong>. Este sensor detecta pequeños pasos angulares del eje. El nuestro entrega 1.000 cuentas efectivas por vuelta de rueda.</p>
+<p>Cada vuelta cubre una circunferencia. ¿Alcanzarán diez vueltas para llegar a la cinta? Hay un pequeño inconveniente al pasar de las vueltas a las cuentas. El contador solo admite números enteros.</p>
+<details>
+<summary>¿Qué distancia representa una cuenta del encoder?</summary>
+<p>Mirá el radio señalado en la rueda y después la flecha horizontal. El radio entra en la cuenta dos veces porque estamos usando el diámetro.</p>
 <p><img alt="Rueda de 10 cm con encoder en el eje y una vuelta completa desplegada sobre el piso" src="figuras/00-rueda.svg" /></p>
-<p>Con D = 0,10 m, N cuentas acumuladas desde cero y N_rev cuentas por revolución, para avance sin patinar obtenés</p>
+<p>Para una vuelta, la flecha mide lo mismo que la circunferencia. Llamemos D al diámetro (0,10 m), N a las cuentas acumuladas desde cero y N_rev a las cuentas por revolución. Mientras la rueda avance sin patinar, podemos hacer esta conversión.</p>
 <ul>
 <li>C = πD ≈ 0,314159 m por vuelta.</li>
 <li>d = (N / N_rev) · πD. Para N = 1, d ≈ 0,000314159 m = 0,314159 mm.</li>
@@ -262,17 +187,21 @@ def distancia_m(cuentas):
 print(ceil(3 / distancia_m(1)))
 print(distancia_m(9550))
 </code></pre>
-<p>La <strong>odometría de ruedas</strong> (<em>wheel odometry</em>) acumula giros para estimar cambios de posición y orientación. Acá suponemos ruedas iguales y avance recto. Una resolución fina no garantiza exactitud. ¿Qué pasa si el piso deja de acompañar el giro?</p>
+<p>Por ahora suponemos ruedas iguales y avance recto. En un giro, comparar cuánto rodó cada rueda también ayuda a estimar el cambio de orientación. Tener divisiones de menos de un milímetro en la cuenta es tentador. ¿Hasta dónde confiarías en esa precisión?</p>
 </details>
+<p>Una vuelta equivale a unos 31,4 cm. Los tres metros corresponden a unas 9,5493 vueltas, o 9.549,3 cuentas. La primera lectura entera que alcanza esa distancia en nuestro modelo es 9.550. A esta manera de estimar el movimiento acumulando los giros de las ruedas la llamamos <strong>odometría de ruedas</strong> (<em>wheel odometry</em>). En la cuenta hay un supuesto tan cotidiano que es fácil pasarlo por alto.</p>
 <details>
 <summary>Profundización A · ¿Un pulso siempre suma una cuenta?</summary>
 <p>Un pulso es un ciclo de la señal del encoder. Dos canales en cuadratura están desfasados un cuarto de ciclo. El orden de los flancos permite distinguir el sentido. Al contar ambos flancos de ambos canales podés obtener cuatro cuentas por ciclo. Si el eje del motor da cinco vueltas por vuelta de rueda, 50 ciclos por vuelta de motor × 4 × 5 dan 1.000 cuentas por vuelta de rueda. Si la ficha ya indica cuentas efectivas en la rueda, aplicar otra vez esos factores falsea la escala. Calculá el avance indicado si por error duplicás N_rev.</p>
 </details>
-<h3>3 · 🔬 Suspendé el robot</h3>
-<p>Sostené el chasis quieto en el aire. Los ejes giran lo equivalente a 3 m según el cálculo anterior. ¿Cuánto informa la odometría? ¿Cuánto avanzó el centro? ¿Falló el encoder? ¿Qué supuesto se rompió? Dibujá por separado el giro y el desplazamiento.</p>
-<details>
-<summary>💡 Comparar la rueda con el chasis</summary>
+<h3>3 · ¿Dónde quedó la primera cinta?</h3>
+<p>Esta vez sostenemos el robot en el aire, justo encima de la primera cinta. El contador arranca en cero. Las ruedas giran libremente hasta que llegamos a las 9.550 cuentas.</p>
+<p>El programa informa que recorrimos unos tres metros. El centro del robot sigue exactamente donde estaba.</p>
+<p>Supongamos que comprobamos la alimentación del encoder y observamos sus señales con un osciloscopio. No perdió un solo pulso.</p>
+<p><strong>¿Cómo puede un instrumento que funciona perfectamente llevarnos a una posición completamente equivocada?</strong></p>
 <p><strong>Estudiante —</strong> Si la rueda resbala, el encoder podría indicar que recorrimos la distancia sin que el robot se haya desplazado realmente.</p>
+<details>
+<summary>¿Puede funcionar bien el encoder y ser incorrecta mi conclusión?</summary>
 <table>
 <thead>
 <tr>
@@ -295,27 +224,33 @@ print(distancia_m(9550))
 </tr>
 </tbody>
 </table>
+<p>En las tres filas de la figura la rueda gira lo mismo. Recorré primero las flechas curvas y después compará dónde termina cada flecha horizontal.</p>
 <p><img alt="Para igual giro, el avance puede ser completo, parcial o nulo" src="figuras/00-patinaje.svg" /></p>
-<p><strong>Profesora —</strong> El encoder puede medir bien el giro. En rodadura sin deslizamiento el punto de contacto está instantáneamente en reposo respecto del piso y la rapidez del centro es radio por rapidez angular. En el aire falta el contacto. En suelo de baja adherencia puede haber <strong>deslizamiento longitudinal</strong>, diferencia entre el avance periférico y el del chasis en la dirección de marcha.</p>
+<p><strong>Profesora —</strong> El encoder hizo exactamente su trabajo. El problema aparece cuando convertimos su lectura en avance. En <strong>rodadura sin deslizamiento</strong>, el punto de la rueda que toca el piso está instantáneamente en reposo respecto de él. La rapidez del centro es entonces el radio por la rapidez angular. En el aire falta el contacto. En el piso tampoco está garantizada la adherencia.</p>
 <p>La deformación por carga modifica el diámetro efectivo. Una calibración equivocada sesga la conversión. Diferencias entre motores pueden curvar el recorrido. Incluso con una medición correcta, el modelo puede producir una estimación incorrecta.</p>
-<p>¿Qué medirías en el propio chasis?</p>
+<p>Entre los dos extremos del dibujo hay una situación más difícil de advertir a simple vista. La rueda gira, el chasis avanza y, sin embargo, avanza menos de lo que sugiere el giro. Esa diferencia en la dirección de marcha es el <strong>deslizamiento longitudinal</strong>.</p>
 </details>
+<p>El encoder midió el giro. Fuimos nosotros quienes dimos por hecho que la rueda rodaba sin patinar. En el aire el error salta a la vista. En el piso podríamos perder veinte centímetros sin darnos cuenta. ¿Y si midiéramos algo directamente sobre el chasis?</p>
 <p><a href="#ruta00">Volver al recorrido</a></p>
 <p><a id="sensores00"></a></p>
 <h2>B · Sensores y estimación</h2>
 <h3>4 · Otro instrumento a bordo</h3>
-<p><strong>Profesora —</strong> Si pudieras fijar un instrumento al chasis, ¿qué le pedirías que mida durante el arranque? Dibujá cómo esperás que cambie su lectura cuando el robot ya viaja a velocidad constante.</p>
-<details>
-<summary>💡 Explorar la propuesta de medir con una IMU</summary>
+<p>En un auto con los ojos cerrados, sentís que el respaldo te empuja cuando el conductor arranca. Al frenar, tendés a seguir hacia adelante. En cambio, en un tramo recto y a velocidad constante, podrías recorrer kilómetros sin volver a sentir ese empujón.</p>
+<p>¿Qué instrumento electrónico podría registrar esos cambios?</p>
 <p><strong>Estudiante —</strong> Podríamos utilizar una IMU para garantizar el desplazamiento, aunque todavía no sé cómo utilizarla.</p>
-<p><strong>Profesora —</strong> Una unidad de medición inercial (<em>Inertial Measurement Unit</em>, IMU) de seis ejes combina dos instrumentos. El acelerómetro mide <strong>fuerza específica</strong> en tres ejes, en m/s². El giróscopo mide velocidad angular en tres ejes, en rad/s.</p>
+<p>Una <strong>IMU</strong> es una unidad de medición inercial. Entre sus instrumentos hay un acelerómetro. Antes de confiarle nuestra posición, imaginá que lo apoyamos horizontalmente sobre el escritorio. ¿Esperarías que los tres ejes indicaran cero?</p>
+<p>En el eje que apunta hacia arriba puede indicar +9,81 m/s². El escritorio sostiene al instrumento contra la gravedad. El acelerómetro registra esa fuerza de apoyo por unidad de masa, incluso en reposo. Si inclinás el instrumento, cambia el reparto de la lectura entre los ejes. Por eso tenemos que conocer su orientación y compensar la gravedad antes de atribuir una señal al avance.</p>
+<details>
+<summary>¿Qué sentiría una IMU atornillada al chasis?</summary>
+<p>La IMU de seis ejes (<em>Inertial Measurement Unit</em>) combina un acelerómetro que mide <strong>fuerza específica</strong> en m/s² y un giróscopo que mide velocidad angular en rad/s, cada uno en tres ejes.</p>
+<p>En la figura, imaginá que estás sentado en el robot, mirando hacia adelante. Ubicá primero la dirección de marcha. Después pensá alrededor de qué eje girarías para doblar a la izquierda.</p>
 <p><img alt="Marco solidario al chasis con x adelante, y a la izquierda y z arriba, y giros positivos según la mano derecha" src="figuras/00-imu.svg" /></p>
-<p>La orientación describe cómo están girados esos ejes respecto del entorno. Los giros alrededor de x, y, z se llaman alabeo, cabeceo y guiñada. El giróscopo informa qué tan rápido girás. Para obtener orientación hace falta además una orientación inicial y seguir los cambios.</p>
+<p>Tu eje x apunta al frente, el y a la izquierda y el z hacia arriba. Al doblar girás alrededor de z. Llamamos alabeo, cabeceo y guiñada a los giros alrededor de x, y y z, respectivamente. La orientación describe cómo están girados esos ejes respecto del entorno. El giróscopo te dice qué tan rápido girás. Para saber hacia dónde mirás necesitás además conocer la orientación inicial y seguir los cambios.</p>
 <p>En ejes del entorno, la fuerza específica ideal es aceleración menos gravedad. Con el robot nivelado y apoyado, el acelerómetro quieto puede leer aproximadamente +9,81 m/s² en z. Para obtener aceleración lineal, rotá primero la lectura al marco del entorno usando la orientación y sumá el vector gravedad, dirigido hacia abajo. Una inclinación mal estimada puede dejar parte de la gravedad en el eje horizontal.</p>
-<p>La posición indica dónde estás, la velocidad cuánto cambia la posición por segundo y la aceleración cuánto cambia la velocidad por segundo. A velocidad constante podés tener aceleración cero. ¿Cómo recuperarías lo recorrido?</p>
+<p>La posición dice dónde estás. La velocidad describe cuánto cambia la posición por segundo. La aceleración hace lo propio con la velocidad. De ahí viene aquella sensación al arrancar. Una vez que viajás a velocidad constante, la aceleración puede volver a cero aunque todavía te falten dos metros.</p>
 </details>
 <details>
-<summary>Profundización B · Integrar sin cálculo avanzado</summary>
+<summary>Profundización B · ¿Cómo se pasa de aceleración a metros?</summary>
 <p>Integrar significa acumular aportes pequeños. Durante 0,1 s a 2 m/s² ganás 0,2 m/s. Si partís del reposo y la aceleración es constante, en ese tramo la velocidad media es 0,1 m/s y avanzás 0,01 m. Sumá los tramos sin olvidar el estado inicial.</p>
 <p><strong>v(t) = v₀ + ∫₀ᵗ a(τ) dτ</strong> y <strong>x(t) = x₀ + ∫₀ᵗ v(τ) dτ</strong>.</p>
 <p>Para cada intervalo de duración dt en segundos, con aceleración horizontal compensada y constante en el intervalo, podés usar la velocidad al inicio del paso.</p>
@@ -326,12 +261,18 @@ for a, dt in [(2.0, 0.1), (0.0, 0.1)]:
 </code></pre>
 <p>Si la aceleración cambia entre lecturas, esa representación por tramos puede perder información.</p>
 </details>
-<h3>5 · Profundización B · El robot inmóvil</h3>
-<p>El robot está detenido en x₀ = 0 m, v₀ = 0 m/s. Compensaste bien la gravedad. Queda un error horizontal constante de +0,01 m/s². ¿Qué velocidad y posición calcularías a los 10 s? ¿Y a los 60 s? ¿Confiarías en este instrumento solo durante varios minutos? Anotá primero cómo creés que escala cada error.</p>
+<p>Una vez estimada la aceleración horizontal, cada segundo con 1 m/s² suma 1 m/s a la velocidad. Con la velocidad podemos calcular cuánto avanzamos en cada intervalo. Acumular primero los cambios de velocidad y después los desplazamientos se llama <strong>integrar</strong>. Para saber dónde terminamos necesitamos además la velocidad y la posición iniciales.</p>
+<h3>5 · El robot inmóvil</h3>
+<p>Dejamos el robot sobre el escritorio con los motores apagados. Hasta le sacamos las ruedas. El programa sigue calculando su posición. Nos vamos a preparar un café y diez minutos después volvemos a mirar la pantalla.</p>
+<p><strong>Velocidad estimada, 6 m/s. Desplazamiento estimado, 1.800 m.</strong></p>
+<p>Casi dos kilómetros. El robot sigue ahí.</p>
+<p>En este experimento imaginario las ecuaciones están bien programadas y las unidades son correctas. La única pista es un pequeño error horizontal constante de +0,01 m/s², apenas una milésima de la aceleración de la gravedad.</p>
+<p>¿Puede explicar semejante viaje? Partimos de x₀ = 0 m y v₀ = 0 m/s, con la gravedad bien compensada. El programa acumula ese error sin corregirlo durante 600 s. Para entender qué pasó alcanza con investigar los primeros diez segundos.</p>
 <details>
-<summary>💡 Revisar la cuenta y regenerar la tabla</summary>
+<summary>¿Cuánto puede alejarse un robot al que le sacamos las ruedas?</summary>
+<p>¿Qué velocidad y posición calcularías a los 10 s? ¿Y al minuto?</p>
 <p><strong>Estudiante —</strong> La velocidad sería de 0,1 m/s y la distancia de 0,5 metros durante los primeros 10 segundos. La IMU indicaría que nos estamos desplazando cuando en realidad el robot está quieto.</p>
-<p><strong>Profesora —</strong> La cuenta es correcta. Quien infiere el desplazamiento es el programa que integra la señal. El <strong>sesgo</strong> (<em>bias</em>) es el desplazamiento sistemático de la lectura. El <strong>ruido</strong> introduce fluctuaciones. Acá aislamos el sesgo constante b, sin ruido ni correcciones.</p>
+<p><strong>Profesora —</strong> Los dos números cierran. Fijate en un detalle de tu explicación. Quien infiere el desplazamiento es el programa que integra la señal. El <strong>sesgo</strong> (<em>bias</em>) es el desplazamiento sistemático de la lectura. El <strong>ruido</strong> introduce fluctuaciones. Acá aislamos el sesgo constante b, sin ruido ni correcciones.</p>
 <p><strong>v = bt</strong>, de modo que a los 10 s resulta 0,01 × 10 = 0,10 m/s. La velocidad media desde cero es bt/2. Por eso <strong>x = ½bt²</strong> y 0,005 × 100 = 0,5 m.</p>
 <table>
 <thead>
@@ -369,6 +310,7 @@ for a, dt in [(2.0, 0.1), (0.0, 0.1)]:
 </tr>
 </tbody>
 </table>
+<p>En el gráfico, alineá la vista en los 300 s y después en los 600 s. Arriba no cambia nada. ¿Por cuánto se multiplicó cada una de las otras dos lecturas?</p>
 <p><img alt="Sesgo constante, error de velocidad lineal y de posición cuadrático, de 0 a 600 segundos" src="figuras/00-deriva.svg" /></p>
 <pre><code class="language-python">b = 0.01
 print(&quot;s   m/s   m&quot;)
@@ -377,10 +319,11 @@ for t in (1, 10, 60, 300, 600):
 </code></pre>
 <p>La posición real sigue en cero. Es un cálculo teórico de <strong>deriva inercial</strong> (<em>inertial drift</em>). Multiplicá el tiempo por seis y compará los factores 6 y 36. Otros errores o correcciones pueden cambiar ese crecimiento.</p>
 </details>
+<p>Cada segundo el programa suma 0,01 m/s a la velocidad estimada. En 600 s pasa de 0 a 6 m/s. Su promedio fue 3 m/s. Ahí están los 1.800 m que inventó el programa, 3 m/s durante 600 s. A esa separación progresiva entre el cálculo y la realidad la llamamos <strong>deriva</strong>. Antes habíamos logrado algo parecido haciendo girar las ruedas en el aire. Las dos equivocaciones tienen causas distintas. Eso nos da una oportunidad.</p>
 <h3>6 · ¿Con cuál te quedás?</h3>
-<p>La rueda gira en hielo. Al mismo tiempo, un pequeño error de aceleración puede acumularse al estimar el avance. ¿Qué información conservarías de cada instrumento? Escribí cuándo desconfiarías de cada uno.</p>
+<p>Volvé a poner las ruedas y pensá en el momento en que el robot pisa una franja de hielo. El encoder registra que la rueda gira cada vez más rápido. En el chasis apenas se siente un cambio. Si tuvieras que reconstruir ese segundo de marcha, ¿qué conservarías de cada instrumento?</p>
 <details>
-<summary>💡 Combinar indicios</summary>
+<summary>¿Qué ganamos si dejamos que una lectura ponga a prueba a la otra?</summary>
 <p><strong>Una propuesta —</strong> Usaría la IMU para detectar cambios rápidos y contrastaría el avance con las ruedas.</p>
 <table>
 <thead>
@@ -403,15 +346,17 @@ for t in (1, 10, 60, 300, 600):
 </tr>
 </tbody>
 </table>
+<p>En el dibujo, seguí las dos flechas hasta el punto donde se juntan. ¿Qué tendría que hacer ese bloque antes de comparar una lectura en cuentas con otra en m/s²?</p>
 <p><img alt="Encoder e IMU alimentan un estimador que produce una estimación de posición, velocidad y rumbo" src="figuras/00-fusion.svg" /></p>
 <p>La <strong>fusión sensorial</strong> (<em>sensor fusion</em>) combina observaciones mediante un modelo. Un estimador puede predecir cómo cambia el estado (posición, velocidad y rumbo), alinear tiempos y unidades y contrastar predicción y medición según su incertidumbre. Promediar cuentas y m/s² carece de sentido. ¿Y si ambas fuentes concuerdan con dos historias distintas?</p>
 </details>
 <details>
-<summary>Profundización B · Tres familias para investigar después</summary>
+<summary>Profundización B · ¿Cómo se decide cuánto confiar en cada fuente?</summary>
 <p>Un filtro complementario combina aportes útiles en distintas bandas de frecuencia. El filtro de Kalman alterna predicción y corrección ponderando incertidumbres en un modelo lineal. El filtro de Kalman extendido (<em>Extended Kalman Filter</em>, EKF) aproxima localmente relaciones no lineales. Ninguno crea referencias ausentes ni elimina automáticamente el deslizamiento o la deriva.</p>
 </details>
 <h3>7 · Dos historias para las mismas lecturas</h3>
-<p>Sobre piso horizontal observás esta instantánea ideal. Ya compensaste la gravedad.</p>
+<p>Podemos contrastar el cambio que sugieren las ruedas con el que detecta la IMU y usar ambos para estimar el movimiento. A eso se le llama <strong>fusión sensorial</strong>. ¿Te acordás del robot con las ruedas en el aire? Vamos a hacerle una prueba más difícil a nuestro estimador. Esta vez las ruedas tocan el piso y los dos instrumentos funcionan bien.</p>
+<p>Te paso una instantánea ideal tomada sobre suelo horizontal, con la gravedad ya compensada.</p>
 <table>
 <thead>
 <tr>
@@ -428,10 +373,10 @@ for t in (1, 10, 60, 300, 600):
 </tr>
 </tbody>
 </table>
-<p>¿Hay contradicción? ¿Podría avanzar en línea recta a velocidad constante? ¿Podría estar quieto con las ruedas patinando? Intentá descartar una de las dos historias usando solo la tabla.</p>
-<details>
-<summary>💡 Qué permite concluir la primera ley de Newton</summary>
+<p>Podría ser nuestro robot en marcha. También podría estar retenido con las ruedas patinando. ¿Qué número de la tabla te permitiría descartar una de las escenas?</p>
 <p><strong>Estudiante —</strong> Las mediciones son similares para un robot patinando y para uno en movimiento rectilíneo uniforme.</p>
+<details>
+<summary>¿Qué tiene que ver la primera ley de Newton con esta duda?</summary>
 <table>
 <thead>
 <tr>
@@ -456,15 +401,18 @@ for t in (1, 10, 60, 300, 600):
 </tr>
 </tbody>
 </table>
+<p>Compará primero los instrumentos en ambos dibujos. Recién después mirá la flecha que representa la velocidad del centro.</p>
 <p><img alt="Dos chasis con distinta velocidad y las mismas lecturas de giro de rueda, aceleración y guiñada" src="figuras/00-historias.svg" /></p>
 <p><strong>Profesora —</strong> En un marco inercial, con fuerza neta nula se conserva la velocidad, incluso si es cero. Para sostener el segundo caso, imaginá una sujeción que equilibra la tracción. Las señales propuestas son idénticas.</p>
 <p>La <strong>observabilidad</strong> pregunta si podemos reconstruir el estado a partir de lo que medimos a lo largo del tiempo con un modelo dinámico y entradas conocidas. Esta instantánea es ambigua. Por sí sola no demuestra que el sistema completo sea inobservable. Con velocidad inicial conocida y el arranque bien registrado tendríamos más evidencia. Si dos historias siguen produciendo exactamente las mismas observaciones, un estimador que solo tiene esos datos no puede elegir con certeza.</p>
 <p>¿Qué podrías mirar fuera del robot?</p>
 </details>
+<p>La misma foto de los instrumentos admite dos historias. La <strong>observabilidad</strong> tiene que ver con la posibilidad de distinguirlas siguiendo las entradas y las mediciones a lo largo del tiempo, con un modelo del robot. Por ahora nos falta una pista. Llevamos toda la clase mirando cosas que viajan con él.</p>
 <h3>8 · Una pared como referencia</h3>
-<p>Un LiDAR mide distancias con luz, por ejemplo cronometrando la ida y vuelta de un pulso. El robot mira perpendicularmente a una pared fija, inicialmente a 5 m. Conserva la orientación y el haz apunta siempre a la misma pared. Le pedimos avanzar 3 m.</p>
+<p>Levantá la vista. Frente al robot hay una pared. Si al principio el sensor que lleva en el frente está a 5 m de ella, ¿a qué distancia debería quedar cuando el centro del robot haya avanzado los tres metros que le pedimos?</p>
+<p>La pared nos da una referencia externa. Para medir el alcance usamos un <strong>LiDAR</strong>, un instrumento que puede cronometrar la ida y vuelta de un pulso de luz. Vamos a mantener la orientación fija y el haz perpendicular a la misma pared. En el dibujo, seguí el extremo del haz que se mueve con el robot.</p>
 <p><img alt="Posiciones sucesivas del sensor frente a la misma pared y disminución del alcance del haz" src="figuras/00-pared.svg" /></p>
-<p>Este <strong>modelo idealizado</strong> desprecia la duración del arranque. La columna del encoder expresa rapidez periférica equivalente.</p>
+<p>La pared sigue en su lugar. Cada metro que gana el robot se lo quita al haz. Leamos juntos el registro de un primer modelo simplificado. El encoder informa la rapidez que corresponde al giro de la rueda.</p>
 <table>
 <thead>
 <tr>
@@ -501,27 +449,29 @@ for t in (1, 10, 60, 300, 600):
 </tr>
 </tbody>
 </table>
-<p>¿Cuánto avanzó según la pared? ¿Cuál fue la velocidad media? Si la odometría acumuló 3 m, ¿qué fracción se perdió respecto de ella? ¿Es físicamente consistente toda la historia? Marcá qué información falta entre filas.</p>
+<p>La pared está cada vez más cerca. ¿Alcanzamos la cinta? Podemos comparar la velocidad media que sugiere el LiDAR con la del encoder y calcular qué fracción de los 3 m odométricos nos falta.</p>
+<p>Hay algo más en ese registro. En toda la columna de aceleración aparecen ceros.</p>
+<p><strong>Estudiante —</strong> El desplazamiento real del robot es el que indica el LiDAR. La velocidad parece ser de 0,8 m/s. Pero hay algo que me resulta raro. ¿Cómo puede ser que la aceleración sea cero si el robot acaba de arrancar?</p>
+<p>Esa duda merece más atención que la cuenta. Para pasar del reposo a la marcha tuvo que cambiar la velocidad. ¿Simplificamos demasiado el movimiento o se nos escapó algo entre dos mediciones? Pueden haber ocurrido las dos cosas.</p>
 <details>
-<summary>💡 La observación que obliga a revisar el modelo</summary>
-<p><strong>Estudiante —</strong> El desplazamiento real del robot es el indicado por el LiDAR. La velocidad parece ser 0,8 m/s. Me resulta raro que en el segundo cero la aceleración sea cero.</p>
-<p><strong>Profesora —</strong> Esa duda sobre el segundo cero es clave. Primero revisemos qué nos da la pared.</p>
+<summary>¿Qué podemos defender con las cuatro lecturas?</summary>
 <ul>
 <li>Desplazamiento estimado = 5 − 2,6 = <strong>2,4 m</strong>.</li>
 <li>Velocidad media = 2,4 m / 3 s = <strong>0,8 m/s</strong>.</li>
 <li>Discrepancia relativa = (3 − 2,4) / 3 = <strong>20 %</strong>. Solo la atribuimos a deslizamiento si descartamos otros errores, como una escala incorrecta.</li>
 </ul>
 <p>El LiDAR mide alcance. Para inferir desplazamiento dependemos de la geometría. Si el robot gira o aparece un objeto entre ambos, la resta puede engañarnos. Tampoco obtenemos posición absoluta solo con ese alcance.</p>
-<p>Justo antes de arrancar, aceleración cero es razonable. Pasar del reposo a 0,8 m/s requiere acelerar. Una tabla de instantes puede omitir ese cambio. Si interpretamos que la aceleración fue cero durante <strong>todo</strong> el intervalo, la historia es imposible. El salto instantáneo idealizado tampoco describe un arranque con aceleración finita.</p>
-<p>¿Cuánto cambia la cuenta si le damos tiempo al arranque?</p>
+<p>En esta primera cuenta hice algo que ahora nos trae problemas. Para concentrarnos en el desplazamiento, desprecié la duración del arranque. Una lectura de cero justo <strong>antes</strong> de arrancar es razonable. Suponer que la aceleración se mantuvo en cero durante <strong>todo</strong> el intervalo haría imposible el cambio de velocidad. Y un salto instantáneo de velocidad tampoco representa un arranque con aceleración finita.</p>
 </details>
+<p>Si seguimos apuntando perpendicularmente a la misma pared, el avance estimado es 5 − 2,6 = 2,4 m. Nos faltan 60 cm. Para calcular esos 2,4 m en tres segundos supusimos que el arranque duraba tan poco que podíamos ignorarlo. Veamos cuánto cambia la cuenta al darle tiempo.</p>
 <p><a href="#ruta00">Volver al recorrido</a></p>
 <p><a id="tiempo00"></a></p>
 <h2>C · Muestreo y realimentación</h2>
-<h3>9 · Profundización C · Reconstruí el arranque</h3>
-<p>Ahora cambiamos el modelo. Partí del reposo, alcanzá 0,8 m/s en 200 ms con aceleración constante y seguí a esa velocidad sin frenar. ¿Qué área ocupa el primer tramo en un dibujo de velocidad contra tiempo? ¿Cuánto esperás que marque la pared al cabo de 3 s? Dibujá antes de calcular.</p>
+<h3>9 · Reconstruí el arranque</h3>
+<p>Démosle al robot un poco de tiempo para arrancar. Sale del reposo y tarda 200 ms en alcanzar los 0,8 m/s. Mientras tanto, acelera de manera constante. Después mantiene esa velocidad. Por ahora dejemos el frenado para más adelante.</p>
+<p>En un gráfico de velocidad contra tiempo, el avance de 2,4 m ocupaba un rectángulo de 3 s de ancho y 0,8 m/s de alto. Ahora el borde superior empieza con una rampa. A los tres segundos, ¿la pared quedará más cerca o más lejos?</p>
 <details>
-<summary>🧮 Desarrollo por tramos</summary>
+<summary>¿Cuántos centímetros perdimos durante el arranque?</summary>
 <p>Una estrategia es separar el triángulo del arranque y el rectángulo posterior. Como 200 ms son 0,2 s, <strong>a = 0,8 / 0,2 = 4 m/s²</strong>. En los primeros 0,2 s avanzás ½ × 0,2 × 0,8 = 0,08 m. Tomando t en segundos y x desde el inicio, las expresiones numéricas en SI son</p>
 <table>
 <thead>
@@ -608,16 +558,20 @@ for t in (1, 10, 60, 300, 600):
 </tr>
 </tbody>
 </table>
+<p>Apoyá el dedo en el borde derecho de la franja sombreada y recorré los tres gráficos de arriba abajo. En ese instante la aceleración cae a cero. Fijate qué hacen las otras dos curvas.</p>
 <p><img alt="Arranque sombreado durante 200 ms, con aceleración escalonada, rampa de velocidad y posición inicialmente curva" src="figuras/00-arranque.svg" /></p>
+<p>La velocidad se mantiene y la posición sigue creciendo. Si la curva de posición te parece casi una recta, mirá cuán poco duran esos primeros 200 ms frente a los 3 s del viaje.</p>
 <p>A los 3 s, <strong>x = 0,08 + 0,8 × 2,8 = 2,32 m</strong>. El modelo instantáneo de la etapa 8 daba 2,4 m. El triángulo que faltaba al inicio explica los 0,08 m de diferencia. Si seguís usando 2,60 m como alcance final, estás mezclando modelos.</p>
 </details>
 <h3>10 · ¿Qué vio la IMU?</h3>
-<p>Pensá en un arranque de 0 a 0,8 m/s. La aceleración horizontal vale 4 m/s² durante los primeros 200 ms y cero fuera de ese tramo. La IMU entrega muestras instantáneas a 1 Hz, una por segundo. Medís justo antes de arrancar (0⁻) y a 1, 2 y 3 s.</p>
-<p>¿Qué aceleraciones anotarías? Si partís de velocidad cero y acumulás solo esas muestras, ¿qué velocidad te da? ¿Puede estar moviéndose el robot? Probá desplazar el primer instante a 0,1 s y después cambiar solo la frecuencia.</p>
+<p>Durante los primeros 0,2 s avanzamos a una media de 0,4 m/s. Recorrimos 8 cm donde antes contábamos 16. Así se explica que el avance baje de 2,40 a 2,32 m. Falta la otra mitad de la objeción. ¿Cómo pudo la IMU perderse la aceleración?</p>
+<p>Probemos sin hacer ninguna integral. Dibujá tres segundos en una hoja y sombreá apenas el primer quinto de segundo. Ahí el robot pasa de 0 a 0,8 m/s con una aceleración horizontal de 4 m/s². Fuera de esa franja la aceleración vale cero. Ahora marcá las lecturas instantáneas de una IMU a 1 Hz, una justo antes de arrancar (0⁻) y las otras a 1, 2 y 3 s.</p>
+<p>Leé solamente lo que hay bajo tus marcas. Si alguien te entregara esos cuatro valores y te dijera que el robot partió del reposo, ¿qué velocidad calcularías? ¿Coincide con la que lleva el robot?</p>
+<p>Si la primera lectura cayera a los 0,1 s, la IMU mediría en pleno arranque. También podríamos tomar muestras más seguidas. Cambiar el instante de la primera lectura y cambiar la frecuencia son dos decisiones distintas.</p>
 <details>
-<summary>💡 Comparar la señal con lo que queda registrado</summary>
+<summary>¿Cómo puede estar avanzando si todas las muestras dan cero?</summary>
 <p><strong>Estudiante —</strong> Nos podemos perder la aceleración del arranque.</p>
-<p><strong>Profesora —</strong> Exacto. Recibís cuatro ceros. Si suponés que representan intervalos completos, la velocidad calculada se queda en cero mientras el chasis alcanza 0,8 m/s. Con una primera muestra a 0,1 s sí verías 4 m/s². Extender esa única lectura a un segundo entero también sería un error.</p>
+<p><strong>Profesora —</strong> En tu hoja el arranque quedó entre dos marcas. Recibís cuatro ceros. Si suponés que representan intervalos completos, la velocidad calculada se queda en cero mientras el chasis alcanza 0,8 m/s. Con una primera muestra a 0,1 s sí verías 4 m/s². Pero si extendieras esa lectura a un segundo entero, calcularías un aumento de 4 m/s. Ahora te pasaste por un factor de cinco.</p>
 <p>La frecuencia f cuenta muestras por segundo y el período <strong>T = 1/f</strong> indica la separación ideal entre muestras. La fase describe dónde cae la rejilla de instantes respecto del comienzo del fenómeno.</p>
 <table>
 <thead>
@@ -656,8 +610,9 @@ for t in (1, 10, 60, 300, 600):
 </tbody>
 </table>
 <p>La última columna expresa intervalos nominales. El conteo de muestras dentro del pulso depende de la fase y de cómo se traten los extremos.</p>
+<p>En la primera fila, ignorá por un momento la línea continua. Mirá solo los puntos, que son los datos disponibles para el programa. Después bajá por las filas y fijate cuántos puntos caen arriba del pulso.</p>
 <p><img alt="Señal de aceleración continua en el tiempo y muestras discretas a 1, 5, 10, 50 y 100 Hz durante el arranque" src="figuras/00-muestreo.svg" /></p>
-<p>Seguí los puntos a 1 Hz sin mirar la línea. ¿Deducirías que hubo un arranque? Aumentar la frecuencia mejora la resolución temporal, pero ningún valor aislado garantiza reconstruir cualquier señal.</p>
+<p>Al bajar por la figura se vuelve más fácil reconocer el arranque. Aumentar la frecuencia mejora la resolución temporal, pero ningún valor aislado garantiza reconstruir cualquier señal. También importa dónde caen las marcas.</p>
 </details>
 <details>
 <summary>Profundización C · ¿Perder un pulso es lo mismo que aliasing?</summary>
@@ -665,38 +620,45 @@ for t in (1, 10, 60, 300, 600):
 <p>En el caso habitual de señales de banda base, hablamos de submuestreo al tomar muestras por debajo de lo necesario para representar la banda. Puede aparecer <strong>aliasing</strong> cuando componentes distintas se vuelven indistinguibles. Por ejemplo, cosenos de 1 y 9 Hz con fase inicial cero dan las mismas muestras a 10 Hz. Un filtro analógico previo puede atenuar componentes altas antes de muestrear, a costa de suavizar cambios rápidos. Perder un pulso aislado ilustra la importancia de la fase. No constituye una demostración del teorema de Nyquist.</p>
 </details>
 <h3>11 · Una medición pasa por cuatro manos</h3>
-<p>Un dispositivo adquiere datos, un programa publica algunos, otro los recibe y un controlador procesa el último disponible. ¿Cuántas veces por segundo tiene que ocurrir cada cosa? ¿Qué podrías deducir si solo mirás la llegada de mensajes?</p>
-<p>En una experiencia real de laboratorio se ejecutó <code>ros2 topic hz /turtle1/pose</code>. <strong>Hoy solo leé el resultado.</strong> Estimá el período medio y marcá qué parte del recorrido estás observando.</p>
+<p>Las cuatro lecturas originales valen cero. Si las usamos para reconstruir la velocidad desde el reposo, perdemos el arranque entero. A esa elección de los instantes en que observamos la señal la llamamos <strong>muestreo</strong>. Es tentador resolverlo comprando un sensor más rápido. Antes de cambiarlo, te propongo seguir el viaje de una muestra.</p>
+<p>La IMU adquiere un dato. Un programa lo publica. Otro lo recibe. Finalmente, el controlador lo usa para decidir qué pedirles a los motores. ¿En cuál de esos cuatro momentos pondrías el reloj si quisieras saber cuántas veces por segundo mide la IMU?</p>
+<p>Supongamos que el fabricante promete cien mediciones por segundo. Con Python podrías guardar la hora de llegada de cada mensaje y calcular las diferencias. Eso te diría a qué ritmo recibís datos. Para saber cuándo midió el instrumento necesitarías información del otro extremo.</p>
+<p>Una de las herramientas de ROS 2, el software que vamos a usar para comunicar los programas del robot, hace justamente esa cuenta. Te muestro una salida real del laboratorio. Acá cambiamos de fuente por un instante. En lugar de la IMU, escuchamos mensajes con la posición y el rumbo de una tortuga simulada.</p>
+<p>El comando fue <code>ros2 topic hz /turtle1/pose</code>. La última parte identifica el canal de la tortuga. Por ahora alcanza con interpretar el resultado. ¿Cuánto tiempo pasó, en promedio, entre dos mensajes?</p>
 <pre><code class="language-text">average rate: 62.506
 min: 0.015s max: 0.017s
 std dev: 0.00052s window: 64
 </code></pre>
 <details>
-<summary>💡 Interpretar la ventana de observación</summary>
-<p>Una primera lectura sería «el sensor funciona a 62,506 Hz». Revisemos esa conclusión. La herramienta calcula la tasa media a partir de los intervalos entre mensajes recibidos por su propia suscripción, es decir, por su conexión de escucha.</p>
+<summary>¿De quién son esos 62,506 Hz?</summary>
+<p>Si escribiste «el sensor mide a 62,506 Hz», volvamos a ubicar el reloj. La herramienta calcula la tasa media a partir de los intervalos entre mensajes que llegan a su propia suscripción, es decir, a su conexión de escucha. En este caso la fuente era un simulador.</p>
 <ul>
 <li>T = 1 / 62,506 Hz ≈ 0,016 s = <strong>16 ms</strong>.</li>
 <li>Los intervalos mínimo y máximo observados fueron 15 y 17 ms.</li>
 <li>La desviación estándar de 0,00052 s equivale a 0,52 ms y cuantifica dispersión alrededor de la media. La variación temporal de los intervalos se conoce como <em>jitter</em>.</li>
 <li>La ventana indicada es de 64 muestras de la estadística de recepción. Describe un tramo limitado de la experiencia.</li>
 </ul>
+<p>Ahora cambiemos de ejemplo. En este dibujo buscá el primer punto de la fila «Adquirir» y seguí el tiempo hacia la derecha. Cuando el controlador toma su primera decisión, ¿cuántas veces tuvo oportunidad de medir el sensor?</p>
 <p><img alt="Cronograma ilustrativo con adquisición cada 10 ms, publicación cada 20 ms, recepción irregular y procesamiento cada 40 ms" src="figuras/00-tiempos.svg" /></p>
 <p>En este ejemplo hipotético el sensor adquiere a 100 Hz, el emisor selecciona una de cada dos lecturas y publica a 50 Hz. Las entregas sufren demoras variables y hasta pueden perderse. El controlador consulta la última recibida a 25 Hz. ¿Qué lecturas nunca llega a usar?</p>
-<p>La latencia es el tiempo entre dos eventos definidos, por ejemplo adquisición y uso de la misma muestra. Para medirla necesitás identificar la muestra y comparar tiempos compatibles. La salida de hz por sí sola tampoco revela la frecuencia interna de un sensor físico. En este caso la fuente era un simulador.</p>
+<p>Si tomás el dato adquirido a los 0 ms, se publica a los 2 ms, llega a los 6 ms y puede usarse a los 10 ms. La <strong>latencia</strong> entre adquisición y uso sería de 10 ms. Para medirla de verdad necesitás identificar la misma muestra y tener relojes comparables. Con los intervalos de recepción de hz solamente, esa cuenta queda abierta.</p>
 </details>
 <h3>12 · Tu primera decisión basada en una lectura</h3>
-<p>Volvé al programa original.</p>
+<p>Los 62,506 Hz equivalen a unos 16 ms entre recepciones. Seguimos sin saber cuánto tiempo llevaba viajando cada dato. En nuestro primer programa también medíamos el tiempo. Le habíamos dado una responsabilidad bastante mayor.</p>
 <pre><code class="language-python">avanzar(velocidad=1.0)
 time.sleep(3)
 detener()
 </code></pre>
-<p>Ahora disponés de <code>distancia = leer_lidar()</code> en metros. Suponé pared fija, orientación constante, avance recto, LiDAR ideal con respuesta acotada y frenado instantáneo.</p>
-<p><strong>Profesora —</strong> ¿Cómo modificarías el programa para recorrer 3 m aunque las ruedas patinen? Escribí primero tu pseudocódigo. Probalo mentalmente con 5,00 m, 3,10 m y 1,99 m. Después probalo con una lectura que queda siempre en 5 m.</p>
+<p>La línea que dice <code>time.sleep(3)</code> da por hecho que, cuando termine la espera, el robot estará en la cinta. En el primer modelo de la pared nos quedamos 60 cm cortos. Con el arranque de 200 ms nos faltaron 68 cm. El reloj cumplió su parte en ambos casos.</p>
+<p>Ahora tenés <code>distancia = leer_lidar()</code>, que devuelve metros. Conservemos la pared fija, el rumbo perpendicular y el movimiento recto. Por esta vez el LiDAR es ideal, responde en un tiempo acotado y el robot frena al instante.</p>
+<p>¿Qué pondrías en lugar de la espera para que el programa siga avanzando si las ruedas patinan un poco? Escribilo a tu manera. Después hacé de LiDAR y pasale a tu propio programa, una por una, las lecturas 5,00 m, 3,10 m y 1,99 m.</p>
+<p>Te propongo una segunda pasada. Cada vez que tu programa pida una lectura, contestale «5 m». ¿En qué línea te quedaste?</p>
+<p><strong>Estudiante —</strong> Capturaría la distancia inicial del LiDAR y permanecería en un bucle con timeout hasta que la distancia indicada haya disminuido en 3 metros.</p>
 <p><strong>Todo el código de esta etapa es conceptual. No lo uses directamente sobre hardware físico.</strong></p>
 <details>
-<summary>💡 Leer la propuesta y recorrer el programa</summary>
-<p><strong>Estudiante —</strong> Capturaría la distancia inicial del LiDAR y permanecería en un bucle con timeout hasta que la distancia indicada haya disminuido en 3 metros.</p>
-<p><strong>Profesora —</strong> Introdujiste por tu cuenta una segunda razón para terminar. Si las ruedas giran y el chasis queda atrapado, el objetivo podría no cumplirse nunca. Un <em>timeout</em> fija un tiempo máximo de espera.</p>
+<summary>¿Y si la pared nunca se acerca?</summary>
+<p><strong>Profesora —</strong> Al principio solo te pregunté cómo llegar. Vos ya estás pensando qué hacer si nunca llegamos. Esa segunda condición cambia el programa tanto como haberle agregado un sensor.</p>
+<p>El <em>timeout</em> pone un límite a la espera. En esta versión le damos diez segundos al intento. Seguí primero el camino de una llegada y después el de un robot atrapado. En ambos casos fijate por dónde sale el programa.</p>
 <pre><code class="language-python">import time
 
 objetivo = 3.0
@@ -728,20 +690,18 @@ try:
 finally:
     detener()
 </code></pre>
-<ol>
-<li>Importás las funciones de tiempo. Fijás la meta en metros y el plazo en segundos.</li>
-<li>Guardás el alcance inicial antes de mover. Esa lectura fija el origen. El reloj monotónico permite medir intervalos aunque se ajuste la hora civil. Aquí el plazo empieza <strong>después</strong> de la primera lectura.</li>
-<li>Dentro de try pedís avanzar una vez. Suponés que la orden se mantiene vigente.</li>
-<li>En cada vuelta de while medís de nuevo. Restar el alcance actual al inicial da el desplazamiento estimado hacia la pared.</li>
-<li>Con 1,99 m de alcance ya acumulaste 3,01 m. La comparación ≥ contempla que podés saltar el valor exacto. El primer break termina por llegada.</li>
-<li>El segundo break termina por tiempo. Si se cumplen ambos criterios en la misma iteración, este ejemplo evalúa primero la llegada.</li>
-<li>La pausa de 0,01 s deja tiempo entre consultas. Leer, calcular y volver a ejecutar también lleva tiempo. No garantiza 100 Hz.</li>
-<li>Al salir normalmente o propagarse una excepción, finally intenta detener. Una terminación abrupta puede impedirlo. El actuador puede fallar aun si recibió la orden. Para confirmar reposo necesitás observar el movimiento después.</li>
-</ol>
-<p>⚠️ Una llamada bloqueada impide comprobar el plazo. Una pérdida de comunicación puede dejar la última lectura congelada. Un valor repetido también puede ser nuevo y reflejar reposo. Revisá la antigüedad y el identificador. NaN hace fallar comparaciones de orden e infinitos pueden simular una llegada. ¿Qué harías si el dato deja de ser confiable?</p>
+<p><strong>Antes de salir.</strong> Importamos las funciones de tiempo y elegimos dos límites de naturaleza distinta. Los 3 m dicen qué queremos conseguir. Los 10 s dicen hasta cuándo vamos a insistir.</p>
+<p>La primera lectura fija el origen del desplazamiento. Recién después de recibirla ponemos en marcha el reloj monotónico, que permite medir intervalos aunque se ajuste la hora civil. Si nunca llega esa primera lectura, todavía ni empezamos a contar.</p>
+<p><strong>Durante el viaje.</strong> Dentro de <code>try</code> pedimos avanzar una vez. Suponemos que esa orden se mantiene vigente. El <code>while</code> vuelve a consultar la pared y resta el alcance actual al inicial.</p>
+<p>Con 3,10 m de alcance llevamos 1,90 m. Con 1,99 m ya llevamos 3,01 m. ¿Viste pasar el valor exacto de 3 m? El programa tampoco. Por eso comparamos con ≥. El primer <code>break</code> reconoce el cruce aunque el instante exacto haya quedado entre lecturas.</p>
+<p>Si repetís 5 m, la resta siempre da cero. Ahora es el segundo <code>break</code> el que permite salir por tiempo. Si se cumplen ambos criterios en la misma vuelta, el orden de las comparaciones hace que se informe primero la llegada.</p>
+<p>Entre vueltas pedimos una pausa de 0,01 s. Leer, calcular y volver a ejecutar también lleva tiempo. Esa pausa por sí sola no garantiza 100 Hz.</p>
+<p><strong>Al salir.</strong> Tanto al terminar el bucle como al propagarse una excepción, <code>finally</code> intenta detener el robot. Una terminación abrupta puede impedirlo. Y aunque llegue la orden, el actuador puede fallar. Para confirmar reposo todavía necesitamos observar el movimiento después.
+8. Al salir normalmente o propagarse una excepción, finally intenta detener. Una terminación abrupta puede impedirlo. El actuador puede fallar aun si recibió la orden. Para confirmar reposo necesitás observar el movimiento después.</p>
+<p>Hay una diferencia importante entre «me contestan siempre 5 m» y «dejaron de contestarme». En el segundo caso, una lectura bloqueada puede impedir que el programa vuelva a mirar el reloj. También podríamos recibir una y otra vez un dato viejo. Un valor repetido y reciente, en cambio, podría corresponder a reposo real. Por eso interesan la edad y el identificador de la muestra. NaN hace fallar las comparaciones de orden y un infinito puede simular una llegada.</p>
 </details>
 <details>
-<summary>Profundización C · Una variante que rechaza datos viejos o inválidos</summary>
+<summary>Profundización C · ¿Cómo distingo una lectura repetida de una lectura vieja?</summary>
 <p>Suponé que la función de lectura respeta un límite en segundos, lanza TimeoutError si vence y entrega alcance en metros, sello de adquisición en el mismo reloj monotónico y secuencia creciente. Elegimos 0,2 s de antigüedad máxima solo para este ejercicio.</p>
 <pre><code class="language-python">import math
 import time
@@ -773,16 +733,19 @@ finally:
 </code></pre>
 <p>Probá dos alcances iguales con secuencias diferentes. Después repetí la misma secuencia. Este diseño aborta ante el primer duplicado. Depende de que la lectura espere una muestra nueva y respete el límite. Sigue sin comprobar el frenado ni cubrir una falla del proceso.</p>
 </details>
+<p>La resta entre el alcance inicial y el actual te dice cuánto avanzaste. Al llegar a 3 m o superarlos, pedís parar. Si el sensor repite «5 m», el plazo máximo (<em>timeout</em>) permite abandonar el intento. Si la llamada se bloquea, el programa ni siquiera vuelve a consultar el reloj. Para que ese límite funcione, cada lectura también tiene que poder terminar a tiempo.</p>
 <p><a href="#ruta00">Volver al recorrido</a></p>
 <p><a id="control00"></a></p>
 <h2>D · Control y arquitectura</h2>
 <h3>13 · ¿Qué cambia cuando cambia el piso?</h3>
-<p>Mantené el mismo objetivo y reducí solo la adherencia. Compará esperar tres segundos con decidir según la pared. ¿Qué señal cambia la orden en cada programa? Dibujá las flechas antes de abrir.</p>
+<p>Imaginá que repetimos el viaje con una franja de piso resbaladizo justo antes de la segunda cinta. Al arrancar, los dos programas piden lo mismo. Cuando se cumplen los tres segundos, la pared todavía está a 2,60 m.</p>
+<p>¿Qué haría cada programa en ese preciso instante? ¿De dónde recibe uno de ellos la noticia de que faltan 60 cm?</p>
 <details>
-<summary>💡 Poner nombres al sistema que diseñaste</summary>
-<p>En <strong>lazo abierto</strong> (<em>open loop</em>) el plan se ejecuta sin usar el resultado para corregirse. En <strong>lazo cerrado</strong> (<em>closed loop</em>) la medición vuelve a intervenir en la decisión. Esa vuelta es la <strong>realimentación</strong> (<em>feedback</em>).</p>
+<summary>¿Qué flecha cierra el lazo?</summary>
+<p>El primer programa corta a los tres segundos. Trabaja en <strong>lazo abierto</strong> (<em>open loop</em>). El segundo puede seguir porque recibe la medición y la usa para decidir. Trabaja en <strong>lazo cerrado</strong> (<em>closed loop</em>). Llamamos <strong>realimentación</strong> (<em>feedback</em>) a esa vuelta de información.</p>
+<p>En el dibujo de abajo, empezá por la derecha, en la posición x del robot. Volvé hacia la izquierda por el camino de la medición. ¿Qué operación te espera en el círculo?</p>
 <p><img alt="Lazo abierto por tiempo y lazo cerrado con suma positiva de referencia, resta de medición, sensor y perturbación en la planta" src="figuras/00-lazos.svg" /></p>
-<p>La <strong>referencia</strong> (<em>setpoint</em>) es 3 m. La <strong>variable medida</strong> (<em>process variable</em>) que usamos es el desplazamiento estimado a partir del alcance. El comparador resta esa estimación a la referencia para producir el <strong>error de control</strong> (<em>control error</em>).</p>
+<p>El signo menos explica la cuenta que ya hiciste. La <strong>referencia</strong> (<em>setpoint</em>) es 3 m. Como <strong>variable medida</strong> (<em>process variable</em>) usamos el desplazamiento estimado a partir del alcance. Al restarlo de la referencia obtenemos el <strong>error de control</strong> (<em>control error</em>).</p>
 <p><strong>e(t) = x_referencia − x_medido(t)</strong></p>
 <p>Con 2,4 m estimados faltan 0,6 m. El <strong>controlador</strong> (<em>controller</em>) decide la orden, el <strong>actuador</strong> (<em>actuator</em>) la convierte en acción y la <strong>planta</strong> (<em>plant</em>) es el sistema cuyo movimiento queremos controlar, acá el chasis y su dinámica. Un cambio de adherencia es una <strong>perturbación</strong> (<em>disturbance</em>) que puede producir deslizamiento.</p>
 <table>
@@ -809,11 +772,13 @@ finally:
 <p>La decisión del bucle equivale a un control <strong>ON/OFF unilateral</strong>. Mientras el ensayo siga activo, v pedida = 1 m/s si e &gt; 0 y v pedida = 0 m/s si e ≤ 0. El vencimiento también ordena parar. Al finalizar, el programa sale. No retrocede para corregir un sobrepaso. Mostrar el alcance en pantalla sin usarlo para decidir tampoco cierra el lazo.</p>
 <p>¿Cuánto sigue avanzando una vez que decide parar?</p>
 </details>
+<p>En el primer programa el reloj decide solo. Es un <strong>lazo abierto</strong>. En el segundo, la medición vuelve al controlador y cambia lo que hará a continuación. Esa <strong>realimentación</strong> cierra el lazo. A los tres segundos todavía faltan 60 cm. Mientras ese error sea positivo y quede tiempo, seguimos. Cuando el error llega a cero o cambia de signo, pedimos parar.</p>
 <h3>14 · La marca queda atrás</h3>
-<p>El robot avanza realmente a 1 m/s. El LiDAR entrega 10 lecturas por segundo. Después de pedir la parada tarda 400 ms en frenar con desaceleración constante. El objetivo sigue en 3 m.</p>
-<p>¿Cuántos centímetros adicionales recorre durante el frenado? ¿Qué pasa si cruza la meta inmediatamente después de una medición? ¿Cómo reducirías el sobrepaso? Dibujá tres marcas separadas para cruce, detección y reposo.</p>
+<p>¿Dónde queda el robot cuando por fin se detiene? Hasta acá le concedimos un privilegio bastante extraño. Podía pasar de la marcha al reposo en el mismo instante en que se lo pedíamos.</p>
+<p>En esta nueva pasada cruza la cinta de los 3 m a una velocidad real de 1 m/s. El LiDAR entrega 10 lecturas por segundo. Cuando el programa detecta el cruce, pide parar de inmediato. Desde ese momento el robot tarda 400 ms en frenar con desaceleración constante.</p>
+<p>Marcá en tu hoja el punto donde cruza la cinta, el punto donde el programa se entera y el punto donde queda quieto. ¿Cuántos centímetros separarían los dos últimos? Si la cinta quedó atrás apenas después de una lectura, ¿qué distancia te falta contar? Pensá en qué momento cambiarías la orden.</p>
 <details>
-<summary>🧮 Desarrollo docente · Dos distancias distintas</summary>
+<summary>¿Cuánto avanzamos mientras esperamos y cuánto mientras frenamos?</summary>
 <p>La inercia hace que cambiar la velocidad requiera una acción durante cierto tiempo. Con 400 ms = 0,4 s, la aceleración es <strong>a = (0 − 1) / 0,4 = −2,5 m/s²</strong>. La velocidad media de frenado es (1 + 0) / 2 = 0,5 m/s. Por lo tanto</p>
 <p><strong>d = (v_inicial + v_final) / 2 · t = 0,5 × 0,4 = 0,2 m</strong>, o 20 cm.</p>
 <p>A 10 Hz, T = 1/10 = 0,1 s. Si cruzás justo en una muestra, podés detectar la llegada enseguida. Si cruzás apenas después, esperás casi 0,1 s a 1 m/s.</p>
@@ -821,22 +786,397 @@ finally:
 <li>0 ≤ d_muestreo &lt; 0,1 m.</li>
 <li><strong>0,2 m ≤ sobrepaso &lt; 0,3 m</strong>. Puede acercarse a 30 cm.</li>
 </ul>
+<p>En esta pasada particular esperamos 80 ms. Buscá en el dibujo dónde empieza de verdad el frenado. Si medís desde la cinta, ¿qué dos tramos estás sumando?</p>
 <p><img alt="Ejemplo con cruce en 3 m, detección 8 cm después y reposo tras otros 20 cm" src="figuras/00-freno.svg" /></p>
-<p>Los límites suponen muestreo periódico sin pérdidas y ninguna otra demora de comunicación, procesamiento o actuación. Para reducir el sobrepaso podés anticipar el frenado o bajar la velocidad de aproximación. Adelantar una distancia fija puede dejarte corto si cambia el piso.</p>
+<p>Los 8 cm de espera y los 20 cm de frenado dejan el centro en 3,28 m. En esta cuenta supusimos muestreo periódico sin pérdidas y ninguna otra demora de comunicación, procesamiento o actuación. Podríamos anticipar la orden de parada o bajar la velocidad antes de llegar. Si cambia el piso, adelantar siempre la misma distancia también puede dejarnos cortos.</p>
 </details>
-<p><a href="#p00">Continuar por la etapa 15</a></p>
+<p>Ya tenemos dos motivos para mirar más allá de la última lectura. Mientras esperamos la siguiente, el robot sigue avanzando. Y por inercia todavía avanza cuando empieza a frenar. En este ejemplo, entre una cosa y la otra podemos pasarnos de 20 a casi 30 cm.</p>
+<p><strong>Estudiante —</strong> Como conocemos teóricamente los datos de frenado, deberíamos ordenar la parada antes. Me parece que disminuir progresivamente la velocidad podría hacer que nos pasemos todavía más.</p>
+<p>Anticipar la parada tiene sentido, aunque calcular siempre con la demora máxima puede dejarnos cortos. Si empezamos a reducir la velocidad después de cruzar la cinta, ya llegamos tarde. En cambio, si llegamos a sus inmediaciones a menor velocidad, avanzamos menos mientras esperamos la próxima lectura y necesitamos menos lugar para frenar.</p>
+<p><a href="#p00">Seguir con la aproximación a la cinta</a> · <a href="#parada00">Explorar el frenado con otras velocidades</a></p>
 <details>
-<summary>Profundización D · Cambiá una sola variable</summary>
-<p>Si mantenés v durante la latencia total y luego frenás con aceleración constante opuesta al avance, el tiempo de frenado es v / |a| y la velocidad media v/2. Así obtenés</p>
+<summary>Profundización D · ¿Cuánto cuesta agregar 30 ms de demora?</summary>
+<p>Entre la lectura y el inicio del frenado aparecen 30 ms de procesamiento. Durante esos 0,030 s el robot sigue a 1 m/s. Recorre <strong>1 m/s × 0,030 s = 0,030 m</strong>. Acabamos de sumar tres centímetros por tardar en decidir.</p>
+<p>Al doble de velocidad esa misma demora cuesta seis centímetros. ¿También se duplican los veinte centímetros de frenado?</p>
+<p>Para frenar desde una velocidad v en m/s con desaceleración constante de magnitud |a| en m/s², necesitamos <strong>t_frenado = v / |a|</strong> segundos. La velocidad baja uniformemente desde v hasta cero. Su media es v/2.</p>
+<p>La distancia es el producto de ambas cantidades. <strong>d_frenado = (v/2) · (v/|a|) = v²/(2|a|)</strong>. Al duplicar v con la misma desaceleración, pasamos de 20 a 80 cm. Tardamos el doble en frenar y durante ese tiempo la velocidad media también es el doble.</p>
+<p>Sumamos el recorrido a velocidad constante durante la latencia total (espera de muestra más demoras posteriores, en segundos) y el recorrido de frenado. El resultado queda en metros.</p>
 <p><strong>d_parada = v · t_latencia + v² / (2 · |a|)</strong>.</p>
-<p>Sumá a la espera de muestreo 30 ms de procesamiento. A 1 m/s agregás 3 cm. ¿Qué término se reduce a un cuarto si bajás v a la mitad sin cambiar la desaceleración? Una rueda que pierde adherencia también puede cambiar la desaceleración disponible.</p>
+<p>Al bajar v a la mitad, la demora cuesta la mitad de distancia y el frenado solo un cuarto, siempre que la adherencia permita mantener la misma desaceleración.</p>
 </details>
+<p><a id="p00"></a></p>
+<h3>15 · ¿A fondo hasta el último centímetro?</h3>
+<p>Cuando estacionás, ¿mantenés la misma velocidad a tres metros de la marca que a cinco centímetros? Probemos esa intuición con el robot.</p>
+<p>A medio metro probablemente ya empezarías a ir más despacio. ¿Qué velocidad pedirías a cinco centímetros? Hay otra decisión que vale la pena separar de la primera. Si te pasás 12 cm, ¿autorizarías la marcha atrás?</p>
+<details>
+<summary>¿Cómo convierto los metros que faltan en una velocidad?</summary>
+<p>Probemos una regla que puedas calcular de cabeza. Si falta medio metro, pedí medio metro por segundo. Si faltan diez centímetros, pedí diez centímetros por segundo. Al reducirse a la mitad el error, también se reduce a la mitad la velocidad pedida.</p>
+<p>Esa relación se escribe <strong>v = Kp · e</strong>. La ganancia proporcional Kp tiene unidades (m/s)/m = s⁻¹. Con Kp = 1 s⁻¹, cada metro pendiente aporta 1 m/s. Pero a tres metros esa regla pediría 3 m/s. Vamos a limitar la orden y a decidir también qué tan cerca nos alcanza con quedar.</p>
+<pre><code class="language-python">def calcular_velocidad(error):
+    kp = 1.0
+    velocidad_maxima = 1.0
+    tolerancia = 0.05
+
+    if error &lt;= tolerancia:
+        return 0.0
+
+    return min(velocidad_maxima, kp * error)
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Error (m)</th>
+<th>Orden (m/s)</th>
+<th>Motivo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3</td>
+<td>1</td>
+<td>Saturación en el máximo</td>
+</tr>
+<tr>
+<td>0,50</td>
+<td>0,50</td>
+<td>Proporcionalidad</td>
+</tr>
+<tr>
+<td>0,06</td>
+<td>0,06</td>
+<td>Todavía se aproxima</td>
+</tr>
+<tr>
+<td>0,05</td>
+<td>0</td>
+<td>Umbral de parada</td>
+</tr>
+<tr>
+<td>−0,12</td>
+<td>0</td>
+<td>No hay retroceso</td>
+</tr>
+</tbody>
+</table>
+<p>La saturación limita la orden. La tolerancia permite dejar de avanzar cerca de la meta. Un sobrepaso de 12 cm deja al robot fuera de una banda de ±5 cm aunque esta ley unilateral pida cero. El <strong>tiempo de establecimiento</strong> mide cuánto tarda en entrar y permanecer dentro de una banda especificada. Cruzarla una vez no alcanza.</p>
+<p>Con latencia, el controlador puede seguir acelerando o avanzando según un error viejo. Esta ley simplificada no garantiza estabilidad ni ausencia de sobrepaso físico.</p>
+</details>
+<details>
+<summary>Profundización D · ¿Qué cambia al duplicar la ganancia?</summary>
+<p>Con un límite de 1 m/s, tolerancia de 5 cm y ganancia inicial de 1 s⁻¹, tomá errores sucesivos de 1,2 m, 0,4 m y 0,1 m. Compará la orden fija de 1 m/s hasta la meta con las órdenes proporcionales. Después duplicá solo Kp. ¿Por qué la primera orden no cambia? Porque ya alcanzó el límite. Una tabla de órdenes no determina el tiempo de llegada. Para eso hace falta observar cómo responde la planta. Lo vas a medir en la clase 13.</p>
+</details>
+<p>El error es la distancia que nos falta, con signo negativo si nos pasamos. Vamos a pedir una velocidad proporcional a ese error. Cuando queda la mitad del camino, pedimos la mitad de velocidad, salvo que ya estemos limitando la orden al máximo o dentro de la tolerancia de parada. En esta primera versión elegimos no retroceder. Si el robot se pasa, puede quedar quieto fuera de la banda aceptable.</p>
+<p>Hay una pregunta escondida en la palabra «pedir». ¿Cada cuánto puede nuestro programa cambiar de opinión? Durante el tiempo que tarda en volver a calcular, el robot sigue obedeciendo la orden anterior. Si espera demasiado y le permitimos retroceder, hasta podría ir y venir alrededor de la cinta.</p>
+<p>Podés <a href="#arquitectura00">seguir ahora con la organización del programa</a> o volver después a <a href="#matematica00">la matemática de la aproximación</a> y <a href="#digital00">los tiempos del control</a>.</p>
+<p><a id="arquitectura00"></a></p>
+<h3>16 · ¿Para qué necesito ROS 2 si ya sé resolver este problema con Python, hilos y MQTT?</h3>
+<p>Es una pregunta legítima. Empezamos con tres líneas de Python y todavía podemos resolver el problema en Python. Lo que cambió en estos tres metros es la cantidad de cosas que tienen que suceder al mismo tiempo.</p>
+<p>Hay que leer las ruedas, la IMU y el LiDAR. Alguien tiene que estimar la posición y decidir la velocidad. También queremos detectar una falla, guardar lo que ocurrió y ver el recorrido, quizás desde otra computadora. Todo eso para los mismos tres metros.</p>
+<p>En una primera versión, podríamos hacer una cosa después de la otra. Hay una línea en la que este programa puede quedarse esperando una respuesta del mundo físico, justo cuando necesitamos decidir si frenar.</p>
+<pre><code class="language-python">while True:
+    imu = leer_imu()
+    rueda = leer_encoder()
+    scan = leer_lidar()
+    estado = estimar(imu, rueda, scan)
+    propuesta = controlar(estado)
+    decision = supervisar(estado, propuesta)
+    enviar(decision)
+    registrar(estado, decision)
+    dibujar(estado)
+</code></pre>
+<p>Durante esa pausa, ¿quién podía cambiar la orden a los motores? Si el LiDAR tarda 100 ms en responder y la IMU necesita atención cada 5 ms, pasan veinte oportunidades de leerla. Según cómo almacene sus datos, podríamos recuperarlos más tarde o perder lecturas. Hasta dibujar una ventana al final de la vuelta puede atrasar la decisión siguiente.</p>
+<p>Este código sirve para pensar en papel. Si te interesa explorar cómo se reparten esas esperas, podés volver después a <a href="#software00">la ruta de software</a>.</p>
+<p><a id="grafo00"></a></p>
+<p><strong>Una solución que ya tenemos a mano</strong></p>
+<p>Una pantalla lenta puede esperar. Los motores siguen obedeciendo la última orden. Si pudieras separar dos tareas para que una nunca tuviera que esperar a la otra, ¿por dónde empezarías?</p>
+<p>Una posibilidad es dedicar un hilo a la lectura del LiDAR y dejar que el control se ejecute a su ritmo. Queda por resolver cómo compartir cada lectura con todos los interesados, incluida la pantalla que está en otra computadora.</p>
+<p><strong>Estudiante —</strong> Utilizaría hilos independientes que publiquen los datos mediante MQTT.</p>
+<p>Probemos esa idea. El hilo que lee el LiDAR podría seleccionar el alcance frontal y publicarlo en un tópico llamado <code>robot/lidar</code>. Un mensaje posible sería este.</p>
+<pre><code class="language-json">{&quot;distancia&quot;: 3.42, &quot;unidad&quot;: &quot;m&quot;}
+</code></pre>
+<p>El controlador se suscribe a ese tópico. Un intermediario, el <em>broker</em> MQTT, se encarga de distribuir los mensajes. Si mañana queremos ver la distancia en una pantalla, alcanza con agregar otro suscriptor. Podemos hacer lo mismo para guardar las mediciones. El programa que lee el instrumento sigue intacto.</p>
+<p>Con eso ya resolvimos una parte importante del problema. Si trabajás en una instalación que usa MQTT, incluso podrías conservarlo para comunicar el robot con la sala de supervisión.</p>
+<p><strong>La mañana en que cambiamos el LiDAR</strong></p>
+<p>El repuesto funciona. La pantalla se actualiza. Sin embargo, donde ayer leíamos 3,42 hoy leemos 342. El nuevo programa entrega centímetros. Declaró correctamente la unidad, pero nuestro controlador solo leía el campo numérico y daba por hecho que siempre recibiría metros.</p>
+<p>Podemos acordar un formato, validar las unidades y escribir un adaptador. También podemos definir cómo indicar cuándo se tomó la muestra y en qué dirección apuntaba el haz. Ahora imaginá que queremos usar un visualizador que escribió otra persona para otro robot. ¿Cuántos de esos acuerdos tendremos que volver a negociar?</p>
+<p>Ahí empieza a convenirnos <strong>ROS 2</strong> (<em>Robot Operating System</em>). Reúne bibliotecas, convenciones y herramientas que ya comparten muchos programas de robótica. Podemos seguir escribiendo Python y aprovechar acuerdos que también conoce el autor del visualizador.</p>
+<p>Al componente que se ocupa de leer el instrumento lo llamamos <strong>nodo</strong> (<em>node</em>). En nuestro diseño tiene una tarea bien concreta. Si cambia el modelo de LiDAR, podemos adaptar ese nodo y conservar el resto.</p>
+<p>Antes elegimos enviar una sola distancia. Ahora queremos que el mismo instrumento sirva para dibujar el contorno de la pared. Necesitamos los alcances de todo el barrido y el ángulo que corresponde a cada uno. Para eso ya existe una <strong>interfaz</strong> estándar, <code>sensor_msgs/msg/LaserScan</code>. Define los campos y sus tipos. Su documentación establece, entre otras cosas, que los alcances se expresan en metros. El adaptador sigue siendo responsable de convertir bien esos centímetros.</p>
+<p>Cada barrido concreto viaja en un <strong>mensaje</strong> (<em>message</em>). El estimador puede elegir el rayo frontal y el visualizador puede aprovechar el barrido completo.</p>
+<p><strong>Una lectura que podemos seguir</strong></p>
+<p>El nodo del LiDAR envía esos mensajes mediante un <strong>publicador</strong> (<em>publisher</em>). Elegimos <code>/scan</code> como nombre del <strong>tópico</strong> (<em>topic</em>) por donde circulan. El estimador y la pantalla escuchan ese mismo tópico, cada uno con su <strong>suscriptor</strong> (<em>subscriber</em>).</p>
+<p>Al encender la segunda computadora, ¿cómo se encuentran los programas? En una configuración habitual de ROS 2 con DDS, el mecanismo de descubrimiento (<em>DDS Discovery</em>) permite que los participantes se anuncien y encuentren publicadores y suscriptores compatibles sin un broker central. Importan la conectividad, el dominio, el tópico, el tipo y las políticas de entrega.</p>
+<p>En la primera prueba con ROS 2, la pantalla queda en blanco. Antes de desarmar el sensor, podemos mirar el <strong>grafo</strong>, el dibujo de los nodos y sus conexiones. La herramienta <code>rqt_graph</code> nos permitiría descubrir que el visualizador escucha <code>/laser</code>, mientras el instrumento publica en <code>/scan</code>.</p>
+<p>Corregimos el nombre y aparece la conexión. Todavía queremos saber qué está llegando. Con <code>ros2 topic echo /scan</code> podemos leer los mensajes y buscar aquellos 3,42 m. Para comprobar si recibimos unos diez barridos por segundo tenemos <code>ros2 topic hz /scan</code>. Es el mismo reloj de la etapa 11, situado del lado de quien escucha.</p>
+<p>Queda un detalle que nos devuelve a las cintas. El LiDAR está 15 cm por delante del centro del chasis. Si mira perpendicularmente a la pared y mide 2 m, el centro está a 2,15 m. Al restar dos alcances con rumbo fijo, esos 15 cm se cancelaban. Al dibujar el robot respecto de la pared, vuelven a importar.</p>
+<p><strong>TF2</strong> permite consultar cómo se relacionan los sistemas de coordenadas del sensor y del chasis a lo largo del tiempo. Una vez que alguien describe el montaje, distintos programas pueden usar esa misma transformación.</p>
+<p>En nuestro robot, el controlador también cumple los dos roles. Escucha la posición estimada y publica la velocidad que pide a los motores.</p>
+<p>En este diseño posible, el recorrido empieza en /scan. El estimador calcula la posición y el controlador decide qué velocidad pedirles a los motores. ¿Dónde conectarías el registro para saber después qué orden se envió?</p>
+<p><img alt="Tres fuentes hacia el estimador, estado al controlador y al supervisor, órdenes a motores, diagnósticos, registro y vista" src="figuras/00-ros.svg" /></p>
+<details>
+<summary>¿Qué mensajes circulan por esas conexiones y quién puede detener al robot?</summary>
+<p>Tapá con un dedo el bloque que representa el LiDAR. Si lo reemplazáramos por un programa que inventa alcances para una prueba, ¿qué tendríamos que respetar para que el estimador siguiera funcionando?</p>
+<p>La lectura de la pared se combina con lo que informan las ruedas y la IMU. El controlador recibe una estimación a través de /odom y publica la orden en /cmd_vel. Fijate que el registrador puede escuchar la orden aunque no intervenga en el movimiento. Estos son los nombres y tipos que elegimos para el ejemplo.</p>
+<table>
+<thead>
+<tr>
+<th>Tópico ilustrativo</th>
+<th>Tipo en ROS 2 Humble</th>
+<th>Qué circula</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>/wheel/odometry</td>
+<td>nav_msgs/msg/Odometry</td>
+<td>Estimación por ruedas</td>
+</tr>
+<tr>
+<td>/imu/data</td>
+<td>sensor_msgs/msg/Imu</td>
+<td>Fuerza específica y velocidad angular, orientación si se dispone de ella</td>
+</tr>
+<tr>
+<td>/scan</td>
+<td>sensor_msgs/msg/LaserScan</td>
+<td>Alcances por ángulo</td>
+</tr>
+<tr>
+<td>/odom</td>
+<td>nav_msgs/msg/Odometry</td>
+<td>Estado estimado y velocidades</td>
+</tr>
+<tr>
+<td>/cmd_vel</td>
+<td>geometry_msgs/msg/Twist</td>
+<td>Velocidades lineales y angulares pedidas</td>
+</tr>
+<tr>
+<td>/diagnostics</td>
+<td>diagnostic_msgs/msg/DiagnosticArray</td>
+<td>Estados de diagnóstico</td>
+</tr>
+</tbody>
+</table>
+<p>Es un diseño hipotético. Los nombres pueden cambiar entre robots. Para sustituir una fuente tenés que respetar tipo, unidades, marcos, sellos de tiempo y condiciones de entrega. El estimador puede procesar muestras a distintos ritmos usando sus tiempos y descartando datos viejos. Un simulador puede publicar la misma interfaz para probar la lógica sin motores.</p>
+<p>El supervisor puede vigilar la edad del último estado y avisar por /diagnostics. <strong>En este dibujo no tiene autoridad para detener el robot.</strong> Para actuar necesitaría, por ejemplo, un árbitro que reciba su pedido y seleccione qué orden llega a los motores. El registro y la vista solo escuchan.</p>
+<p>Más adelante vas a usar servicios para pedidos breves, acciones para metas con avance y cancelación, y parámetros para configurar nodos. Un paquete agrupa código y recursos. Al iniciar un ejecutable se crea un proceso que puede alojar uno o varios nodos.</p>
+</details>
+<p><strong>El viaje de ayer</strong></p>
+<p>Ayer, durante una prueba de campo, el robot pasó de largo. Hoy estás en tu casa, frente a la computadora. El robot está a cientos de kilómetros. Sospechás que tu programa descartó una lectura válida justo antes de llegar a la cinta.</p>
+<p>¿Cómo volverías a alimentar tu algoritmo con las mediciones de ayer?</p>
+<p>Si durante la prueba grabaste con <strong>ROS Bag</strong> los tópicos de los sensores, la posición estimada y las órdenes, podés volver a publicar esos mensajes en un entorno de prueba aislado de los motores. Primero escuchás qué orden dio el controlador original cuando la pared quedó a 2,10 m. Después cambiás tu algoritmo, le pasás las mismas entradas y registrás sus decisiones por separado.</p>
+<p>Supongamos que la nueva versión pide frenar antes. La siguiente lectura de la grabación sigue siendo la de ayer. La pared se acerca al ritmo del viaje original, por mucho que hayas cambiado la orden. Podés comparar las decisiones ante entradas registradas, pero la reproducción no garantiza los mismos tiempos de ejecución ni te dice dónde se habría detenido el robot con el nuevo controlador.</p>
+<p><strong>Para saber qué pasa después de la orden, necesitamos que algo le responda.</strong></p>
+<p>Eso es lo que vamos a pedirle a un simulador. Si el controlador pide frenar antes, el simulador calcula el movimiento con esa nueva orden. Al devolver la posición simulada al controlador, volvemos a cerrar el lazo.</p>
+<p>Con Python y MQTT también podríamos construir herramientas para registrar, inspeccionar y reproducir datos. El atractivo de ROS 2 es que el mismo acuerdo que permite conectar el sensor con el estimador nos deja usar herramientas ya hechas para investigar lo que ocurrió. Podés <a href="#comunicaciones00">comparar las dos arquitecturas</a> o <a href="#software00">explorar qué ocurre cuando cambia el tipo de un dato</a> más adelante.</p>
+<p>Para nuestra primera prueba alcanza con simular algo mucho más sencillo que el robot entero. El simulador va a entregar directamente la posición y el rumbo. Vos vas a decidir la velocidad con el teclado.</p>
+<p>El simulador se llama <strong>TurtleSim</strong>. Por <code>/turtle1/cmd_vel</code> viaja la velocidad que pedís en un mensaje Twist. Por <code>/turtle1/pose</code>, la tortuga cuenta dónde está y hacia dónde mira en un mensaje Pose. Las distancias se expresan en unidades del simulador (u). Podemos escuchar cómo cambia la posición sin tener que reconstruirla a partir de las ruedas. La tortuga nos sirve para estudiar el intercambio de mensajes. No podemos trasladar sus distancias a metros ni dar por reproducidos el patinaje, la inercia o los sensores reales.</p>
+<details>
+<summary>¿Qué trabajo hace la tortuga por nosotros?</summary>
+<p>Buscá la flecha que debería seguir activa aunque retires la mano del teclado.</p>
+<p><img alt="El teclado publica Twist hacia TurtleSim, que publica Pose hacia un lector" src="figuras/00-tortuga.svg" /></p>
+<p>Los tipos completos son <strong>geometry_msgs/msg/Twist</strong> para la orden y <strong>turtlesim/msg/Pose</strong> para la posición y orientación. En este ejercicio el simulador reemplaza motores, chasis y la cadena de medición y estimación.</p>
+<p>Un lector puede observar Pose aunque nadie pulse una tecla. ¿A qué componente debería llegar esa pose para corregir la próxima orden automáticamente?</p>
+</details>
+<p>Ya tenemos una primera investigación para la terminal. Cuando soltás la tecla de avance, ¿dejan de llegar posiciones o siguen llegando posiciones iguales?</p>
+<p>En este registro imaginario cada orden vale desde la fila en que aparece. Al principio la posición cambia. Después se repite. En la última fila, el lector se quedó sin dato. ¿En qué intervalos podrías calcular el desplazamiento?</p>
+<p>Si tapás la posición de t = 1 s, ¿cuántos intervalos perdés? Después, con esa fila otra vez visible, suponé que recuperás la lectura de t = 3 s y dice 5 u. ¿Cómo distinguiría tu programa una posición sin cambio de una falta de evidencia?</p>
+<table>
+<thead>
+<tr>
+<th>t (s)</th>
+<th>Orden (u/s)</th>
+<th>x observada (u)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>1</td>
+<td>4</td>
+</tr>
+<tr>
+<td>1</td>
+<td>0</td>
+<td>5</td>
+</tr>
+<tr>
+<td>2</td>
+<td>0</td>
+<td>5</td>
+</tr>
+<tr>
+<td>3</td>
+<td>0</td>
+<td>ausente</td>
+</tr>
+</tbody>
+</table>
+<details>
+<summary>¿Qué diferencia hay entre desplazamiento cero y lectura ausente?</summary>
+<p>Si falta cualquiera de los extremos, marcá el intervalo como desconocido. En otro caso restá final menos inicial. Obtenés +1 u, 0 u y desconocido. Al tapar la segunda posición perdés las dos primeras diferencias. Con todas las lecturas recuperadas la última diferencia vale 0 u. Dos posiciones iguales no excluyen una ida y vuelta entre muestras.</p>
+</details>
+<p>Cuando lleguemos a <a href="#p16">13</a> vas a poder comparar las dos estrategias sobre un eje. En <a href="#p17">14</a> te tocará implementar el seguimiento en el plano y defender cómo detectaste una falla. Por ahora, tenemos suficiente para contestar la pregunta del comienzo.</p>
+<p><a id="cierre00"></a></p>
+<h2>Volvamos a las dos cintas</h2>
+<p>Buscá la primera respuesta que anotaste. Si decía «un metro por segundo durante tres segundos», la cuenta sigue siendo correcta. Lo que cambió es que ahora sabés qué preguntar antes de dar por bueno el resultado.</p>
+<p>El reloj puede marcar tres segundos y las ruedas pueden haber girado las vueltas previstas. Todavía nos falta saber dónde quedó el centro del robot. Para defender la llegada hay que elegir una referencia, decir qué error aceptaríamos y comprobar con mediciones recientes que permaneció ahí el tiempo acordado. Si las lecturas se interrumpieron justo al frenar, también podemos decir con precisión qué nos falta para saberlo.</p>
+<p>Ese es el hilo que une el encoder, la pared y el programa. La medición nos permite corregir la orden. Un plazo nos permite abandonar el intento si el programa sigue respondiendo. Y al separar las tareas podemos observar lo que hizo cada una, incluso cuando otra falla. ROS 2 nos da herramientas para organizar ese intercambio.</p>
+<p>La próxima vez que veas aparecer «Objetivo alcanzado» en una pantalla, ¿qué registro pedirías para creerle?</p>
+<h2>Autoevaluación · 20 min</h2>
+<p>Probá responderle a alguien que acaba de ver el robot detenido junto a la cinta. Si te trabás, volvé al <a href="#movimiento00">dibujo de las dos cintas</a> o consultá el <a href="#glosario00">glosario</a>. Abrí la explicación después de anotar tu respuesta.</p>
+<p><strong>1. ¿Qué prueba una orden de 1 m/s durante 3 s?</strong></p>
+<details>
+<summary>¿Qué quedó registrado?</summary>
+<p>Prueba el pedido si quedó registrado. Para deducir 3 m tendrías que comprobar velocidad real constante, rumbo y tiempos efectivos.</p>
+</details>
+<p><strong>2. ¿Cuánto indican 2.500 cuentas de la rueda de 10 cm?</strong></p>
+<details>
+<summary>¿Cómo pasás de cuentas a vueltas?</summary>
+<p>Son 2,5 vueltas. Al multiplicar por π × 0,10 m obtenés unos 0,785 m de avance odométrico.</p>
+</details>
+<p><strong>3. ¿Por qué una rueda suspendida puede contar bien y dar mal la posición?</strong></p>
+<details>
+<summary>¿Qué supuesto perdió la rueda?</summary>
+<p>El contador sigue el eje. Se perdió el contacto necesario para convertir giro en avance.</p>
+</details>
+<p><strong>4. Si las ruedas indican 1 m/s y la aceleración es cero, ¿qué dato pedirías?</strong></p>
+<details>
+<summary>¿Qué observación permitiría distinguir las dos historias?</summary>
+<p>Una serie de alcances a una pared fija con rumbo conocido permitiría contrastar avance uniforme y patinaje. Un solo alcance sin origen no alcanza.</p>
+</details>
+<p><strong>5. La pared pasa de 6 a 4,5 m en 2 s. ¿Qué velocidad media inferís?</strong></p>
+<details>
+<summary>¿En qué sentido cambió el alcance?</summary>
+<p>Con avance perpendicular y pared fija, (6 − 4,5) / 2 = 0,75 m/s hacia la pared.</p>
+</details>
+<p><strong>6. Un pulso ocurre entre 20 y 80 ms. ¿Qué ve un lector instantáneo a 0 y 100 ms?</strong></p>
+<details>
+<summary>¿Dónde cayeron las muestras?</summary>
+<p>Ve el nivel exterior al pulso. Acortar el período o cambiar la fase puede revelar la señal.</p>
+</details>
+<p><strong>7. ¿Por qué fallaría una condición de salida basada en desplazamiento == 3?</strong></p>
+<details>
+<summary>¿Qué pasa si saltás por encima de la meta?</summary>
+<p>Podés pasar de 2,99 a 3,01 m entre lecturas. En avance unilateral conviene detectar el cruce con ≥ y mantener un plazo independiente.</p>
+</details>
+<p><strong>8. El programa espera dentro de leer_lidar. ¿Por qué no vence el plazo del bucle?</strong></p>
+<details>
+<summary>¿Cuándo vuelve a ejecutarse la comparación?</summary>
+<p>El flujo no vuelve a la comparación. Acotá la lectura y comprobá la edad de la muestra recibida.</p>
+</details>
+<p><strong>9. A 0,6 m/s y con frenado uniforme de 0,2 s, ¿cuánto avanzás al frenar?</strong></p>
+<details>
+<summary>¿Desde qué instante contaste la distancia?</summary>
+<p>La velocidad media es 0,3 m/s. Avanzás 0,06 m, más lo que hayas recorrido antes de iniciar el frenado.</p>
+</details>
+<p><strong>10. ¿Cómo comprobarías que el controlador reaccionó al silencio de Pose?</strong></p>
+<details>
+<summary>¿Qué confirma el observador de órdenes?</summary>
+<p>Interrumpí una fuente simulada, registrá tiempos y observá Twist desde otro suscriptor. Para verificar reposo necesitás además una medición independiente del movimiento.</p>
+</details>
+<p><a id="bitacora00"></a></p>
+<h2>📝 Bitácora · 10 min</h2>
+<p>En papel o con la <a href="../curso/plantillas/bitacora.md">plantilla</a>, poné tu primera hipótesis al lado de la respuesta que darías ahora. Elegí el momento que más te hizo dudar y dejá anotados la predicción, la cuenta con unidades, los supuestos y una limitación. Si cambiaste de opinión, ¿qué viste o calculaste para cambiarla?</p>
+<p>Para guardar el dibujo del lazo, uní el LiDAR con el programa, el programa con los motores y el movimiento con la siguiente lectura. Agregá la traza con un dato ausente y tu pseudocódigo. Anotá también un concepto que antes no conocías y una pregunta que te gustaría probar con la tortuga.</p>
+<h2>✅ Criterio de finalización</h2>
+<p>Podés pasar a la clase siguiente si sabés explicar por qué una orden de movimiento, por sí sola, deja abierta la pregunta de los tres metros. Proponé una manera de comprobar el desplazamiento, un supuesto que podría fallar y qué harías si dejaras de recibir datos. Los talleres pueden esperar.</p>
+<p>A mí me gustaría empezar con dos terminales abiertas. En una le pediríamos a la tortuga que avance. En la otra seguiríamos escuchando su posición, incluso después de soltar la tecla. Por primera vez podríamos ver juntas la orden que dimos y la evidencia de lo que pasó después.</p>
+<p>En la <a href="#p4">Clase 01</a> vamos a abrir la terminal y preparar ese entorno. En la <a href="#p5">Clase 02</a> le toca moverse a la tortuga.</p>
+<p><a href="#p0">← Inicio</a> · <a href="#ruta00">Recorrido de 00</a> · <a href="#p1">Índice</a> · <a href="#p4">Siguiente →</a></p>
+<p><a id="ruta00"></a></p>
+<h2>Mapa de lectura y profundizaciones</h2>
+<table>
+<thead>
+<tr>
+<th>Bloque</th>
+<th>Esencial · 120 min</th>
+<th>Ampliación de base · opcional</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#movimiento00">A · Movimiento y medición</a></td>
+<td>25 min · 1–3</td>
+<td>10 min · resolución y transmisión</td>
+</tr>
+<tr>
+<td><a href="#sensores00">B · Sensores y estimación</a></td>
+<td>25 min · 4–8</td>
+<td>40 min · integración, cuentas de deriva y filtros</td>
+</tr>
+<tr>
+<td><a href="#tiempo00">C · Muestreo y realimentación</a></td>
+<td>35 min · 9–12</td>
+<td>40 min · ecuaciones del arranque, aliasing y código con validación</td>
+</tr>
+<tr>
+<td><a href="#control00">D · Control y arquitectura</a></td>
+<td>35 min · 13–16 y síntesis</td>
+<td>30 min · modelo de parada y comparación de controles</td>
+</tr>
+<tr>
+<td><a href="#cierre00">Trabajo autónomo</a></td>
+<td>30 min · autoevaluación y bitácora</td>
+<td>60 min · transferencia de 5 m</td>
+</tr>
+</tbody>
+</table>
+<p><strong>En el recorrido esencial</strong> vas a distinguir la consigna, la orden, la actuación y la medición. Vas a poner a prueba una estimación, decidir cuándo frenar a pesar del deslizamiento, la demora y la inercia, y repartir esas tareas entre programas que se comunican.</p>
+<p><strong>Para profundizar.</strong> Podés cuantificar deriva, estudiar qué estados se distinguen, combinar sensores y reconstruir un arranque. Si hacés la ampliación de base, sumá 120 min guiados y 60 min de transferencia a los tiempos esenciales. El glosario queda para consulta. Ningún extra es requisito para <a href="#p4">01</a>.</p>
+<p><strong>Rutas a elección</strong></p>
+<p>Las rutas que siguen nacieron de preguntas de tutoría. Podés volver a una sola duda y después retomar la historia. Los tiempos incluyen lectura, predicciones, cálculos y la parte correspondiente del <a href="#ejercicios00">banco opcional</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Ruta</th>
+<th>Dónde entrar</th>
+<th>Tiempo estimado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Introducción</td>
+<td><a href="#movimiento00">A</a>, <a href="#sensores00">B</a>, <a href="#tiempo00">C</a>, <a href="#control00">D</a> y <a href="#cierre00">cierre</a></td>
+<td>120 min guiados + 30 autónomos</td>
+</tr>
+<tr>
+<td>Matemática</td>
+<td><a href="#matematica00">Del modelo continuo al discreto</a> y ejercicios 1–2</td>
+<td>90 min</td>
+</tr>
+<tr>
+<td>Control</td>
+<td><a href="#parada00">Frenado</a>, <a href="#digital00">jitter y vigilancia</a> y ejercicios 1–2</td>
+<td>75 min</td>
+</tr>
+<tr>
+<td>Instrumentación</td>
+<td><a href="#instrumentos00">Calidad, residuos y diagnóstico activo</a> y ejercicios 1–3</td>
+<td>75 min</td>
+</tr>
+<tr>
+<td>Comunicaciones</td>
+<td><a href="#comunicaciones00">MQTT, DDS y flotas</a> y ejercicio de nombres</td>
+<td>60 min</td>
+</tr>
+<tr>
+<td>Software</td>
+<td><a href="#software00">Concurrencia y contratos</a> y ejercicio de conversión</td>
+<td>45 min</td>
+</tr>
+</tbody>
+</table>
+<p>Para control alcanza con conocer el factor de un paso. Si te falta, consultá <a href="#factor00">de dónde salió el uno</a>. Hacer todo, incluida la ampliación de base y los talleres, demanda unas <strong>11 h 15 min</strong> repartidas en varias sesiones. Los enlaces a documentación externa son de consulta voluntaria. La clase funciona sin conexión.</p>
+<p><a href="#movimiento00">Volver al primer viaje</a> · <a href="#glosario00">Glosario bilingüe</a> · <a href="#bitacora00">Retomar la bitácora</a> · <a href="#p4">Pasar a la clase 01</a></p>
+<p>Los desarrollos que siguen retoman las etapas 14 a 16. Podés leerlos en el orden que prefieras. Los ensayos se hacen sobre papel con modelos hipotéticos.</p>
 <p><a id="parada00"></a></p>
-<p><strong>Opcional · Frenado.</strong> ¿Te conviene anticipar una orden de parada o ir bajando la velocidad? Elegí una estrategia antes de seguir. <a href="#p00">Saltar a la etapa 15</a>.</p>
+<h4>Volvamos al frenado de la etapa 14</h4>
+<p>¿Te conviene anticipar la orden de parada o ir bajando la velocidad? Elegí una estrategia antes de seguir. <a href="#p00">Volver a la etapa 15</a>.</p>
 <details>
 <summary>🧮 Aclaración matemática — ¿Por qué aparece un cuadrado al frenar?</summary>
-<p><strong>Estudiante —</strong> Como conocemos teóricamente los datos de frenado, deberíamos ordenar la parada antes. Me parece que disminuir progresivamente la velocidad podría hacer que nos pasemos todavía más.</p>
-<p><strong>Profesora —</strong> Anticipar tiene sentido si podés estimar cuánto camino queda hasta detenerte. Para la segunda parte, marcá en el dibujo dónde empezarías a reducir la velocidad. ¿Ya cruzaste la meta?</p>
+<p>La objeción de la etapa 14 dependía de cuándo empezábamos a bajar la velocidad. Ahora podemos calcular cuánto espacio ganamos si llegamos más despacio.</p>
 <p>Tomá positivo el avance. En una recta y con aceleración constante a, la velocidad cambia de vᵢ a vf en un tiempo t. Pasá primero 400 ms a 0,4 s.</p>
 <ol>
 <li>Dividí la variación de velocidad por la duración. <strong>a = (vf − vᵢ) / t = (0 − 1) / 0,4 = −2,5 m/s²</strong>. El signo indica que la aceleración se opone al avance.</li>
@@ -893,74 +1233,16 @@ finally:
 </tr>
 </tbody>
 </table>
+<p>En la figura, seguí cada curva desde 1 m/s hasta 0,5 m/s. ¿Cuál de las distancias se redujo a la mitad? ¿Cuál quedó en la cuarta parte?</p>
 <p><img alt="Frenado cuadrático, avance lineal en 100 ms y suma de ambas distancias en función de la velocidad" src="figuras/00-velocidad.svg" /></p>
 <p>A 0,8 m/s, 0,8²/5 = 0,128 m y 0,8 × 0,1 = 0,08 m. Al dividir la velocidad por dos, el frenado se divide por cuatro y el avance durante una latencia fija se divide por dos.</p>
 <p>Si a 1 m/s empezás a pedir la parada al detectar que quedan 30 cm y justo hay una muestra en ese umbral, frenás en 20 cm y quedás <strong>10 cm corto</strong>. En cambio, si ya llegaste más despacio al umbral, tenés menos distancia residual que compensar. Reducir gradualmente <strong>después</strong> de la meta, con una desaceleración menor que la disponible, sí puede alargar el sobrepaso. Podés combinar aproximación lenta con anticipación. Compará siempre desde el mismo lugar y contá también el tramo de reducción.</p>
 </details>
-<p><a id="p00"></a></p>
-<h3>15 · ¿A fondo hasta el último centímetro?</h3>
-<p>¿Tiene sentido pedir la misma velocidad a 3 m del objetivo que a 5 cm? Proponé velocidades para errores de 3 m, 0,5 m y 0,05 m. Decidí si permitirías retroceder.</p>
-<details>
-<summary>💡 Una ley que reduce la velocidad al acercarse</summary>
-<p>Una posibilidad es pedir <strong>v = Kp · e</strong>. La ganancia proporcional Kp tiene unidades (m/s)/m = s⁻¹. Con Kp = 1 s⁻¹, cada metro pendiente aporta 1 m/s antes de limitar la orden.</p>
-<pre><code class="language-python">def calcular_velocidad(error):
-    kp = 1.0
-    velocidad_maxima = 1.0
-    tolerancia = 0.05
-
-    if error &lt;= tolerancia:
-        return 0.0
-
-    return min(velocidad_maxima, kp * error)
-</code></pre>
-<table>
-<thead>
-<tr>
-<th>Error (m)</th>
-<th>Orden (m/s)</th>
-<th>Motivo</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>3</td>
-<td>1</td>
-<td>Saturación en el máximo</td>
-</tr>
-<tr>
-<td>0,50</td>
-<td>0,50</td>
-<td>Proporcionalidad</td>
-</tr>
-<tr>
-<td>0,06</td>
-<td>0,06</td>
-<td>Todavía se aproxima</td>
-</tr>
-<tr>
-<td>0,05</td>
-<td>0</td>
-<td>Umbral de parada</td>
-</tr>
-<tr>
-<td>−0,12</td>
-<td>0</td>
-<td>No hay retroceso</td>
-</tr>
-</tbody>
-</table>
-<p>La saturación limita la orden. La tolerancia permite dejar de avanzar cerca de la meta. Un sobrepaso de 12 cm deja al robot fuera de una banda de ±5 cm aunque esta ley unilateral pida cero. El <strong>tiempo de establecimiento</strong> mide cuánto tarda en entrar y permanecer dentro de una banda especificada. Cruzarla una vez no alcanza.</p>
-<p>Con latencia, el controlador puede seguir acelerando o avanzando según un error viejo. Esta ley simplificada no garantiza estabilidad ni ausencia de sobrepaso físico.</p>
-</details>
-<details>
-<summary>Profundización D · Comparar sin cambiar la planta</summary>
-<p>Tomá errores sucesivos de 1,2 m, 0,4 m y 0,1 m. Compará las órdenes ON/OFF con las proporcionales. Después duplicá solo Kp. ¿Por qué la primera orden no cambia? Porque ya alcanzó el límite. Una tabla de órdenes no determina el tiempo de llegada. Para eso hace falta observar cómo responde la planta. Lo vas a medir en la clase 13.</p>
-</details>
-<p><strong>Recorrido introductorio → <a href="#arquitectura00">Pasá a la etapa 16</a>.</strong> Las siguientes preguntas son opcionales. Todos los ensayos son de escritorio con modelos hipotéticos.</p>
 <p><a id="matematica00"></a></p>
-<h4>Matemática · ¿Si disminuimos continuamente la velocidad al acercarnos al objetivo, llegaremos alguna vez exactamente?</h4>
+<h4>Matemática · Si bajamos la velocidad continuamente, ¿llegaremos alguna vez?</h4>
 <details>
-<summary>🧮 Del error a la curva continua, paso a paso</summary>
+<summary>¿Por qué el error nunca llega exactamente a cero en el modelo continuo?</summary>
+<p>Volvé a la cinta cuando todavía falta un metro. Con nuestra regla pedís 1 m/s. Una cuenta tentadora es «un metro a un metro por segundo, listo en un segundo». Pero apenas avanzaste un centímetro ya estás pidiendo un poco menos de velocidad. ¿Durante cuánto tiempo mantuviste realmente aquel metro por segundo?</p>
 <p>Imaginá que a cada instante el robot copia exactamente la velocidad pedida. Quitá el umbral y la saturación del ejemplo anterior. Sin inercia, demoras, ruido ni perturbaciones, usá una referencia x_ref fija en metros, posición x(t) en metros y tiempo t en segundos. La diferencia inicial es e₀. Antes de calcular, dibujá qué esperás que ocurra al reducir a la mitad el error.</p>
 <ol>
 <li><strong>e(t) = x_ref − x(t)</strong>. Si la referencia es 3 m y partís de 2 m, e₀ = 1 m.</li>
@@ -1004,8 +1286,9 @@ finally:
 </tr>
 </tbody>
 </table>
+<p>Mirá primero la curva de arriba. Probablemente te cueste señalar dónde deja de bajar. El panel de abajo amplía la escala vertical sin cambiar el reloj. Buscá el cruce con la línea de tolerancia y comparalo con un cruce por cero.</p>
 <p><img alt="Error ideal continuo y cruce de la tolerancia de 2 cm, ampliado cerca del umbral" src="figuras/00-exponencial.svg" /></p>
-<p>En cada segundo queda aproximadamente el 36,8 % del error anterior. Desde 1 m el error se acerca a cero sin alcanzarlo en tiempo finito. Su límite, el <strong>error estacionario</strong>, es cero en este modelo.</p>
+<p>A los cuatro segundos, en el gráfico de arriba casi podrías confundir la curva con el eje. En el de abajo todavía se distinguen. En cada segundo queda aproximadamente el 36,8 % del error anterior. Desde 1 m el error se acerca a cero sin alcanzarlo en tiempo finito. Su límite, el <strong>error estacionario</strong>, es cero en este modelo.</p>
 <p>¿Qué pasa si aceptás una banda simétrica de radio ε = 0,02 m? Para |e₀| &gt; ε, imponé |e₀| exp(−Kp t) = ε. Dividí por |e₀|, aplicá ln y dividí por −Kp. El primer instante es <strong>t = ln(|e₀|/ε)/Kp = ln(50)/1 ≈ 3,912 s</strong>. Si ya estás en banda, t = 0. En una implementación discreta solo comprobás la condición cuando ejecutás la comparación.</p>
 <pre><code class="language-python">if abs(error) &lt;= 0.02:
     detener()
@@ -1013,9 +1296,9 @@ finally:
 <p>Esta prueba conceptual usa metros y acepta dos centímetros a ambos lados. Ordenar cero fuera de banda por no permitir retroceso, como en la primera ley unilateral, no acredita llegada.</p>
 </details>
 <details>
-<summary>💡 ¿Hace falta agregar algo para eliminar el error?</summary>
+<summary>¿Es acá donde entran las otras dos letras del PID?</summary>
 <p><strong>Estudiante —</strong> Me parece que ahora vamos a introducir las ganancias integrativa y derivativa.</p>
-<p>La intuición de mirar historia y tendencia es útil. Primero, ¿qué le falta resolver al modelo que acabás de analizar?</p>
+<p>Antes de agregar una acción más, probá nombrar el problema que querés resolver. ¿Te preocupa no llegar a cero en un tiempo finito o que, por mucho que esperes, siempre quede la misma distancia pendiente? Son preguntas distintas. Para elegir, miremos qué parte del viaje recuerda cada acción.</p>
 <table>
 <thead>
 <tr>
@@ -1046,8 +1329,9 @@ finally:
 </details>
 <h4>¿Puede un programa matemáticamente correcto volver inestable a un robot?</h4>
 <details>
-<summary>🔬 Una orden sostenida entre actualizaciones</summary>
-<p>Ahora el reloj avanza de a pasos. ¿Cuánto cambia la posición si sostenés una velocidad durante un período entero?</p>
+<summary>¿Qué hace el robot entre dos vueltas del programa?</summary>
+<p>En un modelo continuo, el robot podría consultar el error a cada instante. Ahora hacé de procesador. Leés la posición, calculás una velocidad, la enviás y, durante una décima de segundo, te dedicás a otra tarea. Vos dejaste de calcular. El robot siguió avanzando.</p>
+<p>¿Cuánto cambia su posición antes de que vuelvas a mirar?</p>
 <p>Usá una recta, referencia fija y una consigna de velocidad que el chasis adopta instantáneamente y mantiene hasta la orden siguiente. Permití invertir la marcha. Quitá saturación, umbral, inercia, ruido y retardos adicionales. Medís exactamente al actualizar. Al principio el período es constante. Este modelo <strong>difiere de la ley unilateral</strong>.</p>
 <table>
 <thead>
@@ -1152,41 +1436,57 @@ finally:
 </tr>
 </tbody>
 </table>
+<p>En cada columna del dibujo buscá el par de puntos que corresponde al mismo instante. Si sumás las dos alturas en metros, ¿qué número debería darte siempre?</p>
 <p><img alt="Seis pasos de control, posición en los instantes de cálculo y error restante" src="figuras/00-pasos.svg" /></p>
-<p>El índice 6 corresponde a 0,6 s. En cada paso corregís una décima del error que quedaba. ¿Qué fracción quedaría con otra ganancia?</p>
+<p>Si te da 3 m, encontraste una manera de controlar tus cuentas. La posición más lo que falta siempre recupera la referencia. La última fila calcula el punto de índice 6, a los 0,6 s. En cada paso corregimos una décima del error que quedaba. ¿Podríamos averiguar qué fracción queda sin calcular todas las posiciones intermedias?</p>
 </details>
+<p><a id="factor00"></a></p>
 <details>
-<summary>🧮 ¿De dónde aparece el término 1 − KpT?</summary>
-<p>Escribí la resta al final de un paso. Mantené los símbolos de la tabla anterior. El truco es identificar una cantidad que ya calculaste.</p>
+<summary>🧮 ¿De dónde salió el uno de 1 − KpT?</summary>
+<p>Hasta hace un momento teníamos una posición, una velocidad y un reloj. Si le preguntás a alguien cuánto error quedará después del próximo paso, quizás te conteste con una sola línea.</p>
+<p><strong>eₖ₊₁ = (1 − Kp · T) · eₖ</strong></p>
+<p>Esperá. ¿Dónde quedó la posición del robot? Y ese <strong>1</strong> que aparece al abrir el paréntesis, ¿de dónde salió?</p>
+<p>Vamos a reconstruirlo despacio. Si saltaste directamente a esta duda, x_ref es la posición fija de la cinta, xₖ es la posición actual y eₖ es lo que falta, todo en metros. Durante T segundos sostenemos la velocidad Kp · eₖ. El subíndice k + 1 quiere decir «la próxima vez que mire».</p>
 <ol>
-<li>Por definición, <strong>eₖ₊₁ = x_ref − xₖ₊₁</strong>.</li>
-<li>Sustituí toda la posición siguiente, incluidos los paréntesis. <strong>eₖ₊₁ = x_ref − (xₖ + Kp · eₖ · T)</strong>.</li>
-<li>El signo menos afecta a los dos sumandos. <strong>eₖ₊₁ = x_ref − xₖ − Kp · eₖ · T</strong>.</li>
+<li>Lo que queremos saber es cuánto faltará <strong>después</strong> de movernos. Por eso empezamos con la posición siguiente. <strong>eₖ₊₁ = x_ref − xₖ₊₁</strong>.</li>
+<li>Todavía no la medimos, pero sabemos cómo calcularla. Sumamos a la posición actual lo que avanzamos durante el paso. Sustituí el conjunto entero. <strong>eₖ₊₁ = x_ref − (xₖ + Kp · eₖ · T)</strong>.</li>
+<li>Ahora abrí el paréntesis. Estamos restando la posición de partida y también el avance. Si el robot avanza hacia la cinta, tiene que faltarle menos. <strong>eₖ₊₁ = x_ref − xₖ − Kp · eₖ · T</strong>.</li>
 <li>
-<p>Agrupá los dos primeros términos. <strong>eₖ₊₁ = (x_ref − xₖ) − Kp · eₖ · T</strong>.</p>
+<p>Juntá las dos posiciones. Todavía no hicimos ninguna cuenta nueva. <strong>eₖ₊₁ = (x_ref − xₖ) − Kp · eₖ · T</strong>.</p>
 <blockquote>
-<p>Reconocé la misma resta que hiciste al comenzar. <strong>x_ref − xₖ = eₖ</strong>.</p>
+<p>Tapá con el dedo el último producto. ¿Reconocés la resta que queda? <strong>x_ref − xₖ = eₖ</strong>. Es el error que tenías cuando empezó el paso.</p>
 </blockquote>
 </li>
 <li>
-<p>Reemplazá solo ese grupo. <strong>eₖ₊₁ = eₖ − Kp · eₖ · T</strong>.</p>
+<p>Reemplazá esa resta por su nombre. <strong>eₖ₊₁ = eₖ − Kp · eₖ · T</strong>. Ahora sí podemos hablar exclusivamente de errores.</p>
 </li>
-<li>El primer eₖ equivale a 1 · eₖ. En el segundo término también está eₖ. Sacalo como factor común. <strong>eₖ₊₁ = eₖ · (1 − Kp · T)</strong>.</li>
+<li>Mirá el primer eₖ. También lo podrías escribir como <strong>1 · eₖ</strong>. Ahí estaba el uno. Como el segundo término también contiene eₖ, podemos sacarlo como factor común. <strong>eₖ₊₁ = eₖ · (1 − Kp · T)</strong>.</li>
 <li>El orden de los factores no altera el producto. <strong>eₖ₊₁ = (1 − Kp · T) · eₖ</strong>.</li>
 </ol>
-<p>El 1 representa todo el error actual. Le restás la fracción corregida en el paso. KpT tiene unidades s⁻¹ × s = 1, de modo que podés restarlo de 1. El resultado sigue multiplicando metros.</p>
+<p>Volvamos a mirar el robot. El <strong>1</strong> representa la totalidad de lo que faltaba al comenzar ese intervalo. <strong>KpT</strong> expresa qué proporción de ese error intentamos corregir antes de volver a medir. La diferencia dice cuánto queda, con su signo. KpT tiene unidades s⁻¹ × s = 1. Podemos restarlo de uno y, al multiplicar por eₖ, volvemos a tener metros.</p>
+<p>Con la ganancia anterior, 1 × 0,1 = 0,1. Corregíamos el 10 % y quedaba el 90 %. ¿Y si en una sola actualización intentáramos corregir el <strong>150 %</strong> de lo que falta? Marcá en el piso imaginario de qué lado de la cinta esperás encontrar al robot.</p>
 <p><strong>Comprobación por dos caminos.</strong> Usá x_ref = 3 m, xₖ = 2 m, eₖ = 1 m, Kp = 15 s⁻¹ y T = 0,1 s.</p>
 <ul>
 <li>Desde la posición, vₖ = 15 × 1 = 15 m/s. Entonces xₖ₊₁ = 2 + 15 × 0,1 = <strong>3,5 m</strong> y eₖ₊₁ = 3 − 3,5 = <strong>−0,5 m</strong>.</li>
 <li>Desde el error, eₖ₊₁ = (1 − 15 × 0,1) × 1 = <strong>−0,5 m</strong>. Despejá la posición, xₖ₊₁ = 3 − (−0,5) = <strong>3,5 m</strong>.</li>
 </ul>
-<p>La velocidad grande es consecuencia de omitir los límites del actuador. El signo indica que cruzaste la meta. ¿Qué sucede en el paso siguiente?</p>
+<p>Si tus dos cuentas no coinciden, comprobá primero que 100 ms sean 0,1 s y después revisá el signo delante del paréntesis del paso 2. Esa velocidad tan alta aparece porque le quitamos los límites al actuador. Ahora el signo negativo nos ubica medio metro del otro lado de la cinta. Cuando invierta la marcha, ¿hasta dónde volverá?</p>
 </details>
-<p><strong>Predicción opcional.</strong> Con Kp = 15 s⁻¹ y T = 0,1 s, elegí antes de mirar la serie. A. Divergencia. B. Oscilación amortiguada. C. Oscilación sostenida. D. Detención en 3,5 m.</p>
+<p>En este ensayo ideal permitimos la marcha atrás y quitamos la saturación, la tolerancia y las demoras. Cada 100 ms actualizamos la velocidad en proporción al error y la mantenemos hasta la próxima decisión. La meta está en 3 m. Desde 2 m, con Kp = 15 s⁻¹, el primer pedido es de 15 m/s durante 0,1 s. En el papel terminamos ese paso en 3,5 m.</p>
+<p>¿Qué ocurrirá cuando el controlador vuelva a calcular?</p>
+<ul>
+<li>A. Cada vez se aleja más (divergencia).</li>
+<li>B. Va y viene cada vez menos (oscilación amortiguada).</li>
+<li>C. Repite el mismo vaivén (oscilación sostenida).</li>
+<li>D. Se detiene en 3,5 m.</li>
+</ul>
+<p><strong>Estudiante —</strong> Creo que oscilará indefinidamente con la misma amplitud.</p>
+<p>Desde 3,5 m solo nos separa medio metro de la cinta. Al volver, la velocidad pedida también se reduce a la mitad. Llegamos a 2,75 m. La predicción acertó en el cambio de sentido. Para repetir la amplitud tendríamos que corregir el doble de lo que falta en cada paso.</p>
 <details>
 <summary>💡 ¿Alcanza con cambiar de signo para repetir la misma amplitud?</summary>
-<p><strong>Estudiante —</strong> Creo que oscilará indefinidamente con la misma amplitud.</p>
-<p>Acertaste al prever el cambio de lado. Probá multiplicar cada error por 1 − 15 × 0,1 = −0,5, con referencia 3 m y error inicial 1 m.</p>
+<p>En esa predicción hay dos ideas. El robot va a cruzar la cinta y, cuando vuelva, va a alejarse tanto como antes. El primer cruce ya ocurrió. Para poner a prueba la segunda, hagamos solo dos pasos desde x₀ = 2 m.</p>
+<p>El factor es 1 − 15 × 0,1 = −0,5. Al principio falta 1 m, de modo que e₁ = −0,5 × 1 m = <strong>−0,5 m</strong>. Ya estamos en 3,5 m. Ahora el controlador ve medio metro de exceso. ¿Le pediría al motor la misma rapidez que al salir?</p>
+<p>En el regreso, e₂ = (−0,5) × (−0,5 m) = <strong>+0,25 m</strong>. Estamos en 2,75 m. Volvimos al lado de partida. Si hubiéramos recuperado la amplitud inicial, estaríamos otra vez en 2 m. Seguí solamente la columna de magnitudes en la tabla.</p>
 <table>
 <thead>
 <tr>
@@ -1235,15 +1535,17 @@ finally:
 </tr>
 </tbody>
 </table>
-<p>La respuesta es <strong>B</strong>. Cada actualización invierte el signo y reduce la magnitud a la mitad. La posibilidad de invertir la marcha es decisiva. El algoritmo unilateral de esta etapa habría pedido cero al pasarse.</p>
+<p>En cada actualización quedamos del otro lado, a la mitad de la distancia anterior. Es la opción <strong>B</strong>. Si en tu hoja aparece la opción D, revisá qué regla de marcha atrás elegiste. El algoritmo unilateral de la primera aproximación habría pedido cero al pasarse.</p>
+<p>La oscilación sostenida que anticipó el estudiante sigue siendo posible. Para conseguirla, ¿qué tendría que hacer el factor con el signo del error y qué tendría que hacer con su magnitud?</p>
 </details>
 <details>
-<summary>¿Qué ganancia produciría la oscilación sostenida que habías anticipado?</summary>
-<p><strong>Respuesta del estudiante, expresada en unidades del modelo — 20 s⁻¹.</strong></p>
+<summary>¿Qué ganancia sostiene el vaivén sin perder amplitud a 10 Hz?</summary>
+<p><strong>Estudiante —</strong> Con un período de 0,1 s, la ganancia tendría que ser 20 s⁻¹.</p>
 <p>Para cambiar de lado sin cambiar la magnitud necesitás multiplicar por −1. Con T = 0,1 s planteá 1 − Kp · 0,1 = −1. Restá 1, queda −Kp · 0,1 = −2. Cambiá ambos signos y dividí por 0,1 s. Así Kp = 2 / 0,1 s = 20 s⁻¹. Desde e₀ = 1 m se alternan +1 y −1 m, posiciones 2 y 4 m. No hay amortiguación.</p>
 </details>
 <details>
 <summary>🧮 ¿Cómo predecís el error después de muchos pasos?</summary>
+<p>Si ya hiciste tres filas de la tabla a mano, probablemente estés pensando que podrías saltar directamente a la fila cien. Hagámoslo sin perder de vista el signo.</p>
 <p>En este apartado <strong>a es un factor sin unidades</strong>, distinto de la aceleración del frenado. Para Kp y T constantes, llamá a = 1 − KpT. La regla eₖ₊₁ = a · eₖ produce una progresión geométrica, una sucesión en la que cada valor es el anterior multiplicado por un factor fijo.</p>
 <ul>
 <li>e₁ = a · e₀.</li>
@@ -1290,12 +1592,14 @@ finally:
 </tr>
 </tbody>
 </table>
+<p>Antes de mirar el último punto, buscá k = 2 en los paneles de a = 0,5 y a = −0,5. ¿Cómo puede ser que coincidan si los movimientos eran tan distintos?</p>
 <p><img alt="Muestras separadas por régimen para error inicial de 1 m, con escala propia para la divergencia" src="figuras/00-regimenes.svg" /></p>
-<p>Compará los puntos en k = 2 antes de mirar el último. Una gráfica con escala común ocultaría la caída de los casos convergentes.</p>
+<p>Dos cambios de signo nos devuelven al mismo lado. En ambos casos queda un cuarto del error inicial. Ahora mirá el panel de a = −2. Para que entre el último punto hubo que cambiar la escala vertical. Si usáramos esa escala en todos, casi no veríamos la diferencia entre acercarse despacio y llegar de un solo paso.</p>
 </details>
 <details>
 <summary>🧮 ¿De dónde sale el número 2?</summary>
-<p>Queremos que el error tienda a cero para cualquier estado inicial. En una progresión geométrica eso exige que el módulo del factor sea menor que uno. Seguí las dos desigualdades a la vez.</p>
+<p>Hasta ahora fuimos probando ganancias. Si tuvieras que decidir cuáles vale la pena ensayar, ¿podrías dibujar de antemano el intervalo que sirve?</p>
+<p>Para que el error tienda a cero desde cualquier posición inicial, cada multiplicación por el mismo factor tiene que achicar su magnitud. Escribamos esa condición y sigamos las dos desigualdades a la vez.</p>
 <ol>
 <li><strong>|a| &lt; 1</strong> exige <strong>|1 − KpT| &lt; 1</strong> al sustituir el factor.</li>
 <li>Estar a menos de una unidad de cero significa <strong>−1 &lt; 1 − KpT &lt; 1</strong>.</li>
@@ -1305,13 +1609,26 @@ finally:
 <li>Dividí por el período positivo T en segundos. <strong>0 &lt; Kp &lt; 2/T</strong>. Como f = 1/T en Hz, <strong>0 &lt; Kp &lt; 2f</strong>, con Kp en s⁻¹.</li>
 </ol>
 <p>A 10 Hz el extremo es 20 s⁻¹. En el extremo hay oscilación sostenida para error inicial no nulo. Con Kp &gt; 2f el error no nulo diverge. Solo vale para esta dinámica ideal de posición con velocidad sostenida entre instantes.</p>
+<p>Quizás recuerdes el dibujo del círculo unitario de alguna materia de señales y sistemas, aunque la demostración haya quedado lejos. Podemos entender qué tiene que ver con el robot dibujando en el eje real el factor que multiplica al error en cada paso. Con T = 0,1 s, las ganancias de 15 y 20 s⁻¹ dan −0,5 y −1. ¿Dónde cae cada punto?</p>
 <p><img alt="Plano Z con círculo de radio uno y factores reales dentro, sobre y fuera del círculo" src="figuras/00-polos.svg" /></p>
-<p>Si conocés la transformada Z, al transformar la recurrencia unilateral aparece z(E(z) − e₀) = aE(z), donde E representa la sucesión de errores y z es complejo y adimensional. Agrupá (z − a)E(z) = ze₀. El modo de la actualización tiene polo z = a. Para a = −0,5 está dentro del círculo unitario. En a = 0 el estado se borra en un paso y la expresión de E se simplifica. En sistemas de mayor orden puede haber varios modos. No extrapoles el límite 2f a otra planta ni a un PID.</p>
+<p>La distancia al origen mide cuánto queda de cada metro de error al cabo de un paso. El primer punto está adentro del círculo y conserva medio metro. El segundo está en el borde y conserva el metro entero, aunque cambie de lado. Para leer este dibujo alcanza con conocer el factor.</p>
 </details>
 <details>
-<summary>🌐 ¿Qué frecuencia elegirías para Kp = 15 s⁻¹? ¿Usarías Nyquist?</summary>
+<summary>¿Cómo reaparece el factor del error en la transformada Z?</summary>
+<p>En el modelo ideal con período fijo, <strong>eₖ₊₁ = a · eₖ</strong>, donde a = 1 − KpT. Queremos reconocer ese mismo a en el plano complejo.</p>
+<p>La transformada Z unilateral reúne los errores a partir del instante cero en una serie. Con z complejo y adimensional, <strong>E(z) = e₀ + e₁/z + e₂/z² + …</strong> donde la serie converge. Si medimos el error en metros, cada término conserva esa unidad.</p>
+<p>Para empezar por e₁, quitamos e₀. Queda e₁/z + e₂/z² + … Multiplicar por z devuelve el primer término a su lugar. Así, <strong>z(E(z) − e₀) = e₁ + e₂/z + …</strong>.</p>
+<p>Cada error de la derecha es el anterior multiplicado por el factor a. Por eso esa serie vale <strong>a · E(z)</strong>. Al distribuir y juntar los términos con E(z) queda <strong>(z − a)E(z) = ze₀</strong>. Finalmente, <strong>E(z) = ze₀/(z − a)</strong>.</p>
+<p>Con e₀ = 1 m y a = −0,5, el denominador se anula en z = −0,5. Ese polo está dentro del círculo unitario. Si a = 0, el factor z se cancela y queda E(z) = e₀. Solo el error inicial puede ser distinto de cero. En sistemas de mayor orden puede haber varios modos. El límite Kp &lt; 2f que dedujimos para esta planta ideal no se traslada sin más a otra planta o a un PID.</p>
+</details>
+<p>Para Kp = 15 s⁻¹, ¿qué frecuencia de actualización evitaría que crezca el vaivén y permitiría que se apague?</p>
 <p><strong>Estudiante —</strong> La frecuencia debe ser mayor que 7,5 Hz. Por Nyquist deberíamos dejar un margen.</p>
-<p>El valor es correcto. De Kp &lt; 2f dividí por 2 y obtenés <strong>f &gt; Kp/2 = 7,5 Hz</strong>. En 7,5 Hz el factor es −1. Conviene dejar margen ante variaciones de período y dinámica omitida. Revisemos de dónde sale cada criterio.</p>
+<p>El valor de 7,5 Hz sí marca el límite para este modelo. Si el controlador corrige en un paso el doble del error, queda igual de lejos del lado opuesto. De ahí sale ese dos, independientemente del teorema de muestreo de Nyquist-Shannon.</p>
+<details>
+<summary>¿Estoy confundiendo esto con Nyquist?</summary>
+<p>Tiene sentido que te suene familiar. Tenemos una frecuencia, acaba de aparecer un dos y seguramente ya viste esa pareja en señales y sistemas. Probemos reconstruir el origen de ese dos antes de ponerle nombre.</p>
+<p>En un extremo, el error queda igual, con factor +1. En el otro queda igual de grande pero invertido, con factor −1. Para ir de +1 a −1 en la expresión 1 − KpT hay que restar <strong>dos unidades</strong>. De ahí sale el 2. Para converger necesitamos 0 &lt; KpT &lt; 2. Como T = 1/f, con f positiva, Kp &lt; 2f. Dividí por dos y queda <strong>f &gt; Kp/2 = 7,5 Hz</strong> para Kp = 15 s⁻¹. Justo a 7,5 Hz la oscilación se sostiene.</p>
+<p>El valor y la idea de dejar margen ante variaciones de período y dinámica omitida se sostienen. Para decidir qué argumento los justifica, fijate qué pregunta contesta cada criterio.</p>
 <table>
 <thead>
 <tr>
@@ -1337,17 +1654,19 @@ finally:
 <p>Una IMU que adquiere a 200 Hz no hace que el controlador ejecute a 200 Hz. ¿Qué pasa si tampoco ejecuta a intervalos regulares?</p>
 </details>
 <p><a id="digital00"></a></p>
-<h4>Control · ¿Alcanza con una buena frecuencia media?</h4>
+<h4>Control · ¿Qué pasa si mi computadora se vuelve más lenta?</h4>
+<p>En una simulación, el robot cruza la marca un par de veces y se va acomodando. Agregás una cámara, después el procesamiento de imágenes y por último una ventana para ver el recorrido. En el siguiente ensayo, una de las oscilaciones crece en vez de achicarse. No tocaste una sola línea del controlador.</p>
+<p>¿Qué compararías entre las dos corridas? Volvé por un momento a aquella aceleración que la IMU no llegó a registrar. En ese caso importaba cuándo mirábamos. Ahora importa también durante cuánto tiempo dejamos actuar la última orden.</p>
 <details>
-<summary>🔬 Jitter y períodos variables — ¿qué mirarías en este registro?</summary>
-<p>Registro <strong>hipotético</strong> de intervalos de actualización del controlador, distinto de la medición real de recepción de la etapa 11.</p>
+<summary>¿Qué puede esconder una media de 10 Hz?</summary>
+<p>La escena de la cámara es hipotética. Según cómo se repartan los recursos, la nueva tarea podría demorar el cálculo o no afectarlo en absoluto. Para poner a prueba la sospecha, anotemos el instante de cada <strong>ejecución del controlador</strong>. Este registro ilustrativo mide algo distinto de las recepciones reales que vimos en la etapa 11.</p>
 <pre><code class="language-text">average rate: 10 Hz
 min: 0.080 s
 max: 0.160 s
 std dev: 0.025 s
 </code></pre>
 <p><strong>Estudiante —</strong> Con 10 Hz y una frecuencia que no caiga por debajo de 8 Hz estaríamos bien.</p>
-<p>El razonamiento impone una condición adicional. A 8 Hz cada período dura 1/8 s = 125 ms. La ventana incluye 160 ms, equivalentes a 1/0,160 = <strong>6,25 Hz</strong> para ese intervalo. La media de 10 Hz corresponde a un período medio de 100 ms. La desviación estándar, 25 ms, describe la dispersión. El máximo observado no garantiza el peor caso futuro.</p>
+<p>¿Llegó a cumplirse tu condición? A 8 Hz un período dura 1/8 s = 125 ms. En el registro hay uno de 160 ms. Durante ese paso el ritmo equivalente cayó a 1/0,160 = <strong>6,25 Hz</strong>. La media de 10 Hz corresponde a un período medio de 100 ms y la desviación estándar de 25 ms describe la dispersión. Esa variación de los intervalos es el <em>jitter</em>. El intervalo más largo que vimos tampoco nos dice cuánto podría durar el próximo.</p>
 <p>Mantengamos el modelo ideal de velocidad constante entre decisiones y medición actual en cada decisión. Reemplazá T por la duración real Tₖ en segundos. De xₖ₊₁ = xₖ + Kp · eₖ · Tₖ, al restar de la referencia fija queda <strong>eₖ₊₁ = (1 − Kp · Tₖ) · eₖ</strong>.</p>
 <p>Con Kp = 15 s⁻¹ los factores son 1 − 15 × 0,080 = −0,2, 1 − 15 × 0,100 = −0,5 y <strong>1 − 15 × 0,160 = −1,4</strong>. Cada paso tiene ahora su propio factor aₖ. Sustituí e₁ = a₀e₀ en e₂ = a₁e₁. Obtenés e₂ = a₁a₀e₀. Tras n pasos, <strong>eₙ = e₀ · ∏ (1 − Kp · Tₖ)</strong>, multiplicando desde k = 0 hasta n − 1.</p>
 <p>Usá otra serie breve para aislar un atraso. No intenta reproducir las estadísticas de la ventana anterior.</p>
@@ -1387,14 +1706,54 @@ std dev: 0.025 s
 </tr>
 </tbody>
 </table>
+<p>Alineá la barra más alta con el punto de abajo. Compará la distancia del punto a la línea de cero con la del punto anterior y la del siguiente.</p>
 <p><img alt="Un intervalo de 160 ms amplifica el error localmente entre pasos de 100 ms" src="figuras/00-jitter.svg" /></p>
 <p>En el paso largo la magnitud crece de 0,25 a 0,35 m. El producto total aún reduce el error. Una amplificación aislada no prueba divergencia y cinco pasos tampoco prueban convergencia futura.</p>
-<p>Una garantía suficiente de contracción uniforme es encontrar un mismo número 0 ≤ q &lt; 1 tal que <strong>|1 − KpTₖ| ≤ q</strong> en todos los pasos. Al multiplicar las cotas, |eₙ| ≤ qⁿ|e₀| tiende a cero. Por ejemplo, si garantizás entre 80 y 125 ms, los extremos dan −0,2 y −0,875 y sirve q = 0,875. Es conservador. Repetir factores −1,4 y −0,5 también converge porque cada par multiplica por 0,7. No supongas este modelo si se reutilizan mediciones atrasadas.</p>
 </details>
 <details>
-<summary>⚙️ ¿Qué ejecuta el control si el sensor se calla?</summary>
+<summary>¿Cómo garantizar que el error se achique sin ensayar todos los períodos?</summary>
+<p>Cien recorridos satisfactorios todavía dejan abierta la posibilidad de que mañana el programa se ejecute con otra distribución de tiempos. Supongamos que conseguimos acotar <strong>todos</strong> los intervalos entre 80 y 125 ms. Es una nueva hipótesis. Un intervalo de 160 ms quedaría afuera.</p>
+<p>En el modelo ideal con medición actual, velocidad sostenida y Kp = 15 s⁻¹, cada error se multiplica por 1 − KpTₖ. Con Tₖ en segundos, los extremos dan 1 − 15 × 0,080 = −0,20 y 1 − 15 × 0,125 = −0,875. Como el factor varía linealmente, entre esos extremos su magnitud nunca supera 0,875.</p>
+<p>En el peor caso nos queda el 87,5 % de la magnitud anterior. Si empezamos a un metro, incluso una racha de los peores pasos da estas distancias a la cinta.</p>
+<table>
+<thead>
+<tr>
+<th>Actualización</th>
+<th style="text-align: right;">Magnitud máxima del error (m, redondeada)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td style="text-align: right;">1,000</td>
+</tr>
+<tr>
+<td>1</td>
+<td style="text-align: right;">0,875</td>
+</tr>
+<tr>
+<td>2</td>
+<td style="text-align: right;">0,766</td>
+</tr>
+<tr>
+<td>3</td>
+<td style="text-align: right;">0,670</td>
+</tr>
+<tr>
+<td>4</td>
+<td style="text-align: right;">0,586</td>
+</tr>
+</tbody>
+</table>
+<p>Llamemos <strong>q</strong> al límite común que acabamos de encontrar. Si <strong>|1 − KpTₖ| ≤ q</strong> en cada paso, después de dos multiplicaciones queda a lo sumo q² veces el error inicial en magnitud. Después de n pasos, <strong>|eₙ| ≤ qⁿ|e₀|</strong>. Con un mismo 0 ≤ q &lt; 1, esa cota tiende a cero. Esta garantía se llama <em>contracción uniforme</em>.</p>
+<p>Es suficiente, aunque hay otros caminos para converger. Al alternar −1,4 y −0,5, un paso amplifica el error y el siguiente lo reduce. Cada par multiplica por 0,7. El razonamiento cambia si el controlador reutiliza mediciones atrasadas.</p>
+</details>
+<details>
+<summary>Si dejan de llegar mensajes, ¿quién mira el reloj?</summary>
+<p>¿Te acordás del <em>timeout</em> que apareció en el primer programa con LiDAR? Podíamos tener un plazo muy razonable y quedarnos atrapados esperando una lectura. Ahora tenemos que elegir <strong>qué hace que se ejecute</strong> la función que comprueba ese plazo.</p>
 <p>Elegí A, B o C. En A cada mensaje dispara una función de respuesta (<em>callback</em>). En B un temporizador vuelve a calcular con la última lectura disponible. En C el cálculo periódico también comprueba la antigüedad de la última medición válida.</p>
 <p><strong>Estudiante —</strong> Elegiría A manteniendo un período de 100 ms o menos. B me preocupa porque podría operar con datos viejos. C me parece demasiado brusco.</p>
+<p>En el dibujo, tapá los puntos posteriores a 300 ms. ¿Con qué dato trabaja cada alternativa en ese momento? Si alguna no ejecuta nada, dejá ese lugar en blanco.</p>
 <p><img alt="Durante un silencio desaparecen los eventos de entrada mientras siguen venciendo los temporizadores de B y C" src="figuras/00-eventos.svg" /></p>
 <p>A reacciona al evento y puede aprovechar datos recién llegados. El publicador no garantiza el momento de ejecución del callback. Si desaparece el flujo, ese callback deja de revisar incluso su propio plazo. B permite elegir el ritmo de decisión pero puede repetir indefinidamente el mismo dato. C permite decidir qué hacer ante pérdida de frescura. Detectar tarde y frenar bruscamente son decisiones diferentes.</p>
 <p>En el dibujo, el reloj arranca en 0 ms y la última medición antes del hueco corresponde a 100 ms. A los 300 ms tiene 200 ms de edad. El límite ilustrativo de 150 ms permite marcarla como vieja. Es un ejemplo de escritorio, sin valor universal.</p>
@@ -1403,14 +1762,16 @@ std dev: 0.025 s
 <li><strong>Latencia</strong> puede medirse de adquisición a recepción. La <strong>edad</strong> al decidir incluye también las esperas posteriores.</li>
 <li>Un <strong>deadline</strong> es un plazo comprometido. Distinguí el plazo de ejecución del cálculo del intervalo esperado de actualizaciones en QoS de DDS. Una notificación de incumplimiento por sí sola no frena nada.</li>
 </ul>
+<p>Vamos a combinar las ideas. Buscá en la figura las dos propuestas que llegan al árbitro. Después contá cuántas flechas salen de él hacia el motor.</p>
 <p><img alt="Controlador y vigilancia independiente envían propuestas al árbitro, único emisor hacia la actuación local" src="figuras/00-vigilancia.svg" /></p>
 <p>En una arquitectura híbrida el callback actualiza una copia coherente del estado y el temporizador calcula. Un vigilante independiente (<em>watchdog</em>) controla la vigencia de datos y comandos. El árbitro selecciona entre orden normal y pedido de parada controlada según prioridades y vencimientos. Solo su salida manda al actuador. La protección local debe contemplar también el silencio del árbitro. La independencia real depende de qué recursos comparten. Un supervisor de software no equivale a una función de seguridad certificada.</p>
 </details>
 <p><a id="instrumentos00"></a></p>
 <h4>Instrumentación · ¿Llegó otro mensaje o hay una medición nueva?</h4>
+<p>Cada 100 ms parpadea el indicador de recepción. La pantalla sigue marcando 3,80 m. Sabemos cuándo llegó el último mensaje. ¿Qué sabemos del instante en que el instrumento hizo la medición?</p>
 <details>
-<summary>🔍 Cinco explicaciones para una pantalla que no cambia</summary>
-<p>En una pantalla SCADA ves 3,80 m cada 100 ms. ¿Qué mirarías antes de declarar una falla?</p>
+<summary>¿Por qué la pantalla sigue marcando 3,80 m?</summary>
+<p>En el sistema de supervisión (SCADA) el indicador de recepción parpadea y la cifra no cambia. Antes de reiniciar el sensor, anotá una explicación en la que esté funcionando bien y otra en la que haya una falla.</p>
 <table>
 <thead>
 <tr>
@@ -1451,9 +1812,8 @@ std dev: 0.025 s
 <p>Con sellos comparables en segundos, llamá tₐ al instante de adquisición, tᵣ a la recepción y tᵤ al uso. Si tₐ = 2,00, tᵣ = 2,03 y tᵤ = 2,10, la latencia hasta recepción es tᵣ − tₐ = 0,03 s. La edad es tᵤ − tₐ = (tᵤ − tᵣ) + (tᵣ − tₐ) = 0,07 + 0,03 = 0,10 s.</p>
 <p>La cabecera <a href="https://github.com/ros2/common_interfaces/blob/humble/std_msgs/msg/Header.msg">std_msgs/msg/Header</a> incluye <code>stamp</code> y <code>frame_id</code>. Acordá si el sello representa adquisición o publicación y qué reloj usa. No restes directamente tiempo simulado y reloj monotónico local. Un emisor puede volver a sellar una lectura vieja con la hora actual. Pose de TurtleSim carece de cabecera. Con su recepción local solo podés medir cuánto pasó desde que la recibiste.</p>
 </details>
-<details>
-<summary>🔬 ¿Cuál de los dos instrumentos falla?</summary>
-<p>En esta traza sintética el encoder ya está convertido a posición odométrica. El LiDAR informa distancia a la pared. Señalá la primera discrepancia.</p>
+<p><strong>¿Cuál de los dos instrumentos falla?</strong>
+En este registro simulado de medio segundo, el giro de la rueda ya está convertido a posición odométrica. El LiDAR sigue dando alcance hasta la pared. ¿En qué fila empiezan a discrepar?</p>
 <table>
 <thead>
 <tr>
@@ -1495,17 +1855,22 @@ std dev: 0.025 s
 </tr>
 </tbody>
 </table>
-</details>
+<p><strong>Estudiante —</strong> Se congeló el LiDAR o la rueda está resbalando.</p>
 <details>
 <summary>💡 ¿Qué podés afirmar a los 300 ms?</summary>
-<p><strong>Estudiante —</strong> Se congeló el LiDAR o la rueda está resbalando.</p>
-<p>Es una buena pareja de hipótesis. Hasta 200 ms el alcance cae lo que crece la odometría. A los 300 ms dejan de concordar. Verlo es <strong>detección</strong>. Distinguir qué fuente, supuesto o mecanismo explica la diferencia es <strong>aislamiento</strong>. Juntos forman FDI (<em>Fault Detection and Isolation</em>). Para aislar, contrastá tiempos y una tercera referencia. <strong>Recuperar</strong> exige restablecer una estimación confiable, comprobar su coherencia y decidir si corresponde reanudar. Dos señales discrepantes por sí solas no identifican al culpable.</p>
+<p>Hasta 200 ms el alcance cae lo que crece la odometría. A los 300 ms se rompe esa relación. Si tuvieras que escribir una alarma en ese instante, «las mediciones discrepan» sería defendible. «LiDAR averiado» todavía sería una apuesta.</p>
+<p>Advertir el desacuerdo es <strong>detección</strong>. Distinguir qué fuente, supuesto o mecanismo lo explica es <strong>aislamiento</strong>. Juntos forman FDI (<em>Fault Detection and Isolation</em>). Para aislar la causa, contrastá tiempos y una tercera referencia. <strong>Recuperar</strong> exige restablecer una estimación confiable, comprobar su coherencia y decidir si corresponde reanudar. ¿Cómo pondrías un número a la discrepancia para seguirla en el tiempo?</p>
 </details>
-<details>
-<summary>🧮 ¿No está al revés el cálculo del delta del LiDAR?</summary>
+<p>Las dos hipótesis explican la discrepancia. Para darle un valor en metros, volvemos a la resta del primer programa. El encoder crece y la distancia a la pared disminuye.</p>
 <p><strong>Estudiante —</strong> ¿No está al revés el cálculo del delta del LiDAR?</p>
-<p>Conservá siempre «actual menos inicial». Marcá x positiva hacia la pared y el origen en el piso. Tomá como punto del robot el sensor, con rumbo perpendicular constante, sin cambiar de blanco. Todas las longitudes están en metros.</p>
+<p>La variación del alcance se calcula como valor final menos inicial. Sale negativa porque nos acercamos a la pared. Para expresar el avance positivo del robot cambiamos el signo de esa variación.</p>
+<details>
+<summary>¿Por qué el LiDAR parece estar al revés?</summary>
+<p>Volvé al primer programa con la pared. Para saber cuánto habíamos avanzado escribimos <code>distancia_inicial - distancia_actual</code>. Pero cuando aprendimos a calcular una variación, ¿no era siempre el valor final menos el inicial?</p>
+<p>Antes de tocar el código, dibujá el robot y la pared sobre una recta. Elegí como sentido positivo el que lleva al robot hacia la pared. Mové el sensor un poco a la derecha. ¿Qué le pasa a su posición? ¿Y a la longitud del haz?</p>
+<p>En la figura, leé primero los números del eje de abajo y después los de las flechas que llegan a la pared. Usamos metros, el piso como referencia y el sensor como punto del robot. El haz se mantiene perpendicular a la misma pared fija.</p>
 <p><img alt="Eje x hacia la derecha, posiciones 1 y 1,2 m con alcances 4 y 3,8 m hasta una pared en 5 m" src="figuras/00-signos.svg" /></p>
+<p>La posición aumenta de 1 a 1,2 m. Al mismo tiempo el alcance baja de 4 a 3,8 m. Las dos sumas dan 5 m. Ahí está la pista. Habíamos usado la palabra «distancia» para dos cosas distintas, el avance del robot y el espacio que queda hasta la pared.</p>
 <p>En cada instante <strong>x_robot + d_lidar = x_pared</strong>. Restá la igualdad inicial de la final. A la derecha, la misma posición fija menos sí misma da cero. A la izquierda queda (x_actual − x_inicial) + (d_actual − d_inicial) = 0. Por eso <strong>Δx_robot + Δd_lidar = 0</strong>, es decir <strong>Δx_robot = −Δd_lidar</strong>. El signo menos aparece al convertir alcance en avance.</p>
 <pre><code class="language-python">encoder_inicial, encoder_actual = 1.00, 1.50
 lidar_inicial, lidar_actual = 4.00, 3.80
@@ -1609,17 +1974,20 @@ print(round(residuo, 2))
 </tr>
 </tbody>
 </table>
+<p>Tapá la curva azul y fijate qué diagnóstico harías a los 600 ms. Después destapala. ¿Qué parte del viaje habrías olvidado?</p>
 <p><img alt="Después de 500 ms el residuo incremental vuelve a cero y el acumulado permanece en 0,30 m" src="figuras/00-residuos.svg" /></p>
 <p>A 600 ms, el alcance bajó de 3,80 a 3,70 m. El residuo del paso es 0,10 − (−(3,70 − 3,80)) = 0 m. El acumulado conserva 0,60 − 0,30 = 0,30 m. Al sumar incrementos se cancelan los términos intermedios. El acumulado conserva la historia y el incremental localiza cambios recientes, aunque las diferencias pueden resaltar ruido. Un desfase de relojes o de marcos también crea residuos.</p>
 </details>
+<p>En una simulación podríamos buscar una tercera opinión. Una IMU en régimen uniforme puede dar la misma aceleración horizontal que una en reposo. ¿Qué información aportaría observar un cambio de velocidad?</p>
+<p><strong>Estudiante —</strong> Podríamos frenar o invertir el motor para detectar la aceleración.</p>
 <details>
-<summary>🔬 ¿Podría una IMU desempatar? Solo experimento mental</summary>
+<summary>¿Puede la IMU desempatar si volvemos a mirar el arranque?</summary>
 <p><strong>Estudiante —</strong> La IMU detecta aceleraciones. Si estamos detenidos o en MRU, no hay diferencia.</p>
 <p>Con gravedad compensada y sin giro, una instantánea de aceleración horizontal nula es compatible con reposo y movimiento rectilíneo uniforme. En régimen permanente pueden repetirse esas observaciones. El historial del arranque, si se capturó bien, ofrece información adicional. ¿Cómo harías que dos hipótesis predigan señales diferentes?</p>
 </details>
 <details>
 <summary>🔬 ¿Qué pasaría si cambiáramos deliberadamente la entrada?</summary>
-<p><strong>Estudiante —</strong> Podríamos frenar o invertir el motor para detectar la aceleración.</p>
+<p>Hasta ahora esperábamos que el movimiento nos diera alguna pista. La propuesta cambia quién elige el momento de observar. Vamos a discutirla únicamente en papel.</p>
 <p>La idea de elegir una entrada que haga más fácil distinguir modelos se llama <strong>diagnóstico activo de fallas</strong> (<em>Active Fault Diagnosis</em>, AFD). En una simulación ideal, una desaceleración controlada del chasis en marcha produce un transitorio que no esperarías si siguiera inmóvil y desacoplado de las ruedas. Esa entrada deliberada es una excitación del sistema. Compará las predicciones con el historial, sin ejecutar maniobras físicas.</p>
 <p>Recuperar adherencia puede producir un tirón. Una pendiente, ruido, orientación mal estimada o la dinámica del actuador también alteran la lectura. Ni un pico ni su ausencia aíslan por sí solos una falla. ¿Qué velocidad inicial estás suponiendo?</p>
 </details>
@@ -1657,30 +2025,17 @@ print(round(residuo, 2))
 </tr>
 </tbody>
 </table>
+<p>Seguí las tres rectas hasta el extremo derecho. Tienen la misma inclinación. ¿Cuál cruzó el eje de velocidad cero antes de que terminara el medio segundo?</p>
 <p><img alt="Una misma aceleración durante medio segundo permite tres velocidades finales, incluida una inversión" src="figuras/00-transitorio.svg" /></p>
 <p>En el primer caso llegás a cero a los 0,8/2 = 0,4 s y luego invertís el sentido. La última columna mide desplazamiento con signo, no camino total. Si un freno deja de desacelerar al llegar a cero, ese modelo por tramos cambia el resultado. Integrar solo la aceleración da una variación. Sin la condición inicial no conocés la velocidad final.</p>
 </details>
 <p><a href="#ruta00">Volver a las rutas</a></p>
-<p><a id="arquitectura00"></a></p>
-<h3>16 · 🤖 ¿Por qué necesitamos ROS 2?</h3>
-<p><strong>Profesora —</strong> Antes de elegir una herramienta, seguí con el dedo una vuelta de este programa Python hipotético. Si una llamada demora 100 ms, ¿qué otras tareas quedan esperando?</p>
-<pre><code class="language-python">while True:
-    imu = leer_imu()
-    rueda = leer_encoder()
-    scan = leer_lidar()
-    estado = estimar(imu, rueda, scan)
-    propuesta = controlar(estado)
-    decision = supervisar(estado, propuesta)
-    enviar(decision)
-    registrar(estado, decision)
-    dibujar(estado)
-</code></pre>
-<p>Es un boceto de dependencias para discutir en papel. <a href="#grafo00">Seguí por la arquitectura esencial</a> o elegí una profundización. Las dos rutas opcionales son independientes del programa de prácticas.</p>
 <p><a id="software00"></a></p>
 <h4>Software · ¿Quién espera a quién?</h4>
+<p>Volvé al <a href="#arquitectura00">programa secuencial de la etapa 16</a>. Dejamos el dibujo de la ventana para el final. ¿Con eso alcanza para que el controlador llegue siempre a tiempo?</p>
 <details>
 <summary>⚙️ ¿Una pantalla lenta puede atrasar al controlador?</summary>
-<p>Requisitos hipotéticos. Para obtener el período ideal de una tarea a f Hz, dividí los 1.000 ms de un segundo por f.</p>
+<p>Imaginemos que estas son las frecuencias que necesita nuestro robot. Mirá primero las filas de la IMU, el LiDAR y el controlador. Para conocer el tiempo disponible entre dos ejecuciones de una tarea a f Hz, dividí los 1.000 ms de un segundo por f.</p>
 <table>
 <thead>
 <tr>
@@ -1737,15 +2092,17 @@ print(round(residuo, 2))
 <details>
 <summary>💡 ¿Cuántas lecturas perdemos realmente?</summary>
 <p><strong>Estudiante —</strong> Podríamos perder 20 lecturas de la IMU esperando al LiDAR.</p>
-<p>La IMU pide 1.000 / 200 = 5 ms por adquisición. Por lo tanto 100 ms / 5 ms = <strong>20 períodos</strong>. También pasan 100 / 50 = <strong>dos períodos de control</strong>. Si el programa debe iniciar cada adquisición, puede perder oportunidades. Si el dispositivo adquiere por su cuenta y encola las muestras, podrías recuperarlas después, con más demora o con pérdidas si se llena la cola. Una fuente a 10 Hz no necesariamente bloquea 100 ms en cada lectura.</p>
+<p>Para una IMU de 200 Hz, un controlador de 20 Hz y una espera de 100 ms, la cuenta de la IMU da 1.000 / 200 = 5 ms por adquisición. Por lo tanto 100 ms / 5 ms = <strong>20 períodos</strong>. También pasan 100 / 50 = <strong>dos períodos de control</strong>. Si el programa debe iniciar cada adquisición, puede perder oportunidades. Si el dispositivo adquiere por su cuenta y encola las muestras, podrías recuperarlas después, con más demora o con pérdidas si se llena la cola. Una fuente a 10 Hz no necesariamente bloquea 100 ms en cada lectura.</p>
+<p>Leé de izquierda a derecha los rectángulos que entran bajo una sola espera. Después pensá si todos esos rectángulos corresponden necesariamente a datos perdidos.</p>
 <p><img alt="Una espera de 100 ms abarca veinte intervalos de IMU y dos del controlador en un programa de un solo hilo" src="figuras/00-bloqueo.svg" /></p>
 <p><strong>Estudiante —</strong> La demora de la interfaz gráfica no me preocupa tanto como la demora del controlador.</p>
-<p>Es razonable priorizar la decisión de movimiento. Pero si dibujar bloquea el mismo hilo, el siguiente cálculo espera. El tiempo de vuelta suma todas las tareas. Una pantalla independiente podría omitir cuadros antiguos mientras el registro conserva la secuencia que requiera el experimento. ¿Qué sucede si dibujar lanza una excepción?</p>
+<p>Si una ventana se actualiza un poco tarde, quizá ni lo notes. En cambio, durante ese mismo atraso el motor sigue obedeciendo una orden que podría haber quedado vieja. Y si ambas tareas comparten hilo, estar al final de la vuelta no salva a la pantalla de retrasar el comienzo de la siguiente.</p>
+<p>Con una vista independiente podríamos descartar cuadros antiguos mientras el registro conserva la secuencia que requiere el experimento. Hay una prueba más exigente para esa separación. ¿Qué pasaría si al dibujar la ventana se produjera una excepción?</p>
 </details>
 <details>
 <summary>⚙️ ¿Qué separarías con hilos y qué separarías con procesos?</summary>
-<p><strong>Estudiante —</strong> Una excepción sería un desastre. Utilizaría hilos independientes que publiquen los datos mediante MQTT.</p>
-<p>Una excepción sin manejar en la única vuelta puede detener todas las tareas del programa. El estado del actuador dependerá de cómo se reciban y venzan las órdenes. La propuesta separa dos decisiones distintas.</p>
+<p><strong>Estudiante —</strong> Una excepción sería un desastre.</p>
+<p>Volvamos a la propuesta de los hilos. Si una excepción sin manejar interrumpe el único bucle del robot, la última orden puede quedar vigente hasta que venza en el actuador, si es que tiene vencimiento. Para decidir qué separar, conviene distinguir qué se ejecuta al mismo tiempo, qué falla junto y cómo circula un dato.</p>
 <ul>
 <li><strong>Concurrencia.</strong> Los hilos permiten solapar esperas. Comparten memoria dentro del proceso. Si uno escribe un valor y otro lee su hora anterior, la pareja puede resultar incoherente. Una cola de muestras completas o una copia protegida evita mezclar campos. Una excepción sin manejar puede terminar un hilo mientras los otros siguen usando datos viejos.</li>
 <li><strong>Aislamiento.</strong> Procesos separados tienen espacios de memoria propios y pueden reiniciarse por separado. Pueden comunicarse mediante mensajes o memoria compartida explícita con sincronización. Una caída del equipo o un recurso común todavía puede afectar a todos.</li>
@@ -1753,18 +2110,16 @@ print(round(residuo, 2))
 </ul>
 <p>Un nodo ROS 2 es una división lógica. Varios nodos pueden compartir proceso. Un ejecutor organiza callbacks de mensajes y temporizadores. Su planificación, la carga y las esperas influyen en el tiempo de respuesta. <a href="https://github.com/ros2/ros2_documentation/blob/humble/source/Concepts/Intermediate/About-Executors.rst">ROS 2 Humble y sus ejecutores</a> no garantizan automáticamente ejecución en tiempo real.</p>
 </details>
-<details>
-<summary>🐍 ¿Quién detecta que el campo de temperatura cambió?</summary>
-<p>Un equipo publica estos dos mensajes en el mismo tópico MQTT.</p>
+<p><strong>¿Qué pasa si dos programas leen de distinta manera el mismo número?</strong>
+Ya conseguimos que dos componentes se encuentren y se comuniquen. Ahora necesitamos que entiendan lo mismo. Hagamos una prueba con un dato familiar antes de confiarles el alcance de la pared. Un equipo publica dos mensajes en el mismo tópico MQTT. Miralos como si fueras el programa que los recibe.</p>
 <pre><code class="language-json">{&quot;temperatura&quot;: 25.4, &quot;unidad&quot;: &quot;°C&quot;}
 </code></pre>
 <pre><code class="language-json">{&quot;temperatura&quot;: &quot;25.4&quot;, &quot;unidad&quot;: &quot;°C&quot;}
 </code></pre>
 <p>¿Un broker convencional rechazaría el segundo? ¿Qué imprimirá Python si multiplicás cada temperatura por 2? ¿Y si le sumás 1? Pensá dónde acordarías el tipo antes de transmitir.</p>
-</details>
 <details>
-<summary>💡 De los caracteres a un contrato de datos</summary>
-<p>La propuesta del estudiante de definir los tipos de antemano evita que emisor y receptor interpreten de manera diferente un campo. Un broker MQTT convencional sin validación de esquema distribuye el contenido, llamado <em>payload</em>, como bytes. Ambos documentos tienen sintaxis JSON válida.</p>
+<summary>¿Por qué Python acepta la multiplicación y rechaza la suma?</summary>
+<p>Si pensaste que habría que definir los tipos antes de transmitir, llegaste a la misma propuesta que el estudiante. Veamos dónde puede pasar inadvertido el cambio. Un broker MQTT convencional sin validación de esquema distribuye el contenido, llamado <em>payload</em>, como bytes. Ambos documentos tienen sintaxis JSON válida.</p>
 <p>Los dígitos y el punto pertenecen a ASCII. En UTF-8 esos caracteres usan los mismos bytes que en ASCII, pero el símbolo ° queda fuera de ASCII. Las comillas forman parte de la sintaxis JSON. El analizador las usa para distinguir cadena y número. Python no calcula con los códigos ASCII de los dígitos.</p>
 <pre><code class="language-python">import json
 
@@ -1787,11 +2142,13 @@ string unidad
 <p>Una alternativa didáctica es <code>float64 temperatura_celsius</code>. Explicita la unidad sin obligar al emisor a convertir bien. Antes de crear otra interfaz, revisá la estándar <a href="https://github.com/ros2/common_interfaces/blob/humble/sensor_msgs/msg/Temperature.msg">sensor_msgs/msg/Temperature</a>, que ya contempla grados Celsius, cabecera y varianza.</p>
 </details>
 <p><a id="comunicaciones00"></a></p>
-<h4>Comunicaciones · ¿Cómo llevarías un dato a control y a SCADA?</h4>
+<h4>Comunicaciones · ¿Cómo llevarías un dato del robot a la pantalla de supervisión?</h4>
+<p>En MQTT el broker distribuye los mensajes. ¿Quién haría ese trabajo en ROS 2? Para comparar los dos diseños vamos a enviar una temperatura de 25,4 °C desde un instrumento hasta una pantalla y un registro.</p>
 <details>
-<summary>🌐 ¿Dónde queda el broker en cada dibujo?</summary>
-<p>Elegí una temperatura, dos consumidores y un registrador. ¿Quién debe conocer la ubicación de cada uno?</p>
+<summary>¿Por qué usaríamos ROS 2 si ya tenemos MQTT?</summary>
+<p>Elegí el registro como destino y seguí una temperatura desde el publicador en cada dibujo. Después imaginá que agregás una segunda pantalla. ¿A quién tendría que conocer el nuevo consumidor para empezar a recibir datos?</p>
 <p><img alt="Dos diseños para la misma medición, MQTT mediante broker y ROS 2 con extremos DDS emparejados" src="figuras/00-mqtt.svg" /></p>
+<p>En el primer recorrido, el broker recibe la publicación y la reenvía. En el segundo, la flecha une los extremos que ya se encontraron. Ese «ya» merece una explicación. Antes, comparemos qué acordó cada parte para que el intercambio funcione.</p>
 <table>
 <thead>
 <tr>
@@ -1844,13 +2201,14 @@ string unidad
 <details>
 <summary>🌐 ¿A qué dirección enviarías el primer anuncio?</summary>
 <p><strong>Estudiante —</strong> ¿Mensajes UDP a la dirección IP de broadcast?</p>
-<p>Acertaste al pensar en un anuncio. UDP transporta datagramas sin exigir una conexión previa. La elección del destinatario IP es otra cuestión.</p>
+<p>El estudiante imaginó que un programa nuevo tendría que anunciarse antes de que nadie supiera dónde encontrarlo. Es una buena manera de plantear el problema. UDP permite enviar datagramas sin establecer una conexión previa. Todavía nos queda elegir a quién dirigir ese primer envío IP.</p>
 <ul>
 <li><strong>Unicast</strong> dirige el envío a una dirección individual.</li>
 <li><strong>Broadcast</strong> en IPv4 lo dirige a todos los equipos del ámbito de difusión correspondiente.</li>
 <li><strong>Multicast</strong> usa una dirección de grupo. Los receptores interesados se unen al grupo. La entrega depende también de la configuración de red.</li>
 </ul>
 <p>RMW es la capa con la que ROS 2 abstrae la implementación de comunicaciones. DDS (<em>Data Distribution Service</em>) organiza publicación y suscripción tipadas. RTPS (<em>Real-Time Publish-Subscribe</em>) especifica el intercambio interoperable que usa aquí Fast DDS. Considerá dos computadoras hipotéticas que sí tienen comunicación entre ellas, en el mismo dominio.</p>
+<p>En el diagrama leé el tiempo de arriba hacia abajo. Detenete justo antes de la flecha verde. ¿Cuántas cosas se dijeron las dos computadoras sin enviarse todavía una sola temperatura?</p>
 <p><img alt="Secuencia entre dos participantes con anuncios SPDP, intercambio SEDP, compatibilidad y datos de aplicación" src="figuras/00-dds.svg" /></p>
 <ol>
 <li>Un <strong>DomainParticipant</strong> representa la participación de una aplicación en el dominio DDS. Puede agrupar varios extremos y no tiene por qué corresponder a un único nodo ROS 2.</li>
@@ -1867,7 +2225,7 @@ string unidad
 </details>
 <details>
 <summary>🌐 Dos robots escuchan /cmd_vel. ¿Quién recibe la orden?</summary>
-<p>Suponé que son alcanzables, comparten dominio, tópico y tipo, y tienen QoS compatible. Decidí si querés conservar un supervisor común.</p>
+<p>En el laboratorio aparece un segundo robot. Encendés el mando que ayer funcionaba con el primero. Los dos son alcanzables, comparten dominio, tópico y tipo, y tienen QoS compatible. Antes de publicar en papel la primera orden, decidí qué tendría que cambiar si además querés conservar un supervisor común.</p>
 <p><strong>Estudiante —</strong> Ambos podrían recibir la orden. Para separarlos utilizaría distintos ROS_DOMAIN_ID.</p>
 <p>Es una separación lógica posible. Un supervisor en un único dominio no descubrirá automáticamente los otros. Si necesitás una vista común, podés organizar los nombres dentro de un mismo dominio.</p>
 <table>
@@ -1913,119 +2271,12 @@ string unidad
 </table>
 <p>El nombre relativo toma el prefijo del nodo. El absoluto comienza en la raíz y conserva el mismo destino en ambas instancias. El <strong>remapeo</strong> sustituye nombres al iniciar, útil si un programa existente usa un nombre fijo. Comprobá los nombres efectivos en ambos extremos. Ver <a href="https://design.ros2.org/articles/topic_and_service_names.html">reglas de nombres</a> y <a href="#p10">07</a>.</p>
 <p><strong>Estudiante —</strong> Separaría físicamente o mediante redes independientes el laboratorio y producción. Dentro de producción podría utilizar distintos dominios o prefijos por robot.</p>
+<p>Seguí las flechas de diagnóstico de los tres robots y después buscá el recorrido de una orden simulada. ¿En qué lugar del dibujo podrían cruzarse?</p>
 <p><img alt="Red de producción con tres robots y supervisor central, separada del entorno de simulación" src="figuras/00-flota.svg" /></p>
 <p>En el diseño ilustrativo cada robot de producción tiene su propio prefijo y el supervisor central escucha diagnósticos. La simulación usa una red independiente. Un namespace organiza nombres, un dominio delimita descubrimiento y la segmentación de red limita conectividad según su configuración. Ni los prefijos ni el dominio autentican identidades o autorizan comandos. La política de acceso requiere mecanismos adicionales.</p>
 </details>
 <p><a href="#ruta00">Volver a las rutas</a></p>
-<p><a id="grafo00"></a></p>
-<p><strong>Volvé al problema de los 3 m.</strong></p>
-<p>Ya hay encoders, IMU, LiDAR, motores, estimador y controlador. Querés sumar supervisión de fallas, registro y visualización. Repartí las tareas en papel y anotá junto a cada flecha qué información pasa.</p>
-<ol>
-<li>¿Conviene implementar todo en un solo programa?</li>
-<li>¿Cómo intercambian información las partes?</li>
-<li>¿Qué hacés si los sensores tienen frecuencias diferentes?</li>
-<li>¿Cómo reemplazás un sensor por otro?</li>
-<li>¿Cómo probás el controlador sin robot?</li>
-<li>¿Cómo detectás que un componente dejó de funcionar?</li>
-<li>¿Cómo guardás el experimento para analizarlo después?</li>
-</ol>
-<details>
-<summary>💡 Del dibujo a una arquitectura posible</summary>
-<p>Para una primera prueba un programa único puede bastar. Si una lectura bloquea todo el programa, también puede dejarte sin diagnóstico. Separar responsabilidades permite probar y reemplazar piezas, a cambio de tener que acordar cómo y cuándo intercambian datos.</p>
-<p><strong>ROS 2</strong> (<em>Robot Operating System</em>) reúne bibliotecas, herramientas y convenciones para comunicar componentes de robótica. Un <strong>nodo</strong> es un componente con una responsabilidad. Un <strong>mensaje</strong> contiene datos con una estructura definida por su tipo. Un <strong>tópico</strong> es un canal con nombre. Un <strong>publicador</strong> (<em>publisher</em>) emite mensajes y un <strong>suscriptor</strong> (<em>subscriber</em>) recibe los compatibles. Un nodo puede cumplir ambos roles. El conjunto de conexiones forma el <strong>grafo</strong>.</p>
-<p><img alt="Tres fuentes hacia el estimador, estado al controlador y al supervisor, órdenes a motores, diagnósticos, registro y vista" src="figuras/00-ros.svg" /></p>
-<table>
-<thead>
-<tr>
-<th>Tópico ilustrativo</th>
-<th>Tipo en ROS 2 Humble</th>
-<th>Qué circula</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>/wheel/odometry</td>
-<td>nav_msgs/msg/Odometry</td>
-<td>Estimación por ruedas</td>
-</tr>
-<tr>
-<td>/imu/data</td>
-<td>sensor_msgs/msg/Imu</td>
-<td>Fuerza específica y velocidad angular, orientación si se dispone de ella</td>
-</tr>
-<tr>
-<td>/scan</td>
-<td>sensor_msgs/msg/LaserScan</td>
-<td>Alcances por ángulo</td>
-</tr>
-<tr>
-<td>/odom</td>
-<td>nav_msgs/msg/Odometry</td>
-<td>Estado estimado y velocidades</td>
-</tr>
-<tr>
-<td>/cmd_vel</td>
-<td>geometry_msgs/msg/Twist</td>
-<td>Velocidades lineales y angulares pedidas</td>
-</tr>
-<tr>
-<td>/diagnostics</td>
-<td>diagnostic_msgs/msg/DiagnosticArray</td>
-<td>Estados de diagnóstico</td>
-</tr>
-</tbody>
-</table>
-<p>Es un diseño hipotético. Los nombres pueden cambiar entre robots. Para sustituir una fuente tenés que respetar tipo, unidades, marcos, sellos de tiempo y condiciones de entrega. El estimador puede procesar muestras a distintos ritmos usando sus tiempos y descartando datos viejos. Un simulador puede publicar la misma interfaz para probar la lógica sin motores.</p>
-<p>El supervisor puede vigilar la edad del último estado y avisar por /diagnostics. <strong>En este dibujo no tiene autoridad para detener el robot.</strong> Para actuar necesitaría, por ejemplo, un árbitro que reciba su pedido y seleccione qué orden llega a los motores. El registro y la vista solo escuchan.</p>
-<p>Más adelante vas a usar servicios para pedidos breves, acciones para metas con avance y cancelación, parámetros para configurar nodos y ROS Bag para guardar y reproducir mensajes. Un paquete agrupa código y recursos. Al iniciar un ejecutable se crea un proceso que puede alojar uno o varios nodos.</p>
-</details>
-<p><strong>Profesora —</strong> Si el simulador ya te diera posición y rumbo, ¿qué piezas podrías retirar del dibujo? Dejá solo un mando, una tortuga y un lector.</p>
-<details>
-<summary>💡 Reducir el sistema a TurtleSim</summary>
-<p><img alt="El teclado publica Twist hacia TurtleSim, que publica Pose hacia un lector" src="figuras/00-tortuga.svg" /></p>
-<p>El mando publica <strong>geometry_msgs/msg/Twist</strong> en <strong>/turtle1/cmd_vel</strong>. TurtleSim calcula el movimiento y publica directamente <strong>turtlesim/msg/Pose</strong> en <strong>/turtle1/pose</strong>. La pose reúne posición y orientación. En este ejercicio el simulador reemplaza motores, chasis y la cadena de medición y estimación. Sus unidades de distancia son u del simulador. No supongas que reproduce metros físicos, sensores, inercia o patinaje.</p>
-<p>Un lector puede observar Pose aunque nadie pulse una tecla. ¿A qué componente debería llegar esa pose para corregir la próxima orden automáticamente?</p>
-</details>
-<p>🔍 <strong>Prueba de escritorio.</strong> Cada orden rige desde la fila correspondiente. Calculá el desplazamiento por intervalo. Escribí un algoritmo que distinga movimiento, posición sin cambio y falta de evidencia. Tapá la segunda posición y repetí. Después destapala y recuperá la última lectura con x = 5 u.</p>
-<table>
-<thead>
-<tr>
-<th>t (s)</th>
-<th>Orden (u/s)</th>
-<th>x observada (u)</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>0</td>
-<td>1</td>
-<td>4</td>
-</tr>
-<tr>
-<td>1</td>
-<td>0</td>
-<td>5</td>
-</tr>
-<tr>
-<td>2</td>
-<td>0</td>
-<td>5</td>
-</tr>
-<tr>
-<td>3</td>
-<td>0</td>
-<td>ausente</td>
-</tr>
-</tbody>
-</table>
-<details>
-<summary>✅ Contrastar el diagnóstico</summary>
-<p>Si falta cualquiera de los extremos, marcá el intervalo como desconocido. En otro caso restá final menos inicial. Obtenés +1 u, 0 u y desconocido. Al tapar la segunda posición perdés las dos primeras diferencias. Con todas las lecturas recuperadas la última diferencia vale 0 u. Dos posiciones iguales no excluyen una ida y vuelta entre muestras.</p>
-</details>
-<p>En <a href="#p4">01</a> vas a preparar el entorno. En <a href="#p5">02</a> vas a reconocer estas flechas al mover la tortuga. En <a href="#p16">13</a> compararás estrategias en un eje con mediciones. En <a href="#p17">14</a> implementarás el seguimiento en el plano y defenderás cómo detectaste una falla.</p>
-<p><a id="cierre00"></a></p>
-<h2>Resumen conceptual</h2>
-<p>Para defender la llegada a 3 m necesitás definir qué punto seguís, respecto de qué referencia, con qué tolerancia y durante cuánto tiempo debe permanecer detenido. La orden expresa intención. La medición aporta evidencia limitada por el modelo, la incertidumbre y el muestreo. La realimentación permite decidir otra orden. Un plazo acota la espera si el programa sigue respondiendo. ROS 2 permite conectar y observar estas tareas. La calidad de la estimación y la comprobación de la parada siguen siendo decisiones de ingeniería.</p>
+<p><a id="glosario00"></a></p>
 <h2>Glosario bilingüe · consulta</h2>
 <table>
 <thead>
@@ -2138,58 +2389,6 @@ string unidad
 </tr>
 </tbody>
 </table>
-<h2>Autoevaluación · 20 min</h2>
-<p>Respondé sin mirar las etapas. Abrí cada explicación después de justificar tu predicción.</p>
-<p><strong>1. ¿Qué prueba una orden de 1 m/s durante 3 s?</strong></p>
-<details>
-<summary>Ver explicación 1</summary>
-<p>Prueba el pedido si quedó registrado. Para deducir 3 m tendrías que comprobar velocidad real constante, rumbo y tiempos efectivos.</p>
-</details>
-<p><strong>2. ¿Cuánto indican 2.500 cuentas de la rueda de 10 cm?</strong></p>
-<details>
-<summary>Ver explicación 2</summary>
-<p>Son 2,5 vueltas. Al multiplicar por π × 0,10 m obtenés unos 0,785 m de avance odométrico.</p>
-</details>
-<p><strong>3. ¿Por qué una rueda suspendida puede contar bien y dar mal la posición?</strong></p>
-<details>
-<summary>Ver explicación 3</summary>
-<p>El contador sigue el eje. Se perdió el contacto necesario para convertir giro en avance.</p>
-</details>
-<p><strong>4. Si las ruedas indican 1 m/s y la aceleración es cero, ¿qué dato pedirías?</strong></p>
-<details>
-<summary>Ver explicación 4</summary>
-<p>Una serie de alcances a una pared fija con rumbo conocido permitiría contrastar avance uniforme y patinaje. Un solo alcance sin origen no alcanza.</p>
-</details>
-<p><strong>5. La pared pasa de 6 a 4,5 m en 2 s. ¿Qué velocidad media inferís?</strong></p>
-<details>
-<summary>Ver explicación 5</summary>
-<p>Con avance perpendicular y pared fija, (6 − 4,5) / 2 = 0,75 m/s hacia la pared.</p>
-</details>
-<p><strong>6. Un pulso ocurre entre 20 y 80 ms. ¿Qué ve un lector instantáneo a 0 y 100 ms?</strong></p>
-<details>
-<summary>Ver explicación 6</summary>
-<p>Ve el nivel exterior al pulso. Acortar el período o cambiar la fase puede revelar la señal.</p>
-</details>
-<p><strong>7. ¿Por qué fallaría una condición de salida basada en desplazamiento == 3?</strong></p>
-<details>
-<summary>Ver explicación 7</summary>
-<p>Podés pasar de 2,99 a 3,01 m entre lecturas. En avance unilateral conviene detectar el cruce con ≥ y mantener un plazo independiente.</p>
-</details>
-<p><strong>8. El programa espera dentro de leer_lidar. ¿Por qué no vence el plazo del bucle?</strong></p>
-<details>
-<summary>Ver explicación 8</summary>
-<p>El flujo no vuelve a la comparación. Acotá la lectura y comprobá la edad de la muestra recibida.</p>
-</details>
-<p><strong>9. A 0,6 m/s y con frenado uniforme de 0,2 s, ¿cuánto avanzás al frenar?</strong></p>
-<details>
-<summary>Ver explicación 9</summary>
-<p>La velocidad media es 0,3 m/s. Avanzás 0,06 m, más lo que hayas recorrido antes de iniciar el frenado.</p>
-</details>
-<p><strong>10. ¿Cómo comprobarías que el controlador reaccionó al silencio de Pose?</strong></p>
-<details>
-<summary>Ver explicación 10</summary>
-<p>Interrumpí una fuente simulada, registrá tiempos y observá Twist desde otro suscriptor. Para verificar reposo necesitás además una medición independiente del movimiento.</p>
-</details>
 <p><a id="ejercicios00"></a></p>
 <h2>Talleres opcionales · elegí según tu ruta</h2>
 <p>Los tiempos de cada ruta incluyen sus ejercicios. Resolvé primero en papel. <a href="#cinco00">Ir a la transferencia</a> · <a href="#bitacora00">Ir a la bitácora</a>.</p>
@@ -2208,7 +2407,7 @@ string unidad
 <summary>Ver solución · intervalos reales</summary>
 <p>Las diferencias son 90, 110 y 100 ms. En 0,3 s hubo tres intervalos, así que 3/0,3 = 10 Hz. Se desvían −10, +10 y 0 ms del período nominal. Al convertir a segundos y aplicar 1 − 15Tₖ obtenés −0,35, −0,65 y −0,50. El producto es −0,11375. Un error inicial de 1 m termina en −0,11375 m. La media sola habría predicho (−0,5)³ m = −0,125 m.</p>
 </details>
-<p><strong>Control 2.</strong> La última lectura llegó a 100 ms y fue adquirida a 80 ms. Compará A, B y C a los 250 ms sin nuevos mensajes. En C usá un límite hipotético de 150 ms y suponé relojes compatibles.</p>
+<p><strong>Control 2.</strong> La última lectura llegó a 100 ms y fue adquirida a 80 ms. A los 250 ms, sin nuevos mensajes, compará tres alternativas. A reacciona solo a mensajes nuevos, B consulta periódicamente la última lectura y C además controla su antigüedad. En C usá un límite hipotético de 150 ms y suponé relojes compatibles.</p>
 <details>
 <summary>Ver solución · cuál sigue decidiendo</summary>
 <p>La edad es 250 − 80 = 170 ms. A no recibe evento nuevo. Si justo vence el temporizador, B puede reutilizar el dato y C detecta 170 &gt; 150 ms y aplica la política prevista. El tiempo desde recepción es solo 150 ms. Pedí además un vigilante independiente si se bloquea el cálculo.</p>
@@ -2218,7 +2417,7 @@ string unidad
 <summary>Ver solución · condiciones iniciales</summary>
 <p>Sin limitar la inversión, Δv = −1,5 × 0,4 = −0,6 m/s en ambos casos. Al sumar la velocidad inicial terminás en 0,3 y −0,3 m/s respectivamente. La velocidad media por 0,4 s da (0,9 + 0,3) × 0,4/2 = 0,24 m y (0,3 − 0,3) × 0,4/2 = 0 m. El segundo desplazamiento nulo incluye ida y vuelta.</p>
 </details>
-<p><strong>Instrumentación 2.</strong> En tres instantes simultáneos el encoder da 2,00, 2,20 y 2,40 m y el alcance 6,00, 5,90 y 5,70 m. ¿Volvieron a concordar?</p>
+<p><strong>Instrumentación 2.</strong> En tres instantes sucesivos, con ambos sensores sincronizados, el encoder da 2,00, 2,20 y 2,40 m y el alcance 6,00, 5,90 y 5,70 m. ¿Volvieron a concordar?</p>
 <details>
 <summary>Ver solución · dos residuos</summary>
 <p>El avance por ruedas fue 0,20 m en ambos intervalos. Los cambios de alcance fueron −0,10 y −0,20 m. Al invertirlos y restar, los residuos incrementales son 0,10 y 0 m. El acumulado final es 0,40 − 0,30 = 0,10 m. Hay acuerdo reciente, sin evidencia suficiente para aislar la causa pasada.</p>
@@ -2260,12 +2459,7 @@ string unidad
 <li>Usá un lector de ruedas en /wheel/odometry y un lector del portón en /scan. Un estimador publica /odom para el controlador. El controlador publica /cmd_vel para motores y un registrador independiente. Un supervisor escucha /odom y publica /diagnostics. Solo observar la orden no verifica el reposo.</li>
 </ul>
 </details>
-<p><a id="bitacora00"></a></p>
-<h2>📝 Bitácora · 10 min</h2>
-<p>En papel o con la <a href="../curso/plantillas/bitacora.md">plantilla</a>, guardá tu hipótesis inicial, una predicción, la cuenta con unidades, los supuestos y una limitación. Incluí el dibujo del lazo, la traza con un dato ausente y tu pseudocódigo. ¿Qué concepto desconocías? ¿Qué observación te hizo cambiar de opinión? ¿Qué pregunta queda abierta?</p>
-<h2>✅ Criterio de finalización</h2>
-<p>Explicá con tus palabras por qué enviar una orden no demuestra movimiento. Proponé una forma de comprobar el desplazamiento, un supuesto que podría invalidarla y qué harías si deja de llegar información. Si podés defender esas decisiones, seguí con 01 aunque dejes la profundización para después.</p>
-<p><a href="#p0">← Inicio</a> · <a href="#ruta00">Recorrido de 00</a> · <a href="#p1">Índice</a> · <a href="#p4">Siguiente →</a></p><nav><a href="#p1">Índice general ↑</a></nav></section>
+<p><a href="#ruta00">Volver al mapa</a> · <a href="#bitacora00">Anotar lo que cambió</a> · <a href="#p4">Siguiente →</a></p><nav><a href="#p1">Índice general ↑</a></nav></section>
 <section id="p4"><h1>01 · Un entorno reproducible</h1>
 <p><a href="#p3">← Anterior</a> · <a href="#p1">Índice</a> · <a href="#p5">Siguiente →</a></p>
 <p><strong>¿Qué sobrevive al cerrar la terminal?</strong></p>
@@ -2984,7 +3178,13 @@ db.close()
 <section id="p20"><h1>Guía docente y soluciones</h1>
 <p><a href="#p1">Índice</a> · Pedí una predicción escrita antes de mostrar la referencia. En parejas, alterná quién ejecuta y quién verifica. Para recuperar una clase, repetí la evidencia con una única variable cambiada.</p>
 <h2>00 · ¿Cómo sabemos que un robot se movió?</h2>
-<p><a href="#p3">Clase del estudiante</a> · Prepará papel, una regla y un círculo recortado si querés representar la rueda. La pregunta inicial es cómo garantizar 3 m. Pedí una decisión por escrito antes de abrir cada respuesta. Recuperá las propias palabras del alumno y preguntá qué observación lo haría cambiar de opinión.</p>
+<p><a href="#p3">Clase del estudiante</a> · Prepará papel, una regla y un círculo recortado si querés representar la rueda. La pregunta inicial es cómo garantizar 3 m. Reservá las predicciones escritas para los momentos en que dos explicaciones compiten. Recuperá las propias palabras del alumno y preguntá qué observación lo haría cambiar de opinión.</p>
+<h3>Cómo acompañar la lectura</h3>
+<p>Dejá dos marcas a la vista durante toda la clase. Cada vez que aparezca un instrumento nuevo, volvé a señalar la segunda y preguntá qué puede afirmar ahora el programa sobre esa marca. Dejá tiempo para pensar, incluso si nadie quiere escribir. Si el silencio se alarga, ofrecé una pista que pueda probar con el dibujo. Evitá mostrar de antemano la curva que resuelve la pregunta.</p>
+<p>Cuando aparezca una respuesta parcialmente correcta, guardala en la hoja. Por ejemplo, ante «va a oscilar siempre igual», separá las dos predicciones. Primero comprobá si cambia de lado. Después pedí que compare la distancia a la cinta en dos regresos. Dejá que busque una ganancia para la cual su idea original sí funcione. Si la dificultad está en el álgebra, tapá el producto del último término hasta que reconozca la resta que ya conoce.</p>
+<p>Aprovechá experiencias de instrumentación. Una pantalla que sigue actualizándose con un sensor congelado permite recuperar el arranque que se perdió entre muestras. Preguntá qué reloj mirarían en cada caso. Para llegar a ROS 2, dejá que propongan su propia organización, incluso con hilos y MQTT, y recorran una lectura desde el instrumento hasta el motor antes de dar nombres a las conexiones.</p>
+<p>En la etapa 16, dale tiempo a la solución con Python y MQTT. Si el grupo puede explicar cómo sumaría una pantalla sin tocar el sensor, ya tiene una base para reconocer el mismo patrón en ROS 2. Planteá el cambio de metros a centímetros antes de nombrar la interfaz. Para cerrar, recuperá la prueba de campo. Si un controlador nuevo frena antes al reproducir una grabación, ¿qué hará la siguiente lectura de la pared? La evidencia de comprensión es que el grupo distinga comparar órdenes con las mismas entradas de cambiar una trayectoria simulada. Reservá unos 15 de los 35 minutos del bloque D para este desenlace.</p>
+<p>El relato principal llega a la tortuga, la autoevaluación y la bitácora antes del mapa de profundizaciones. Los desplegables sirven para contrastar una hipótesis o rehacer una cuenta. Quien estudia solo debería poder volver al hilo siguiendo las dos marcas. En el piloto, registrá dónde tuvo que retroceder porque faltaba una explicación y dónde volvió por curiosidad. Son dos señales distintas.</p>
 <h3>A · Movimiento y medición · 25 min</h3>
 <p>Buscá que separe intención, acción y evidencia. Dedicá 5 min al programa, 12 a la rueda y 8 a suspender el chasis. Si iguala orden y velocidad, preguntá «¿Qué dato del programa proviene del piso?». Primera pista, hacé una marca en el borde. Segunda, desenrollá una vuelta y dividila por la cantidad de cuentas.</p>
 <p>Esperá d = vt solo bajo velocidad real constante. Con 0,10π m por vuelta, 3.000 / (0,10π) ≈ 9.549,30 cuentas. Verificá por qué el primer entero suficiente es 9.550. El giro correcto puede coexistir con avance cero. Si culpa al encoder, pedí identificar qué magnitud dejó de representar el giro. En los 10 min extra, contrastá ciclos por eje, cuadratura y reducción.</p>
@@ -2995,7 +3195,7 @@ db.close()
 <p>Reservá 10 min al pulso, 8 a la ventana de laboratorio y 17 al bucle. Si infiere reposo de cuatro ceros, preguntá «¿Qué parte del segundo no observaste?». Primero marcá los instantes. Después superponé el pulso y desplazá la rejilla. A 1 Hz en la fase indicada se pierde el arranque. A 62,506 Hz hay unos 16 ms entre recepciones. No aceptes esa cifra como latencia.</p>
 <p>Para revisar el algoritmo usá un salto de 2,99 a 3,01 m y una serie constante. Valorá que surja el plazo sin ayuda. Si el alumno usa igualdad, preguntá qué números llegó a observar. Si confía en el timeout, pedí señalar dónde se consulta el reloj al bloquearse la lectura. En los 40 min extra, calculá 0,8 / 0,2 = 4 m/s² y el área 0,08 + 0,8 × 2,8 = 2,32 m. Distinguir este resultado del caso instantáneo es parte del diagnóstico. Contrastá fases, aliasing y secuencias duplicadas.</p>
 <h3>D · Control y arquitectura · 35 min</h3>
-<p>Usá 7 min para el lazo, 10 para la parada, 5 para la ley proporcional y 13 para el grafo, la traza y la defensa. Ante un frenado instantáneo, preguntá «¿Cuándo se entera el controlador y cuándo está quieto el chasis?». Primera pista, dibujá los instantes en ese orden. Segunda, calculá el área del triángulo de frenado y sumá el rectángulo de espera. El desarrollo de la etapa 14 corresponde a la docente.</p>
+<p>Usá 6 min para el lazo, 9 para la parada, 5 para la ley proporcional y 15 para el grafo, la traza y la defensa. Ante un frenado instantáneo, preguntá «¿Cuándo se entera el controlador y cuándo está quieto el chasis?». Primera pista, dibujá los instantes en ese orden. Segunda, calculá el área del triángulo de frenado y sumá el rectángulo de espera. El desarrollo de la etapa 14 corresponde a la docente.</p>
 <p>Esperá e = referencia − medición, a = −2,5 m/s² y 0,20 m de frenado y una distancia por espera inferior a 0,10 m. En la ley unilateral, con error de −0,12 m hay orden cero fuera de tolerancia. Pedí seguir el camino de Twist y el de Pose en sentidos opuestos. Si adjudica al supervisor autoridad de parada, preguntá por qué canal llega su decisión al actuador. En los 30 min extra, variá por separado latencia y ganancia. La traza da +1 u, 0 u y desconocido. Al recuperar x = 5 u el último intervalo da 0 u.</p>
 <h3>Evidencia y devolución</h3>
 <p>Evaluá cada criterio como autónomo, con pista o pendiente. Pedí que repita sin ayuda una variante del que necesitó pista.</p>
