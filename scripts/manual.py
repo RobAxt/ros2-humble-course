@@ -8,6 +8,7 @@ import markdown
 
 raiz = Path(__file__).resolve().parents[1]
 docs = raiz / 'docs'
+destino_manual = docs / 'Curso-ROS2.html'
 clases = sorted((docs / 'clases').glob('*.md'))
 assert clases == [docs / f'clases/{i:02}.md' for i in range(15)]
 paginas = [raiz / 'README.md', docs / 'CURSO.md', docs / 'nivelacion.md',
@@ -19,6 +20,7 @@ ids.update({docs / 'entorno.md': 'p21', docs / 'evaluacion.md': 'p22',
             docs / 'soluciones.md': 'p23'})
 for numero in ('01', '02'):
     ids[raiz / 'ros2_ws/practicas' / numero / 'README.md'] = f'practica{numero}'
+ids[docs / 'CHEATSHEET.md'] = 'cheatsheet'
 paginas = list(ids)
 salida = ['''<!doctype html><html lang="es"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -35,6 +37,10 @@ pre{padding:1rem;background:#102e42;color:white;overflow:auto;border-radius:.5re
 table{display:block;overflow:auto;border-collapse:collapse}td,th{border:1px solid #99adaf;padding:.5rem}
 th{background:#e1f4ee}
 th,td{overflow-wrap:normal;vertical-align:top}
+#cheatsheet table{font-size:.92rem}
+#cheatsheet td:first-child{min-width:7rem}
+#cheatsheet td:last-child{min-width:11rem}
+#cheatsheet td code{white-space:nowrap}
 #p22 tr>:first-child{min-width:5rem}
 li{margin-bottom:.5rem}nav{margin-top:2rem}
 @media print{section{break-before:page}pre{white-space:pre-wrap;color:black}}
@@ -67,7 +73,8 @@ def enlace(m):
         return m[0]
     archivo, _, ancla = destino.partition('#')
     ruta = (pagina.parent / archivo).resolve()
-    if not ruta.exists():
+    # El README enlaza el propio manual incluso en la primera generación.
+    if ruta != destino_manual and not ruta.exists():
         raise FileNotFoundError(ruta)
     if ruta in ids:
         if ancla and f'id="{ancla}"' not in ruta.read_text():
@@ -92,4 +99,4 @@ anclas = re.findall(r' id="([^"]+)"', manual)
 assert len(anclas) == len(set(anclas)), 'Anclas duplicadas'
 faltantes = set(re.findall(r'href="#([^"]+)"', manual)) - set(anclas)
 assert not faltantes, f'Enlaces internos sin destino: {faltantes}'
-(docs / 'Curso-ROS2.html').write_text(manual)
+destino_manual.write_text(manual)

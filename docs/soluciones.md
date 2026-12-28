@@ -115,20 +115,56 @@ Con las dos ejecuciones de la clase deberías leer `humble` y luego `Falta ROS_D
 
 <a id="sol02"></a>
 
-## 02 · Leer el grafo
+## 02 · Leer el grafo y descubrir quién mueve la tortuga
 
 [Actividad y consignas](clases/02.md)
 
 <details>
 <summary>Ver solución, variante y comprobación</summary>
 
-En `ros2_ws/practicas/02/grados.py` usá `math.degrees(pose.theta)` con import math. El giro puro cambia theta y el avance cambia x o y. Separá frecuencia de recepción y velocidad.
+### El lector en grados
 
-**Variante y comprobación.** Para un giro de π/2 rad esperá 90°. También vale multiplicar por 180/π. Con rumbo π/2 el avance se verá sobre todo en y. Contrastá la pose, incluso si Color permanece fijo.
+En tu copia `ros2_ws/practicas/02/mi_grados.py` conservá el tipo y el tópico. Solo necesitamos importar `math` y convertir el ángulo al preparar el texto. Podés contrastar el resultado con [grados.py](../ros2_ws/practicas/02/grados.py). La referencia deja un espacio antes de °. Esta variante lo imprime junto al número y conserva la limpieza de la plantilla.
 
-**Error frecuente.** Dibuja echo como emisor de Pose. Mirá qué contador cambia.
+```python
+"""Cada mensaje de pose dispara una llamada a mostrar."""
+import math
 
-**Aceptación.** Al cerrarlo baja el número de lectores. El simulador sigue publicando.
+import rclpy
+from rclpy.executors import ExternalShutdownException
+from turtlesim.msg import Pose
+
+
+def mostrar(pose):
+    print(f'x={pose.x:.3f} y={pose.y:.3f} rumbo={math.degrees(pose.theta):.2f}°')
+
+
+rclpy.init()
+nodo = rclpy.create_node('lector_pose')
+nodo.create_subscription(Pose, '/turtle1/pose', mostrar, 1)
+try:
+    print('Mové la tortuga con make mando. Terminá con Ctrl+C.')
+    rclpy.spin(nodo)
+except (KeyboardInterrupt, ExternalShutdownException):
+    pass
+finally:
+    nodo.destroy_node()
+    rclpy.try_shutdown()
+```
+
+**Variante y comprobación.** Para un giro de π/2 rad esperá 90°. También vale multiplicar por 180/π. Con rumbo π/2 el avance se verá sobre todo en y. Contrastá con `ros2 topic echo /turtle1/pose --once` al detenerse. Con 2,016 rad el texto debería mostrar `115.51°`. Cambiar el factor en `print` solo cambia lo que ve quien lee esa terminal.
+
+### Autoevaluación
+
+1. `/turtlesim` publica `turtlesim/msg/Pose` en `/turtle1/pose`. El teclado publica órdenes en otro canal.
+2. `hz` estima la tasa de recepción de su suscripción. A 62,5 Hz el intervalo medio es 1 / 62,5 s ≈ 16 ms. No mide la rapidez de la tortuga.
+3. `Color` entrega el RGB de la capa de trazos bajo el centro. Puede repetirse si se lee el mismo color en puntos sucesivos. Al limpiar la capa cambia incluso en reposo.
+4. Al cerrar un `echo` se pierde una suscripción en ese tópico. Si era el último extremo, el nombre puede desaparecer del grafo. Un publicador que sigue activo no desaparece por cerrar ese lector.
+5. El giro puro cambió θ con x e y constantes. Girar cambia la dirección del próximo avance sin desplazar el centro durante el giro.
+
+**Error frecuente.** Dibujar `echo` como emisor de Pose. Mirá qué contador cambia al abrirlo y cerrarlo.
+
+**Aceptación.** Identificás los dos sentidos de comunicación, contrastás la tabla con la orden observada y podés localizar `/lector_pose`. Si la imagen y la terminal parecen contradecirse, identificá los filtros y los lectores activos antes de sacar conclusiones.
 
 </details>
 

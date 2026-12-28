@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="984" viewBox="0 0 960 984" role="img" aria-labelledby="title desc">
+<title id="title">No recibo mensajes de un tópico</title>
+<desc id="desc">Sí lleva a la pregunta siguiente. No lleva a la comprobación de la derecha. Después repetí la pregunta.</desc>
+<rect width="960" height="984" fill="white"/>
+<g font-family="DejaVu Sans, sans-serif" fill="#142f46">
+<text x="24" y="37" font-size="26" font-weight="700">No recibo mensajes de un tópico</text>
+<text x="24" y="67" font-size="18" font-weight="700">SÍ  ↓   Seguí al próximo paso</text>
+<text x="484" y="67" font-size="18" font-weight="700">NO  →   Revisá y repetí el paso</text>
+<rect x="22" y="82" rx="7" width="378" height="60" fill="#e8f2f1"/><path d="M405 112h62m-9 -6 9 6 -9 6M45 143v20m-6 -7 6 7 6 -7" stroke="#00665d" stroke-width="2" fill="none"/>
+<text x="36" y="118" font-size="16" font-weight="700">1</text>
+<text x="420" y="105" font-size="13" font-weight="700">NO</text>
+<text x="58" y="159" font-size="13" font-weight="700">SÍ</text>
+<text x="72" y="118.0" font-size="16" font-weight="400">¿Estás en el aula correcta?</text>
+<text x="484" y="118.0" font-size="16" font-weight="400">HOST make estado y make aula.</text>
+<rect x="22" y="166" rx="7" width="378" height="60" fill="#e8f2f1"/><path d="M405 196h62m-9 -6 9 6 -9 6M45 227v20m-6 -7 6 7 6 -7" stroke="#00665d" stroke-width="2" fill="none"/>
+<text x="36" y="202" font-size="16" font-weight="700">2</text>
+<text x="420" y="189" font-size="13" font-weight="700">NO</text>
+<text x="58" y="243" font-size="13" font-weight="700">SÍ</text>
+<text x="72" y="202.0" font-size="16" font-weight="400">¿Está inicializado ROS?</text>
+<text x="484" y="202.0" font-size="16" font-weight="400">Revisá which ros2, ROS_DISTRO y rclpy.init().</text>
+<rect x="22" y="250" rx="7" width="378" height="60" fill="#e8f2f1"/><path d="M405 280h62m-9 -6 9 6 -9 6M45 311v20m-6 -7 6 7 6 -7" stroke="#00665d" stroke-width="2" fill="none"/>
+<text x="36" y="286" font-size="16" font-weight="700">3</text>
+<text x="420" y="273" font-size="13" font-weight="700">NO</text>
+<text x="58" y="327" font-size="13" font-weight="700">SÍ</text>
+<text x="72" y="286.0" font-size="16" font-weight="400">¿Coinciden dominio y alcance?</text>
+<text x="484" y="286.0" font-size="16" font-weight="400">Compará dominio, alcance, RMW y namespaces.</text>
+<rect x="22" y="334" rx="7" width="378" height="60" fill="#e8f2f1"/><path d="M405 364h62m-9 -6 9 6 -9 6M45 395v20m-6 -7 6 7 6 -7" stroke="#00665d" stroke-width="2" fill="none"/>
+<text x="36" y="370" font-size="16" font-weight="700">4</text>
+<text x="420" y="357" font-size="13" font-weight="700">NO</text>
+<text x="58" y="411" font-size="13" font-weight="700">SÍ</text>
+<text x="72" y="370.0" font-size="16" font-weight="400">¿Aparece el nodo?</text>
+<text x="484" y="359.5" font-size="16" font-weight="400">ros2 node list --all y revisá el primer error del</text>
+<text x="484" y="380.5" font-size="16" font-weight="400">proceso.</text>
+<rect x="22" y="418" rx="7" width="378" height="60" fill="#e8f2f1"/><path d="M405 448h62m-9 -6 9 6 -9 6M45 479v20m-6 -7 6 7 6 -7" stroke="#00665d" stroke-width="2" fill="none"/>
+<text x="36" y="454" font-size="16" font-weight="700">5</text>
+<text x="420" y="441" font-size="13" font-weight="700">NO</text>
+<text x="58" y="495" font-size="13" font-weight="700">SÍ</text>
+<text x="72" y="454.0" font-size="16" font-weight="400">¿Aparece el tópico?</text>
+<text x="484" y="454.0" font-size="16" font-weight="400">ros2 topic list -t y revisá nombres y remapeos.</text>
+<rect x="22" y="502" rx="7" width="378" height="60" fill="#e8f2f1"/><path d="M405 532h62m-9 -6 9 6 -9 6M45 563v20m-6 -7 6 7 6 -7" stroke="#00665d" stroke-width="2" fill="none"/>
+<text x="36" y="538" font-size="16" font-weight="700">6</text>
+<text x="420" y="525" font-size="13" font-weight="700">NO</text>
+<text x="58" y="579" font-size="13" font-weight="700">SÍ</text>
+<text x="72" y="538.0" font-size="16" font-weight="400">¿Hay publicador?</text>
+<text x="484" y="527.5" font-size="16" font-weight="400">ros2 topic info /turtle1/pose. Comprobá el</text>
+<text x="484" y="548.5" font-size="16" font-weight="400">emisor.</text>
+<rect x="22" y="586" rx="7" width="378" height="60" fill="#e8f2f1"/><path d="M405 616h62m-9 -6 9 6 -9 6M45 647v20m-6 -7 6 7 6 -7" stroke="#00665d" stroke-width="2" fill="none"/>
+<text x="36" y="622" font-size="16" font-weight="700">7</text>
+<text x="420" y="609" font-size="13" font-weight="700">NO</text>
+<text x="58" y="663" font-size="13" font-weight="700">SÍ</text>
+<text x="72" y="622.0" font-size="16" font-weight="400">¿Coincide el tipo?</text>
+<text x="484" y="611.5" font-size="16" font-weight="400">Contrastá ros2 topic type /turtle1/pose con la</text>
+<text x="484" y="632.5" font-size="16" font-weight="400">suscripción.</text>
+<rect x="22" y="670" rx="7" width="378" height="60" fill="#e8f2f1"/><path d="M405 700h62m-9 -6 9 6 -9 6M45 731v20m-6 -7 6 7 6 -7" stroke="#00665d" stroke-width="2" fill="none"/>
+<text x="36" y="706" font-size="16" font-weight="700">8</text>
+<text x="420" y="693" font-size="13" font-weight="700">NO</text>
+<text x="58" y="747" font-size="13" font-weight="700">SÍ</text>
+<text x="72" y="706.0" font-size="16" font-weight="400">¿Son compatibles los perfiles?</text>
+<text x="484" y="706.0" font-size="16" font-weight="400">ros2 topic info /turtle1/pose -v y matrices.</text>
+<rect x="22" y="754" rx="7" width="378" height="60" fill="#e8f2f1"/><path d="M405 784h62m-9 -6 9 6 -9 6M45 815v20m-6 -7 6 7 6 -7" stroke="#00665d" stroke-width="2" fill="none"/>
+<text x="36" y="790" font-size="16" font-weight="700">9</text>
+<text x="420" y="777" font-size="13" font-weight="700">NO</text>
+<text x="58" y="831" font-size="13" font-weight="700">SÍ</text>
+<text x="72" y="790.0" font-size="16" font-weight="400">¿Hay tráfico?</text>
+<text x="484" y="779.5" font-size="16" font-weight="400">Verificá publish y ros2 topic echo /turtle1/pose</text>
+<text x="484" y="800.5" font-size="16" font-weight="400">--once.</text>
+<rect x="22" y="838" rx="7" width="378" height="60" fill="#e8f2f1"/><path d="M405 868h62m-9 -6 9 6 -9 6M45 899v20m-6 -7 6 7 6 -7" stroke="#00665d" stroke-width="2" fill="none"/>
+<text x="36" y="874" font-size="16" font-weight="700">10</text>
+<text x="420" y="861" font-size="13" font-weight="700">NO</text>
+<text x="58" y="915" font-size="13" font-weight="700">SÍ</text>
+<text x="72" y="874.0" font-size="16" font-weight="400">¿Se ejecuta el callback?</text>
+<text x="484" y="863.5" font-size="16" font-weight="400">Revisá spin, bloqueos y errores. Registrá la</text>
+<text x="484" y="884.5" font-size="16" font-weight="400">entrada.</text>
+<text x="23" y="961" font-size="18" font-weight="700">Si el callback recibe el dato, revisá unidades, antigüedad y filtros de la aplicación.</text>
+</g></svg>

@@ -1,5 +1,7 @@
 # Entorno de escritorio
 
+[Guía rápida de comandos](CHEATSHEET.md) · [PDF A4](CHEATSHEET.pdf)
+
 Seguí la [instalación de la clase 01](clases/01.md). Los alias entrar, tortuga y teclado heredan el entorno predeterminado y pueden comunicarse fuera del aula. Usá aula, sim y mando.
 
 ## 1. 🧩 Qué estamos armando
@@ -306,3 +308,9 @@ Para regenerar los 30 SVG de la clase 00, desde la raíz usá el mismo entorno v
 .venv/bin/python scripts/figuras00.py
 .venv/bin/python scripts/manual.py
 ```
+
+## Regenerar la guía rápida en el host
+
+Para consultar los documentos alcanza con el navegador y un lector de PDF. Para editarlos, usá Python 3 con Markdown y Pycairo, Make y las fuentes DejaVu Sans y Mono (en Ubuntu, `python3-markdown`, `python3-cairo`, `make` y `fonts-dejavu-core`). Desde la raíz ejecutá `make cheatsheet`. Si usás otro intérprete, indicá `make cheatsheet PYTHON=.venv/bin/python`.
+
+Editá [la fuente Markdown](CHEATSHEET.md). El generador selecciona filas y ejemplos para las cuatro páginas A4, dibuja el árbol a partir de la tabla de diagnóstico y actualiza el manual. Si cambiás el orden de las filas, revisá también la selección en `scripts/cheatsheet.py`. No hace falta iniciar Docker.

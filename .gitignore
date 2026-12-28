@@ -17,6 +17,8 @@
 !/ros2_ws/practicas/02/README.md
 !/ros2_ws/practicas/02/analisis_qos.py
 !/ros2_ws/practicas/02/ensayo_latencia.py
+!/ros2_ws/practicas/02/barrido_frecuencia.py
+!/ros2_ws/practicas/02/grados.py
 
 /ros2_ws/src/**/__pycache__/
 /ros2_ws/src/**/*.py[co]

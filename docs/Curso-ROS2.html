@@ -13,6 +13,10 @@ pre{padding:1rem;background:#102e42;color:white;overflow:auto;border-radius:.5re
 table{display:block;overflow:auto;border-collapse:collapse}td,th{border:1px solid #99adaf;padding:.5rem}
 th{background:#e1f4ee}
 th,td{overflow-wrap:normal;vertical-align:top}
+#cheatsheet table{font-size:.92rem}
+#cheatsheet td:first-child{min-width:7rem}
+#cheatsheet td:last-child{min-width:11rem}
+#cheatsheet td code{white-space:nowrap}
 #p22 tr>:first-child{min-width:5rem}
 li{margin-bottom:.5rem}nav{margin-top:2rem}
 @media print{section{break-before:page}pre{white-space:pre-wrap;color:black}}
@@ -42,7 +46,7 @@ li{margin-bottom:.5rem}nav{margin-top:2rem}
 </blockquote>
 <h2>El mismo curso en ambos recorridos</h2>
 <p>Podés cambiar en cualquier etapa. Anotá en la <a href="../curso/plantillas/bitacora.md">bitácora</a> tu última prueba y tu duda, y seguí desde ahí. La clase 00 lleva unos 120 minutos más 30 de cierre, sin instalación. En <a href="#p4">01</a> preparás la PC y en <a href="#p5">02</a> empezás a mover la tortuga. Al final vas a programar en Python el seguimiento de cuatro puntos y comprobar qué ocurre si se pierde la posición.</p>
-<p><a href="#p1">Índice de las 15 clases</a> · <a href="#p22">Autoevaluación</a> · <a href="#p23">Soluciones opcionales</a> · <a href="Curso-ROS2.html">Manual sin conexión</a></p>
+<p><a href="#p1">Índice de las 15 clases</a> · <a href="#p22">Autoevaluación</a> · <a href="#p23">Soluciones opcionales</a> · <a href="Curso-ROS2.html">Manual sin conexión</a> · <a href="#cheatsheet">Guía rápida de comandos</a> · <a href="CHEATSHEET.pdf">PDF A4</a></p>
 <p>Conservá juntas las carpetas para acceder a las figuras y ejemplos. La <a href="#p2">nivelación</a> y los <a href="#p19">laboratorios adicionales</a> son recursos opcionales.</p>
 <h2>Cómo obtener el material</h2>
 <p><strong>Si ya tenés esta carpeta</strong>, seguí con la clase 00. Si recibiste un ZIP, extraelo completo antes de abrir el manual.</p>
@@ -61,6 +65,7 @@ cd ros2-humble-course
 </ul>
 <p><a href="#p21">Preparación y diagnóstico</a> · <a href="ayuda.txt">Comandos</a></p><nav><a href="#p1">Índice general ↑</a></nav></section>
 <section id="p1"><h1>ROS 2 Humble · Índice de clases</h1>
+<p><a href="#cheatsheet">Guía rápida de comandos</a> · <a href="CHEATSHEET.pdf">PDF A4</a></p>
 <h2>📖 Autodidacta</h2>
 <p>Empezá por <a href="#p3">00</a> con papel o un editor. Probá tu hipótesis antes de consultar las <a href="#p23">soluciones</a> y contrastá tus evidencias con la <a href="#p22">autoevaluación</a>.</p>
 <h2>🤖 Con asistente de IA</h2>
@@ -74,7 +79,8 @@ cd ros2-humble-course
 <ul>
 <li><a href="#p3">00 · ¿Cómo sabemos que un robot se movió?</a> — Defender un desplazamiento de 3 m desde la medición hasta el grafo de ROS 2. Cuatro bloques esenciales de 25, 25, 35 y 35 min más 30 min autónomos. Fuera de la carga principal podés sumar 2 h de ampliación de base y 1 h de transferencia. Elegí también rutas opcionales de matemática (90 min), control (75), instrumentación (75), comunicaciones (60) y software (45), con ejercicios incluidos.</li>
 <li><a href="#p4">01 · Un entorno reproducible</a> — Comparar dos intérpretes de Python, verificar el entorno de ROS 2 y seguir un archivo entre la PC y el contenedor.</li>
-<li><a href="#p5">02 · Leer el grafo</a> — Comparar grafos y medir órdenes y estado.</li>
+<li><a href="#p5">02 · Leer el grafo y descubrir quién mueve la tortuga</a> — Seguir un mensaje, contrastar orden y estado, comparar grafos y reconocer tu lector Python.</li>
+<li><a href="informes/Demoras-ROS2-Teleoperacion.pdf">📄 Informe experimental — Demoras en ROS 2 y teleoperación de un robot humanoide</a>. Lectura opcional sobre mediciones locales y una propuesta para estudiar el movimiento físico y el retorno de video.</li>
 </ul>
 <h3>Programar y conectar nodos</h3>
 <ul>
@@ -2537,7 +2543,7 @@ string unidad
 </details>
 <p><a href="#ruta00">Volver al mapa</a> · <a href="#bitacora00">Anotar lo que cambió</a> · <a href="#p4">Siguiente →</a></p><nav><a href="#p1">Índice general ↑</a></nav></section>
 <section id="p4"><h1>01 · Un entorno reproducible</h1>
-<p><a href="#p3">← Anterior</a> · <a href="#p1">Índice</a> · <a href="#p5">Siguiente →</a></p>
+<p><a href="#p3">← Anterior</a> · <a href="#p1">Índice</a> · <a href="#p5">Siguiente →</a> · <a href="#cheatsheet">Guía rápida de comandos</a> · <a href="CHEATSHEET.pdf">PDF A4</a></p>
 <p>Ayer nos quedamos pensando en cómo conseguir que nuestro robot recorra tres metros. Hoy queremos que cualquier persona pueda repetir el experimento.</p>
 <p>Ya tenés un programa en Python que calcula la velocidad necesaria. Lo corrés y la cuenta da lo que esperabas. Para recorrer tres metros en tres segundos a velocidad constante, hace falta un metro por segundo.</p>
 <p>Ahora queremos enviarle esa velocidad al robot.</p>
@@ -2741,55 +2747,491 @@ env -u ROS_DISTRO python3 ~/ros2_ws/practicas/01/mi_entorno.py
 <p>Pero cargar la biblioteca es solo el primer paso. En la próxima clase vamos a usar dos programas. Uno va a leer el teclado y el otro va a simular el movimiento de la tortuga.</p>
 <p><strong>Cuando pulsemos una flecha y la tortuga empiece a moverse, ¿cómo podremos observar quién envía la orden y quién la recibe?</strong></p>
 <p><a href="#sol01">Contrastar mi respuesta</a> · <a href="#p3">← Anterior</a> · <a href="#p1">Índice</a> · <a href="#p5">Siguiente →</a></p><nav><a href="#p1">Índice general ↑</a></nav></section>
-<section id="p5"><h1>02 · Leer el grafo</h1>
-<p><a href="#p4">← Anterior</a> · <a href="#p1">Índice</a> · <a href="#p6">Siguiente →</a></p>
-<p><strong>¿Girar cambia la posición del centro?</strong></p>
-<p>Previos — clase 01 (Un entorno reproducible). Objetivos — Comparar grafos y medir órdenes y estado.</p>
-<p>120 min · 20 de conceptos, 10 de predicción, 45 de práctica, 15 de diagnóstico, 20 de programación y 10 de comprobación individual.</p>
-<p>Un publicador envía mensajes. Cada suscriptor recibe los del tópico compatible. /rosout transporta registros y /parameter_events cambios de parámetros. Pose contiene x, y, theta (radianes) y velocidades. Twist pide avance local linear.x en u/s y giro angular.z en rad/s, positivo antihorario. Color mide rojo, verde y azul entre 0 y 255.</p>
-<p>El nodo identifica una función dentro de un proceso. El tópico nombra el canal y el tipo fija la estructura compartida. El daemon es un proceso auxiliar que conserva información del grafo para las consultas. Puede haber canales administrativos aun sin aplicaciones. Por ejemplo, dos lectores de una misma pose suman dos suscripciones y siguen dependiendo de un único escritor.</p>
-<figure><table><thead><tr><th>Origen</th><th>Relación o mensaje</th><th>Destino</th></tr></thead><tbody><tr><td>/teleop_turtle</td><td>→ /turtle1/cmd_vel · Twist →</td><td>/turtlesim</td></tr><tr><td>/turtlesim</td><td>→ /turtle1/pose · Pose →</td><td>/lector_pose</td></tr><tr><td>/turtlesim</td><td>→ /turtle1/color_sensor · Color →</td><td>/lector_color</td></tr></tbody></table></figure>
-
-<p>¿Qué conexiones desaparecen al cerrar los lectores? Los lectores del dibujo son los ejemplos 03_pose.py y 04_color.py de la clase siguiente. Cuando usás echo, su nodo temporal ocupa ese papel con otro nombre.</p>
-<h2>Antes de probar</h2>
-<p>¿Qué campos cambiarán primero con ← y luego con ↑?</p>
-<h2>Práctica guiada</h2>
-<h3>Primeros diez minutos con la tortuga</h3>
-<p>Abrí tres terminales de la PC en la raíz del proyecto. Mantené cada proceso abierto mientras trabajás en las otras terminales.</p>
-<p><strong>Minutos 0 a 2 · Antes de moverla.</strong> En 🖥️ A ejecutá <code>make iniciar</code> y después <code>make nodos</code>. Si hay nodos ajenos, suspendé la práctica. Entrá con <code>make aula</code>. En 🐳 A guardá el resultado de estas dos consultas.</p>
+<section id="p5"><h1>02 · Leer el grafo y descubrir quién mueve la tortuga</h1>
+<p><a href="#p4">← Anterior</a> · <a href="#p1">Índice</a> · <a href="#p6">Siguiente →</a> · <a href="#cheatsheet">Guía rápida de comandos</a> · <a href="CHEATSHEET.pdf">PDF A4</a></p>
+<p>Pulsás ↑ y la tortuga avanza. Hasta ahí, la explicación parece sencilla. Ahora tapemos la ventana del simulador.</p>
+<p>¿Cómo podrías demostrar que la tecla produjo una orden? Y si conseguís ver esa orden, ¿qué dato te falta para saber si la tortuga se movió?</p>
+<p>Volvimos al problema de los tres metros. Esta vez tenemos una ventaja. Podemos escuchar lo que se dicen los programas y dibujar sus conexiones. A ese mapa lo llamamos <strong>grafo</strong>. Al terminar la <a href="#p4">Clase 01</a> nos quedamos con la duda de quién envía la orden y quién la recibe. Hoy vas a poder señalar a los dos en la pantalla. Incluso vas a encontrar ahí un programa tuyo.</p>
+<p>Antes de abrir el simulador, hagamos una prueba con algo que podamos reconocer de un vistazo. Vamos a mandar una frase con un número. Si aparece del otro lado, sabremos qué buscar.</p>
+<p><strong>Recorrido esencial · unos 120 minutos.</strong> Calculá 20 para el intercambio de texto, 20 para descubrir TurtleSim, 25 para medir movimientos, 20 para desconectar y reconectar, 10 para una orden manual y el color, 20 para tu lector en Python y 5 para el cierre. Las ampliaciones son optativas. Podés abrir cada captura a tamaño original con un clic. Los números de proceso y las mediciones corresponden a la sesión de referencia. En la tuya buscá los mismos roles, aunque cambien los números o la posición de los dibujos.</p>
+<h2>A · Una frase que aparece en dos terminales</h2>
+<p>🖥️ <strong>PC (host)</strong> es donde corrés Make desde la raíz del proyecto y donde vas a editar tu archivo. 🐳 <strong>Aula</strong> es una terminal que ya entró al contenedor con <code>make aula</code>. Si una orden sigue imprimiendo o esperando mensajes, esa terminal está ocupada. Ctrl+C interrumpe el proceso que tiene el foco.</p>
+<p>Usá el entorno de la clase anterior. Si trabajás sin pantalla, pasá al párrafo <strong>Sin escritorio</strong>. En 🖥️ A, si el servicio aún no está activo, ejecutá <code>make iniciar</code>. Con el servicio en marcha, comprobá <code>make estado</code> y <code>make nodos</code>. Si hay nodos ajenos o el laboratorio está en uso, dejalos funcionando y reservá la práctica para un entorno libre. Vamos a trabajar exclusivamente con nuestras demostraciones y con TurtleSim.</p>
+<p>Dejá A abierta y sumá las terminales 🖥️ B, C y D en la raíz del proyecto. Desde la PC, ejecutá <code>make aula</code> en cada una de las cuatro. Ya en 🐳, <code>echo "$ROS_DISTRO $ROS_DOMAIN_ID $ROS_LOCALHOST_ONLY"</code> debería dar <code>humble 25 1</code> en todas. Si difieren, revisá cómo entraste antes de investigar el grafo. Reservá una quinta terminal 🖥️ E para la ventana gráfica.</p>
+<p><strong>Sin escritorio.</strong> Seguí la <a href="#p21">alternativa de consola</a> desde el principio, en lugar de iniciar el servicio gráfico. Abrí todas las sesiones en el mismo servicio y comprobá allí <code>ros2 node list</code>. En B y C quedate dentro de la consola al terminar las demos. Donde leas <code>make sim</code> usá <code>ros2 run turtlesim turtlesim_node</code> y para <code>make mando</code> usá <code>ros2 run turtlesim turtle_teleop_key</code>. Las capturas reemplazan a E. Podés seguir los cambios con las consultas de texto y dejar pendiente el contraste visual.</p>
+<h3>Los primeros diez minutos</h3>
+<p>En 🐳 B ejecutá el emisor. Dejalo contando un rato.</p>
+<pre><code class="language-bash">ros2 run demo_nodes_cpp talker
+</code></pre>
+<p>En 🐳 C, cuando ya hayan pasado algunos números, arrancá el lector.</p>
+<pre><code class="language-bash">ros2 run demo_nodes_py listener
+</code></pre>
+<p>B sigue escribiendo aunque estés mirando C. Buscá un número que aparezca en las dos ventanas. En una línea dice <code>Publishing</code> y en la otra <code>I heard</code>. Acabás de encontrar un mensaje por su contenido. Ahora queremos averiguar por dónde pasó.</p>
+<p>En 🐳 A consultá primero los <strong>nodos</strong>, los componentes que participan en la comunicación. Después pedí los <strong>tópicos</strong>, los canales con nombre por donde circulan mensajes. Con <code>-t</code> también vemos qué tipo de mensaje admite cada canal.</p>
 <pre><code class="language-bash">ros2 node list
 ros2 topic list -t
 </code></pre>
-<p><strong>Minutos 2 a 7 · Probá una orden.</strong> En 🖥️ B ejecutá <code>make sim</code>. Deberías ver una ventana con una tortuga. En 🖥️ C ejecutá <code>make mando</code>. Volvé a 🐳 A y ejecutá</p>
-<pre><code class="language-bash">ros2 topic echo /turtle1/pose --once
-ros2 topic echo /turtle1/cmd_vel
+<p>Si te resulta difícil elegir entre los nombres, buscá el tipo que usarías para enviar una cadena de texto. Dejá la lista a la vista.</p>
+<p>En 🖥️ E ejecutá <code>make grafico</code>. Se abre <strong>rqt_graph</strong>. Elegí <strong>Nodes/Topics (active)</strong> y refrescá con el botón de las flechas circulares. Dejá E ocupada. En el dibujo, empezá por el óvalo del programa que arrancaste primero y seguí la punta de cada flecha.</p>
+<p><a href="figuras/02-01-chatter-activo.webp"><img alt="El nodo talker publica en chatter y listener recibe desde ese tópico" src="figuras/02-01-chatter-activo.webp" /></a></p>
+<p><em>1 · El rectángulo entre los óvalos tiene el nombre que buscábamos en la lista.</em></p>
+<p>El camino se lee <code>/talker</code> → <code>/chatter</code> → <code>/listener</code>. El que escribe en el tópico actúa como <strong>publicador</strong>. El que se anota para recibir mensajes es <strong>suscriptor</strong>. Un mismo nodo puede desempeñar los dos papeles. Las flechas nos dan el recorrido posible. El número que encontraste en ambas terminales es evidencia de que efectivamente pasó un mensaje.</p>
+<p>«¿En qué directorio está chatter?» Después de pasar una clase buscando rutas, es una duda muy razonable. En 🐳 A probá pedir la ubicación del paquete que contiene el emisor.</p>
+<pre><code class="language-bash">ros2 pkg prefix demo_nodes_cpp
 </code></pre>
-<p>La primera orden muestra una sola posición. La segunda queda esperando mensajes. Hacé clic en la terminal C y pulsá ↑. Observá la ventana y el mensaje de velocidad en A.</p>
-<p><strong>Minutos 7 a 10 · Comprobá el resultado.</strong> En A cortá la escucha con Ctrl+C y repetí <code>ros2 topic echo /turtle1/pose --once</code>. Compará x antes y después. Anotá por separado la velocidad pedida y el desplazamiento observado.</p>
-<h3>Investigá el grafo</h3>
-<p>En A ejecutá <code>ros2 daemon status</code>. En un aula exclusiva, cerrá primero B y C y compará <code>ros2 daemon stop</code>, <code>ros2 node list --no-daemon</code>, <code>ros2 daemon start</code> y <code>ros2 node list</code>. Registrá qué pertenece a la aplicación. Reabrí solo B. Anotá <code>ros2 topic info /turtle1/pose -v</code>. En otra aula dejá <code>ros2 topic echo /turtle1/pose</code>, repetí info y buscá el suscriptor adicional. Interrumpí echo y verificá que desaparezca. Reabrí el mando y repetí node list.</p>
-<p>Cerrá el mando en C con Ctrl+C para aislar el efecto del simulador. En 🐳 A repetí las dos consultas iniciales. ¿Qué apareció al abrir TurtleSim? Ahora inspeccioná el nodo, sus conexiones, el color y la frecuencia de recepción.</p>
+<p>Ahí sí aparece una carpeta de instalación. <code>ros2 run</code> buscó un ejecutable de ese paquete. En cambio, la barra de <code>/chatter</code> forma parte del nombre de un canal que descubrimos al consultar programas en ejecución. Podés cambiar de directorio y seguir escuchándolo.</p>
+<h3>Mirar también cambia el experimento</h3>
+<p>Sin tocar B ni C, pasá a <strong>Nodes/Topics (all)</strong> y refrescá. Antes de seguir flechas, mirá la fila <strong>Hide</strong>.</p>
+<p><a href="figuras/02-02-chatter-todos.webp"><img alt="En la vista all aparecen el nodo de rqt y el daemon por encima del camino de chatter, con filtros activos" src="figuras/02-02-chatter-todos.webp" /></a></p>
+<p><em>2 · Arriba aparecen dos óvalos nuevos. Abajo sigue el mismo intercambio.</em></p>
+<p>Uno pertenece a la herramienta gráfica y el otro al <strong>daemon</strong>, un proceso auxiliar que conserva información del grafo para responder consultas. Incluso en <em>all</em> siguen marcados filtros como <em>Dead sinks</em>, <em>Unreachable</em> y <em>Params</em> en esta captura. Para investigar canales administrativos, desmarcá los filtros que los ocultan, incluidos <em>Debug</em> y <em>Params</em> si están activos, y refrescá. Cada publicador o suscripción que participa en un tópico es un <strong>extremo</strong> de la comunicación. En adelante dejá visibles también los extremos sin pareja y los nodos de las herramientas.</p>
+<p>En 🐳 A consultá el formato del mensaje y después quién está conectado.</p>
+<pre><code class="language-bash">ros2 interface show std_msgs/msg/String
+ros2 topic info /chatter -v
+</code></pre>
+<p>La interfaz describe un campo <code>string data</code>. El aviso de obsolescencia recomienda mensajes con significado propio para diseños nuevos. Podemos seguir leyendo esta demostración. En la segunda salida, <code>-v</code> agrega detalles de cada extremo. Con solo las dos demos esperamos un publicador y un suscriptor.</p>
+<p>En 🐳 D abrí otro lector y dejalo activo.</p>
+<pre><code class="language-bash">ros2 topic echo /chatter
+</code></pre>
+<p>Ahí está <code>data</code> con el texto que veníamos siguiendo. En 🐳 A repetí <code>ros2 topic info /chatter -v</code>. Ahora esperamos <strong>1 publicador y 2 suscriptores</strong>. Cerrá solo el <code>echo</code> de D con Ctrl+C. Mientras el conteo vuelve a 1 y 1, mirá C. Su numeración sigue avanzando. Para mostrarnos los datos, la herramienta había creado su propia suscripción.</p>
+<h3>¿Por dónde pasa el mensaje si apagamos el auxiliar?</h3>
+<p>En 🐳 A, con las demos todavía activas, probá</p>
+<pre><code class="language-bash">ros2 node list --all
+ros2 topic info /rosout -v
+ros2 daemon status
+</code></pre>
+<p><code>--all</code> incluye nodos ocultos, muchos con nombres que empiezan con guion bajo. En <code>/chatter</code> viaja la frase. <code>/parameter_events</code> informa cambios en ajustes de los nodos. <code>/rosout</code> se parece a mirar la salida de varios programas juntos, con una diferencia importante respecto de <code>stdout</code>. Recibe registros estructurados con nombre, instante, nivel y texto. Descubrir cuatro publicadores allí no significa que los cuatro estén escribiendo en este momento.</p>
+<p>En un aula de uso exclusivo, fijate en qué número va C. En 🐳 A detené únicamente el auxiliar. Si compartís el entorno, omití esta intervención y seguí el resultado de la sesión de referencia.</p>
+<pre><code class="language-bash">ros2 daemon stop
+ros2 daemon status
+ros2 node list --no-daemon
+</code></pre>
+<p>B y C pueden seguir intercambiando texto. Pero tal vez ya se conocían antes de apagar el auxiliar. Hagamos más exigente la prueba. Con B aún publicando, cortá C con Ctrl+C y volvé a ejecutar en C <code>ros2 run demo_nodes_py listener</code>. Evitá otras consultas durante el ensayo porque algunas vuelven a iniciar el daemon.</p>
+<p>En la sesión de referencia el lector recién iniciado recibió el número <strong>158</strong> con el daemon inactivo. El descubrimiento entre participantes es distribuido. El auxiliar agiliza las consultas de la terminal y los mensajes de B a C pueden viajar sin pasar por él.</p>
+<p>Si lo detuviste, restauralo en 🐳 A con <code>ros2 daemon start</code> y verificá <code>ros2 daemon status</code>. Cerrá las dos demos con Ctrl+C en B y C. En el recorrido de escritorio, <code>exit</code> en ambas te devuelve a 🖥️ la PC. A y D siguen en 🐳. Conservá el gráfico en E.</p>
+<p><strong>Primera pausa.</strong> Si dejás la práctica acá, usá el cierre del final. Para retomar, necesitás el aula libre, A y D dentro, B y C en la PC y el gráfico abierto en E.</p>
+<h2>B · Una tortuga que espera</h2>
+<p>En 🐳 A guardá el resultado de <code>ros2 node list</code> y <code>ros2 topic list -t</code>. En 🖥️ B ejecutá solo <code>make sim</code>. Dejá esa terminal ocupada y la de C libre. En 🐳 A compará con lo anterior.</p>
 <pre><code class="language-bash">ros2 node info /turtlesim
+ros2 topic list -t
+ros2 topic info /turtle1/cmd_vel
 ros2 topic info /turtle1/pose -v
+ros2 topic info /turtle1/color_sensor
+</code></pre>
+<p>Sin mando ni lectores adicionales, refrescá <em>Nodes/Topics (all)</em>. En el grupo <code>/turtle1</code> buscá la flecha que apunta <strong>hacia</strong> el simulador.</p>
+<p><a href="figuras/02-03-turtlesim-sin-mando.webp"><img alt="TurtleSim espera en cmd_vel y publica pose y color_sensor sin mando ni lectores adicionales" src="figuras/02-03-turtlesim-sin-mando.webp" /></a></p>
+<p><em>3 · Compará el sentido de la flecha de cmd_vel con el de las otras dos.</em></p>
+<p>Vamos a abreviar los conteos como <strong>publicadores/suscriptores</strong>. El canal de órdenes <code>cmd_vel</code> da <strong>0/1</strong>. La pose, que reúne posición y orientación, y el color dan <strong>1/0</strong> cada uno. Ya aparece el canal de órdenes y todavía no abrimos el teclado. Guardemos esa rareza para cuando desenchufemos las piezas.</p>
+<p>En 🐳 A tomá una sola muestra.</p>
+<pre><code class="language-bash">ros2 topic echo /turtle1/pose --once
+</code></pre>
+<p><code>--once</code> espera un mensaje y termina. Quitá esa opción y ejecutá <code>ros2 topic echo /turtle1/pose</code>. Aunque la tortuga sigue quieta, la terminal se llena. Son publicaciones sucesivas que describen el mismo estado. Cortá con Ctrl+C y medí durante unos diez segundos.</p>
+<pre><code class="language-bash">ros2 topic hz /turtle1/pose
+</code></pre>
+<p>En la sesión de referencia la herramienta recibió unas <strong>62,5 poses por segundo</strong>, aproximadamente una cada <strong>16 ms</strong>. Es la frecuencia de recepción de esa suscripción. Por sí sola no dice a qué ritmo calcula el simulador ni si llegaron todas las publicaciones. Anotá tu tasa y cerrá <code>hz</code> con Ctrl+C. Cada lector que dejemos abierto cambia los conteos.</p>
+<h3>Una tecla y dos testigos</h3>
+<p>En 🖥️ C iniciá <code>make mando</code>. En 🐳 D ejecutá la siguiente escucha y dejala abierta.</p>
+<pre><code class="language-bash">ros2 topic echo /turtle1/cmd_vel
+</code></pre>
+<p>Todavía no pulses la flecha. En E refrescá y buscá a quiénes puede llegar la próxima orden.</p>
+<p><a href="figuras/02-04-mando-y-echo.webp"><img alt="teleop_turtle publica cmd_vel para turtlesim y para el lector temporal ros2cli_3550" src="figuras/02-04-mando-y-echo.webp" /></a></p>
+<p><em>4 · Desde cmd_vel salen dos caminos. Uno llega a la tortuga y el otro a tu terminal.</em></p>
+<p><code>/teleop_turtle</code> es el mando. <code>/_ros2cli_3550</code> era el lector de la sesión original. En tu pantalla puede tener otro número. El silencio en D es esperable mientras no haya una orden.</p>
+<p>Cambiá un momento a <strong>Nodes only</strong>. ¿Por qué parecen volver dos flechas desde el simulador?</p>
+<p><a href="figuras/02-05-solo-nodos.webp"><img alt="Vista de nodos con cmd_vel hacia turtlesim y retornos de estado y respuesta de rotate_absolute" src="figuras/02-05-solo-nodos.webp" /></a></p>
+<p><em>5 · Leé las etiquetas de regreso. Ninguna dice pose.</em></p>
+<p>Los tópicos ahora rotulan las conexiones. Los retornos son de la acción <code>rotate_absolute</code>, que estudiaremos en la <a href="#p9">Clase 06</a>. No prueban que el mando lea la pose. Tampoco podemos dar por cerrado un lector porque una vista filtrada dejó de dibujarlo.</p>
+<p>Volvé a <em>Nodes/Topics (all)</em>. Además de D, dejá una escucha en 🐳 A.</p>
+<pre><code class="language-bash">ros2 topic echo /turtle1/pose &gt; /dev/null
+</code></pre>
+<p>La redirección descarta el texto de la salida estándar. Para comprobar si desapareció la suscripción, abrí una terminal auxiliar 🖥️ F con <code>make aula</code> y consultá en 🐳 F</p>
+<pre><code class="language-bash">ros2 topic info /turtle1/cmd_vel
+ros2 topic info /turtle1/pose
+ros2 topic info /turtle1/color_sensor
+</code></pre>
+<p>Refrescá E. Seguí una flecha por vez hasta los nombres que empiezan por <code>/_ros2cli_</code>.</p>
+<p><a href="figuras/02-06-dos-observadores.webp"><img alt="Dos lectores temporales distintos, ros2cli_3550 en cmd_vel y ros2cli_3679 en pose" src="figuras/02-06-dos-observadores.webp" /></a></p>
+<p><em>6 · El lector de pose está conectado aunque A parezca vacía.</em></p>
+<p>Esperamos <strong>1/2</strong> para órdenes, <strong>1/1</strong> para pose y <strong>1/0</strong> para color. En <code>/chatter</code> habíamos agregado dos lectores del mismo texto. Acá nuestros dos <code>echo</code> miran cosas distintas. El otro suscriptor de órdenes es el simulador.</p>
+<h2>C · Qué pedimos y qué ocurrió</h2>
+<p>Dejá A y D escuchando. En 🐳 F vamos a tomar fotografías numéricas del estado sin interrumpir esos lectores.</p>
+<pre><code class="language-bash">ros2 interface show geometry_msgs/msg/Twist
+ros2 interface show turtlesim/msg/Pose
+ros2 topic echo /turtle1/pose --once
+</code></pre>
+<p>En <code>Pose</code>, <code>x</code> e <code>y</code> ubican el centro en la ventana. Hacia la derecha aumenta x y hacia arriba aumenta y. <code>theta</code> es el rumbo en radianes. Al comienzo apunta hacia la derecha. En <code>Twist</code>, <code>linear.x</code> pide avanzar en la dirección de la nariz de la tortuga, en unidades del simulador por segundo. <code>angular.z</code> pide girar en radianes por segundo, positivo en sentido antihorario.</p>
+<p>En la primera lectura de referencia, x valía 5,54444. Si le pedimos 2 unidades por segundo y suponemos que avanza exactamente un segundo, la predicción es <strong>x ≈ 7,5444</strong>. Antes de mirar la tabla, dejá escrita la tuya.</p>
+<p>Hacé clic en la <strong>terminal C del mando</strong> y pulsá ↑ brevemente. Mirá en D qué llegó. En esta sesión una pulsación breve produjo un mensaje. Mantener la tecla apretada puede generar repeticiones. Si D queda en silencio, revisá el foco de C y consultá <code>ros2 topic info /turtle1/cmd_vel</code> en F.</p>
+<p>Cuando se detenga, repetí en 🐳 F <code>ros2 topic echo /turtle1/pose --once</code>. Hacé lo mismo con ← y finalmente con ↑, siempre volviendo a C para pulsar y esperando la parada antes de leer. En el segundo avance mirá especialmente el signo del cambio de x.</p>
+<table>
+<thead>
+<tr>
+<th>Paso</th>
+<th>Orden observada</th>
+<th style="text-align: right;">x (u)</th>
+<th style="text-align: right;">y (u)</th>
+<th style="text-align: right;">theta (rad)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Reposo</td>
+<td>Ninguna</td>
+<td style="text-align: right;">5,54444</td>
+<td style="text-align: right;">5,54444</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>↑ breve</td>
+<td><code>linear.x = 2</code></td>
+<td style="text-align: right;">7,56044</td>
+<td style="text-align: right;">5,54444</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>← breve</td>
+<td><code>angular.z = 2</code></td>
+<td style="text-align: right;">7,56044</td>
+<td style="text-align: right;">5,54444</td>
+<td style="text-align: right;">2,016</td>
+</tr>
+<tr>
+<td>↑ breve</td>
+<td><code>linear.x = 2</code></td>
+<td style="text-align: right;">6,69227</td>
+<td style="text-align: right;">7,36393</td>
+<td style="text-align: right;">2,016</td>
+</tr>
+</tbody>
+</table>
+<p>El primer avance fue de 2,016 unidades. La predicción dependía de ese segundo exacto. El giro puro dejó el centro donde estaba y cambió el rumbo. Ahora la nariz apunta arriba y a la izquierda. El siguiente avance <strong>disminuye x y aumenta y</strong>, aunque el mando volvió a pedir el mismo <code>linear.x</code> positivo.</p>
+<p>En las poses finales <code>linear_velocity</code> y <code>angular_velocity</code> ya valen cero porque esperaste a que terminara el movimiento. Esas velocidades describen ese instante. Con las dos poses podemos calcular el desplazamiento neto, aunque no reconstruir toda la trayectoria. En Humble, TurtleSim pone a cero las velocidades cuando ha pasado más de un segundo desde la última orden de velocidad. No hace falta imaginar una segunda orden de parada que D nunca mostró.</p>
+<details>
+<summary>¿Puedo reconstruir el segundo avance con trigonometría?</summary>
+<p>Con rumbo constante θ medido desde el eje x y distancia d en unidades de la ventana, las proyecciones son Δx = d cos θ y Δy = d sen θ. Para d = 2,016 y θ = 2,016 rad, dan aproximadamente −0,868 y +1,819 unidades. Al sumarlas a (7,56044, 5,54444) llegamos cerca de (6,692, 7,364). Si obtenés otro cuadrante, revisá si tu calculadora espera grados.</p>
+</details>
+<details>
+<summary>¿De dónde podrían salir esas 0,016 unidades de más?</summary>
+<p>Si la rapidez fue constante, el tiempo efectivo es distancia dividida por rapidez. Así, 2,016 u / (2 u/s) = 1,008 s. Es compatible con 63 pasos de 0,016 s. También 1 / 62,5 Hz da 0,016 s entre recepciones. La coincidencia es sugerente, pero <code>hz</code> observa mensajes. No cuenta pasos del integrador ni garantiza 63 ciclos por pulsación.</p>
+</details>
+<p><strong>Pausa para retomar.</strong> Guardá la tabla y el grafo. Para el próximo experimento importa quién sigue conectado, aunque la tortuga esté en otra posición. Si volvés otro día, reconstruí la captura 6 con B simulando, C al mando, D leyendo órdenes, A leyendo pose, E con el gráfico y F libre para consultar.</p>
+<h2>D · ¿Quién creó el tópico?</h2>
+<p>«El que hizo los tópicos fue TurtleSim». Hay un buen motivo para pensarlo. Cuando abrimos la ventana, aparecieron juntos los nombres de la tortuga. Si dependen exclusivamente del simulador, al cerrarlo deberían desaparecer todos juntos.</p>
+<p>Vamos a sacar una pieza por vez. En cada cambio dejá pasar unos segundos para que se descubra la nueva configuración, refrescá E y repetí en 🐳 F las tres consultas <code>ros2 topic info</code> del bloque B. Esperá a que haya terminado cualquier consulta <code>--once</code>. Si mirás demasiado pronto, podés estar viendo la escena anterior.</p>
+<h3>Sacamos el teclado</h3>
+<p>Ctrl+C <strong>solo en C</strong>. Conservá B, A y D. Antes de mirar la captura, pensá cuántos programas siguen interesados en una orden, aunque nadie la envíe.</p>
+<p><a href="figuras/02-07-sin-mando.webp"><img alt="Sin teleop_turtle, cmd_vel tiene como suscriptores a turtlesim y al echo de órdenes. Otro echo escucha pose" src="figuras/02-07-sin-mando.webp" /></a></p>
+<p><em>7 · Seguí las dos flechas que salen de cmd_vel. Ya no hay una que entre.</em></p>
+<p>El resultado para órdenes es <strong>0/2</strong>. D calla, pero sigue esperando. En A la pose sigue llegando sin imprimir nada. Podés comprobar que el simulador sigue publicando con <code>ros2 topic echo /turtle1/pose --once</code> en F. Esa lectura confirma la llegada a F y se cierra sola.</p>
+<h3>Sacamos también la tortuga</h3>
+<p>Ahora Ctrl+C en B. Mantené los dos <code>echo</code>. En F, además de consultar los conteos, ejecutá <code>ros2 topic list -t</code>. Compará qué pasó con los tres nombres que habían aparecido juntos.</p>
+<p><a href="figuras/02-08-sin-simulador.webp"><img alt="Con el simulador cerrado quedan los lectores de pose y cmd_vel. En el grupo turtle1 falta color_sensor" src="figuras/02-08-sin-simulador.webp" /></a></p>
+<p><em>8 · Buscá el rectángulo que falta. ¿Qué tenía de distinto el color en la captura 6?</em></p>
+<p><code>pose</code> y <code>cmd_vel</code> tienen <strong>0/1</strong> cada uno. De <code>color_sensor</code> se fue el único publicador y nadie lo estaba escuchando. Por eso la consulta puede avisar que desconoce ese tópico. El simulador desapareció y dos nombres siguieron ahí.</p>
+<p>Cerrá con Ctrl+C los lectores de A y D. Después del refresco, buscá en F los nombres de <code>/turtle1</code> con <code>ros2 topic list -t</code>. En un aula aislada ya no deberían estar. Pueden quedar rqt, el daemon y canales administrativos. La prueba se refiere a los extremos de la tortuga.</p>
+<h3>¿Y si nunca estuvo el simulador?</h3>
+<p>Tal vez quedaron rastros de la conexión anterior. Probemos en el orden inverso. Sin mando, simulador ni lectores, pedí en 🐳 A</p>
+<pre><code class="language-bash">ros2 topic echo /turtle1/pose
+</code></pre>
+<p>En la prueba original la terminal respondió</p>
+<pre><code class="language-text">Could not determine the type for the passed topic
+</code></pre>
+<p>Y volvió a aceptar órdenes. Ese detalle importa. El comando terminó antes de poder quedarse escuchando. Sin extremos descubiertos, no pudo deducir la estructura de los mensajes a partir del nombre. Pero <strong>vos ya conocés el tipo</strong>. Lo leíste cuando la tortuga estaba encendida.</p>
+<p>En la misma 🐳 A, probemos indicando el tipo explícitamente. Dejá la salida visible para el próximo paso.</p>
+<pre><code class="language-bash">ros2 topic echo /turtle1/pose turtlesim/msg/Pose
+</code></pre>
+<p>Esta vez la terminal queda esperando. En F consultá <code>ros2 topic info /turtle1/pose -v</code> y refrescá E. Anotá el nombre del lector.</p>
+<p><a href="figuras/02-09-suscriptor-primero.webp"><img alt="El lector ros2cli_3835 espera mensajes Pose sin simulador ni publicador" src="figuras/02-09-suscriptor-primero.webp" /></a></p>
+<p><em>9 · Hay un rectángulo de pose y un solo óvalo conectado a él. Guardá el número 3835 de esta sesión.</em></p>
+<p>La interfaz está instalada y alcanza para crear el suscriptor. Tenemos <strong>0/1</strong>. Lo decisivo fue escribir <code>turtlesim/msg/Pose</code>. Redirigir la salida a <code>/dev/null</code> solo habría ocultado el texto.</p>
+<p>Ahora dejá A exactamente como está. En 🖥️ B volvé a ejecutar <code>make sim</code>. Mirá primero la terminal A y después refrescá E.</p>
+<p><a href="figuras/02-10-simulador-reiniciado.webp"><img alt="TurtleSim vuelve a publicar pose y sigue conectado el mismo lector ros2cli_3835" src="figuras/02-10-simulador-reiniciado.webp" /></a></p>
+<p><em>10 · Volvé a buscar <code>/_ros2cli_3835</code>. Cambió el grafo alrededor del lector.</em></p>
+<p>El mismo lector sigue ahí. En A empezaron a aparecer poses sin que reiniciáramos el <code>echo</code>. La captura muestra la continuidad del lector y la terminal aporta la evidencia de entrega. Cortá A con Ctrl+C. Conservá B y E, con C todavía sin mando.</p>
+<p>Ya podemos afinar la hipótesis. <strong>Al descubrir un publicador o un suscriptor podemos encontrar el nombre de un tópico.</strong> No hace falta un dueño exclusivo. Para intercambiar mensajes hace falta que coincidan el canal y el tipo y que las condiciones de comunicación, llamadas políticas de calidad de servicio o QoS, sean compatibles.</p>
+<p>Volvamos un instante al robot de los tres metros. Su controlador podría arrancar antes que el LiDAR, igual que nuestro lector. ¿Le permitirías avanzar apenas aparece el nombre del canal? En este diseño mantenemos el movimiento inhibido hasta disponer de mediciones válidas y recientes y exigimos una orden nueva. Esa decisión tenemos que programarla en el controlador. ROS 2 no la toma por nosotros.</p>
+<details>
+<summary>Mi grafo es distinto o el comando se cerró. ¿Desde dónde retomo?</summary>
+<p>Si volvió el indicador de Bash, leé la última línea y compará el comando exacto. <code>--once</code> termina tras un mensaje. Sin publicador ni tipo explícito, <code>echo</code> puede terminar antes de recibir nada. Comprobá en esa misma aula <code>ros2 interface show turtlesim/msg/Pose</code>. Si el primer intento quedó escuchando, revisá en F si ya se descubrió algún extremo y cerrá tu lector antes de repetir.</p>
+<p>Si el comando sigue activo pero no lo ves, revisá el dominio en las terminales libres, la vista <em>all</em>, los filtros <em>Hide</em> y el refresco. Contrastá con <code>ros2 topic info /turtle1/pose -v</code>. Una terminal olvidada con <code>hz</code> o <code>echo</code> también cuenta. Si aparecen participantes ajenos, suspendé la práctica sin cerrarlos.</p>
+</details>
+<h2>E · Una orden a mano y un color inesperado</h2>
+<p>La tortuga volvió al centro. El teclado sigue desconectado. Si realmente entendimos el dibujo, debería alcanzar con ocupar por un instante el lugar del publicador.</p>
+<p>Comprobá en 🐳 F con <code>ros2 topic info /turtle1/cmd_vel -v</code> que solo espera tu simulador. Con la tortuga recién iniciada, leé en A <code>ros2 topic echo /turtle1/pose --once</code>. <strong>Solo en este laboratorio aislado de TurtleSim</strong>, publicá desde 🐳 A la mitad de la velocidad anterior.</p>
+<pre><code class="language-bash">ros2 topic pub --once /turtle1/cmd_vel geometry_msgs/msg/Twist &quot;{linear: {x: 1.0}, angular: {z: 0.0}}&quot;
+</code></pre>
+<p>Esperá a que se detenga. Recién entonces, en 🐳 A, consultá</p>
+<pre><code class="language-bash">ros2 topic echo /turtle1/pose --once
+</code></pre>
+<p>En la sesión original x pasó de 5,54444 a 6,55244 con y fija. Recorrió <strong>1,008 unidades</strong>, la mitad de las 2,016 anteriores. En <code>pub</code>, <code>--once</code> significa publicar un solo mensaje. La duración del movimiento depende de cómo lo usa el simulador.</p>
+<p>Antes de borrar nada, mirá el extremo del trazo. Si tuvieras que predecir el color que va a informar la tortuga, podrías elegir el del caparazón, el del fondo o el de esa línea.</p>
+<p><a href="figuras/02-11-tortuga-y-trazo.webp"><img alt="La tortuga sobre fondo azul con una línea clara que termina debajo de su centro" src="figuras/02-11-tortuga-y-trazo.webp" /></a></p>
+<p><em>11 · El trazo llega por detrás de la tortuga. La parte que nos interesa está tapada.</em></p>
+<p>En 🐳 A averiguá qué campos entrega el sensor y tomá una muestra.</p>
+<pre><code class="language-bash">ros2 interface show turtlesim/msg/Color
 ros2 topic echo /turtle1/color_sensor --once
-ros2 topic hz /turtle1/pose
 </code></pre>
-<p>Interrumpí hz tras diez segundos. 🖥️ C abrí <code>make mando</code>. En A alterná <code>ros2 topic echo /turtle1/cmd_vel</code> y <code>ros2 topic echo /turtle1/pose</code>. Repetí cada tecla con foco en C. En 🖥️ D abrí <code>make grafico</code> y refrescá la vista de nodos y tópicos. Anotá nombres y sentidos.</p>
-<h3>Falla reversible</h3>
-<p>Dejá de pulsar teclas. Si cmd_vel calla, revisá sus publicadores con <code>ros2 topic info /turtle1/cmd_vel</code> y recuperá el foco en C. Compará con pose en reposo.</p>
-<h2>Para resolver</h2>
-<p>En 🐳 A prepará una copia del lector de posición.</p>
+<p>En la terminal se leyó <strong>(179, 184, 255)</strong>. Son tres componentes de 0 a 255, rojo, verde y azul. Tenemos una manera de distinguir las hipótesis sin cambiar de posición.</p>
+<p><strong>El siguiente servicio borra todos los trazos de esta sesión de práctica.</strong> Si querés conservar el dibujo, guardá antes una captura. En 🐳 A, sin mover la tortuga, pedí la limpieza y repetí la lectura.</p>
+<pre><code class="language-bash">ros2 service call /clear std_srvs/srv/Empty &quot;{}&quot;
+ros2 topic echo /turtle1/color_sensor --once
+</code></pre>
+<p>La ventana seguía azul. La terminal devolvió <strong>(255, 255, 255)</strong>. Blanco. ¿Dónde había algo blanco?</p>
+<p>En esta versión de TurtleSim el sensor lee la capa de trazos bajo el centro de la tortuga. Al limpiarla queda blanco <strong>transparente</strong>. A través de esa capa seguimos viendo el fondo azul, pero <code>Color</code> solo comunica RGB. La transparencia se pierde en el mensaje. El color puede repetirse mientras avanzás sobre el mismo trazo y cambiar con la tortuga quieta al borrar la línea. Ya tendremos tiempo de estudiar los servicios en la <a href="#p9">Clase 06</a>.</p>
+<h2>F · Encontrar tu propio nodo</h2>
+<p>Hasta acá <code>echo</code> eligió cómo mostrar la pose. Si te pido que señales con la mano hacia dónde apunta la tortuga, tal vez prefieras leer 115° en vez de 2,016 rad. Vamos a cambiar <strong>la manera de leer</strong> sin tocar el simulador.</p>
+<p>En 🐳 A prepará tu copia editable desde la plantilla en radianes. Dejá <code>grados.py</code> para contrastar tu solución al final. Vamos a trabajar en <code>mi_grados.py</code>, que queda fuera de Git.</p>
 <pre><code class="language-bash">mkdir -p ~/ros2_ws/practicas/02
-cp -n /curso/01_turtlesim/03_pose.py ~/ros2_ws/practicas/02/grados.py
+cp -n /curso/01_turtlesim/03_pose.py ~/ros2_ws/practicas/02/mi_grados.py
+cat ~/ros2_ws/practicas/02/mi_grados.py
 </code></pre>
-<p>Desde el editor de la PC abrí <code>ros2_ws/practicas/02/grados.py</code>. Adaptá la función mostrar para imprimir el rumbo en grados y actualizá la unidad del texto. Probalo en 🐳 A con <code>python3 ~/ros2_ws/practicas/02/grados.py</code>.</p>
-<p><strong>Pista 1.</strong> Leé theta.</p>
-<p><strong>Pista 2.</strong> Multiplicá por 180/π.</p>
-<h2>Si querés seguir investigando</h2>
-<p>¿Podés recibir hoy un mensaje escrito antes de abrir el lector? En la <a href="#practica02">guía de prácticas de la Clase 02</a> podés explorar esa duda con <code>analisis_qos.py</code>. Si querés ir más lejos, <code>ensayo_latencia.py</code> compara las marcas de tiempo del emisor y el receptor. Ambos son opcionales.</p>
-<h2>Cierre</h2>
-<p>¿Quién publica Pose? ¿Qué expresa hz? ¿Por qué Color puede quedar fijo?</p>
-<p><strong>Evidencia y criterio de logro</strong> — Tabla de reposo, giro y avance con tasa observada y grafo anterior y posterior. Incluí tu código y explicá cómo verificaste el cambio. Cerrá cada proceso con Ctrl+C, salí de las aulas con exit y ejecutá <code>make detener</code> en la PC al terminar.</p>
+<p><code>cp -n</code> conserva un <code>mi_grados.py</code> existente. Si ya tenés trabajo ahí y preferís empezar de nuevo, elegí un nombre libre como <code>mi_rumbo.py</code> para el destino de la copia, la lectura, la edición y la ejecución. En el <strong>editor de la PC</strong> abrí <code>ros2_ws/practicas/02/mi_grados.py</code>. Es el mismo archivo del montaje de la clase anterior.</p>
+<p>La plantilla define <code>mostrar(pose)</code> y adentro imprime x, y y el rumbo. Más abajo aparece esta línea, solo para leer.</p>
+<pre><code class="language-python">nodo.create_subscription(Pose, '/turtle1/pose', mostrar, 1)
+</code></pre>
+<p>«¿Quién llama a mostrar si yo nunca escribí <code>mostrar(pose)</code>?»</p>
+<p>Fijate en la ausencia de paréntesis. Pasamos la función <code>mostrar</code> para que otro código la llame más adelante. Escribir <code>mostrar(pose)</code> ahí intentaría ejecutarla en ese mismo instante, cuando aún no recibimos la pose. Si registraste una función para atender mensajes de MQTT, ya usaste esta idea de <em>callback</em>.</p>
+<p>Sigamos una sola muestra. <code>rclpy</code> es la biblioteca cliente de ROS 2 para Python. <code>init</code> prepara el contexto de comunicación y <code>create_node</code> crea el nodo <code>lector_pose</code>. Con <code>create_subscription</code> lo anotamos en el tópico indicando el tipo, el nombre, la función y una profundidad de 1. Con la política <code>KEEP_LAST</code> se conserva como máximo la última muestra pendiente en esa cola. Ese 1 no significa 1 Hz ni asegura que procesemos cada publicación.</p>
+<p>Cuando el programa llega a <code>spin</code>, el ejecutor atiende el trabajo disponible. Al atender la suscripción le pasa a <code>mostrar</code> un objeto <code>Pose</code>. Ahí aparece por fin el argumento que faltaba. Al interrumpir la ejecución, el bloque <code>finally</code> libera el nodo con <code>destroy_node</code> y cierra el contexto con <code>try_shutdown</code>.</p>
+<p><strong>Tu cambio.</strong> Conservá x e y con tres decimales y mostrá el rumbo en grados con dos decimales y el símbolo °. Si necesitás una referencia, media vuelta son π radianes o 180°. La <a href="#sol02">solución completa</a> queda disponible para contrastar tu intento.</p>
+<p>En 🐳 A ejecutá</p>
+<pre><code class="language-bash">python3 ~/ros2_ws/practicas/02/mi_grados.py
+</code></pre>
+<p>En 🖥️ C volvé a abrir <code>make mando</code>. Con el rumbo inicial en cero, pulsá ← brevemente en C. En A, durante el giro de referencia, aparecieron estas líneas seleccionadas.</p>
+<pre><code class="language-text">x=6.552 y=5.544 rumbo=0.00°
+x=6.552 y=5.544 rumbo=1.83°
+x=6.552 y=5.544 rumbo=3.67°
+…
+x=6.552 y=5.544 rumbo=115.51°
+</code></pre>
+<p>Si llegaste por otro camino, tu posición puede ser distinta. Lo importante es que el rumbo cambie mientras el centro permanece fijo. En 🐳 F contrastá el ángulo final con <code>ros2 topic echo /turtle1/pose --once</code>. El mensaje original sigue expresado en radianes.</p>
+<details>
+<summary>¿Por qué aparecen saltos de aproximadamente 1,83°?</summary>
+<p>Si durante un intervalo de 0,016 s el giro fue de 2 rad/s, el incremento fue 2 × 0,016 = 0,032 rad. Como π rad equivalen a 180°, calculamos 0,032 × 180/π ≈ 1,83°. Al final, 2,016 × 180/π ≈ 115,51°. El redondeo y las muestras que alcance a procesar tu lector afectan la secuencia impresa.</p>
+</details>
+<p>Dejá el lector corriendo y refrescá E. Buscá el nombre que leíste en <code>create_node</code>. Seguí su flecha hacia atrás hasta el tópico y después hasta quien lo publica.</p>
+<p><a href="figuras/02-12-lector-pose.webp"><img alt="El lector Python lector_pose recibe pose desde turtlesim mientras teleop_turtle publica en cmd_vel" src="figuras/02-12-lector-pose.webp" /></a></p>
+<p><em>12 · Abajo a la izquierda está <code>/lector_pose</code>. Más arriba, <code>/teleop_turtle</code> participa en otro camino.</em></p>
+<p>Ese óvalo de abajo es tu programa. Podemos quedarnos con tres caminos del grafo. El tercero muestra dónde entraría el lector de color de la <a href="#p6">Clase 03</a> si lo abrieras. En esta captura no está activo.</p>
+<figure><table><thead><tr><th>Origen</th><th>Relación o mensaje</th><th>Destino</th></tr></thead><tbody><tr><td>/teleop_turtle</td><td>→ /turtle1/cmd_vel · Twist →</td><td>/turtlesim</td></tr><tr><td>/turtlesim</td><td>→ /turtle1/pose · Pose →</td><td>/lector_pose</td></tr><tr><td>/turtlesim</td><td>→ /turtle1/color_sensor · Color →</td><td>/lector_color</td></tr></tbody></table></figure>
+
+<p>La primera flecha lleva una orden. La segunda te trae una medición del estado simulado. Imaginá que, por error, multiplicás por diez el ángulo justo antes de imprimirlo. ¿Hacia dónde podría viajar ese error?</p>
+<p>En este programa, el error llega solo hasta tu pantalla. El lector no publica órdenes ni modifica la pose original. Podés comprobarlo comparando tu salida con otra lectura en F. Por eso, incluso con la ventana tapada, sabemos dónde buscar la orden y dónde comprobar su efecto.</p>
+<h2>Si te quedó curiosidad · fuera de los 120 minutos</h2>
+<details>
+<summary>¿Cómo recibí registros anteriores a la apertura de mi terminal?</summary>
+<p>En <code>/rosout</code> cada registro lleva una marca de tiempo. La <a href="#practica02">práctica de análisis</a> usa <code>analisis_qos.py</code> para restar del <code>stamp</code> el instante de lanzamiento anotado con <code>date +%s%N</code>. Un resultado negativo identifica un registro anterior a esa referencia si los relojes son compatibles. Generación y entrega pueden ocurrir en órdenes distintos. Los posteriores al lanzamiento también pueden incluir registros escritos antes de que se emparejaran los extremos.</p>
+<p>En ensayos de 10 s con <code>KEEP_LAST</code> y <code>RELIABLE</code> se observaron estos totales.</p>
+<table>
+<thead>
+<tr>
+<th>Durabilidad</th>
+<th style="text-align: right;">Profundidad</th>
+<th style="text-align: right;">talker</th>
+<th style="text-align: right;">listener</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>volatile</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr>
+<td>transient_local</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">18</td>
+</tr>
+<tr>
+<td>transient_local</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">18</td>
+</tr>
+</tbody>
+</table>
+<p>En una captura completa con profundidad 5 se identificaron 4 registros anteriores del emisor y 8 del receptor, más 10 posteriores por nodo. ¿Cómo entraron 18 si la profundidad era 5? La cola se va vaciando mientras leemos. Su límite simultáneo no es un tope acumulado.</p>
+<p>La <strong>historia</strong> (<em>history</em>) decide cómo conservar muestras y la <strong>profundidad</strong> (<em>depth</em>) limita cuántas se retienen con <code>KEEP_LAST</code>. La <strong>durabilidad</strong> decide si un lector tardío puede acceder a muestras previas de un publicador compatible aún activo. La <strong>fiabilidad</strong> (<em>reliability</em>) regula el esfuerzo de entrega y la <strong>vigencia</strong> (<em>lifespan</em>) limita cuánto tiempo sirve una muestra. Elegir <code>best_effort</code> no demuestra que se hayan perdido datagramas UDP. En la <a href="#p11">Clase 08</a> vamos a variar estas condiciones por separado.</p>
+</details>
+<details>
+<summary>¿Cambia el intervalo entre registros si cambiamos Python por C++?</summary>
+<p>En la primera prueba de esta clase el emisor estaba escrito en C++ y el lector en Python. Si los intercambiamos y cambia la demora, vamos a tener un problema para interpretar el resultado. Cambiamos dos cosas a la vez.</p>
+<p>En el <a href="#practica02">ensayo con los nodos de demostración</a>, <code>ensayo_latencia.py</code> usa el número de cada <code>Hello World</code> para emparejar los registros de <code>/rosout</code> del emisor y el receptor. Hubo tres rondas de 60 pares por combinación a aproximadamente 1 Hz. En total, 720 pares y ninguno sin correspondencia.</p>
+<table>
+<thead>
+<tr>
+<th>Caso</th>
+<th>Emisor</th>
+<th>Receptor</th>
+<th style="text-align: right;">Intervalo medio entre registros</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>C++</td>
+<td>Python</td>
+<td style="text-align: right;">1,939 ms</td>
+</tr>
+<tr>
+<td>B</td>
+<td>C++</td>
+<td>C++</td>
+<td style="text-align: right;">0,558 ms</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Python</td>
+<td>C++</td>
+<td style="text-align: right;">0,556 ms</td>
+</tr>
+<tr>
+<td>D</td>
+<td>Python</td>
+<td>Python</td>
+<td style="text-align: right;">1,865 ms</td>
+</tr>
+</tbody>
+</table>
+<p>«Parece que para el nodo publicador el lenguaje tiene poca influencia, pero para el suscriptor la diferencia es importante».</p>
+<p>Para poner a prueba la hipótesis, recorramos la tabla sin cambiar las dos puntas juntas. Con el receptor en C++, pasar de B a C apenas cambia la media. Con el receptor en Python, pasar de A a D la reduce un poco. Si damos el mismo peso a ambos cambios de emisor, [(C − B) + (D − A)] / 2 ≈ <strong>−0,038 ms</strong>.</p>
+<p>Ahora dejemos fijo el emisor. Tanto de B a A como de C a D el intervalo aumenta. El cambio medio asociado al receptor fue [(A − B) + (D − C)] / 2 ≈ <strong>+1,345 ms</strong>. Cada letra representa la media de su caso.</p>
+<p>La intuición describe bien este equipo y estos programas. Entre las dos marcas también hay trabajo de las aplicaciones, registro y planificación de procesos. No aislamos el costo de DDS ni demostramos que un lenguaje sea siempre más lento. Si quisiéramos saber qué pasó antes de publicar, tendríamos que empezar a medir antes.</p>
+</details>
+<details>
+<summary>¿Cómo pudieron llegar tarde tres mensajes si ninguno tardó un milisegundo desde el envío?</summary>
+<p>Hasta acá, con los nodos de demostración, enviábamos aproximadamente un mensaje por segundo. Para seguir una frase en pantalla teníamos tiempo de sobra. Imaginá ahora que queremos teleoperar un humanoide y nos proponemos actualizar una consigna mil veces por segundo. Es un desafío para este ensayo, no un requisito de un robot real.</p>
+<p>Antes de pensar en motores, probamos con dos procesos Python en la misma computadora. Uno publica y el otro anota el instante en que empieza a atender cada mensaje. El <a href="#practica02">barrido de frecuencia</a> usa un reloj monotónico común a ambos procesos. Así podemos restar sus marcas sin depender de los ajustes del reloj de calendario.</p>
+<p>Cambiamos también el instrumento. Antes comparábamos dos registros de <code>/rosout</code>. Ahora medimos desde justo antes de publicar hasta la entrada al callback receptor. Cambiaron los programas, los mensajes, el ritmo y los límites de medición. Las cifras de los dos ensayos no son directamente comparables.</p>
+<p>En cada corrida de diez segundos llegaron todos los mensajes previstos. Ordenamos las demoras de menor a mayor. El <strong>P95</strong> es el valor que alcanza el 95 % de la lista ordenada, redondeando la posición hacia arriba. El máximo es el último valor. Las dos columnas miden desde el envío.</p>
+<table>
+<thead>
+<tr>
+<th>Frecuencia</th>
+<th style="text-align: right;">Mensajes</th>
+<th style="text-align: right;">P95</th>
+<th style="text-align: right;">Máximo</th>
+<th style="text-align: right;">Fuera de plazo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10 Hz</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">1,3966 ms</td>
+<td style="text-align: right;">1,4919 ms</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>100 Hz</td>
+<td style="text-align: right;">1.000</td>
+<td style="text-align: right;">1,1847 ms</td>
+<td style="text-align: right;">1,4232 ms</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>1.000 Hz</td>
+<td style="text-align: right;">10.000</td>
+<td style="text-align: right;">0,4535 ms</td>
+<td style="text-align: right;">0,9635 ms</td>
+<td style="text-align: right;">3</td>
+</tr>
+</tbody>
+</table>
+<p>Detengámonos en la última fila. Tenemos un milisegundo por ciclo. Incluso el mensaje que más tardó desde su envío necesitó menos de un milisegundo. <strong>Sin embargo, tres llegaron tarde.</strong></p>
+<p>¿Te convence la tabla? Antes de seguir, dibujá un intervalo de un milisegundo. Marcá dónde pondrías en marcha el cronómetro y en qué punto dejarías de aceptar la respuesta. Vale la pena guardar ese dibujo.</p>
+<h3>Tres marcas para un solo mensaje</h3>
+<p>La primera marca, <code>t_previsto</code>, es el instante programado para empezar el ciclo. La segunda, <code>t_envio</code>, la toma el emisor justo antes de publicar. El tiempo que ya se consumió entre ambas es el <strong>atraso del emisor</strong>.</p>
+<p><code>D_emisor = t_envio − t_previsto</code></p>
+<p>El receptor toma la tercera marca, <code>t_callback</code>, al entrar en la función que atiende el mensaje. El tramo desde la marca de envío incluye todo lo que ocurrió hasta esa entrada. El cronómetro se detiene antes de procesar el contenido.</p>
+<p><code>D_recepcion = t_callback − t_envio</code></p>
+<p>Para saber cuánto consumimos del ciclo completo, partimos de la hora prevista.</p>
+<p><code>D_total = t_callback − t_previsto</code></p>
+<p>Si sumamos los dos tramos, la misma marca de envío aparece una vez con signo positivo y otra con signo negativo.</p>
+<p><code>D_emisor + D_recepcion = (t_envio − t_previsto) + (t_callback − t_envio)</code></p>
+<p>Al cancelarla queda <code>D_total = D_emisor + D_recepcion</code>. El programa resta nanosegundos y divide por 1.000.000 para expresar esas diferencias en milisegundos.</p>
+<p>La frecuencia programada f indica cuántos ciclos queremos por segundo. Para repartir un segundo entre ellos, el período nominal es <code>T = 1/f</code>. A 1.000 Hz, <code>T = 1/1.000 s = 0,001 s = 1 ms</code>.</p>
+<p>En este experimento la respuesta debe empezar antes del ciclo siguiente. Contamos como tardío el mensaje si <strong>t_callback ≥ t_previsto + T</strong>, incluso en la igualdad. Es una regla de nuestro análisis. No estamos midiendo incumplimientos de la política de QoS <code>Deadline</code> de ROS 2.</p>
+<p>Volvé a tu dibujo y comparalo con el ciclo 3392. Buscá la marca roja antes de leer las duraciones.</p>
+<p><a href="figuras/02-13-linea-temporal.svg"><img alt="Ciclo 3392. El envío comienza a los 0,817496 ms del ciclo y el callback a los 1,330236 ms, después del límite de 1 ms" src="figuras/02-13-linea-temporal.svg" /></a></p>
+<p><em>13 · El cronómetro de la tabla solo cubría el tramo verde. El plazo había empezado antes.</em></p>
+<h3>¿Cuánto tiempo quedaba al publicar?</h3>
+<p>El emisor ya había consumido <strong>0,817496 ms</strong>. Le quedaban al ciclo 1 − 0,817496 = <strong>0,182504 ms</strong>. Desde el envío hasta el callback transcurrieron <strong>0,512740 ms</strong>. El exceso fue 0,512740 − 0,182504 = <strong>0,330236 ms</strong>.</p>
+<p>La cuenta completa da 0,817496 + 0,512740 = <strong>1,330236 ms</strong>. Si hubiéramos empezado a medir al enviar el mensaje, habríamos dejado afuera la mayor parte del problema de este ciclo.</p>
+<p>¿Qué cambia en las otras frecuencias al adelantar el inicio del cronómetro? Compará cada fila de izquierda a derecha. Los paneles usan la misma escala.</p>
+<p><a href="figuras/02-14-demoras-por-frecuencia.svg"><img alt="A 10, 100 y 1.000 Hz, comparación de media, P95 y máximo de envío a callback y desde el inicio previsto" src="figuras/02-14-demoras-por-frecuencia.svg" /></a></p>
+<p><em>14 · A 10 Hz el máximo total supera los 2 ms, pero el ciclo dura 100 ms. Una demora mayor puede caber holgadamente en su plazo.</em></p>
+<p>Miremos ahora los tres mensajes que cruzaron el límite. El ID es el número de intervalo que asignó el emisor, empezando en cero.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th style="text-align: right;">Atraso del emisor</th>
+<th style="text-align: right;">Envío a callback</th>
+<th style="text-align: right;">Total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1334</td>
+<td style="text-align: right;">0,245581 ms</td>
+<td style="text-align: right;">0,963486 ms</td>
+<td style="text-align: right;">1,209067 ms</td>
+</tr>
+<tr>
+<td>3392</td>
+<td style="text-align: right;">0,817496 ms</td>
+<td style="text-align: right;">0,512740 ms</td>
+<td style="text-align: right;">1,330236 ms</td>
+</tr>
+<tr>
+<td>4060</td>
+<td style="text-align: right;">0,160424 ms</td>
+<td style="text-align: right;">0,933195 ms</td>
+<td style="text-align: right;">1,093619 ms</td>
+</tr>
+</tbody>
+</table>
+<p><a href="figuras/02-15-mensajes-tardios.svg"><img alt="Barras apiladas de la media y los tres ciclos tardíos. En 3392 predomina el atraso previo al envío" src="figuras/02-15-mensajes-tardios.svg" /></a></p>
+<p><em>15 · El tramo verde más largo pertenece al 1334. El ciclo completo más largo fue el 3392.</em></p>
+<p>Podemos localizar el tramo en el que transcurrió el tiempo. Las tres marcas no nos dicen qué tarea se ejecutaba o esperaba en ese tramo. Atribuirlo a la red, Docker, Python, el GIL, DDS o al planificador del sistema operativo requeriría otras mediciones y ensayos que separen esas hipótesis.</p>
+</details>
+<details>
+<summary>Si recibimos los 10.000 mensajes, ¿hubo una actualización cada milisegundo?</summary>
+<p>En el barrido local de dos procesos Python recibimos los 10.000 mensajes previstos en diez segundos. La frecuencia promedio sobre esa ventana es 10.000 / 10 = <strong>1.000 Hz</strong>. El período nominal es <strong>1 ms</strong>. Para saber cómo se repartieron las llegadas, acerquemos la vista a tres mensajes consecutivos.</p>
+<p>Restamos la marca de entrada al callback anterior de la actual. Entre 3391 y 3392 transcurrieron <strong>1,898447 ms</strong>. Entre 3392 y 3393, apenas <strong>0,437993 ms</strong>. Casi dos períodos de espera y, enseguida, dos llegadas muy juntas.</p>
+<p><a href="figuras/02-16-jitter-recepcion.svg"><img alt="Intervalos de recepción de los ID 3388 a 3396. El pico de 1,898 ms en 3392 va seguido de un intervalo de 0,438 ms" src="figuras/02-16-jitter-recepcion.svg" /></a></p>
+<p><em>16 · Cada punto corresponde al intervalo que termina en ese ID. La línea de 1 ms es la referencia programada.</em></p>
+<p>Esta variación de los intervalos es <strong>jitter</strong>. La <strong>latencia</strong> de un mensaje, en cambio, se mide entre dos instantes del recorrido de ese mismo mensaje. Para decidir si cumplió el plazo comparamos la llegada con su vencimiento. Y si el controlador usa una medición más tarde, su <strong>antigüedad</strong> es el tiempo desde la adquisición física hasta el uso. En este ensayo no hubo sensor físico. Solo con las marcas de publicación y recepción no podemos determinar esa edad.</p>
+<p>¿Te acordás del <a href="#control00">control proporcional de la Clase 00</a>? En el modelo ideal de posición, con referencia fija y velocidad mantenida entre decisiones, el error en metros evolucionaba según <code>e(k+1) = (1 − Kp·Tk) e(k)</code>. Con Kp en s⁻¹ y Tk en segundos, el producto indica qué fracción del error intentamos corregir en ese paso.</p>
+<p><strong>Tk es el intervalo efectivo entre actualizaciones del controlador.</strong> Si cada callback disparara una decisión aplicada de inmediato, la irregularidad de las llegadas importaría directamente. Un controlador con temporizador propio puede decidir a otro ritmo y usar la última muestra disponible. Para distinguirlos habría que registrar también los instantes de actuación.</p>
+</details>
+<details>
+<summary>¿Qué se pierde al resumir diez mil ciclos con una media?</summary>
+<p>En diez segundos a 1.000 Hz hubo <strong>10.000 previstos, 10.000 enviados, 10.000 recibidos y 0 faltantes</strong>. Tres callbacks empezaron cuando ya había vencido su ciclo. Cumplieron 9.997 de 10.000, es decir, <strong>99,97 %</strong>.</p>
+<p>Desde la marca de envío hasta la entrada al callback la demora media fue <strong>0,329203 ms</strong>. Si contamos también lo que se consumió desde el inicio previsto, la media total sube a <strong>0,490712 ms</strong>.</p>
+<p>Ordenemos ahora las 10.000 demoras <strong>totales</strong>. Sin interpolar, la posición 9.500 da el P95, <strong>0,617143 ms</strong>. Quedan 500 observaciones en el 5 % superior. En la posición 9.900 encontramos el P99, <strong>0,692206 ms</strong>. Todavía quedan 100 valores hasta llegar al máximo de <strong>1,330236 ms</strong>.</p>
+<p><a href="figuras/02-17-distribucion-latencias.svg"><img alt="Histograma de las 10.000 demoras totales con P95, P99 y máximo. Tres puntos separados identifican los casos que superan 1 ms" src="figuras/02-17-distribucion-latencias.svg" /></a></p>
+<p><em>17 · Una barra de un solo ciclo casi desaparece frente a miles. Los puntos rojos vuelven a señalar esos tres registros sin contarlos dos veces.</em></p>
+<p>Si el requisito es llegar antes del siguiente ciclo, los tres casos importan aunque casi toda la distribución quede lejos del límite. Diez segundos sin faltantes describen esa corrida y esa carga de trabajo. No establecen una cota para futuras ejecuciones ni ofrecen una garantía de tiempo real.</p>
+</details>
+<details>
+<summary>🤖 ¿Cuánto tarda un humanoide en responder a nuestra mano?</summary>
+<p>Movés la mano frente a un sistema de captura. A cientos de kilómetros, un humanoide debe reproducir el gesto. Finalmente ves el resultado en una pantalla. Si tuvieras un cronómetro, ¿en qué instante lo pondrías en marcha y cuándo lo detendrías?</p>
+<p><strong>Hasta que llega la orden.</strong> La mano empieza a moverse. El sistema adquiere una muestra, procesa el gesto y genera una consigna. Puede haber una espera antes de publicar. Después viene la comunicación, la recepción y la entrada al callback. Si empezáramos en la publicación, volveríamos a dejar una parte de la historia afuera.</p>
+<p><strong>Hasta que se mueve el robot.</strong> El callback tiene que ejecutarse, el controlador procesa la consigna y el mecanismo empieza a responder. Para medir esa respuesta física tendríamos que observar el movimiento real y definir cómo reconocer su inicio.</p>
+<p><strong>Hasta que lo ves.</strong> La cámara adquiere una imagen, el sistema la codifica y la transmite. Del otro lado todavía hay que decodificarla y presentarla en pantalla. El retorno visual suma tiempo aunque la mano del robot ya se haya movido.</p>
+<p>En una misma PC pudimos restar marcas de un reloj monotónico compartido. En equipos distintos esos relojes pueden tener orígenes diferentes. Para comparar instantes entre máquinas necesitamos sincronizarlos y estimar el error de sincronización, o medir los dos extremos con una referencia común. Dividir por dos el tiempo de ida y vuelta (RTT) solo estima un trayecto si justificamos la simetría y descontamos el procesamiento intermedio. Una consigna breve y un flujo de video pueden seguir recorridos muy distintos.</p>
+<p><a href="informes/Demoras-ROS2-Teleoperacion.pdf">📄 Informe experimental — Demoras en ROS 2 y teleoperación de un robot humanoide</a></p>
+<p>La lectura reconstruye los dos experimentos locales y propone cómo extender la medición al movimiento físico y al retorno visual. La prueba con un humanoide queda planteada para investigar. Los resultados corresponden a una computadora.</p>
+</details>
+<h2>Cierre · cinco minutos</h2>
+<p>Para tu bitácora guardá el grafo anterior y posterior a abrir el simulador, la tabla de reposo, avance y giro con la tasa observada, el cambio que hiciste en Python y una comparación entre radianes y grados. Si podés señalar dónde aparece tu lector y qué anotaste para comprobar la llegada de un mensaje, ya tenés evidencia para explicar tu recorrido.</p>
+<p><strong>Autoevaluación.</strong> Sin mirar las <a href="#sol02">respuestas</a>, tratá de explicar quién publica la pose, qué mide <code>hz</code> y por qué puede repetirse el color. Después imaginá que cerrás solo un <code>echo</code>. ¿Qué conteo cambia? ¿Qué demostró el giro puro sobre el centro de la tortuga?</p>
+<p>Empezamos viendo una tecla y una tortuga. Ahora podemos intercalar los programas, los canales y hasta tu propia función entre lo que pasa y lo que leés. En la <a href="#p6">Clase 03</a> vas a ocupar el lugar del teclado. ¿Qué conexión le falta a tu programa para enviar una orden desde Python?</p>
+<p><strong>Para cerrar tu sesión</strong>, interrumpí con Ctrl+C tu lector en A, el mando en C y el simulador en B. Cerrá la ventana de rqt_graph de E. Si dejaste otra escucha propia, interrumpila también. Salí de las aulas A, D y F con <code>exit</code> y, si terminaste y nadie más usa el servicio, ejecutá <code>make detener</code> en 🖥️ la PC desde la raíz. En modalidad consola seguí el <a href="#p21">cierre de ese servicio</a>.</p>
 <p><a href="#sol02">Contrastar mi respuesta</a> · <a href="#p4">← Anterior</a> · <a href="#p1">Índice</a> · <a href="#p6">Siguiente →</a></p><nav><a href="#p1">Índice general ↑</a></nav></section>
 <section id="p6"><h1>03 · Tu primer nodo</h1>
 <p><a href="#p5">← Anterior</a> · <a href="#p1">Índice</a> · <a href="#p7">Siguiente →</a></p>
@@ -3403,6 +3845,7 @@ db.close()
 </code></pre>
 <p>Ejecutá <code>for f in "$sesion"/datos/*.db3; do python3 ~/ros2_ws/consulta.py "$f"; done</code>. Compará conteo y segundos entre primera y última recepción por tópico con bag info. Sumá los conteos de todos los fragmentos.</p><nav><a href="#p1">Índice general ↑</a></nav></section>
 <section id="p21"><h1>Entorno de escritorio</h1>
+<p><a href="#cheatsheet">Guía rápida de comandos</a> · <a href="CHEATSHEET.pdf">PDF A4</a></p>
 <p>Seguí la <a href="#p4">instalación de la clase 01</a>. Los alias entrar, tortuga y teclado heredan el entorno predeterminado y pueden comunicarse fuera del aula. Usá aula, sim y mando.</p>
 <h2>1. 🧩 Qué estamos armando</h2>
 <p><strong>ROS 2</strong> es un conjunto de herramientas y bibliotecas para construir programas de robótica. <strong>Humble</strong> identifica la distribución de ROS 2 elegida. <strong>TurtleSim</strong> es un simulador sencillo para practicar cómo se comunican esos programas. La tortuga representa un objeto que puede desplazarse y girar.</p>
@@ -3828,7 +4271,10 @@ source install/setup.bash
 <pre><code class="language-bash">.venv/bin/pip install matplotlib numpy
 .venv/bin/python scripts/figuras00.py
 .venv/bin/python scripts/manual.py
-</code></pre><nav><a href="#p1">Índice general ↑</a></nav></section>
+</code></pre>
+<h2>Regenerar la guía rápida en el host</h2>
+<p>Para consultar los documentos alcanza con el navegador y un lector de PDF. Para editarlos, usá Python 3 con Markdown y Pycairo, Make y las fuentes DejaVu Sans y Mono (en Ubuntu, <code>python3-markdown</code>, <code>python3-cairo</code>, <code>make</code> y <code>fonts-dejavu-core</code>). Desde la raíz ejecutá <code>make cheatsheet</code>. Si usás otro intérprete, indicá <code>make cheatsheet PYTHON=.venv/bin/python</code>.</p>
+<p>Editá <a href="#cheatsheet">la fuente Markdown</a>. El generador selecciona filas y ejemplos para las cuatro páginas A4, dibuja el árbol a partir de la tabla de diagnóstico y actualiza el manual. Si cambiás el orden de las filas, revisá también la selección en <code>scripts/cheatsheet.py</code>. No hace falta iniciar Docker.</p><nav><a href="#p1">Índice general ↑</a></nav></section>
 <section id="p22"><h1>Autoevaluación y devolución formativa</h1>
 <p><a href="#p1">Índice</a> · <a href="#registro">Registro individual</a> · <a href="#rubrica">Rúbrica de 100 puntos</a> · <a href="#p23">Soluciones opcionales</a></p>
 <p>En cada cierre, compará lo que predijiste con lo observado. Clasificá cada capacidad como <strong>sin ayuda</strong>, <strong>con pista</strong> o <strong>pendiente</strong>. Si usaste una pista, repetí la prueba con un dato distinto antes de darla por aprendida. Estos estados no suman puntos. Si estudiás con IA, pedile que identifique en qué evidencia basa su devolución y verificá su razonamiento.</p>
@@ -4242,14 +4688,47 @@ print(os.getenv(&quot;ROS_DISTRO&quot;) or &quot;Falta ROS_DISTRO&quot;)
 <p><strong>Aceptación.</strong> Contrastá las rutas y versiones, el contenido compartido, las variables antes y después de reabrir B y las dos ramas del programa. Reiniciar por sí solo no demuestra qué se montó.</p>
 </details>
 <p><a id="sol02"></a></p>
-<h2>02 · Leer el grafo</h2>
+<h2>02 · Leer el grafo y descubrir quién mueve la tortuga</h2>
 <p><a href="#p5">Actividad y consignas</a></p>
 <details>
 <summary>Ver solución, variante y comprobación</summary>
-<p>En <code>ros2_ws/practicas/02/grados.py</code> usá <code>math.degrees(pose.theta)</code> con import math. El giro puro cambia theta y el avance cambia x o y. Separá frecuencia de recepción y velocidad.</p>
-<p><strong>Variante y comprobación.</strong> Para un giro de π/2 rad esperá 90°. También vale multiplicar por 180/π. Con rumbo π/2 el avance se verá sobre todo en y. Contrastá la pose, incluso si Color permanece fijo.</p>
-<p><strong>Error frecuente.</strong> Dibuja echo como emisor de Pose. Mirá qué contador cambia.</p>
-<p><strong>Aceptación.</strong> Al cerrarlo baja el número de lectores. El simulador sigue publicando.</p>
+<h3>El lector en grados</h3>
+<p>En tu copia <code>ros2_ws/practicas/02/mi_grados.py</code> conservá el tipo y el tópico. Solo necesitamos importar <code>math</code> y convertir el ángulo al preparar el texto. Podés contrastar el resultado con <a href="../ros2_ws/practicas/02/grados.py">grados.py</a>. La referencia deja un espacio antes de °. Esta variante lo imprime junto al número y conserva la limpieza de la plantilla.</p>
+<pre><code class="language-python">&quot;&quot;&quot;Cada mensaje de pose dispara una llamada a mostrar.&quot;&quot;&quot;
+import math
+
+import rclpy
+from rclpy.executors import ExternalShutdownException
+from turtlesim.msg import Pose
+
+
+def mostrar(pose):
+    print(f'x={pose.x:.3f} y={pose.y:.3f} rumbo={math.degrees(pose.theta):.2f}°')
+
+
+rclpy.init()
+nodo = rclpy.create_node('lector_pose')
+nodo.create_subscription(Pose, '/turtle1/pose', mostrar, 1)
+try:
+    print('Mové la tortuga con make mando. Terminá con Ctrl+C.')
+    rclpy.spin(nodo)
+except (KeyboardInterrupt, ExternalShutdownException):
+    pass
+finally:
+    nodo.destroy_node()
+    rclpy.try_shutdown()
+</code></pre>
+<p><strong>Variante y comprobación.</strong> Para un giro de π/2 rad esperá 90°. También vale multiplicar por 180/π. Con rumbo π/2 el avance se verá sobre todo en y. Contrastá con <code>ros2 topic echo /turtle1/pose --once</code> al detenerse. Con 2,016 rad el texto debería mostrar <code>115.51°</code>. Cambiar el factor en <code>print</code> solo cambia lo que ve quien lee esa terminal.</p>
+<h3>Autoevaluación</h3>
+<ol>
+<li><code>/turtlesim</code> publica <code>turtlesim/msg/Pose</code> en <code>/turtle1/pose</code>. El teclado publica órdenes en otro canal.</li>
+<li><code>hz</code> estima la tasa de recepción de su suscripción. A 62,5 Hz el intervalo medio es 1 / 62,5 s ≈ 16 ms. No mide la rapidez de la tortuga.</li>
+<li><code>Color</code> entrega el RGB de la capa de trazos bajo el centro. Puede repetirse si se lee el mismo color en puntos sucesivos. Al limpiar la capa cambia incluso en reposo.</li>
+<li>Al cerrar un <code>echo</code> se pierde una suscripción en ese tópico. Si era el último extremo, el nombre puede desaparecer del grafo. Un publicador que sigue activo no desaparece por cerrar ese lector.</li>
+<li>El giro puro cambió θ con x e y constantes. Girar cambia la dirección del próximo avance sin desplazar el centro durante el giro.</li>
+</ol>
+<p><strong>Error frecuente.</strong> Dibujar <code>echo</code> como emisor de Pose. Mirá qué contador cambia al abrirlo y cerrarlo.</p>
+<p><strong>Aceptación.</strong> Identificás los dos sentidos de comunicación, contrastás la tabla con la orden observada y podés localizar <code>/lector_pose</code>. Si la imagen y la terminal parecen contradecirse, identificá los filtros y los lectores activos antes de sacar conclusiones.</p>
 </details>
 <p><a id="sol03"></a></p>
 <h2>03 · Tu primer nodo</h2>
@@ -4410,10 +4889,16 @@ env -u ROS_DISTRO python3 entorno.py
 <p>Entre las dos lecturas Python sigue instalado. Incluso podría cargar <code>rclpy</code> en ambas. Lo que acabás de observar es la configuración que heredó el proceso. Para probar la biblioteca, volvé al experimento de importación de la clase.</p>
 <p>La PC ve esta misma carpeta en <code>ros2_ws/practicas/01</code>. Si querés probar otra respuesta, guardala como <code>mi_entorno.py</code> junto a la referencia. Esa copia queda fuera de Git.</p><nav><a href="#p1">Índice general ↑</a></nav></section>
 <section id="practica02"><h1>02 · ¿Cuándo se escribió ese mensaje?</h1>
-<p><strong>Práctica fundamental.</strong> En la <a href="#p5">Clase 02</a> observás quién publica la pose y cómo cambia el rumbo. Tu adaptación del lector queda en <code>02/grados.py</code>, una copia local que creás durante la clase. Con la tortuga activa, en 🐳 ejecutá <code>python3 ~/ros2_ws/practicas/02/grados.py</code>. Un cuarto de vuelta desde cero debería cambiar el rumbo unos 90°. Terminá con Ctrl+C.</p>
+<p>En la <a href="#p5">Clase 02</a> observás quién publica una pose y cómo cambia el rumbo. Para estas prácticas partimos del entorno de la <a href="#p4">Clase 01</a>. Desde la raíz del proyecto en 🖥️ la PC, con el servicio iniciado y el laboratorio libre, entrá con <code>make aula</code> en cada terminal 🐳 que necesites. Las órdenes siguientes se ejecutan en el contenedor, salvo donde indiquemos PC.</p>
+<h2>Práctica esencial · ¿Qué ángulo estoy viendo?</h2>
+<p>Alcanza con saber definir una función de Python e identificar quién publica <code>/turtle1/pose</code>. Prepará tu <code>mi_grados.py</code> a partir de la plantilla en radianes como indica la clase. Es tu copia local. Con <code>make sim</code> y <code>make mando</code> en dos terminales de la PC, en otra terminal 🐳 probá</p>
+<pre><code class="language-bash">cd ~/ros2_ws/practicas/02
+python3 mi_grados.py
+</code></pre>
+<p>Después de tu intento podés ejecutar <code>python3 grados.py</code> en la misma carpeta para comparar con la <a href="../ros2_ws/practicas/02/grados.py">referencia</a>. Cerrá cada lector con Ctrl+C. El nodo <code>/lector_pose</code> usa <code>rclpy</code> y <code>turtlesim/msg/Pose</code> con profundidad 1. Imprime x e y en unidades del simulador y convierte θ de radianes a grados. Un rumbo de 2,016 rad debería aparecer como 115,51°. No recibe parámetros propios ni genera archivos. Leer una pose no envía una orden ni demuestra que se hayan procesado todas las muestras.</p>
 <p>Con eso alcanza para seguir a la clase siguiente. Si te llamó la atención que un mensaje pueda aparecer apenas abrís un lector, podemos investigar dos tiempos distintos.</p>
 <h2>Profundización opcional · ¿El mensaje ya existía?</h2>
-<p><a href="../ros2_ws/practicas/02/analisis_qos.py">analisis_qos.py</a> lee una captura de <code>/rosout</code>, el canal donde los nodos publican registros. Agrupa por nombre de nodo y compara la marca de cada registro con un instante de referencia. Usa PyYAML en el entorno del curso.</p>
+<p><a href="../ros2_ws/practicas/02/analisis_qos.py">analisis_qos.py</a> lee una captura de <code>/rosout</code>, el canal donde los nodos publican registros. Agrupa por nombre de nodo y compara la marca de cada registro con un instante de referencia. Necesitás reconocer un tópico y una marca de tiempo. Usa PyYAML en el entorno del curso. El lector de consola captura <code>rcl_interfaces/msg/Log</code>. El analizador trabaja después sobre los dos archivos locales, sin nodo propio, parámetros ni archivos de salida. Imprime una tabla y un resumen.</p>
 <p>Con el servicio iniciado, abrí dos terminales mediante <code>make aula</code> desde la raíz en la PC. En 🐳 A dejá un emisor funcionando unos segundos.</p>
 <pre><code class="language-bash">ros2 run demo_nodes_cpp talker
 </code></pre>
@@ -4435,12 +4920,12 @@ python3 analisis_qos.py
 <p>Buscá el signo de <code>Tiempo (s)</code>. El programa resta el instante de referencia a la marca del mensaje y divide por mil millones. Un valor de −0,2 s significa que el registro se escribió 200 ms antes de la referencia. Cuenta como histórico. Un valor cero o positivo cuenta como nuevo, incluso si se escribió mientras arrancaba el lector.</p>
 <p>El resumen separa ambos grupos por nodo. Si solo ves encabezados, revisá si hubo publicaciones y si la captura tiene datos. Si faltan históricos, comprobá que el emisor seguía activo y revisá su durabilidad en <code>ros2 topic info /rosout -v</code>. La <a href="#p11">Clase 08</a> vuelve sobre la calidad de servicio (QoS). Comparar estas marcas requiere relojes compatibles y no mide cuánto tardó el mensaje en llegar.</p>
 <h2>Experimento avanzado · ¿Cuánto separa los dos registros?</h2>
-<p>Ahora nos interesa el intervalo entre lo que registra quien envía y lo que registra quien recibe. <a href="../ros2_ws/practicas/02/ensayo_latencia.py">ensayo_latencia.py</a> inicia sus propios nodos de demostración, observa <code>/rosout</code> y empareja los registros por número de mensaje. Necesitás <code>demo_nodes_cpp</code> y <code>demo_nodes_py</code> en el aula. Podés verificar su presencia con <code>ros2 pkg prefix</code> seguido del nombre de cada paquete.</p>
+<p>Si ya identificás emisor, receptor y mensajes de registro, podemos medir el intervalo entre lo que registra quien envía y lo que registra quien recibe. <a href="../ros2_ws/practicas/02/ensayo_latencia.py">ensayo_latencia.py</a> inicia sus propios nodos de demostración, observa <code>/rosout</code> y empareja los registros por número de mensaje. Necesitás <code>demo_nodes_cpp</code> y <code>demo_nodes_py</code> en el aula. Podés verificar su presencia con <code>ros2 pkg prefix</code> seguido del nombre de cada paquete.</p>
 <p>En 🐳 B, con los ensayos anteriores cerrados, probá una ronda breve.</p>
 <pre><code class="language-bash">cd ~/ros2_ws/practicas/02
 python3 ensayo_latencia.py --segundos 5 --repeticiones 1
 </code></pre>
-<p>Son cinco segundos de medición <strong>por combinación</strong>, más el calentamiento y la espera final. El programa cambia el orden de los casos por ronda. Sin argumentos hace tres rondas de 60 segundos por caso.</p>
+<p>Son cinco segundos de medición <strong>por combinación</strong>, más el calentamiento y la espera final. El programa cambia el orden de los casos por ronda. <code>--segundos</code> acepta enteros desde 5 y <code>--repeticiones</code> desde 1. Sin argumentos hace tres rondas de 60 segundos por caso. El observador se suscribe a <code>/rosout</code> con fiabilidad reliable, durabilidad volatile y profundidad 100. Cada pareja de demos usa un tópico propio para sus textos. El script guarda también los archivos <code>.log</code> de cada proceso.</p>
 <table>
 <thead>
 <tr>
@@ -4474,5 +4959,1786 @@ python3 ensayo_latencia.py --segundos 5 --repeticiones 1
 </table>
 <p>En la carpeta actual aparece <code>latencia_&lt;instante&gt;</code>. Los resultados quedan locales. Empezá por <code>resumen.csv</code> y mirá cuántos pares hubo antes de comparar las medias. En <code>muestras.csv</code> podés reconstruir cada diferencia en milisegundos restando las marcas en nanosegundos y dividiendo por un millón. Un registro sin pareja no demuestra por sí solo que se perdió el mensaje original.</p>
 <p>En <code>comparacion.svg</code> cada punto representa la media de una repetición y cada barra promedia las repeticiones con igual peso. Compará B con C para cambiar solo el emisor. Una sola ronda sirve para probar el montaje. Para sacar conclusiones mirá también la dispersión y el percentil 95. El intervalo incluye la ejecución de los nodos y el momento en que escriben sus registros. No aísla el tiempo de red ni determina qué lenguaje es más rápido en general.</p>
-<p>Si el ensayo se interrumpe por falta de pares o tiempos negativos, conservá los archivos y contrastá los identificadores de <code>muestras.csv</code> con los logs del emisor y receptor. Las capturas y logs pueden contener datos de tu sesión. Revisalos antes de compartirlos.</p><nav><a href="#p1">Índice general ↑</a></nav></section>
+<p>Si el ensayo se interrumpe por falta de pares o tiempos negativos, conservá los archivos y contrastá los identificadores de <code>muestras.csv</code> con los logs del emisor y receptor. Las capturas y logs pueden contener datos de tu sesión. Revisalos antes de compartirlos.</p>
+<h2>Experimento avanzado · ¿Llegamos antes del próximo ciclo?</h2>
+<p>Si ya entendés qué es un callback y cómo pasar de Hz a períodos, probá separar lo que tardamos en empezar a publicar de lo que transcurre después. <a href="../ros2_ws/practicas/02/barrido_frecuencia.py">barrido_frecuencia.py</a> crea dos procesos Python locales con <code>rclpy</code>. Un temporizador del emisor publica <code>std_msgs/msg/Int64MultiArray</code> con ID y marca monotónica. El receptor toma otra marca al entrar al callback. Usan un tópico único con prefijo <code>/laboratorio_frecuencia_</code>, <code>KEEP_LAST</code> de profundidad 100, <code>RELIABLE</code> y <code>VOLATILE</code>. No hace falta abrir la tortuga.</p>
+<p>En 🐳, sin otros ensayos activos, esta orden reproduce las condiciones programadas de la corrida de referencia. Los resultados dependen del equipo y su carga.</p>
+<pre><code class="language-bash">cd ~/ros2_ws/practicas/02
+python3 barrido_frecuencia.py --hz 10 100 1000 --segundos 10 --rondas 1
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Opción</th>
+<th>Valores enteros</th>
+<th>Predeterminado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--hz</code></td>
+<td>Una o más frecuencias de 1 a 2.000 Hz</td>
+<td>10, 50, 100, 200, 500 y 1.000</td>
+</tr>
+<tr>
+<td><code>--segundos</code></td>
+<td>1 a 300 por frecuencia</td>
+<td>15</td>
+</tr>
+<tr>
+<td><code>--rondas</code></td>
+<td>Desde 1</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<p>El ensayo espera a descubrir al receptor y excluye el calentamiento de dos segundos. Emite como máximo una vez por intervalo y no compensa un intervalo perdido con una ráfaga. Si el receptor aparece repetido para un ID, el análisis usa su primera marca.</p>
+<p>Dentro de <code>latencia_frecuencia_&lt;instante&gt;</code>, en el directorio de ejecución, encontrás <code>resumen.csv</code>, una captura <code>*_rx.csv</code> de ID y marca de entrada por caso y un CSV por caso con las tres marcas, las demoras y el estado. El resumen calcula sus percentiles sobre <strong>envío a callback</strong>. Para la demora total restá <code>previsto_ns</code> de <code>callback_ns</code> y dividí por un millón para obtener ms.</p>
+<p>En la referencia, el ID 3392 a 1.000 Hz tardó 0,512740 ms desde el envío. Sumale 0,817496 ms de atraso inicial. Superó su plazo aunque llegó. Si ves <code>sin_envio</code>, faltó la marca del emisor. <code>sin_recepcion</code> indica que no se registró entrada para un envío. <code>tarde</code> significa que el callback empezó en el límite del ciclo siguiente o después. Ningún estado identifica por sí solo la causa ni demuestra el tiempo de actuación física.</p>
+<h3>Cómo volver a dibujar las figuras 13 a 17</h3>
+<p>En 🖥️ la PC, desde la raíz del proyecto, <code>python3 scripts/figuras02.py</code> regenera solo los SVG con la biblioteca estándar y el <a href="datos/demoras02.json">resumen de referencia</a>. El manual se compila aparte con <code>python3 scripts/manual.py</code>. Ninguno inicia una campaña.</p>
+<p>Las claves principales del JSON indican Hz. Los tiempos están en ns. <code>n</code> cuenta ciclos. <code>recepcion</code> resume envío a callback y <code>total</code> resume inicio previsto a callback. Los percentiles toman la posición redondeada hacia arriba, sin interpolar. A 1.000 Hz, <code>tardios</code> guarda por ID el par [atraso, recepción], <code>intervalos</code> la diferencia con el callback anterior y <code>histograma</code> los conteos de demoras totales en bandas de <code>ancho</code> ns a partir de cero, con límite superior excluido.</p>
+<p>Si conservás la corrida original, <code>python3 scripts/figuras02.py --extraer RUTA_DE_LA_CORRIDA</code> imprime el resumen sin tocar los CSV. La extracción es específica de la primera ronda completa de 10 s a 10, 100 y 1.000 Hz. Los SVG publicados corresponden a esa referencia.</p>
+<p><a href="informes/Demoras-ROS2-Teleoperacion.pdf">📄 Informe experimental — Demoras en ROS 2 y teleoperación de un robot humanoide</a>. Los ensayos son locales. El informe propone cómo estudiar después la respuesta mecánica y el retorno de video de un humanoide.</p><nav><a href="#p1">Índice general ↑</a></nav></section>
+<section id="cheatsheet"><h1>ROS 2 Humble — Cheat Sheet</h1>
+<p><strong>Guía rápida de comandos y diagnóstico</strong> · <a href="CHEATSHEET.pdf">Imprimir en cuatro páginas A4</a> · <a href="#p1">Volver al curso</a></p>
+<p><strong>Para volver al laboratorio en menos de un minuto</strong>, si el escritorio ya está preparado, mirá <code>make estado</code> en la raíz del proyecto. Si <code>humble</code> está <code>Up</code>, seguí con <code>make nodos</code> y <code>make aula</code>. Si está detenido, usá <code>make iniciar</code>. Una construcción o descarga puede tardar más.</p>
+<table>
+<thead>
+<tr>
+<th>Busco…</th>
+<th>Ir directamente a…</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Abrir el aula</td>
+<td><a href="#cs-inicio">Inicio</a> · <a href="#cs-entorno">Entorno</a> · <a href="#cs-source">Cargar ROS</a> · <a href="#cs-paquetes">Paquetes</a></td>
+</tr>
+<tr>
+<td>Encontrar un programa</td>
+<td><a href="#cs-nodos">Nodos</a> · <a href="#cs-daemon">Daemon</a> · <a href="#cs-topicos">Tópicos</a> · <a href="#cs-grafico">Grafo</a></td>
+</tr>
+<tr>
+<td>Inspeccionar datos</td>
+<td><a href="#cs-echo">Escuchar</a> · <a href="#cs-tipos">Tipos</a> · <a href="#cs-medir">Medir</a> · <a href="#cs-qos">QoS</a></td>
+</tr>
+<tr>
+<td>Experimentar</td>
+<td><a href="#cs-publicar">Publicar</a> · <a href="#cs-tortuga">TurtleSim</a> · <a href="#cs-servicios">Servicios</a> · <a href="#cs-bag">Grabar y reproducir</a></td>
+</tr>
+<tr>
+<td>Programar</td>
+<td><a href="#cs-build">Compilar</a> · <a href="#cs-python">Python</a> · <a href="#cs-linux">Linux</a> · <a href="#cs-practicas">Prácticas</a></td>
+</tr>
+<tr>
+<td>Resolver una falla</td>
+<td><a href="#cs-fallas">Síntomas</a> · <a href="#cs-arbol">No recibo mensajes</a></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Dónde escribir</strong> · 🖥️ <strong>HOST</strong> en la PC desde la raíz del repositorio · 🐳 <strong>CONTENEDOR</strong> en Bash después de <code>make aula</code> · 🐍 <strong>PYTHON</strong> en un programa o intérprete.</p>
+<p><strong>Qué hace</strong> · 🔍 <strong>CONSULTA</strong> inspecciona (algunas herramientas crean lectores) · ⚠️ <strong>ATENCIÓN</strong> cambia el estado · 🧪 <strong>AVANZADO</strong> ampliación opcional. Cada fila es una alternativa. Los comandos que esperan mensajes se interrumpen con Ctrl+C en su propia terminal.</p>
+<p><a id="cs-inicio"></a></p>
+<h2>01 · Quiero abrir el laboratorio</h2>
+<p>🖥️ <strong>HOST</strong> · <a href="#p4">Preparación inicial</a> · <a href="#p21">Instalación y consola sin pantalla</a></p>
+<table>
+<thead>
+<tr>
+<th>Tarea</th>
+<th>Comando</th>
+<th>Qué mirar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Estado</td>
+<td><code>make estado</code></td>
+<td>Fila <code>humble</code> y estado <code>Up</code>. Requiere configuración local.</td>
+</tr>
+<tr>
+<td>⚠️ Iniciar</td>
+<td><code>make iniciar</code></td>
+<td>Prepara pantalla, construye la imagen y levanta el servicio.</td>
+</tr>
+<tr>
+<td>Diagnóstico</td>
+<td><code>make diagnostico</code></td>
+<td>Buscá cero fallos. Si está detenido, no completa las pruebas internas.</td>
+</tr>
+<tr>
+<td>GPU</td>
+<td><code>make gpu</code></td>
+<td>Dispositivos, grupos y renderizador OpenGL del servicio activo.</td>
+</tr>
+<tr>
+<td>Nodos del aula</td>
+<td><code>make nodos</code></td>
+<td>Si hay nodos ajenos, suspendé la práctica.</td>
+</tr>
+<tr>
+<td>Tópicos y tipos</td>
+<td><code>make topicos</code></td>
+<td>Canales del dominio del aula.</td>
+</tr>
+<tr>
+<td>Entrar</td>
+<td><code>make aula</code></td>
+<td>Abre otra sesión Bash en el contenedor activo.</td>
+</tr>
+<tr>
+<td>Simulador</td>
+<td><code>make sim</code></td>
+<td>Ventana de TurtleSim. Dejá la terminal ocupada.</td>
+</tr>
+<tr>
+<td>Mando de TurtleSim</td>
+<td><code>make mando</code></td>
+<td>Pulsá flechas con foco en esta terminal.</td>
+</tr>
+<tr>
+<td>Grafo</td>
+<td><code>make grafico</code></td>
+<td>Abre rqt_graph. Refrescá tras un cambio.</td>
+</tr>
+<tr>
+<td>Pruebas sin ROS</td>
+<td><code>make pruebas</code></td>
+<td>Python puro en la PC, incluso sin Docker.</td>
+</tr>
+<tr>
+<td>⚠️ Detener</td>
+<td><code>make detener</code></td>
+<td>Interrumpe el servicio y sus procesos. Coordiná antes.</td>
+</tr>
+<tr>
+<td>⚠️ Recrear</td>
+<td><code>make relanzar</code></td>
+<td>Fuerza el reemplazo. Respaldá primero lo que esté fuera de los montajes.</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>⚠️ <strong>ATENCIÓN</strong> · Iniciar, detener y recrear afectan al servicio. Abrir un aula agrega una sesión. Salir con <code>exit</code> cierra esa sesión. Usá simulador, mando y grafo solo en un aula libre.</p>
+</blockquote>
+<p>Con el servicio detenido podés consultar el estado, iniciar, recrear y correr las pruebas. <code>make diagnostico</code> puede indicar por qué no está listo. Para GPU, nodos, tópicos, aula, simulador, mando y grafo necesitás el servicio activo.</p>
+<table>
+<thead>
+<tr>
+<th>Terminal del host</th>
+<th>Función</th>
+<th>Qué ejecutar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>Comandos ROS 2</td>
+<td><code>make aula</code></td>
+</tr>
+<tr>
+<td>B</td>
+<td>Simulador</td>
+<td><code>make sim</code></td>
+</tr>
+<tr>
+<td>C</td>
+<td>Teleoperación de TurtleSim</td>
+<td><code>make mando</code></td>
+</tr>
+<tr>
+<td>D</td>
+<td>Grafo</td>
+<td><code>make grafico</code></td>
+</tr>
+<tr>
+<td>E</td>
+<td>Observación adicional</td>
+<td><code>make aula</code></td>
+</tr>
+</tbody>
+</table>
+<p>Esta distribución es para consulta rápida. Si seguís la <a href="#p5">Clase 02</a>, conservá las letras de sus experimentos. En el aula del curso usá <code>make aula</code>, <code>make sim</code> y <code>make mando</code>. Los alias <code>entrar</code>, <code>tortuga</code> y <code>teclado</code> pueden heredar otro dominio.</p>
+<p><a id="cs-entorno"></a></p>
+<h2>02 · ¿Dónde estoy trabajando?</h2>
+<p>🔍 <strong>HOST y CONTENEDOR</strong> · Repetí en ambos lados. La misma ruta puede apuntar a intérpretes distintos.</p>
+<table>
+<thead>
+<tr>
+<th>Tarea</th>
+<th>Comando</th>
+<th>Qué mirar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Usuario</td>
+<td><code>whoami</code></td>
+<td>Dentro del aula se espera <code>ubuntu</code>.</td>
+</tr>
+<tr>
+<td>Directorio actual</td>
+<td><code>pwd</code></td>
+<td>La raíz del proyecto en la PC y la carpeta personal al entrar.</td>
+</tr>
+<tr>
+<td>Archivos y permisos</td>
+<td><code>ls -la</code></td>
+<td>Incluye archivos ocultos.</td>
+</tr>
+<tr>
+<td>Núcleo</td>
+<td><code>uname -r</code></td>
+<td>Docker nativo en Linux comparte el kernel.</td>
+</tr>
+<tr>
+<td>Distribución</td>
+<td><code>cat /etc/os-release</code></td>
+<td>La imagen usa Ubuntu 22.04.</td>
+</tr>
+<tr>
+<td>Intérprete</td>
+<td><code>which python3</code></td>
+<td>Ruta que resuelve la terminal.</td>
+</tr>
+<tr>
+<td>Versión de Python</td>
+<td><code>python3 --version</code></td>
+<td>En la imagen, Python 3.10.</td>
+</tr>
+<tr>
+<td>CLI disponible</td>
+<td><code>which ros2</code></td>
+<td>Esperá una ruta bajo <code>/opt/ros/humble</code> en el aula.</td>
+</tr>
+<tr>
+<td>Biblioteca cliente</td>
+<td><code>python3 -c "import rclpy; print(rclpy.__file__)"</code></td>
+<td>En la PC puede faltar. Comprobá dentro del aula.</td>
+</tr>
+</tbody>
+</table>
+<p>Variables activas · Revisá antes de compartir la salida.</p>
+<pre><code class="language-bash">env | grep -E '^(ROS|RMW|AMENT)'
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Interpretación en el aula</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ROS_DISTRO</code></td>
+<td><code>humble</code>, distribución cargada.</td>
+</tr>
+<tr>
+<td><code>ROS_DOMAIN_ID</code></td>
+<td><code>25</code>, grupo de descubrimiento del curso. No ofrece aislamiento de seguridad.</td>
+</tr>
+<tr>
+<td><code>ROS_LOCALHOST_ONLY</code></td>
+<td><code>1</code> limita la comunicación de ROS al equipo local.</td>
+</tr>
+<tr>
+<td><code>ROS_VERSION</code></td>
+<td><code>2</code>, generación de ROS.</td>
+</tr>
+<tr>
+<td><code>ROS_PYTHON_VERSION</code></td>
+<td><code>3</code>, versión mayor de Python.</td>
+</tr>
+<tr>
+<td><code>AMENT_PREFIX_PATH</code></td>
+<td>Prefijos de instalación donde se buscan paquetes, separados por dos puntos.</td>
+</tr>
+<tr>
+<td><code>RMW_IMPLEMENTATION</code></td>
+<td>Implementación de comunicación elegida explícitamente. Puede faltar y usarse la predeterminada.</td>
+</tr>
+</tbody>
+</table>
+<p>Las variables pueden estar ausentes si no cargaste el entorno o si se aplican valores predeterminados. Una variable correcta no demuestra tráfico.</p>
+<table>
+<thead>
+<tr>
+<th>Ruta en el contenedor</th>
+<th>Contenido y persistencia</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/opt/ros/humble</code></td>
+<td>Base instalada en la imagen. Los cambios internos fuera de montajes pueden perderse al recrear.</td>
+</tr>
+<tr>
+<td><code>/curso</code></td>
+<td>Material de <code>./curso</code> en la PC, montado en <strong>solo lectura</strong>.</td>
+</tr>
+<tr>
+<td><code>~/ros2_ws</code></td>
+<td><code>./ros2_ws</code> en la PC, montado con <strong>lectura y escritura</strong> según permisos.</td>
+</tr>
+<tr>
+<td><code>~/ros2_ws/src</code></td>
+<td>Fuentes de los paquetes.</td>
+</tr>
+<tr>
+<td><code>~/ros2_ws/build</code></td>
+<td>Construcción intermedia.</td>
+</tr>
+<tr>
+<td><code>~/ros2_ws/install</code></td>
+<td>Instalación del workspace, incluidos los scripts de entorno.</td>
+</tr>
+<tr>
+<td><code>~/ros2_ws/log</code></td>
+<td>Registros de compilación.</td>
+</tr>
+<tr>
+<td><code>~/ros2_ws/practicas</code></td>
+<td>Referencias por clase y copias personales. Compartir una carpeta no crea un respaldo.</td>
+</tr>
+</tbody>
+</table>
+<p><a id="cs-source"></a></p>
+<h2>03 · Quiero cargar ROS en esta terminal</h2>
+<p>🐳 <strong>CONTENEDOR</strong> · <code>make aula</code> pasa dominio 25 y alcance local. Bash lee <code>~/.bashrc</code>, carga la base y suma el entorno local si existe. <code>source</code> aplica ajustes en <strong>esta</strong> sesión. Una terminal abierta antes de compilar no se actualiza sola.</p>
+<table>
+<thead>
+<tr>
+<th>Tarea</th>
+<th>Comando</th>
+<th>Interpretación</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Base o underlay</td>
+<td><code>source /opt/ros/humble/setup.bash</code></td>
+<td>Carga la instalación de Humble.</td>
+</tr>
+<tr>
+<td>Sumar el overlay</td>
+<td><code>source ~/ros2_ws/install/local_setup.bash</code></td>
+<td>Agrega el proyecto a una base ya cargada.</td>
+</tr>
+<tr>
+<td>Cargar la cadena</td>
+<td><code>source ~/ros2_ws/install/setup.bash</code></td>
+<td>Alternativa que carga también los entornos padre registrados al compilar.</td>
+</tr>
+<tr>
+<td>Distribución</td>
+<td><code>echo "$ROS_DISTRO"</code></td>
+<td><code>humble</code></td>
+</tr>
+<tr>
+<td>Dominio</td>
+<td><code>echo "$ROS_DOMAIN_ID"</code></td>
+<td><code>25</code></td>
+</tr>
+<tr>
+<td>Alcance</td>
+<td><code>echo "$ROS_LOCALHOST_ONLY"</code></td>
+<td><code>1</code></td>
+</tr>
+<tr>
+<td>Prefijos</td>
+<td><code>echo "$AMENT_PREFIX_PATH"</code></td>
+<td>Buscá el proyecto y la base.</td>
+</tr>
+</tbody>
+</table>
+<p>Si falta <code>install</code>, primero <a href="#cs-build">compilá</a>. Cargar la base por sí sola no establece las dos opciones del aula.</p>
+<p><a id="cs-paquetes"></a></p>
+<h2>04 · ¿Dónde está el programa?</h2>
+<p>🐳 <strong>CONTENEDOR · CONSULTA</strong></p>
+<table>
+<thead>
+<tr>
+<th>Tarea</th>
+<th>Comando</th>
+<th>Qué mirar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Paquetes visibles</td>
+<td><code>ros2 pkg list</code></td>
+<td>Instalaciones localizables desde esta sesión.</td>
+</tr>
+<tr>
+<td>Localizar TurtleSim</td>
+<td><code>ros2 pkg prefix turtlesim</code></td>
+<td>Base de Humble.</td>
+</tr>
+<tr>
+<td>Localizar emisor</td>
+<td><code>ros2 pkg prefix demo_nodes_cpp</code></td>
+<td>Paquete de demostración C++.</td>
+</tr>
+<tr>
+<td>Localizar lector</td>
+<td><code>ros2 pkg prefix demo_nodes_py</code></td>
+<td>Paquete de demostración Python.</td>
+</tr>
+<tr>
+<td>Localizar proyecto</td>
+<td><code>ros2 pkg prefix avances</code></td>
+<td>Tras compilar y cargar, termina en <code>install/avances</code>.</td>
+</tr>
+<tr>
+<td>Ejecutables</td>
+<td><code>ros2 pkg executables turtlesim</code></td>
+<td>Simulador y teclado, entre otros.</td>
+</tr>
+<tr>
+<td>Demos instaladas</td>
+<td><code>ros2 pkg executables demo_nodes_cpp</code></td>
+<td>Buscá <code>talker</code>.</td>
+</tr>
+<tr>
+<td>Manifiesto</td>
+<td><code>ros2 pkg xml turtlesim</code></td>
+<td>Versión y dependencias declaradas.</td>
+</tr>
+</tbody>
+</table>
+<p>Para encontrar <code>turtlesim</code> entre los paquetes instalados, filtrá por nombre.</p>
+<pre><code class="language-bash">ros2 pkg list | grep turtle
+</code></pre>
+<p>El <strong>paquete</strong> distribuye recursos. Un <strong>ejecutable</strong> es el programa que arrancás. Un <strong>nodo</strong> participa en ejecución. El <strong>tópico</strong> nombra el canal. La <strong>interfaz</strong> fija la estructura que se intercambia.</p>
+<table>
+<thead>
+<tr>
+<th>Paquete</th>
+<th>Ejecutable</th>
+<th>Nodo habitual</th>
+<th>Tópico</th>
+<th>Interfaz</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>demo_nodes_cpp</td>
+<td>talker</td>
+<td>/talker</td>
+<td>/chatter</td>
+<td>std_msgs/msg/String</td>
+</tr>
+<tr>
+<td>demo_nodes_py</td>
+<td>listener</td>
+<td>/listener</td>
+<td>/chatter</td>
+<td>std_msgs/msg/String</td>
+</tr>
+<tr>
+<td>turtlesim</td>
+<td>turtlesim_node</td>
+<td>/turtlesim</td>
+<td>/turtle1/pose</td>
+<td>turtlesim/msg/Pose</td>
+</tr>
+<tr>
+<td>turtlesim</td>
+<td>turtle_teleop_key</td>
+<td>/teleop_turtle</td>
+<td>/turtle1/cmd_vel</td>
+<td>geometry_msgs/msg/Twist</td>
+</tr>
+</tbody>
+</table>
+<p><a id="cs-nodos"></a></p>
+<h2>05 · ¿Qué nodos están ejecutándose?</h2>
+<p>🐳 <strong>CONTENEDOR · CONSULTA</strong> · Probá cada nombre mientras corre el programa correspondiente.</p>
+<table>
+<thead>
+<tr>
+<th>Tarea</th>
+<th>Comando</th>
+<th>Qué mirar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nodos visibles</td>
+<td><code>ros2 node list</code></td>
+<td>Participantes descubiertos.</td>
+</tr>
+<tr>
+<td>Incluir ocultos</td>
+<td><code>ros2 node list --all</code></td>
+<td>Incluye nombres con guion bajo inicial.</td>
+</tr>
+<tr>
+<td>Descubrir sin caché</td>
+<td><code>ros2 node list --no-daemon</code></td>
+<td>Consulta directa. Dale tiempo al descubrimiento.</td>
+</tr>
+<tr>
+<td>Simulador</td>
+<td><code>ros2 node info /turtlesim</code></td>
+<td>Publica pose y recibe órdenes.</td>
+</tr>
+<tr>
+<td>Teclado</td>
+<td><code>ros2 node info /teleop_turtle</code></td>
+<td>Publica en <code>/turtle1/cmd_vel</code>.</td>
+</tr>
+<tr>
+<td>Mi lector</td>
+<td><code>ros2 node info /lector_pose</code></td>
+<td>Suscripción a <code>/turtle1/pose</code>.</td>
+</tr>
+</tbody>
+</table>
+<p><code>node info</code> muestra publicaciones, suscripciones y extremos de servicios y acciones. <code>/_ros2cli_3835</code> puede ser una consulta temporal, <code>/_ros2cli_daemon_25_...</code> el auxiliar y <code>/rqt_gui_py_node_...</code> la herramienta gráfica. Los sufijos varían.</p>
+<p><a id="cs-daemon"></a></p>
+<h2>06 · Quiero comprobar el auxiliar de la CLI</h2>
+<p>🐳 <strong>CONTENEDOR</strong> · El daemon conserva información del grafo. El descubrimiento es distribuido y los datos entre nodos circulan sin pasar por un broker central de la CLI. Una consulta posterior puede volver a iniciarlo.</p>
+<table>
+<thead>
+<tr>
+<th>Tarea</th>
+<th>Comando</th>
+<th>Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Consultar auxiliar</td>
+<td><code>ros2 daemon status</code></td>
+<td>Informa si está activo.</td>
+</tr>
+<tr>
+<td>⚠️ Iniciar auxiliar</td>
+<td><code>ros2 daemon start</code></td>
+<td>Lo deja disponible para consultas.</td>
+</tr>
+<tr>
+<td>⚠️ Detener auxiliar</td>
+<td><code>ros2 daemon stop</code></td>
+<td>En un aula exclusiva, permite contrastar con <code>--no-daemon</code>.</td>
+</tr>
+</tbody>
+</table>
+<p>⚠️ <strong>ATENCIÓN</strong> · Si intervenís en el auxiliar, coordiná con quien use el mismo entorno y restaurá el estado anterior.</p>
+<p><a id="cs-topicos"></a></p>
+<h2>07 · ¿Quién publica esta orden y quién la recibe?</h2>
+<p>🐳 <strong>CONTENEDOR · CONSULTA</strong> · Si querés averiguar quién mueve la tortuga, empezá por la fila <strong>Origen de la orden</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Tarea</th>
+<th>Comando</th>
+<th>Qué mirar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Canales</td>
+<td><code>ros2 topic list</code></td>
+<td>Nombres descubiertos.</td>
+</tr>
+<tr>
+<td>Canales y tipos</td>
+<td><code>ros2 topic list -t</code></td>
+<td>Tipo entre corchetes.</td>
+</tr>
+<tr>
+<td>Incluir ocultos</td>
+<td><code>ros2 topic list --include-hidden-topics</code></td>
+<td>Incluye, por ejemplo, canales de acciones.</td>
+</tr>
+<tr>
+<td>Tipo de la pose</td>
+<td><code>ros2 topic type /turtle1/pose</code></td>
+<td><code>turtlesim/msg/Pose</code></td>
+</tr>
+<tr>
+<td>Contar extremos</td>
+<td><code>ros2 topic info /turtle1/pose</code></td>
+<td>Publisher count y Subscription count.</td>
+</tr>
+<tr>
+<td>Detalle de pose</td>
+<td><code>ros2 topic info /turtle1/pose -v</code></td>
+<td>Identificá al simulador y tus lectores.</td>
+</tr>
+<tr>
+<td>Origen de la orden</td>
+<td><code>ros2 topic info /turtle1/cmd_vel -v</code></td>
+<td>Buscá PUBLISHER y SUBSCRIPTION.</td>
+</tr>
+<tr>
+<td>Registros</td>
+<td><code>ros2 topic info /rosout -v</code></td>
+<td>Publicadores de logs y sus perfiles.</td>
+</tr>
+</tbody>
+</table>
+<p>En <code>-v</code>, combiná <strong>Node namespace</strong> (prefijo) y <strong>Node name</strong> (nombre). Cada <strong>endpoint</strong> es un extremo de publicación o suscripción. Su <strong>GID</strong> identifica ese extremo y su <strong>QoS profile</strong> indica qué ofrece o pide.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Publicadores</th>
+<th style="text-align: right;">Suscriptores</th>
+<th>Interpretación tras el descubrimiento</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td>Ambos extremos existen. Falta comprobar compatibilidad y tráfico.</td>
+</tr>
+<tr>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td>Hay publicador sin lectores descubiertos.</td>
+</tr>
+<tr>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td>Un suscriptor espera.</td>
+</tr>
+<tr>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td>El nombre termina desapareciendo al actualizar el grafo.</td>
+</tr>
+</tbody>
+</table>
+<p><a id="cs-echo"></a></p>
+<h2>08 · Quiero ver los datos que circulan</h2>
+<p>🐳 <strong>CONTENEDOR</strong> · <strong>Ejecutar <code>echo</code> crea un suscriptor y modifica el grafo observado.</strong> <code>--once</code> espera una muestra y termina. Sin datos puede quedar esperando.</p>
+<table>
+<thead>
+<tr>
+<th>Busco</th>
+<th>Comando</th>
+<th>Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Texto</td>
+<td><code>ros2 topic echo /chatter</code></td>
+<td>Campo <code>data</code> de la demo.</td>
+</tr>
+<tr>
+<td>Pose continua</td>
+<td><code>ros2 topic echo /turtle1/pose</code></td>
+<td>También se repite en reposo.</td>
+</tr>
+<tr>
+<td>Una medición</td>
+<td><code>ros2 topic echo /turtle1/pose --once</code></td>
+<td>Una pose.</td>
+</tr>
+<tr>
+<td>Solo x</td>
+<td><code>ros2 topic echo /turtle1/pose --field x</code></td>
+<td>Coordenada horizontal.</td>
+</tr>
+<tr>
+<td>Solo rumbo</td>
+<td><code>ros2 topic echo /turtle1/pose --field theta</code></td>
+<td>Radianes.</td>
+</tr>
+<tr>
+<td>Órdenes</td>
+<td><code>ros2 topic echo /turtle1/cmd_vel</code></td>
+<td>Velocidades solicitadas.</td>
+</tr>
+<tr>
+<td>Color puntual</td>
+<td><code>ros2 topic echo /turtle1/color_sensor --once</code></td>
+<td>RGB de la capa de trazos.</td>
+</tr>
+<tr>
+<td>Logs</td>
+<td><code>ros2 topic echo /rosout</code></td>
+<td>Nivel, marca, nombre y texto.</td>
+</tr>
+<tr>
+<td>Nombre del emisor</td>
+<td><code>ros2 topic echo /rosout --field name</code></td>
+<td>Nodo que escribió el registro.</td>
+</tr>
+<tr>
+<td>Cambios de parámetros</td>
+<td><code>ros2 topic echo /parameter_events</code></td>
+<td>Espera eventos.</td>
+</tr>
+<tr>
+<td>Lector antes del emisor</td>
+<td><code>ros2 topic echo /turtle1/pose turtlesim/msg/Pose</code></td>
+<td>Crea la suscripción aunque aún no haya publicador.</td>
+</tr>
+</tbody>
+</table>
+<p>Si aparece <code>Could not determine the type for the passed topic</code>, la CLI no pudo inferir el tipo. Revisá la ortografía y el dominio. Si conocés la interfaz instalada, usá el último comando y después abrí el simulador.</p>
+<p><a id="cs-tipos"></a></p>
+<h2>09 · ¿Qué estructura tiene el mensaje?</h2>
+<p>🐳 <strong>CONTENEDOR · CONSULTA</strong></p>
+<table>
+<thead>
+<tr>
+<th>Tarea</th>
+<th>Comando</th>
+<th>Qué mirar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Interfaces</td>
+<td><code>ros2 interface list</code></td>
+<td>Mensajes, servicios y acciones.</td>
+</tr>
+<tr>
+<td>Texto de la demo</td>
+<td><code>ros2 interface show std_msgs/msg/String</code></td>
+<td><code>string data</code>.</td>
+</tr>
+<tr>
+<td>Estado</td>
+<td><code>ros2 interface show turtlesim/msg/Pose</code></td>
+<td>Posición, rumbo y velocidades.</td>
+</tr>
+<tr>
+<td>RGB</td>
+<td><code>ros2 interface show turtlesim/msg/Color</code></td>
+<td>Tres <code>uint8</code>.</td>
+</tr>
+<tr>
+<td>Velocidad</td>
+<td><code>ros2 interface show geometry_msgs/msg/Twist</code></td>
+<td>Vectores <code>linear</code> y <code>angular</code>.</td>
+</tr>
+<tr>
+<td>Distancia</td>
+<td><code>ros2 interface show sensor_msgs/msg/Range</code></td>
+<td>Rango en metros y límites del sensor.</td>
+</tr>
+<tr>
+<td>Presión</td>
+<td><code>ros2 interface show sensor_msgs/msg/FluidPressure</code></td>
+<td>Presión en Pa y varianza.</td>
+</tr>
+<tr>
+<td>Registro</td>
+<td><code>ros2 interface show rcl_interfaces/msg/Log</code></td>
+<td>Incluye <code>stamp</code> y <code>name</code>.</td>
+</tr>
+<tr>
+<td>Evento</td>
+<td><code>ros2 interface show rcl_interfaces/msg/ParameterEvent</code></td>
+<td>Parámetros nuevos, cambiados o eliminados.</td>
+</tr>
+<tr>
+<td>Interfaz local</td>
+<td><code>ros2 interface show curso_interfaces/msg/Medida</code></td>
+<td><code>float32 distancia</code>. Requiere compilar y cargar el proyecto.</td>
+</tr>
+</tbody>
+</table>
+<p>Filtrar interfaces · Nombres del simulador.</p>
+<pre><code class="language-bash">ros2 interface list | grep turtlesim
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Tipos</th>
+<th>Tamaño lógico y rango</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>bool</code></td>
+<td>Valor lógico verdadero o falso.</td>
+</tr>
+<tr>
+<td><code>int8</code>, <code>uint8</code></td>
+<td>8 bits. −128 a 127 o 0 a 255.</td>
+</tr>
+<tr>
+<td><code>int16</code>, <code>uint16</code></td>
+<td>16 bits. −32.768 a 32.767 o 0 a 65.535.</td>
+</tr>
+<tr>
+<td><code>int32</code>, <code>uint32</code></td>
+<td>32 bits. −2³¹ a 2³¹−1 o 0 a 2³²−1.</td>
+</tr>
+<tr>
+<td><code>int64</code>, <code>uint64</code></td>
+<td>64 bits. −2⁶³ a 2⁶³−1 o 0 a 2⁶⁴−1.</td>
+</tr>
+<tr>
+<td><code>float32</code>, <code>float64</code></td>
+<td>32 y 64 bits, alrededor de 7 y 15–16 cifras significativas.</td>
+</tr>
+<tr>
+<td><code>string</code></td>
+<td>Texto de longitud variable, eventualmente acotada.</td>
+</tr>
+</tbody>
+</table>
+<p>El tipo fija la estructura. Verificá también la unidad acordada, el rango físicamente posible, la antigüedad y la incertidumbre. Un <code>float32</code> puede contener un valor obsoleto, infinito o NaN.</p>
+<p><a id="cs-medir"></a></p>
+<h2>10 · ¿Con qué frecuencia llegan las mediciones?</h2>
+<p>🐳 <strong>CONTENEDOR · CONSULTA</strong> · Mantené la observación varios segundos. Ctrl+C para terminar.</p>
+<table>
+<thead>
+<tr>
+<th>Tarea</th>
+<th>Comando</th>
+<th>Qué mirar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Frecuencia recibida</td>
+<td><code>ros2 topic hz /turtle1/pose</code></td>
+<td>Unos 62,5 Hz en nuestra sesión.</td>
+</tr>
+<tr>
+<td>Caudal recibido</td>
+<td><code>ros2 topic bw /turtle1/pose</code></td>
+<td>Unos 1,5 KB/s y 24 bytes por muestra serializada.</td>
+</tr>
+<tr>
+<td>Requisitos de demora</td>
+<td><code>ros2 topic delay --help</code></td>
+<td>En Humble requiere <code>header.stamp</code>.</td>
+</tr>
+<tr>
+<td>Sensor con cabecera</td>
+<td><code>ros2 topic delay /range</code></td>
+<td>Solo si existe ese canal con marcas válidas, por ejemplo <code>sensor_msgs/msg/Range</code>.</td>
+</tr>
+</tbody>
+</table>
+<p><code>Pose</code> carece de cabecera. Para estimar la demora hay que conocer el significado de la marca y comparar relojes compatibles. <code>delay</code> mide hasta la observación de la herramienta.</p>
+<ul>
+<li><code>average rate</code> indica frecuencia media. Período medio <code>T = 1/f</code> en segundos. <code>T_ms = 1000/f_Hz</code> da 16 ms a 62,5 Hz.</li>
+<li><code>min</code> y <code>max</code> en <code>hz</code> son intervalos extremos entre llegadas. <code>std dev</code> mide su dispersión y <code>window</code> indica cuántas observaciones intervienen.</li>
+<li>En <code>bw</code>, <code>mean</code> es el tamaño medio. <code>BW ≈ frecuencia × tamaño serializado</code>. En el ejemplo, 62,5 × 24 = 1.500 bytes/s. Quedan fuera cabeceras de transporte, descubrimiento, retransmisiones y otros canales.</li>
+</ul>
+<p>Son mediciones de una suscripción. No garantizan que todas las muestras se entreguen ni revelan por sí solas el período interno del controlador.</p>
+<p><a id="cs-publicar"></a></p>
+<h2>11 · Quiero enviar una orden a TurtleSim</h2>
+<p>🐳 <strong>CONTENEDOR · ATENCIÓN · Solo TurtleSim aislado</strong>. Antes de publicar comprobá <code>ros2 topic info /turtle1/cmd_vel -v</code>. Debe estar esperando únicamente tu simulador. Cerrá el mando y cualquier otro publicador propio. Si aparecen receptores ajenos, no publiques.</p>
+<table>
+<thead>
+<tr>
+<th>Movimiento simulado</th>
+<th>Comando</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Avanzar</td>
+<td><code>ros2 topic pub --once /turtle1/cmd_vel geometry_msgs/msg/Twist "{linear: {x: 1.0}}"</code></td>
+</tr>
+<tr>
+<td>Retroceder</td>
+<td><code>ros2 topic pub --once /turtle1/cmd_vel geometry_msgs/msg/Twist "{linear: {x: -1.0}}"</code></td>
+</tr>
+<tr>
+<td>Girar</td>
+<td><code>ros2 topic pub --once /turtle1/cmd_vel geometry_msgs/msg/Twist "{angular: {z: 1.0}}"</code></td>
+</tr>
+<tr>
+<td>Avanzar y girar</td>
+<td><code>ros2 topic pub --once /turtle1/cmd_vel geometry_msgs/msg/Twist "{linear: {x: 1.0}, angular: {z: 0.5}}"</code></td>
+</tr>
+<tr>
+<td>Solicitar cero</td>
+<td><code>ros2 topic pub --once /turtle1/cmd_vel geometry_msgs/msg/Twist "{}"</code></td>
+</tr>
+<tr>
+<td>Repetir a 10 Hz</td>
+<td><code>ros2 topic pub --rate 10 /turtle1/cmd_vel geometry_msgs/msg/Twist "{linear: {x: 1.0}}"</code></td>
+</tr>
+</tbody>
+</table>
+<p>Las comillas agrupan el mensaje YAML. Dejá un espacio tras cada <code>:</code>. Los campos omitidos toman sus valores predeterminados, cero en este Twist. <code>--once</code> envía un mensaje y <code>--rate 10</code> pide diez por segundo hasta Ctrl+C. Pedís velocidad, no distancia. Detener el publicador no envía cero. La reacción depende del receptor. Contrastá la parada observando la pose.</p>
+<p><a id="cs-tortuga"></a></p>
+<h2>12 · TurtleSim de un vistazo</h2>
+<p>🐳 <strong>CONTENEDOR · ATENCIÓN · Solo TurtleSim</strong> · Alternativas a <code>make sim</code> y <code>make mando</code>. Usá dos aulas distintas y evitá duplicar los procesos.</p>
+<table>
+<thead>
+<tr>
+<th>Tarea</th>
+<th>Comando</th>
+<th>Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Abrir simulador</td>
+<td><code>ros2 run turtlesim turtlesim_node</code></td>
+<td>Ventana y nodo <code>/turtlesim</code>.</td>
+</tr>
+<tr>
+<td>Tomar el mando</td>
+<td><code>ros2 run turtlesim turtle_teleop_key</code></td>
+<td>Flechas con foco en esta terminal.</td>
+</tr>
+</tbody>
+</table>
+<p><a href="figuras/02-11-tortuga-y-trazo.webp"><img alt="El trazo queda detrás de la tortuga al avanzar hacia la derecha" src="figuras/02-11-tortuga-y-trazo.webp" /></a></p>
+<p><em>La punta del trazo marca el centro. Con rumbo cero, avanzar aumenta x. Con un cuarto de vuelta positivo, aumenta y.</em></p>
+<table>
+<thead>
+<tr>
+<th>Tópico</th>
+<th>Tipo</th>
+<th>Función</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/turtle1/cmd_vel</code></td>
+<td><code>geometry_msgs/msg/Twist</code></td>
+<td>Orden local. <code>linear.x</code> avance en u/s, <code>angular.z</code> giro en rad/s, positivo antihorario.</td>
+</tr>
+<tr>
+<td><code>/turtle1/pose</code></td>
+<td><code>turtlesim/msg/Pose</code></td>
+<td>Estado global. <code>x</code> derecha, <code>y</code> arriba, <code>theta</code> rumbo en radianes. <code>linear_velocity</code> en u/s y <code>angular_velocity</code> en rad/s.</td>
+</tr>
+<tr>
+<td><code>/turtle1/color_sensor</code></td>
+<td><code>turtlesim/msg/Color</code></td>
+<td>Color. <code>r</code> rojo, <code>g</code> verde y <code>b</code> azul de 0 a 255 en la capa de trazos.</td>
+</tr>
+</tbody>
+</table>
+<p>🐍 <strong>PYTHON</strong> · En el intérprete <code>python3</code>. Media vuelta equivale a π rad. Grados = radianes × 180/π.</p>
+<pre><code class="language-python">import math
+print(math.degrees(2.016))  # aproximadamente 115,51°
+print(math.radians(90))     # aproximadamente 1,571 rad
+</code></pre>
+<p><a id="cs-servicios"></a></p>
+<h2>13 · Quiero borrar el trazo o reiniciar la escena</h2>
+<p>🐳 <strong>CONTENEDOR</strong> · Adelanto de la <a href="#p9">Clase 06</a>. Consultá el tipo y el nombre antes de llamar. Con TurtleSim solo en tu aula, guardá cualquier captura que quieras conservar.</p>
+<table>
+<thead>
+<tr>
+<th>Tarea</th>
+<th>Comando</th>
+<th>Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ver servicios</td>
+<td><code>ros2 service list</code></td>
+<td>Servicios visibles.</td>
+</tr>
+<tr>
+<td>Servicios y tipos</td>
+<td><code>ros2 service list -t</code></td>
+<td>Nombre e interfaz.</td>
+</tr>
+<tr>
+<td>Tipo de limpieza</td>
+<td><code>ros2 service type /clear</code></td>
+<td><code>std_srvs/srv/Empty</code>.</td>
+</tr>
+<tr>
+<td>Solicitud y respuesta</td>
+<td><code>ros2 interface show std_srvs/srv/Empty</code></td>
+<td>Sin campos a ambos lados de <code>---</code>.</td>
+</tr>
+<tr>
+<td>⚠️ Borrar trazos</td>
+<td><code>ros2 service call /clear std_srvs/srv/Empty "{}"</code></td>
+<td>Conserva las tortugas en su lugar.</td>
+</tr>
+<tr>
+<td>⚠️ Reiniciar escena</td>
+<td><code>ros2 service call /reset std_srvs/srv/Empty "{}"</code></td>
+<td>Borra los trazos y recrea la tortuga inicial. El proceso sigue activo.</td>
+</tr>
+</tbody>
+</table>
+<p><a id="cs-bag"></a></p>
+<h2>14 · Quiero guardar y repetir un experimento</h2>
+<p>🐳 <strong>CONTENEDOR · ATENCIÓN</strong> · <a href="#p12">Clase 09</a>. En una carpeta persistente con espacio libre, por ejemplo <code>cd ~/ros2_ws/practicas</code>, elegí <strong>una</strong> grabación. Usá un nombre nuevo. Generá tráfico en otra terminal y cerrá la grabación con Ctrl+C antes de consultar.</p>
+<table>
+<thead>
+<tr>
+<th>Tarea</th>
+<th>Comando</th>
+<th>Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Guardar registros</td>
+<td><code>ros2 bag record /parameter_events /rosout</code></td>
+<td>Carpeta con nombre automático.</td>
+</tr>
+<tr>
+<td>Grabar la sesión</td>
+<td><code>ros2 bag record -o experimento_02 /turtle1/cmd_vel /turtle1/pose /rosout /parameter_events</code></td>
+<td>Carpeta <code>experimento_02</code>.</td>
+</tr>
+<tr>
+<td>Todos los visibles</td>
+<td><code>ros2 bag record -a</code></td>
+<td>Revisá espacio y posibles datos privados.</td>
+</tr>
+<tr>
+<td>Inspeccionar</td>
+<td><code>ros2 bag info experimento_02</code></td>
+<td>Duración, almacenamiento, tipos y conteo por tópico.</td>
+</tr>
+</tbody>
+</table>
+<p>En SQLite3, <code>.db3</code> guarda mensajes serializados y <code>metadata.yaml</code> describe la grabación. CDR es la representación binaria habitual de los mensajes. Verificá el almacenamiento y la serialización en el informe. Un canal sin mensajes no aporta evidencia de tráfico.</p>
+<blockquote>
+<p>⚠️ <strong>ATENCIÓN</strong> · Reproducir vuelve a publicar y puede activar receptores compatibles. Solo en simulación aislada, sin hardware ni consumidores de órdenes. Para analizar una lectura, seleccioná primero pose.</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>Tarea</th>
+<th>Comando</th>
+<th>Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Solo pose</td>
+<td><code>ros2 bag play experimento_02 --topics /turtle1/pose</code></td>
+<td>Alimenta observadores de pose.</td>
+</tr>
+<tr>
+<td>Mitad de velocidad</td>
+<td><code>ros2 bag play experimento_02 --rate 0.5 --topics /turtle1/pose</code></td>
+<td>Estira los intervalos de reproducción.</td>
+</tr>
+<tr>
+<td>Repetir pose</td>
+<td><code>ros2 bag play experimento_02 --loop --topics /turtle1/pose</code></td>
+<td>Termina con Ctrl+C.</td>
+</tr>
+<tr>
+<td>Toda la bolsa</td>
+<td><code>ros2 bag play experimento_02</code></td>
+<td>Incluye órdenes si se grabaron.</td>
+</tr>
+</tbody>
+</table>
+<p>Reproducir mediciones permite volver a probar un algoritmo. El registro no responde a las nuevas decisiones del controlador ni reproduce necesariamente los tiempos del sistema físico.</p>
+<p><a id="cs-qos"></a></p>
+<h2>15 · ¿Son compatibles los dos extremos?</h2>
+<p>🧪 <strong>AVANZADO · CONTENEDOR</strong> · <a href="#p11">Clase 08</a>. En <code>ros2 topic info /rosout -v</code> compará lo <strong>ofrecido</strong> por cada publicador con lo <strong>solicitado</strong> por cada suscriptor. Verificá las opciones de Humble con <code>ros2 topic echo --help</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Política</th>
+<th>Qué cambia</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Reliability</td>
+<td>Esfuerzo de entrega y reintentos.</td>
+</tr>
+<tr>
+<td>Durability</td>
+<td>Posibilidad de recibir historia de un escritor todavía vivo.</td>
+</tr>
+<tr>
+<td>History</td>
+<td>Conservar las últimas muestras o intentar conservar todas.</td>
+</tr>
+<tr>
+<td>Depth</td>
+<td>Límite de muestras por instancia con <code>keep_last</code>. No es un tope acumulado.</td>
+</tr>
+<tr>
+<td>Lifespan</td>
+<td>Vigencia de cada muestra antes de expirar.</td>
+</tr>
+<tr>
+<td>Deadline</td>
+<td>Intervalo comprometido o esperado de actualizaciones. Distinto del plazo que calcula el barrido del curso.</td>
+</tr>
+<tr>
+<td>Liveliness</td>
+<td>Cómo indica el escritor que sigue presente.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Reliability</strong> · Filas del publicador, columnas del suscriptor.</p>
+<table>
+<thead>
+<tr>
+<th>Ofrece ↓ / Pide →</th>
+<th>best_effort</th>
+<th>reliable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>best_effort</td>
+<td>Sí</td>
+<td>No</td>
+</tr>
+<tr>
+<td>reliable</td>
+<td>Sí</td>
+<td>Sí</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Durability</strong> · Misma lectura. Con solicitud volatile cuentan las novedades tras la conexión.</p>
+<table>
+<thead>
+<tr>
+<th>Ofrece ↓ / Pide →</th>
+<th>volatile</th>
+<th>transient_local</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>volatile</td>
+<td>Sí</td>
+<td>No</td>
+</tr>
+<tr>
+<td>transient_local</td>
+<td>Sí</td>
+<td>Sí</td>
+</tr>
+</tbody>
+</table>
+<p>Compará cada política por separado. Un sí en una matriz no resuelve otra incompatibilidad. <code>best_effort</code> y <code>reliable</code> no seleccionan directamente UDP y TCP. MQTT también ofrece garantías de entrega, pero sus niveles 0, 1 y 2 se aplican a intercambios del protocolo y no sustituyen este conjunto de políticas.</p>
+<table>
+<thead>
+<tr>
+<th>Para cambiar</th>
+<th>Elegí una opción por fila</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fiabilidad</td>
+<td><code>--qos-reliability reliable</code> o <code>--qos-reliability best_effort</code></td>
+</tr>
+<tr>
+<td>Durabilidad</td>
+<td><code>--qos-durability volatile</code> o <code>--qos-durability transient_local</code></td>
+</tr>
+<tr>
+<td>Historia</td>
+<td><code>--qos-history keep_last</code> o <code>--qos-history keep_all</code>, según recursos</td>
+</tr>
+<tr>
+<td>Profundidad</td>
+<td><code>--qos-depth 5</code> o <code>--qos-depth 100</code> con <code>keep_last</code></td>
+</tr>
+</tbody>
+</table>
+<p>Para ver nombres de emisores, incluidos posibles registros previos de escritores compatibles, ejecutá en 🐳</p>
+<pre><code class="language-bash">ros2 topic echo /rosout \
+  --field name \
+  --qos-reliability reliable \
+  --qos-durability transient_local \
+  --qos-history keep_last \
+  --qos-depth 100
+</code></pre>
+<p><a id="cs-grafico"></a></p>
+<h2>16 · Quiero ver conexiones, curvas o registros</h2>
+<p>🐳 <strong>CONTENEDOR</strong> · Con pantalla autorizada. En esta imagen, Plot y Console se invocan por paquete.</p>
+<table>
+<thead>
+<tr>
+<th>Tarea</th>
+<th>Comando</th>
+<th>Uso</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Grafo ROS</td>
+<td><code>rqt_graph</code></td>
+<td>También <code>make grafico</code> en la PC.</td>
+</tr>
+<tr>
+<td>Paneles</td>
+<td><code>rqt</code></td>
+<td>Abrí complementos desde Plugins.</td>
+</tr>
+<tr>
+<td>Curvas</td>
+<td><code>ros2 run rqt_plot rqt_plot</code></td>
+<td>Probá el campo <code>/turtle1/pose/x</code>.</td>
+</tr>
+<tr>
+<td>Registros</td>
+<td><code>ros2 run rqt_console rqt_console</code></td>
+<td>Filtrá mensajes de log por nodo o severidad.</td>
+</tr>
+<tr>
+<td>Espacio 3D</td>
+<td><code>rviz2</code></td>
+<td>Requiere datos y un marco fijo apropiado.</td>
+</tr>
+</tbody>
+</table>
+<p><a href="figuras/02-01-chatter-activo.webp"><img alt="Vista activa de talker a chatter y de chatter a listener" src="figuras/02-01-chatter-activo.webp" /></a></p>
+<p><em>Óvalo = nodo. Rectángulo = tópico. Para comprobar tráfico, contrastá la conexión con echo.</em> <a href="figuras/02-02-chatter-todos.webp">Comparar la vista all</a> · <a href="figuras/02-05-solo-nodos.webp">Solo nodos</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Control</th>
+<th>Cómo leerlo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nodes only</td>
+<td>Tópicos como etiquetas sobre las flechas entre nodos.</td>
+</tr>
+<tr>
+<td>Nodes/Topics (active)</td>
+<td>Prioriza caminos activos.</td>
+</tr>
+<tr>
+<td>Nodes/Topics (all)</td>
+<td>Incluye extremos sin pareja si los filtros lo permiten.</td>
+</tr>
+<tr>
+<td>Refresh</td>
+<td>Actualiza el dibujo después del descubrimiento.</td>
+</tr>
+<tr>
+<td>Hide Dead sinks</td>
+<td>Oculta tópicos sin suscriptores.</td>
+</tr>
+<tr>
+<td>Hide Leaf topics</td>
+<td>Oculta tópicos de una sola conexión e implica el filtro anterior.</td>
+</tr>
+<tr>
+<td>Hide Debug / Hide Params</td>
+<td>Ocultan conexiones de diagnóstico o parámetros. Desmarcalos para investigar.</td>
+</tr>
+<tr>
+<td>Namespaces / Actions</td>
+<td>Agrupan nombres y canales de acciones. Desagrupá para inspeccionar el detalle.</td>
+</tr>
+</tbody>
+</table>
+<p><a id="cs-build"></a></p>
+<h2>17 · Quiero compilar y encontrar mi paquete</h2>
+<p>🐳 <strong>CONTENEDOR · ATENCIÓN</strong> · <a href="#p7">Clase 04</a>. Empezá en una sesión con la base de Humble. Elegí una compilación. Desde la PC, <code>make build</code> usa <code>--symlink-install --base-paths src</code> y limita la búsqueda a las fuentes del curso.</p>
+<table>
+<thead>
+<tr>
+<th>Tarea</th>
+<th>Comando</th>
+<th>Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ir al workspace</td>
+<td><code>cd ~/ros2_ws</code></td>
+<td>Debe contener <code>src</code>.</td>
+</tr>
+<tr>
+<td>Descubrir fuentes</td>
+<td><code>colcon list</code></td>
+<td>Nombres y rutas. Puede encontrar paquetes en prácticas.</td>
+</tr>
+<tr>
+<td>Construcción habitual</td>
+<td><code>colcon build</code></td>
+<td>Construye los paquetes descubiertos.</td>
+</tr>
+<tr>
+<td>Enlazar fuentes</td>
+<td><code>colcon build --symlink-install</code></td>
+<td>Usa enlaces donde es posible.</td>
+</tr>
+<tr>
+<td>Solo Python local</td>
+<td><code>colcon build --packages-select avances</code></td>
+<td>Selecciona el paquete, no construye automáticamente dependencias ausentes.</td>
+</tr>
+<tr>
+<td>Solo interfaces</td>
+<td><code>colcon build --packages-select curso_interfaces</code></td>
+<td>Genera la interfaz local Medida.</td>
+</tr>
+<tr>
+<td>Cargar instalación</td>
+<td><code>source install/local_setup.bash</code></td>
+<td>En cada terminal que la necesite, con la base cargada.</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Archivo o carpeta</th>
+<th>Para qué sirve</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>package.xml</code></td>
+<td>Identidad, dependencias y tipo de construcción.</td>
+</tr>
+<tr>
+<td><code>setup.py</code> y <code>setup.cfg</code></td>
+<td>Empaquetado Python, puntos de entrada y destino de ejecutables.</td>
+</tr>
+<tr>
+<td><code>resource</code></td>
+<td>Marcador del paquete Python para el índice de ament.</td>
+</tr>
+<tr>
+<td><code>CMakeLists.txt</code></td>
+<td>Reglas de construcción y generación de interfaces.</td>
+</tr>
+<tr>
+<td><code>.msg</code></td>
+<td>Definición de campos de un mensaje.</td>
+</tr>
+<tr>
+<td><code>install</code></td>
+<td>Resultados localizables tras cargar el entorno.</td>
+</tr>
+</tbody>
+</table>
+<p><a id="cs-python"></a></p>
+<h2>18 · Quiero leer una pose desde Python</h2>
+<p>🐍 <strong>PYTHON</strong> · <a href="#p5">Clase 02</a> y <a href="#p6">Clase 03</a>. Programa completo para un archivo <code>mi_grados.py</code>. Si estás resolviendo el ejercicio, intentá primero la conversión por tu cuenta.</p>
+<details>
+<summary>Mostrar el lector ejecutable</summary>
+<pre><code class="language-python">import math
+import rclpy
+from rclpy.executors import ExternalShutdownException
+from turtlesim.msg import Pose
+
+
+def mostrar(pose):
+    print(f'x={pose.x:.3f} y={pose.y:.3f} rumbo={math.degrees(pose.theta):.2f}°')
+
+
+rclpy.init()
+nodo = rclpy.create_node('lector_pose')
+nodo.create_subscription(
+    Pose,
+    '/turtle1/pose',
+    mostrar,
+    1
+)
+try:
+    rclpy.spin(nodo)
+except (KeyboardInterrupt, ExternalShutdownException):
+    pass
+finally:
+    nodo.destroy_node()
+    rclpy.try_shutdown()
+</code></pre>
+</details>
+<table>
+<thead>
+<tr>
+<th>Argumento</th>
+<th>Función</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Pose</code></td>
+<td>Clase del mensaje esperado.</td>
+</tr>
+<tr>
+<td><code>'/turtle1/pose'</code></td>
+<td>Canal al que se suscribe el nodo.</td>
+</tr>
+<tr>
+<td><code>mostrar</code></td>
+<td>Función que el ejecutor llamará con el mensaje. Se pasa sin paréntesis.</td>
+</tr>
+<tr>
+<td><code>1</code></td>
+<td>Profundidad de la cola con KEEP_LAST. No establece una frecuencia.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Referencia de API.</strong> Fragmentos de un programa. <code>Tipo</code>, <code>tema</code>, <code>mensaje</code> y <code>accion</code> representan objetos que tenés que definir.</p>
+<table>
+<thead>
+<tr>
+<th>Tarea</th>
+<th>Expresión</th>
+<th>Efecto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Preparar ROS</td>
+<td><code>rclpy.init()</code></td>
+<td>Inicializa el contexto.</td>
+</tr>
+<tr>
+<td>Crear nodo</td>
+<td><code>nodo = rclpy.create_node('lector_pose')</code></td>
+<td>Asigna identidad.</td>
+</tr>
+<tr>
+<td>Crear emisor</td>
+<td><code>pub = nodo.create_publisher(Tipo, tema, 10)</code></td>
+<td>Crea un publicador.</td>
+</tr>
+<tr>
+<td>Registrar lector</td>
+<td><code>nodo.create_subscription(Pose, '/turtle1/pose', mostrar, 1)</code></td>
+<td>Asocia el callback.</td>
+</tr>
+<tr>
+<td>Programar tarea</td>
+<td><code>nodo.create_timer(0.1, accion)</code></td>
+<td>Período solicitado en segundos.</td>
+</tr>
+<tr>
+<td>Publicar</td>
+<td><code>pub.publish(mensaje)</code></td>
+<td>Envía una instancia del tipo acordado.</td>
+</tr>
+<tr>
+<td>Esperar trabajo</td>
+<td><code>rclpy.spin(nodo)</code></td>
+<td>Atiende callbacks hasta interrumpir.</td>
+</tr>
+<tr>
+<td>Un turno</td>
+<td><code>rclpy.spin_once(nodo, timeout_sec=0.1)</code></td>
+<td>Atiende un trabajo o vence la espera.</td>
+</tr>
+<tr>
+<td>Liberar nodo</td>
+<td><code>nodo.destroy_node()</code></td>
+<td>Destruye sus recursos.</td>
+</tr>
+<tr>
+<td>Cerrar contexto</td>
+<td><code>rclpy.shutdown()</code></td>
+<td>Cierra un contexto inicializado.</td>
+</tr>
+<tr>
+<td>Cierre condicional</td>
+<td><code>rclpy.try_shutdown()</code></td>
+<td>Alternativa si puede estar ya cerrado.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Intérprete interactivo.</strong> En 🐳 con <code>curso_interfaces</code> compilado y cargado, entrá con <code>python3</code>. Pegá estas líneas sin el indicador de Python. Ctrl+D para salir.</p>
+<pre><code class="language-python">import inspect
+from curso_interfaces.msg import Medida
+mensaje = Medida()
+print(type(mensaje))
+print(inspect.getfile(Medida))
+print(inspect.getsource(Medida))
+print(Medida.get_fields_and_field_types())
+</code></pre>
+<p><a id="cs-linux"></a></p>
+<h2>19 · Quiero capturar texto y contar mensajes</h2>
+<p>🐳 <strong>CONTENEDOR</strong> · Usá Bash. Ctrl+C interrumpe el proceso en primer plano. Ctrl+D en una línea vacía indica fin de entrada. <code>exit</code> sale de la sesión actual.</p>
+<table>
+<thead>
+<tr>
+<th>Tarea</th>
+<th>Comando</th>
+<th>Qué mirar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hora de referencia</td>
+<td><code>date +%s%N</code></td>
+<td>Nanosegundos del reloj de calendario, no monotónico.</td>
+</tr>
+<tr>
+<td>Leer archivo</td>
+<td><code>cat /tmp/rosout.txt</code></td>
+<td>Texto completo.</td>
+</tr>
+<tr>
+<td>Ver comienzo</td>
+<td><code>head /tmp/rosout.txt</code></td>
+<td>Primeras líneas.</td>
+</tr>
+<tr>
+<td>Ver final</td>
+<td><code>tail /tmp/rosout.txt</code></td>
+<td>Últimas líneas.</td>
+</tr>
+<tr>
+<td>Contar líneas</td>
+<td><code>wc -l /tmp/rosout.txt</code></td>
+<td>Incluye separadores.</td>
+</tr>
+<tr>
+<td>Buscar fuentes</td>
+<td><code>find ~/ros2_ws/src -name '*.msg'</code></td>
+<td>Archivos de interfaz.</td>
+</tr>
+<tr>
+<td>Escuchar sin imprimir</td>
+<td><code>ros2 topic echo /turtle1/pose &gt; /dev/null</code></td>
+<td>Sigue existiendo el suscriptor.</td>
+</tr>
+</tbody>
+</table>
+<p>⚠️ <strong>ATENCIÓN</strong> · <code>&gt; archivo</code> reemplaza su contenido. <code>&gt;&gt; archivo</code> agrega al final. Usá un nombre libre en ambos comandos. <code>/tmp</code> es temporal.</p>
+<pre><code class="language-bash">PYTHONUNBUFFERED=1 timeout 10s \
+  ros2 topic echo /rosout --field name \
+  &gt; /tmp/rosout.txt
+</code></pre>
+<p><code>PYTHONUNBUFFERED=1</code> evita que Python retenga la salida al redirigirla. Al vencer, <code>timeout</code> suele devolver 124. Comprobalo inmediatamente con <code>echo $?</code>. Que termine por tiempo no asegura que haya recibido mensajes.</p>
+<pre><code class="language-bash">grep -v '^---' /tmp/rosout.txt | sort | uniq -c
+</code></pre>
+<p><code>grep</code> filtra y <code>grep -v</code> excluye los separadores. Cada tubería (<code>|</code>) pasa la salida a la siguiente orden. <code>sort</code> agrupa nombres iguales y <code>uniq -c</code> cuenta repeticiones consecutivas.</p>
+<p><a id="cs-practicas"></a></p>
+<h2>20 · Quiero repetir una práctica de comunicaciones</h2>
+<p>🐳 <strong>CONTENEDOR</strong> · Primero ejecutá <code>cd ~/ros2_ws/practicas/02</code>. Después probá cada programa por separado. <a href="#practica02">Guía completa, parámetros y archivos</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Tarea</th>
+<th>Comando</th>
+<th>Qué mide</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pose en grados</td>
+<td><code>python3 grados.py</code></td>
+<td>Referencia esencial para comparar con tu <code>mi_grados.py</code>. Requiere TurtleSim.</td>
+</tr>
+<tr>
+<td>Registros históricos</td>
+<td><code>python3 analisis_qos.py</code></td>
+<td>Compara marcas con el inicio. Prepará antes <code>/tmp/inicio.txt</code> y <code>/tmp/captura.yaml</code> según la guía.</td>
+</tr>
+<tr>
+<td>Comparar lenguajes</td>
+<td><code>python3 ensayo_latencia.py --segundos 5 --repeticiones 1</code></td>
+<td>Intervalo entre logs correlacionados de las demos.</td>
+</tr>
+<tr>
+<td>Barrido avanzado</td>
+<td><code>python3 barrido_frecuencia.py --hz 10 100 1000 --segundos 10</code></td>
+<td>Separa atraso del emisor, envío a callback y vencimiento de ciclo.</td>
+</tr>
+</tbody>
+</table>
+<p>🧪 <strong>AVANZADO</strong> · Las dos últimas pruebas crean directorios de resultados en la carpeta actual. Reservá el laboratorio para evitar interferencias. Un registro faltante por sí solo no identifica la causa.</p>
+<p><a id="cs-fallas"></a></p>
+<h2>21 · 🩺 Algo no funciona, ¿por dónde empiezo?</h2>
+<p>🔍 <strong>CONSULTA</strong> · Salvo que diga HOST o PYTHON, probá en 🐳 CONTENEDOR. Guardá el primer error y cambiá una condición por vez.</p>
+<table>
+<thead>
+<tr>
+<th>Síntoma</th>
+<th>Posible causa</th>
+<th>Comando de diagnóstico</th>
+<th>Acción recomendada</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ros2: command not found</code></td>
+<td>Terminal incorrecta o base sin cargar</td>
+<td><code>which ros2</code></td>
+<td>Desde HOST entrá con <code>make aula</code>. Revisá <a href="#cs-source">source</a>.</td>
+</tr>
+<tr>
+<td><code>ModuleNotFoundError: No module named 'rclpy'</code></td>
+<td>Python de la PC</td>
+<td><code>which python3</code></td>
+<td>Compará versiones y repetí la importación en el aula.</td>
+</tr>
+<tr>
+<td><code>Could not determine the type for the passed topic</code></td>
+<td>Nadie anuncia el tipo</td>
+<td><code>ros2 topic list -t</code></td>
+<td>Corregí el nombre o usá <a href="#cs-echo">tipo explícito</a>.</td>
+</tr>
+<tr>
+<td><code>Package not found</code></td>
+<td>Paquete ausente o invisible</td>
+<td><code>ros2 pkg prefix avances</code></td>
+<td>Comprobá nombre, fuentes, compilación y entorno.</td>
+</tr>
+<tr>
+<td>Tópico visible y silencio</td>
+<td>Nadie publica ahora</td>
+<td><code>ros2 topic info /turtle1/cmd_vel -v</code></td>
+<td>Revisá el foco del mando y el tráfico real en TurtleSim.</td>
+</tr>
+<tr>
+<td>Nodo ausente del gráfico</td>
+<td>Vista filtrada</td>
+<td><code>ros2 node list --all</code></td>
+<td>Elegí <em>all</em>, revisá Hide y refrescá.</td>
+</tr>
+<tr>
+<td>Dos nodos no se descubren</td>
+<td>Diferente dominio o alcance</td>
+<td><code>echo "$ROS_DOMAIN_ID $ROS_LOCALHOST_ONLY"</code></td>
+<td>Compará las dos sesiones y sus RMW. Relanzá solo tus procesos con el entorno correcto.</td>
+</tr>
+<tr>
+<td>Publicador sin lector</td>
+<td>Falta iniciar el consumidor</td>
+<td><code>ros2 topic info /turtle1/pose</code></td>
+<td>Abrí un lector y repetí el conteo.</td>
+</tr>
+<tr>
+<td>Lector sin publicador</td>
+<td>Emisor ausente o nombre distinto</td>
+<td><code>ros2 node info /turtlesim</code></td>
+<td>Revisá nombre completo y arrancá el emisor esperado.</td>
+</tr>
+<tr>
+<td>QoS incompatible</td>
+<td>El lector exige más de lo ofrecido</td>
+<td><code>ros2 topic info /rosout -v</code></td>
+<td>Contrastá <a href="#cs-qos">las dos matrices</a>.</td>
+</tr>
+<tr>
+<td>TurtleSim sin ventana</td>
+<td>Pantalla o X11</td>
+<td>HOST <code>make diagnostico</code></td>
+<td>Revisá DISPLAY y autorización en <a href="#p21">entorno</a>.</td>
+</tr>
+<tr>
+<td>Mesa, OpenGL o libGL</td>
+<td>Dispositivos o permisos</td>
+<td>HOST <code>make gpu</code></td>
+<td>Revisá grupos, renderizador y acceso a /dev/dri.</td>
+</tr>
+<tr>
+<td>Las flechas no mueven la tortuga</td>
+<td>Foco fuera del mando</td>
+<td><code>ros2 topic echo /turtle1/cmd_vel</code></td>
+<td>Pulsá en la terminal C y buscá el Twist.</td>
+</tr>
+<tr>
+<td>Contenedor detenido</td>
+<td>Servicio inactivo</td>
+<td>HOST <code>make estado</code></td>
+<td>Si el laboratorio está libre, usá <code>make iniciar</code>.</td>
+</tr>
+<tr>
+<td>Pasan las pruebas pero falla el diagnóstico</td>
+<td>Las pruebas usan Python puro</td>
+<td>HOST <code>make diagnostico</code></td>
+<td>Seguí la primera comprobación fallida del entorno.</td>
+</tr>
+<tr>
+<td>Paquete compilado ausente de la lista</td>
+<td>Terminal abierta antes del build</td>
+<td><code>echo "$AMENT_PREFIX_PATH"</code></td>
+<td>Cargá el overlay en esa terminal.</td>
+</tr>
+<tr>
+<td>Un float rechaza un entero</td>
+<td>Tipo de asignación incorrecto</td>
+<td><code>ros2 interface show curso_interfaces/msg/Medida</code></td>
+<td>PYTHON usá <code>mensaje.distancia = 1.0</code>.</td>
+</tr>
+<tr>
+<td>Captura por tubería vacía</td>
+<td>Buffer, falta de tráfico o filtro</td>
+<td><code>wc -l /tmp/rosout.txt</code></td>
+<td>Comprobá la salida sin filtros y <a href="#cs-linux">capturá sin buffer</a>.</td>
+</tr>
+</tbody>
+</table>
+<p><a id="cs-arbol"></a></p>
+<h2>22 · No recibo mensajes de un tópico</h2>
+<p><a href="figuras/cheatsheet-diagnostico.svg"><img alt="Diez decisiones para seguir un mensaje desde el entorno hasta el callback. Si una comprobación falla, seguí su rama de corrección y repetí el paso" src="figuras/cheatsheet-diagnostico.svg" /></a></p>
+<p><strong>Lectura rápida en texto.</strong> Si la respuesta es sí, seguí hacia abajo. Si es no, revisá esa fila y volvé a medir. Compará los conteos antes y después de abrir herramientas.</p>
+<table>
+<thead>
+<tr>
+<th>Paso</th>
+<th>Comprobación</th>
+<th>Si falla</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>¿Estás en el aula correcta?</td>
+<td>HOST <code>make estado</code> y <code>make aula</code>.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>¿Está inicializado ROS?</td>
+<td>Revisá <code>which ros2</code>, <code>ROS_DISTRO</code> y <code>rclpy.init()</code>.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>¿Coinciden dominio y alcance?</td>
+<td>Compará dominio, alcance, RMW y namespaces.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>¿Aparece el nodo?</td>
+<td><code>ros2 node list --all</code> y revisá el primer error del proceso.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>¿Aparece el tópico?</td>
+<td><code>ros2 topic list -t</code> y revisá nombres y remapeos.</td>
+</tr>
+<tr>
+<td>6</td>
+<td>¿Hay publicador?</td>
+<td><code>ros2 topic info /turtle1/pose</code>. Comprobá el emisor.</td>
+</tr>
+<tr>
+<td>7</td>
+<td>¿Coincide el tipo?</td>
+<td>Contrastá <code>ros2 topic type /turtle1/pose</code> con la suscripción.</td>
+</tr>
+<tr>
+<td>8</td>
+<td>¿Son compatibles los perfiles?</td>
+<td><code>ros2 topic info /turtle1/pose -v</code> y <a href="#cs-qos">matrices</a>.</td>
+</tr>
+<tr>
+<td>9</td>
+<td>¿Hay tráfico?</td>
+<td>Verificá <code>publish</code> y <code>ros2 topic echo /turtle1/pose --once</code>.</td>
+</tr>
+<tr>
+<td>10</td>
+<td>¿Se ejecuta el callback?</td>
+<td>Revisá <code>spin</code>, bloqueos y errores. Registrá la entrada.</td>
+</tr>
+</tbody>
+</table>
+<p>Si llega al callback, seguí el dato hasta su uso. Contrastá unidades, antigüedad y filtros de tu propia aplicación.</p>
+<p><a href="#cs-inicio">Volver al inicio rápido</a> · <a href="#p1">Índice del curso</a> · <a href="https://github.com/RobAxt/ros2-humble-course">Repositorio</a></p><nav><a href="#p1">Índice general ↑</a></nav></section>
 </body></html>
