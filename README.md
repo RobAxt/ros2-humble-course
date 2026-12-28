@@ -45,7 +45,7 @@ git clone https://github.com/RobAxt/ros2-humble-course.git
 cd ros2-humble-course
 ```
 
-Para las prácticas necesitás Python básico, Ubuntu, Make, Docker y Compose. El escritorio requiere además X11 o XWayland, xauth y acceso gráfico. También hay una [modalidad de consola](docs/entorno.md). La primera prueba de diez minutos forma parte de la clase 02 de dos horas.
+Para correr los ejemplos de 01 podés copiar las líneas provistas. Para entender la condición y escribir tu propio `mi_entorno.py` al final de 01 necesitás [Python básico](docs/nivelacion.md). Para el laboratorio usás Ubuntu, Make, Docker y Compose. El escritorio requiere además X11 o XWayland, xauth y acceso gráfico. También hay una [modalidad de consola](docs/entorno.md). La primera prueba de diez minutos forma parte de la clase 02 de dos horas.
 
 La carpeta que contiene este README y el archivo `Makefile` se llama **raíz del proyecto**. Desde ahí vas a ejecutar las órdenes que empiezan con `make`.
 

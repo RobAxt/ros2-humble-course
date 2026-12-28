@@ -87,6 +87,8 @@ Devolvé en pocas frases qué se ejecutó y dónde, qué se observó, qué signi
 
 **Ejemplo ilustrativo de 01.** «En la PC entraste con `make aula`. Dentro, `echo "$ROS_DISTRO $ROS_DOMAIN_ID $ROS_LOCALHOST_ONLY"` devolvió `humble 25 1`. Esta sesión usa Humble, el dominio 25 y comunicación local. Todavía falta probar el montaje. Creá el archivo único de la práctica y buscá ese mismo nombre desde la PC».
 
+En las clases posteriores respetá la asignación local si las letras difieren. En todas las clases distinguí terminal (ventana), entorno (host o aula) y función. Nombrá primero el trabajo y después la letra. Verificá si espera Bash o Python y liberá cada sesión antes de reutilizarla. En 01 usá Administración (A) y Consultas (B). En 02 Administración entra al aula como Consultas (A). Emisor y Receptor (B y C) vuelven al host con `exit` para ser Simulador y Mando. Grafo (D) queda en el host, Observador (E) y Consultas auxiliares (F) se suman en el aula cuando hacen falta. Las flechas requieren foco en Mando. Sin escritorio seguí la [ruta de consola](docs/entorno.md#consola), mantené B y C dentro y usá capturas en lugar de D.
+
 En la PC, `make aula` abre una sesión dentro del contenedor con la configuración del curso. Una terminal del contenedor puede requerir cargar el entorno ROS. Verificá las variables antes de interpretar el grafo. Consultá [Makefile](Makefile), [entorno](docs/entorno.md) y la clase antes de indicar comandos. Si hay nodos ajenos, suspendé el ensayo. Ctrl+C cierra un proceso, exit sale de una terminal y `make detener` se ejecuta en la PC al terminar. Para consola seguí el cierre específico del entorno.
 
 ## Cómo usar las fichas
@@ -126,7 +128,7 @@ Para dar devolución, contrastá la evidencia con la [autoevaluación](docs/eval
 
 ### D · Etapas 13–16 · [Control](docs/clases/00.md#control00)
 
-13. Cambiá el piso y pedí la flecha que devuelve la medición. Ante un signo dudoso, ubicá el robot a cada lado de la meta.
+13. Arrancá un ensayo independiente sin rampa. El LiDAR lee 2,60 m a los tres segundos. Si recuerda los 68 cm, pedile distinguir esta pasada de la anterior y ubicar la flecha que devuelve la medición. Ante un signo dudoso, ubicá el robot a cada lado de la meta.
 14. Si frena sobre la cinta, separá cruce, detección y reposo. Luego sumá el rectángulo de espera y el triángulo de frenado.
 15. Si propone reducir velocidad, preguntá cuándo empezaría. Probá un sobrepaso de 12 cm con ley unilateral. Para dudas de oscilación, separá alternancia y amplitud antes de volver al álgebra.
 16. [Arquitectura](docs/clases/00.md#arquitectura00). Reservá unos 15 min. Admití hilos y MQTT. Empezá agregando una pantalla, después cambiá el LiDAR de metros a centímetros. Una interfaz tipada no garantiza que el emisor respete las unidades. Si el registro se congela, preguntá quién puede seguir actuando. Rastreá si el supervisor tiene una salida al motor. Al reproducir una grabación las medidas siguientes ya están fijadas. Una simulación puede responder a la orden nueva. Presentá TurtleSim y su pose antes de recuperar `ros2 topic hz /turtle1/pose`. Los 62,506 Hz describen recepciones en esa suscripción. Si infiere latencia o tasa interna, pedí localizar ambos relojes.
@@ -143,7 +145,7 @@ En el resumen guardá la primera predicción y el dato que la cambió.
 
 [Práctica 01](docs/clases/01.md) · [Contraste opcional](docs/soluciones.md#sol01)
 
-**Para empezar.** «Ya calculaste la velocidad para recorrer tres metros. Ahora queremos enviársela al robot. Para eso vamos a usar rclpy, la biblioteca que permite comunicarnos con ROS 2 desde Python. Probemos si tu intérprete puede encontrarla y cargarla». Compartí la primera línea de la clase para 🖥️ PC A. «¿Qué te devolvió Python?» Esperá la salida. Si ya la tenés, interpretala directamente.
+**Para empezar.** En 🖥️ Host · Administración (A) ofrecé `python3 -c "print(3.0 / 3.0)"`. «¿Qué representa ese número en el viaje de tres metros?» Esperá la interpretación. Después proponé importar rclpy con el mismo intérprete. La Clase 00 no requería crear archivos.
 
 Si aparece la objeción «Pero si Python recién funcionaba», recuperá la división en la misma terminal. Dejá que convivan en pantalla el error y el `1.0`. Explicá qué necesitó Python en cada caso. Si la importación funcionó, usá la ruta obtenida como punto de partida para comparar A y B.
 
@@ -154,7 +156,7 @@ Si aparece la objeción «Pero si Python recién funcionaba», recuperá la divi
 - **«Ya conozco Docker».** «Pasemos a [comparar los intérpretes](docs/clases/01.md#comparar01). ¿Qué versiones te dan A y B?» Si ya lo verificó, andá al [montaje](docs/clases/01.md#montaje01). Evitá repetir la instalación o exigir un recorrido completo.
 - **«Me dio error en la PC, ¿tengo que instalar algo?»** «Si dice que falta rclpy, podés seguir sin instalar ROS 2 en la PC. Ese intérprete no encontró la biblioteca. ¿Qué pasa con la misma línea dentro de B?» Si B aún no existe, acompañá primero el arranque. Si el error es otro, pedí la última línea antes de diagnosticar.
 
-Si la importación también funciona en la PC, conservá ambas rutas. Si propone que dos rutas iguales prueban identidad, pedí comparar versiones y recordar qué raíz ve cada proceso. Si falla en B, verificá la entrada por `make aula`, las variables y el diagnóstico. Ante un paquete ausente distinguí `turtlesim` de `avances` y la construcción de la imagen de `make build`. Una sesión previa a la compilación puede necesitar `source ~/ros2_ws/install/local_setup.bash`.
+Si la importación también funciona en la PC, conservá ambas rutas. Si propone que dos rutas iguales prueban identidad, pedí comparar versiones y recordar qué raíz ve cada proceso. Si falla en B, confirmá la ruta elegida. En escritorio verificá `make aula` y el diagnóstico. Para consola comprobá el servicio `aula` de `consola.yaml` y las variables dentro de esa sesión. Ante un paquete ausente distinguí `turtlesim` de `avances` y la construcción de la imagen de `make build`. Una sesión previa a la compilación puede necesitar `source ~/ros2_ws/install/local_setup.bash`.
 
 **Pista y prueba.** Ante `humble 25 1` reconocé distribución, dominio y alcance local. «¿Qué evidencia te permitiría asegurar que un archivo del espacio de trabajo sobrevivirá a la recreación del contenedor?» Si propone que cerrar B borra el archivo, pedile que lea en A el archivo único de la práctica con B cerrada. Si propone que Git lo guardó, preguntá qué paso creó un commit. Seguí `./ros2_ws` hasta `/home/ubuntu/ros2_ws` en Compose y pedile que compruebe en B la palabra escrita desde A. Diferenciá sesión, reinicio y reemplazo con el mismo montaje. No pidas recrear ni borrar archivos.
 
@@ -162,7 +164,7 @@ Si la importación también funciona en la PC, conservá ambas rutas. Si propone
 
 **Transferencia.** ¿Dónde crearías una copia editable de un ejemplo de /curso y por qué?
 
-**Para retomar.** Guardá la ruta confundida, el tiempo de instalación y la última prueba. Para 02 retomá el límite de la prueba inicial. Pudimos cargar la biblioteca. Cuando pulsemos una flecha, ¿cómo podremos observar quién envía la orden y quién la recibe?
+**Para retomar.** Guardá la ruta confundida, el tiempo de instalación y la última prueba. Para 02 retomá el límite de la prueba inicial. Pudimos cargar la biblioteca. Sigamos primero una frase numerada de emisor a receptor. Cuando pulsemos una flecha, ¿cómo podremos observar quién envía la orden y quién la recibe?
 
 <a id="t02"></a>
 
@@ -175,7 +177,7 @@ Si la importación también funciona en la PC, conservá ambas rutas. Si propone
 **Una intervención por vez.** Elegí solo el caso que corresponda. Si trae una captura, describí primero lo visible. Una flecha indica una conexión posible. Pedí la salida de terminal solo si distinguir entrega de descubrimiento cambia la interpretación. Si pide la solución, ofrecé el código explicado y una comparación con la pose original.
 
 - **Texto · 1 y 2.** Dejá que encuentre el canal en la lista por su tipo. Si pregunta por el directorio de chatter, explicá que el canal aparece en ejecución y comparalo con `ros2 pkg prefix demo_nodes_cpp`. Si propone que el daemon lleva los mensajes, pedile que siga un número en C mientras el auxiliar está detenido, solo en aula exclusiva. Si ya lo entendió, pasá al simulador.
-- **Teclado · 3 a 6.** Si propone que suben los Hz al acelerar, preguntá qué unidad tiene `linear.x`. Si D calla, comprobá primero el foco en C. Ante una flecha de retorno, pedile que lea la etiqueta. Si el grafo difiere, revisá de a un factor la vista, Hide, refresco, dominio y observadores. Sin pantalla usá las capturas y dejá pendiente la comprobación local.
+- **Teclado · 3 a 6.** Si propone que suben los Hz al acelerar, preguntá qué unidad tiene `linear.x`. Si el observador E calla, comprobá primero el foco en C. Ante una flecha de retorno, pedile que lea la etiqueta. Si el grafo difiere, revisá de a un factor la vista, Hide, refresco, dominio y observadores. Sin pantalla usá las capturas y dejá pendiente la comprobación local.
 - **Movimiento.** «¿De qué lado de la ventana queda la nariz después de girar 2,016 rad?» Si predijo x creciente, trazá el eje local. Para una pose final con velocidades nulas, recuperá el instante de lectura. Avanzá cuando distinga reposo, giro y avance con dos poses y una orden.
 - **Desconexión · 7 a 10.** Si atribuye todos los tópicos al simulador, esperá su predicción sobre el color al cerrar B con los dos lectores vivos. Si volvió el prompt, empezá por el comando exacto y en qué terminal corrió. Revisá si llevaba `--once` o un tipo explícito. Sin extremos, probá `turtlesim/msg/Pose` en el aula. Antes de pensar en DDS, comprobá qué lector quedó activo. «¿Qué se mantuvo entre las capturas 9 y 10?»
 - **Color · 11.** Aceptá la predicción de azul y recuperá la lectura tras limpiar solo el dibujo de práctica. Si duda, explicá la capa transparente y los tres campos de Color. Evitá anticipar la teoría de servicios.

@@ -2,7 +2,7 @@
 
 [Guía rápida de comandos](CHEATSHEET.md) · [PDF A4](CHEATSHEET.pdf)
 
-Seguí la [instalación de la clase 01](clases/01.md). Los alias entrar, tortuga y teclado heredan el entorno predeterminado y pueden comunicarse fuera del aula. Usá aula, sim y mando.
+Seguí la [instalación de la clase 01](clases/01.md). Los alias entrar, tortuga y teclado heredan el entorno predeterminado y pueden comunicarse fuera del aula. En escritorio lanzá `make sim` y `make mando` desde el host, en ventanas separadas. En otra, entrá a Consultas con `make aula`. Si no tenés pantalla o GPU, elegí [la consola](#consola) antes de configurar el escritorio.
 
 ## 1. 🧩 Qué estamos armando
 
@@ -103,7 +103,9 @@ make gpu
 | `id` y `ls -l /dev/dri` | El usuario dentro del contenedor tiene los grupos y puede ver los dispositivos. Pueden aparecer números en vez de nombres. |
 | `OpenGL renderer string` | Identifica quién dibuja. El nombre depende de tu GPU. `llvmpipe` o `softpipe` indican uso de CPU. |
 
-`glxinfo -B` consulta la implementación gráfica OpenGL de la sesión. Un resultado `direct rendering: Yes` por sí solo no acredita aceleración por hardware. Verificá también el nombre del renderizador. El diagnóstico detecta varios casos de software conocidos, pero no certifica el rendimiento de todas las aplicaciones.
+<a id="render"></a>
+
+X11 conecta la aplicación con la pantalla. DRM es la interfaz del núcleo para los dispositivos gráficos. `glxinfo -B` consulta la implementación gráfica OpenGL de la sesión. Un resultado `direct rendering: Yes` por sí solo no acredita aceleración por hardware. Verificá también el nombre del renderizador. El diagnóstico detecta varios casos de software conocidos, pero no certifica el rendimiento de todas las aplicaciones.
 
 Para observar el simulador, seguí la [clase 02](clases/02.md).
 
@@ -262,15 +264,17 @@ La variable se aplica solo a esa ejecución. Si la ventana funciona así, podés
 - [Conceptos de Docker](https://docs.docker.com/get-started/docker-concepts/)
 - [Variables de entorno de Mesa](https://docs.mesa3d.org/envvars.html)
 
+<a id="consola"></a>
+
 ## Alternativa sin pantalla ni GPU
 
-Desde la raíz, en la PC ejecutá `make consola`. Para abrir otras terminales del mismo contenedor usá
+En 🖥️ **Host**, desde la raíz, `make consola` inicia el servicio independiente `aula` y abre la primera sesión 🐳. Si venís de la Clase 01, compará ahora los entornos y compilá cuando lo pida la clase. Para volver a entrar o abrir otra función en una nueva terminal del host, desde la misma raíz usá
 
 ```bash
 docker compose -p curso_consola -f consola.yaml exec aula bash
 ```
 
-Dentro del contenedor ejecutá
+Para compilar una vez, dentro del contenedor ejecutá
 
 ```bash
 cd ~/ros2_ws
@@ -278,7 +282,7 @@ colcon build --symlink-install --base-paths src
 source install/setup.bash
 ```
 
-El servicio de consola funciona sin red externa. Podés practicar las consultas de texto de las clases 02 a 11 y los controles de 13 y 14. En vez de make sim usá `ros2 run turtlesim turtlesim_node` dentro de la consola. La tortuga funciona sin ventana. Observá los cambios con echo. Para el supervisor usá `python3 /curso/04_supervision/monitor.py` en otra consola del mismo servicio. Omití las herramientas gráficas y evitá compilar en los dos servicios al mismo tiempo.
+El servicio de consola funciona sin red externa. Podés practicar las consultas de texto de las clases 02 a 11 y los controles de 13 y 14. En vez de make sim usá `ros2 run turtlesim turtlesim_node` dentro de la consola. Para el mando ejecutá `ros2 run turtlesim turtle_teleop_key` en otra sesión del mismo servicio y dale foco para usar las flechas. La tortuga funciona sin ventana. Observá los cambios con echo. Para el supervisor usá `python3 /curso/04_supervision/monitor.py` en otra consola del mismo servicio. Omití las herramientas gráficas y evitá compilar en los dos servicios al mismo tiempo.
 
 Para cerrar, salí de las terminales con `exit` y ejecutá en la PC
 

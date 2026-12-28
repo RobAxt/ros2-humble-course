@@ -153,7 +153,7 @@ def generate():
     p.note('HOST = PC, raíz del proyecto.  AULA = Bash en el contenedor.  ! = modifica el estado.')
     p.section(1, '01    HOST   /   Recuperar el laboratorio')
     p.note('! Recrear reemplaza el contenedor. Guardá tu trabajo en el montaje ~/ros2_ws.', True)
-    p.note('A consultas   ·   B simulador   ·   C mando   ·   D grafo   ·   E otra aula. Solo TurtleSim aislado.')
+    p.note('Consultas A   ·   Simulador B   ·   Mando C   ·   Grafo D   ·   Observador E   ·   Auxiliar F si A escucha.')
     p.section(2, '02    HOST y AULA   /   Comparar los intérpretes', [0,1,6,7,8])
     p.code(example(2))
     p.section(3, '03    AULA   /   Cargar la base y luego el proyecto compilado', [0,1,3,4,5])
