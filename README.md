@@ -30,7 +30,7 @@ Si la IA no puede abrir el repositorio, adjuntá los dos archivos o pegá las in
 
 Podés cambiar en cualquier etapa. Anotá en la [bitácora](curso/plantillas/bitacora.md) tu última prueba y tu duda, y seguí desde ahí. La clase 00 lleva unos 120 minutos más 30 de cierre, sin instalación. En [01](docs/clases/01.md) preparás la PC y en [02](docs/clases/02.md) empezás a mover la tortuga. Al final vas a programar en Python el seguimiento de cuatro puntos y comprobar qué ocurre si se pierde la posición.
 
-[Índice de las 15 clases](docs/CURSO.md) · [Autoevaluación](docs/evaluacion.md) · [Soluciones opcionales](docs/soluciones.md) · [Manual sin conexión](docs/Curso-ROS2.html)
+[Índice de las 15 clases](docs/CURSO.md) · [Autoevaluación](docs/evaluacion.md) · [Soluciones opcionales](docs/soluciones.md) · [Manual sin conexión](docs/Curso-ROS2.html) · [Guía rápida de comandos](docs/CHEATSHEET.md) · [PDF A4](docs/CHEATSHEET.pdf)
 
 Conservá juntas las carpetas para acceder a las figuras y ejemplos. La [nivelación](docs/nivelacion.md) y los [laboratorios adicionales](docs/laboratorio.md) son recursos opcionales.
 
@@ -55,6 +55,6 @@ Si ya preparaste la PC, probá la [primera experiencia de diez minutos](docs/cla
 
 - **docs/clases** contiene las guías en orden. El resto de docs reúne material de consulta.
 - **[curso](curso/README.md)** contiene los ejemplos originales que vas a copiar. Sus números identifican carpetas de recursos.
-- **ros2_ws** es el espacio de trabajo. Guardá tus ejercicios en `ros2_ws/practicas`. En `ros2_ws/src` están los paquetes que vas a compilar.
+- **ros2_ws** es el espacio de trabajo. En `ros2_ws/practicas` encontrás la [práctica fundamental de entorno](ros2_ws/practicas/01/README.md) y los [experimentos opcionales de mensajes y latencia](ros2_ws/practicas/02/README.md). Guardá tus variantes con nombres propios junto a las referencias. Solo las referencias y sus guías están versionadas en esa carpeta. En `ros2_ws/src` están los paquetes que vas a compilar.
 
 [Preparación y diagnóstico](docs/entorno.md) · [Comandos](docs/ayuda.txt)

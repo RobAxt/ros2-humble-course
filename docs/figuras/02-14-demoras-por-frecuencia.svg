@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="500" viewBox="0 0 900 500" role="img"><title>Tres frecuencias, dos intervalos de medición</title>
+<rect width="100%" height="100%" fill="white"/>
+<text x="36.00" y="39.00" text-anchor="start" font-family="DejaVu Sans,sans-serif" font-size="25" font-weight="700" fill="#16466b">Tres frecuencias, dos intervalos de medición</text>
+<text x="36.00" y="70.00" text-anchor="start" font-family="DejaVu Sans,sans-serif" font-size="17" font-weight="400" fill="#16466b">Cada punto resume una corrida de 10 s. La escala es común a los dos paneles.</text>
+<text x="310.00" y="113.00" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="19" font-weight="700" fill="#006b61">Envío → callback</text>
+<path d="M170.00 130.00L170.00 423.00" stroke="#d1dfe6" stroke-width="1"/>
+<text x="170.00" y="448.00" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="15" font-weight="400" fill="#16466b">0,0</text>
+<path d="M226.00 130.00L226.00 423.00" stroke="#d1dfe6" stroke-width="1"/>
+<text x="226.00" y="448.00" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="15" font-weight="400" fill="#16466b">0,5</text>
+<path d="M282.00 130.00L282.00 423.00" stroke="#d1dfe6" stroke-width="1"/>
+<text x="282.00" y="448.00" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="15" font-weight="400" fill="#16466b">1,0</text>
+<path d="M338.00 130.00L338.00 423.00" stroke="#d1dfe6" stroke-width="1"/>
+<text x="338.00" y="448.00" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="15" font-weight="400" fill="#16466b">1,5</text>
+<path d="M394.00 130.00L394.00 423.00" stroke="#d1dfe6" stroke-width="1"/>
+<text x="394.00" y="448.00" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="15" font-weight="400" fill="#16466b">2,0</text>
+<path d="M450.00 130.00L450.00 423.00" stroke="#d1dfe6" stroke-width="1"/>
+<text x="450.00" y="448.00" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="15" font-weight="400" fill="#16466b">2,5</text>
+<text x="46.00" y="179.00" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="16" font-weight="400" fill="#16466b">10 Hz</text>
+<text x="158.00" y="160.00" text-anchor="end" font-family="DejaVu Sans,sans-serif" font-size="16" font-weight="400" fill="#16466b">Media</text>
+<path d="M170.00 155.00L274.26 155.00" stroke="#006b61" stroke-width="3"/>
+<circle cx="274.26" cy="155.00" r="6" fill="#006b61"/>
+<text x="158.00" y="184.00" text-anchor="end" font-family="DejaVu Sans,sans-serif" font-size="16" font-weight="400" fill="#16466b">P95</text>
+<path d="M170.00 179.00L326.41 179.00" stroke="#006b61" stroke-width="3"/>
+<circle cx="326.41" cy="179.00" r="6" fill="#006b61"/>
+<text x="158.00" y="208.00" text-anchor="end" font-family="DejaVu Sans,sans-serif" font-size="16" font-weight="400" fill="#16466b">Máx.</text>
+<path d="M170.00 203.00L337.09 203.00" stroke="#006b61" stroke-width="3"/>
+<circle cx="337.09" cy="203.00" r="6" fill="#006b61"/>
+<text x="46.00" y="282.00" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="16" font-weight="400" fill="#16466b">100 Hz</text>
+<text x="158.00" y="263.00" text-anchor="end" font-family="DejaVu Sans,sans-serif" font-size="16" font-weight="400" fill="#16466b">Media</text>
+<path d="M170.00 258.00L270.24 258.00" stroke="#006b61" stroke-width="3"/>
+<circle cx="270.24" cy="258.00" r="6" fill="#006b61"/>
+<text x="158.00" y="287.00" text-anchor="end" font-family="DejaVu Sans,sans-serif" font-size="16" font-weight="400" fill="#16466b">P95</text>
+<path d="M170.00 282.00L302.69 282.00" stroke="#006b61" stroke-width="3"/>
+<circle cx="302.69" cy="282.00" r="6" fill="#006b61"/>
+<text x="158.00" y="311.00" text-anchor="end" font-family="DejaVu Sans,sans-serif" font-size="16" font-weight="400" fill="#16466b">Máx.</text>
+<path d="M170.00 306.00L329.40 306.00" stroke="#006b61" stroke-width="3"/>
+<circle cx="329.40" cy="306.00" r="6" fill="#006b61"/>
+<text x="46.00" y="385.00" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="16" font-weight="400" fill="#16466b">1000 Hz</text>
+<text x="158.00" y="366.00" text-anchor="end" font-family="DejaVu Sans,sans-serif" font-size="16" font-weight="400" fill="#16466b">Media</text>
+<path d="M170.00 361.00L206.87 361.00" stroke="#006b61" stroke-width="3"/>
+<circle cx="206.87" cy="361.00" r="6" fill="#006b61"/>
+<text x="158.00" y="390.00" text-anchor="end" font-family="DejaVu Sans,sans-serif" font-size="16" font-weight="400" fill="#16466b">P95</text>
+<path d="M170.00 385.00L220.79 385.00" stroke="#006b61" stroke-width="3"/>
+<circle cx="220.79" cy="385.00" r="6" fill="#006b61"/>
+<text x="158.00" y="414.00" text-anchor="end" font-family="DejaVu Sans,sans-serif" font-size="16" font-weight="400" fill="#16466b">Máx.</text>
+<path d="M170.00 409.00L277.91 409.00" stroke="#006b61" stroke-width="3"/>
+<circle cx="277.91" cy="409.00" r="6" fill="#006b61"/>
+<text x="675.00" y="113.00" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="19" font-weight="700" fill="#a53e0e">Inicio previsto → callback</text>
+<path d="M535.00 130.00L535.00 423.00" stroke="#d1dfe6" stroke-width="1"/>
+<text x="535.00" y="448.00" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="15" font-weight="400" fill="#16466b">0,0</text>
+<path d="M591.00 130.00L591.00 423.00" stroke="#d1dfe6" stroke-width="1"/>
+<text x="591.00" y="448.00" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="15" font-weight="400" fill="#16466b">0,5</text>
+<path d="M647.00 130.00L647.00 423.00" stroke="#d1dfe6" stroke-width="1"/>
+<text x="647.00" y="448.00" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="15" font-weight="400" fill="#16466b">1,0</text>
+<path d="M703.00 130.00L703.00 423.00" stroke="#d1dfe6" stroke-width="1"/>
+<text x="703.00" y="448.00" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="15" font-weight="400" fill="#16466b">1,5</text>
+<path d="M759.00 130.00L759.00 423.00" stroke="#d1dfe6" stroke-width="1"/>
+<text x="759.00" y="448.00" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="15" font-weight="400" fill="#16466b">2,0</text>
+<path d="M815.00 130.00L815.00 423.00" stroke="#d1dfe6" stroke-width="1"/>
+<text x="815.00" y="448.00" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="15" font-weight="400" fill="#16466b">2,5</text>
+<text x="523.00" y="160.00" text-anchor="end" font-family="DejaVu Sans,sans-serif" font-size="16" font-weight="400" fill="#16466b">Media</text>
+<path d="M535.00 155.00L702.98 155.00" stroke="#a53e0e" stroke-width="3"/>
+<circle cx="702.98" cy="155.00" r="6" fill="#a53e0e"/>
+<text x="523.00" y="184.00" text-anchor="end" font-family="DejaVu Sans,sans-serif" font-size="16" font-weight="400" fill="#16466b">P95</text>
+<path d="M535.00 179.00L779.94 179.00" stroke="#a53e0e" stroke-width="3"/>
+<circle cx="779.94" cy="179.00" r="6" fill="#a53e0e"/>
+<text x="523.00" y="208.00" text-anchor="end" font-family="DejaVu Sans,sans-serif" font-size="16" font-weight="400" fill="#16466b">Máx.</text>
+<path d="M535.00 203.00L798.06 203.00" stroke="#a53e0e" stroke-width="3"/>
+<circle cx="798.06" cy="203.00" r="6" fill="#a53e0e"/>
+<text x="523.00" y="263.00" text-anchor="end" font-family="DejaVu Sans,sans-serif" font-size="16" font-weight="400" fill="#16466b">Media</text>
+<path d="M535.00 258.00L700.08 258.00" stroke="#a53e0e" stroke-width="3"/>
+<circle cx="700.08" cy="258.00" r="6" fill="#a53e0e"/>
+<text x="523.00" y="287.00" text-anchor="end" font-family="DejaVu Sans,sans-serif" font-size="16" font-weight="400" fill="#16466b">P95</text>
+<path d="M535.00 282.00L745.62 282.00" stroke="#a53e0e" stroke-width="3"/>
+<circle cx="745.62" cy="282.00" r="6" fill="#a53e0e"/>
+<text x="523.00" y="311.00" text-anchor="end" font-family="DejaVu Sans,sans-serif" font-size="16" font-weight="400" fill="#16466b">Máx.</text>
+<path d="M535.00 306.00L785.00 306.00" stroke="#a53e0e" stroke-width="3"/>
+<circle cx="785.00" cy="306.00" r="6" fill="#a53e0e"/>
+<text x="523.00" y="366.00" text-anchor="end" font-family="DejaVu Sans,sans-serif" font-size="16" font-weight="400" fill="#16466b">Media</text>
+<path d="M535.00 361.00L589.96 361.00" stroke="#a53e0e" stroke-width="3"/>
+<circle cx="589.96" cy="361.00" r="6" fill="#a53e0e"/>
+<text x="523.00" y="390.00" text-anchor="end" font-family="DejaVu Sans,sans-serif" font-size="16" font-weight="400" fill="#16466b">P95</text>
+<path d="M535.00 385.00L604.12 385.00" stroke="#a53e0e" stroke-width="3"/>
+<circle cx="604.12" cy="385.00" r="6" fill="#a53e0e"/>
+<text x="523.00" y="414.00" text-anchor="end" font-family="DejaVu Sans,sans-serif" font-size="16" font-weight="400" fill="#16466b">Máx.</text>
+<path d="M535.00 409.00L683.99 409.00" stroke="#a53e0e" stroke-width="3"/>
+<circle cx="683.99" cy="409.00" r="6" fill="#a53e0e"/>
+<text x="450.00" y="481.00" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="17" font-weight="400" fill="#16466b">Demora (ms)</text>
+</svg>

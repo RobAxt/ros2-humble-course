@@ -56,3 +56,9 @@ integrador:
 consola:
 	HOST_UID=$$(id -u) HOST_GID=$$(id -g) docker compose -p curso_consola -f consola.yaml up -d --build
 	docker compose -p curso_consola -f consola.yaml exec aula bash
+
+PYTHON ?= python3
+.PHONY: cheatsheet
+cheatsheet:
+	$(PYTHON) scripts/cheatsheet.py
+	$(PYTHON) scripts/manual.py

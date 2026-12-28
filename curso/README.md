@@ -16,4 +16,4 @@ Empezá por la [clase 00](../docs/clases/00.md) y seguí el [índice de clases](
 - [Instrumentación](anexos/instrumentacion/README.md) contiene ejercicios opcionales de Python, motores y adquisición de datos.
 - [Bitácora](plantillas/bitacora.md) sirve para registrar mediciones. Copiala una vez desde el aula con `cp -n ~/curso/plantillas/bitacora.md ~/ros2_ws/bitacora.md`.
 
-El material de ~/curso es de solo lectura. Editá tus copias en ~/ros2_ws/practicas. Los registros personales pueden quedar en ~/ros2_ws fuera de src.
+El material de ~/curso es de solo lectura. En `~/ros2_ws/practicas` tenés las guías de [01](../ros2_ws/practicas/01/README.md) y [02](../ros2_ws/practicas/02/README.md). Editá tus copias con nombres propios. Los registros personales pueden quedar en ~/ros2_ws fuera de src.

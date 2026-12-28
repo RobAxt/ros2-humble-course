@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="430" viewBox="0 0 900 430" role="img"><title>Los vecinos de 3392 · Intervalos entre callbacks</title>
+<rect width="100%" height="100%" fill="white"/>
+<text x="36.00" y="39.00" text-anchor="start" font-family="DejaVu Sans,sans-serif" font-size="25" font-weight="700" fill="#16466b">Los vecinos de 3392 · Intervalos entre callbacks</text>
+<text x="36.00" y="70.00" text-anchor="start" font-family="DejaVu Sans,sans-serif" font-size="17" font-weight="400" fill="#16466b">Cada punto mide desde el callback anterior hasta el ID indicado. La línea marca 1 ms.</text>
+<text x="32.00" y="96.00" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="17" font-weight="400" fill="#16466b">ms</text>
+<path d="M90.00 352.00L850.00 352.00" stroke="#d1dfe6" stroke-width="1"/>
+<text x="69.00" y="358.00" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="17" font-weight="400" fill="#16466b">0,0</text>
+<path d="M90.00 292.00L850.00 292.00" stroke="#d1dfe6" stroke-width="1"/>
+<text x="69.00" y="298.00" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="17" font-weight="400" fill="#16466b">0,5</text>
+<path d="M90.00 232.00L850.00 232.00" stroke="#16466b" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="69.00" y="238.00" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="17" font-weight="400" fill="#16466b">1,0</text>
+<path d="M90.00 172.00L850.00 172.00" stroke="#d1dfe6" stroke-width="1"/>
+<text x="69.00" y="178.00" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="17" font-weight="400" fill="#16466b">1,5</text>
+<path d="M90.00 112.00L850.00 112.00" stroke="#d1dfe6" stroke-width="1"/>
+<text x="69.00" y="118.00" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="17" font-weight="400" fill="#16466b">2,0</text>
+<path d="M125.00 232.00L125.00 231.30" stroke="#006b61" stroke-width="4"/>
+<circle cx="125.00" cy="231.30" r="6" fill="#006b61"/>
+<text x="125.00" y="216.30" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="16" font-weight="400" fill="#006b61">1,006</text>
+<text x="125.00" y="379.00" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="17" font-weight="400" fill="#16466b">3388</text>
+<path d="M210.00 232.00L210.00 236.17" stroke="#006b61" stroke-width="4"/>
+<circle cx="210.00" cy="236.17" r="6" fill="#006b61"/>
+<text x="210.00" y="262.17" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="16" font-weight="400" fill="#006b61">0,965</text>
+<text x="210.00" y="379.00" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="17" font-weight="400" fill="#16466b">3389</text>
+<path d="M295.00 232.00L295.00 234.70" stroke="#006b61" stroke-width="4"/>
+<circle cx="295.00" cy="234.70" r="6" fill="#006b61"/>
+<text x="295.00" y="260.70" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="16" font-weight="400" fill="#006b61">0,977</text>
+<text x="295.00" y="379.00" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="17" font-weight="400" fill="#16466b">3390</text>
+<path d="M380.00 232.00L380.00 229.42" stroke="#006b61" stroke-width="4"/>
+<circle cx="380.00" cy="229.42" r="6" fill="#006b61"/>
+<text x="380.00" y="214.42" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="16" font-weight="400" fill="#006b61">1,022</text>
+<text x="380.00" y="379.00" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="17" font-weight="400" fill="#16466b">3391</text>
+<path d="M465.00 232.00L465.00 124.19" stroke="#a53e0e" stroke-width="4"/>
+<circle cx="465.00" cy="124.19" r="6" fill="#a53e0e"/>
+<text x="465.00" y="109.19" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="16" font-weight="400" fill="#a53e0e">1,898</text>
+<text x="465.00" y="379.00" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="17" font-weight="400" fill="#16466b">3392</text>
+<path d="M550.00 232.00L550.00 299.44" stroke="#a53e0e" stroke-width="4"/>
+<circle cx="550.00" cy="299.44" r="6" fill="#a53e0e"/>
+<text x="550.00" y="325.44" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="16" font-weight="400" fill="#a53e0e">0,438</text>
+<text x="550.00" y="379.00" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="17" font-weight="400" fill="#16466b">3393</text>
+<path d="M635.00 232.00L635.00 289.74" stroke="#006b61" stroke-width="4"/>
+<circle cx="635.00" cy="289.74" r="6" fill="#006b61"/>
+<text x="635.00" y="315.74" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="16" font-weight="400" fill="#006b61">0,519</text>
+<text x="635.00" y="379.00" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="17" font-weight="400" fill="#16466b">3394</text>
+<path d="M720.00 232.00L720.00 223.75" stroke="#006b61" stroke-width="4"/>
+<circle cx="720.00" cy="223.75" r="6" fill="#006b61"/>
+<text x="720.00" y="208.75" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="16" font-weight="400" fill="#006b61">1,069</text>
+<text x="720.00" y="379.00" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="17" font-weight="400" fill="#16466b">3395</text>
+<path d="M805.00 232.00L805.00 234.48" stroke="#006b61" stroke-width="4"/>
+<circle cx="805.00" cy="234.48" r="6" fill="#006b61"/>
+<text x="805.00" y="260.48" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="16" font-weight="400" fill="#006b61">0,979</text>
+<text x="805.00" y="379.00" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="17" font-weight="400" fill="#16466b">3396</text>
+<text x="450.00" y="412.00" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="17" font-weight="400" fill="#16466b">ID del mensaje recibido</text>
+</svg>

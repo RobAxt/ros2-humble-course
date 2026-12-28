@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="470" viewBox="0 0 900 470" role="img"><title>Demora total · 10.000 ciclos a 1.000 Hz</title>
+<rect width="100%" height="100%" fill="white"/>
+<text x="36.00" y="39.00" text-anchor="start" font-family="DejaVu Sans,sans-serif" font-size="25" font-weight="700" fill="#16466b">Demora total · 10.000 ciclos a 1.000 Hz</text>
+<text x="36.00" y="70.00" text-anchor="start" font-family="DejaVu Sans,sans-serif" font-size="17" font-weight="400" fill="#16466b">Histograma en bandas de 0,025 ms. Los puntos del pie ubican los tres ciclos tardíos.</text>
+<path d="M94.00 350.00L858.00 350.00" stroke="#d1dfe6" stroke-width="1"/>
+<text x="80.00" y="355.00" text-anchor="end" font-family="DejaVu Sans,sans-serif" font-size="15" font-weight="400" fill="#16466b">0</text>
+<path d="M94.00 290.00L858.00 290.00" stroke="#d1dfe6" stroke-width="1"/>
+<text x="80.00" y="295.00" text-anchor="end" font-family="DejaVu Sans,sans-serif" font-size="15" font-weight="400" fill="#16466b">500</text>
+<path d="M94.00 230.00L858.00 230.00" stroke="#d1dfe6" stroke-width="1"/>
+<text x="80.00" y="235.00" text-anchor="end" font-family="DejaVu Sans,sans-serif" font-size="15" font-weight="400" fill="#16466b">1000</text>
+<path d="M94.00 170.00L858.00 170.00" stroke="#d1dfe6" stroke-width="1"/>
+<text x="80.00" y="175.00" text-anchor="end" font-family="DejaVu Sans,sans-serif" font-size="15" font-weight="400" fill="#16466b">1500</text>
+<path d="M94.00 110.00L858.00 110.00" stroke="#d1dfe6" stroke-width="1"/>
+<text x="80.00" y="115.00" text-anchor="end" font-family="DejaVu Sans,sans-serif" font-size="15" font-weight="400" fill="#16466b">2000</text>
+<text x="45.00" y="95.00" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="15" font-weight="400" fill="#16466b">Ciclos</text>
+<path d="M222.25 350.00L222.25 349.64" stroke="#006b61" stroke-width="12.5"/>
+<path d="M235.75 350.00L235.75 347.60" stroke="#006b61" stroke-width="12.5"/>
+<path d="M249.25 350.00L249.25 346.52" stroke="#006b61" stroke-width="12.5"/>
+<path d="M262.75 350.00L262.75 340.04" stroke="#006b61" stroke-width="12.5"/>
+<path d="M276.25 350.00L276.25 330.44" stroke="#006b61" stroke-width="12.5"/>
+<path d="M289.75 350.00L289.75 325.04" stroke="#006b61" stroke-width="12.5"/>
+<path d="M303.25 350.00L303.25 185.60" stroke="#006b61" stroke-width="12.5"/>
+<path d="M316.75 350.00L316.75 135.32" stroke="#006b61" stroke-width="12.5"/>
+<path d="M330.25 350.00L330.25 278.12" stroke="#006b61" stroke-width="12.5"/>
+<path d="M343.75 350.00L343.75 312.20" stroke="#006b61" stroke-width="12.5"/>
+<path d="M357.25 350.00L357.25 317.84" stroke="#006b61" stroke-width="12.5"/>
+<path d="M370.75 350.00L370.75 311.12" stroke="#006b61" stroke-width="12.5"/>
+<path d="M384.25 350.00L384.25 180.92" stroke="#006b61" stroke-width="12.5"/>
+<path d="M397.75 350.00L397.75 113.96" stroke="#006b61" stroke-width="12.5"/>
+<path d="M411.25 350.00L411.25 265.28" stroke="#006b61" stroke-width="12.5"/>
+<path d="M424.75 350.00L424.75 312.20" stroke="#006b61" stroke-width="12.5"/>
+<path d="M438.25 350.00L438.25 333.08" stroke="#006b61" stroke-width="12.5"/>
+<path d="M451.75 350.00L451.75 335.24" stroke="#006b61" stroke-width="12.5"/>
+<path d="M465.25 350.00L465.25 340.04" stroke="#006b61" stroke-width="12.5"/>
+<path d="M478.75 350.00L478.75 345.44" stroke="#006b61" stroke-width="12.5"/>
+<path d="M492.25 350.00L492.25 347.72" stroke="#006b61" stroke-width="12.5"/>
+<path d="M505.75 350.00L505.75 349.40" stroke="#006b61" stroke-width="12.5"/>
+<path d="M519.25 350.00L519.25 349.28" stroke="#006b61" stroke-width="12.5"/>
+<path d="M532.75 350.00L532.75 349.64" stroke="#006b61" stroke-width="12.5"/>
+<path d="M546.25 350.00L546.25 349.52" stroke="#006b61" stroke-width="12.5"/>
+<path d="M559.75 350.00L559.75 349.64" stroke="#006b61" stroke-width="12.5"/>
+<path d="M573.25 350.00L573.25 349.88" stroke="#006b61" stroke-width="12.5"/>
+<path d="M586.75 350.00L586.75 349.88" stroke="#006b61" stroke-width="12.5"/>
+<path d="M600.25 350.00L600.25 349.76" stroke="#006b61" stroke-width="12.5"/>
+<path d="M681.25 350.00L681.25 349.88" stroke="#006b61" stroke-width="12.5"/>
+<path d="M748.75 350.00L748.75 349.88" stroke="#006b61" stroke-width="12.5"/>
+<path d="M816.25 350.00L816.25 349.88" stroke="#006b61" stroke-width="12.5"/>
+<path d="M427.26 139.00L427.26 354.00" stroke="#a53e0e" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="437.26" y="133.00" text-anchor="start" font-family="DejaVu Sans,sans-serif" font-size="17" font-weight="400" fill="#a53e0e">P95 · 0,617143</text>
+<path d="M467.79 184.00L467.79 354.00" stroke="#a53e0e" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="477.79" y="178.00" text-anchor="start" font-family="DejaVu Sans,sans-serif" font-size="17" font-weight="400" fill="#a53e0e">P99 · 0,692206</text>
+<path d="M812.33 229.00L812.33 354.00" stroke="#a53e0e" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="802.33" y="223.00" text-anchor="end" font-family="DejaVu Sans,sans-serif" font-size="17" font-weight="400" fill="#a53e0e">Máximo · 1,330236</text>
+<circle cx="746.90" cy="371.00" r="6" fill="#9e2141"/>
+<circle cx="812.33" cy="371.00" r="6" fill="#9e2141"/>
+<circle cx="684.55" cy="371.00" r="6" fill="#9e2141"/>
+<text x="94.00" y="401.00" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="17" font-weight="400" fill="#16466b">0,0</text>
+<text x="202.00" y="401.00" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="17" font-weight="400" fill="#16466b">0,2</text>
+<text x="310.00" y="401.00" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="17" font-weight="400" fill="#16466b">0,4</text>
+<text x="418.00" y="401.00" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="17" font-weight="400" fill="#16466b">0,6</text>
+<text x="526.00" y="401.00" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="17" font-weight="400" fill="#16466b">0,8</text>
+<text x="634.00" y="401.00" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="17" font-weight="400" fill="#16466b">1,0</text>
+<text x="742.00" y="401.00" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="17" font-weight="400" fill="#16466b">1,2</text>
+<text x="850.00" y="401.00" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="17" font-weight="400" fill="#16466b">1,4</text>
+<text x="450.00" y="443.00" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="17" font-weight="400" fill="#16466b">Inicio previsto → callback (ms)</text>
+</svg>

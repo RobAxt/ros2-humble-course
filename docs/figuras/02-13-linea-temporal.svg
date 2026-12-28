@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="326" viewBox="0 0 900 326" role="img"><title>3392 · Dos formas de poner en marcha el cronómetro</title>
+<rect width="100%" height="100%" fill="white"/>
+<text x="36.00" y="39.00" text-anchor="start" font-family="DejaVu Sans,sans-serif" font-size="25" font-weight="700" fill="#16466b">3392 · Dos formas de poner en marcha el cronómetro</text>
+<text x="36.00" y="70.00" text-anchor="start" font-family="DejaVu Sans,sans-serif" font-size="17" font-weight="400" fill="#16466b">Tiempo desde el inicio previsto del ciclo, en milisegundos.</text>
+<text x="86.00" y="111.00" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="18" font-weight="700" fill="#16466b">Previsto</text>
+<text x="86.00" y="137.00" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="17" font-weight="400" fill="#16466b">0,000000</text>
+<path d="M86.00 146.00L86.00 184.00" stroke="#16466b" stroke-width="2"/>
+<text x="527.45" y="111.00" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="18" font-weight="700" fill="#16466b">Publicación</text>
+<text x="527.45" y="137.00" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="17" font-weight="400" fill="#16466b">0,817496</text>
+<path d="M527.45 146.00L527.45 184.00" stroke="#16466b" stroke-width="2"/>
+<text x="804.33" y="111.00" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="18" font-weight="700" fill="#16466b">Callback</text>
+<text x="804.33" y="137.00" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="17" font-weight="400" fill="#16466b">1,330236</text>
+<path d="M804.33 146.00L804.33 184.00" stroke="#16466b" stroke-width="2"/>
+<path d="M86.00 169.00L527.45 169.00" stroke="#a53e0e" stroke-width="16"/>
+<text x="306.72" y="235.00" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="17" font-weight="400" fill="#a53e0e">Atraso del emisor · 0,817496</text>
+<path d="M527.45 169.00L804.33 169.00" stroke="#006b61" stroke-width="16"/>
+<text x="665.89" y="235.00" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="17" font-weight="400" fill="#006b61">Envío a callback · 0,512740</text>
+<path d="M626.00 100.00L626.00 186.00" stroke="#9e2141" stroke-width="3" stroke-dasharray="6 4"/>
+<text x="626.00" y="206.00" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="16" font-weight="400" fill="#9e2141">Vence a 1 ms</text>
+<path d="M86.00 261.00L804.33 261.00" stroke="#16466b" stroke-width="2"/>
+<path d="M86.00 253.00L86.00 269.00" stroke="#16466b" stroke-width="3"/>
+<path d="M804.33 253.00L804.33 269.00" stroke="#16466b" stroke-width="3"/>
+<text x="450.00" y="300.00" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="20" font-weight="700" fill="#16466b">Total observado · 1,330236 ms</text>
+</svg>

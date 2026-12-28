@@ -11,3 +11,7 @@ Actualizá también el resumen de arquitectura y aprendizaje si cambió algo.
 Si falta el archivo, crealo con el estado que puedas verificar.
 No guardes secretos ni credenciales. No envíes la bitácora a terceros sin
 autorización explícita del usuario.
+
+## Ayudamemoria del curso
+
+Al agregar clases o comandos, revisá `docs/CHEATSHEET.md`. Buscá entradas equivalentes, comprobá sintaxis y enlaces y sumá solo lo útil para las prácticas. Si cambia el material, regenerá PDF, árbol y HTML con `make cheatsheet` y revisá las cuatro páginas.

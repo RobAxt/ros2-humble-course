@@ -2,9 +2,24 @@
 .env
 .vscode
 
-# Solo versionar las fuentes del workspace ROS 2
+# Fuentes del workspace y prácticas publicadas
 /ros2_ws/*
 !/ros2_ws/src/
+!/ros2_ws/practicas/
+
+# Solo referencias revisadas. Las copias personales, bags y resultados quedan locales.
+/ros2_ws/practicas/*
+!/ros2_ws/practicas/01/
+!/ros2_ws/practicas/02/
+/ros2_ws/practicas/*/*
+!/ros2_ws/practicas/01/README.md
+!/ros2_ws/practicas/01/entorno.py
+!/ros2_ws/practicas/02/README.md
+!/ros2_ws/practicas/02/analisis_qos.py
+!/ros2_ws/practicas/02/ensayo_latencia.py
+!/ros2_ws/practicas/02/barrido_frecuencia.py
+!/ros2_ws/practicas/02/grados.py
+
 /ros2_ws/src/**/__pycache__/
 /ros2_ws/src/**/*.py[co]
 

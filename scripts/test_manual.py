@@ -2,6 +2,8 @@
 from html.parser import HTMLParser
 from pathlib import Path
 import re
+import json
+import xml.etree.ElementTree as ET
 import subprocess
 import sys
 import unittest
@@ -55,7 +57,8 @@ class ManualTest(unittest.TestCase):
     def setUpClass(cls):
         cls.pages = {MANUAL: Page(MANUAL.read_text())}
         sources = [ROOT / 'README.md', ROOT / 'TUTOR.md', *DOCS.rglob('*.md'),
-                   *(ROOT / 'curso').rglob('*.md')]
+                   *(ROOT / 'curso').rglob('*.md'),
+                   *(ROOT / 'ros2_ws/practicas' / n / 'README.md' for n in ('01', '02'))]
         for path in sources:
             source = path.read_text().replace('<details>', '<details markdown="block">')
             cls.pages[path] = Page(markdown.markdown(
@@ -75,6 +78,14 @@ class ManualTest(unittest.TestCase):
                         continue
                     dest = (path.parent / unquote(url.path)).resolve() if url.path else path
                     self.assertTrue(dest.exists(), link)
+                    self.assertTrue(dest.is_relative_to(ROOT), link)
+                    self.assertNotIn(dest.name, ('PROGRESS.md', '.env', 'mi_grados.py'))
+                    self.assertFalse(any(part.startswith('latencia_') for part in dest.parts))
+                    if dest.is_relative_to(ROOT / 'ros2_ws/practicas'):
+                        self.assertIn(dest.relative_to(ROOT / 'ros2_ws/practicas').as_posix(), {
+                            '01/README.md', '01/entorno.py', '02/README.md', '02/grados.py',
+                            '02/analisis_qos.py', '02/ensayo_latencia.py', '02/barrido_frecuencia.py',
+                        }, link)
                     if url.fragment:
                         self.assertIn(unquote(url.fragment), self.pages[dest].ids, link)
 
@@ -119,6 +130,55 @@ class ManualTest(unittest.TestCase):
         weights = [int(v) for v in re.findall(r'^\| (\d+) \|', rubric, re.M)]
         self.assertEqual(weights, [10, 10, 20, 20, 10, 10, 10, 10])
         self.assertEqual(sum(weights), 100)
+
+    def test_graph_screenshots(self):
+        source = self.pages[DOCS / 'clases/02.md']
+        section = MANUAL.read_text().split('<section id="p5">', 1)[1].split('</section>', 1)[0]
+        for page, base in ((source, '../figuras/'), (Page(section), 'figuras/')):
+            self.assertEqual(len(page.images), 17)
+            for n, src in enumerate(page.images[:12], 1):
+                self.assertRegex(src, rf'^{re.escape(base)}02-{n:02}-[a-z-]+\.webp$')
+            self.assertEqual(page.images[12:], [base + '02-' + name + '.svg' for name in (
+                '13-linea-temporal', '14-demoras-por-frecuencia', '15-mensajes-tardios',
+                '16-jitter-recepcion', '17-distribucion-latencias')])
+            for src in page.images:
+                self.assertEqual(page.links.count(src), 1)
+        self.assertEqual(len({(DOCS / 'clases' / src).read_bytes() for src in source.images}), 17)
+        for src in source.images[12:]:
+            self.assertEqual(ET.parse(DOCS / 'clases' / src).getroot().tag,
+                             '{http://www.w3.org/2000/svg}svg')
+
+    def test_experimental_material(self):
+        report = DOCS / 'informes/Demoras-ROS2-Teleoperacion.pdf'
+        self.assertTrue(report.read_bytes().startswith(b'%PDF-'))
+        for path in (DOCS / 'clases/02.md', DOCS / 'CURSO.md',
+                     ROOT / 'ros2_ws/practicas/02/README.md', MANUAL):
+            refs = [(path.parent / unquote(urlsplit(h).path)).resolve()
+                    for h in self.pages[path].links]
+            self.assertEqual(refs.count(report), 3 if path == MANUAL else 1)
+        source = ''.join(self.pages[DOCS / 'clases/02.md'].visible)
+        self.assertIn('python3 ~/ros2_ws/practicas/02/mi_grados.py', source)
+        self.assertNotIn('cp -n /curso/01_turtlesim/03_pose.py ~/ros2_ws/practicas/02/grados.py', source)
+        self.assertNotIn('0,817496', source)
+        data = json.loads((DOCS / 'datos/demoras02.json').read_text())['1000']
+        self.assertEqual(sum(data['histograma']), 10000)
+        self.assertEqual(sum(data['histograma'][1_000_000 // data['ancho']:]), 3)
+        self.assertEqual(max(map(sum, data['tardios'].values())), data['total']['maximo'])
+
+    def test_cheatsheet(self):
+        for path in (DOCS / 'CHEATSHEET.md', MANUAL):
+            page = self.pages[path]
+            self.assertEqual(sum(a.startswith('cs-') for a in page.ids), 22)
+            for command in ('make aula', 'ros2 node list --no-daemon',
+                            'ros2 topic info /turtle1/cmd_vel -v',
+                            'ros2 topic echo /turtle1/pose --once',
+                            'ros2 bag info experimento_02', 'ros2 topic echo --help'):
+                self.assertIn(command, path.read_text())
+            self.assertIn('CHEATSHEET.pdf', page.links)
+            self.assertIn('figuras/cheatsheet-diagnostico.svg', page.images)
+        self.assertIn('cheatsheet', self.pages[MANUAL].ids)
+        self.assertTrue((DOCS / 'CHEATSHEET.pdf').read_bytes().startswith(b'%PDF-'))
+        ET.parse(DOCS / 'figuras/cheatsheet-diagnostico.svg')
 
     def test_rebuild(self):
         expected = MANUAL.read_bytes()

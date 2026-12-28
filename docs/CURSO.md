@@ -1,5 +1,7 @@
 # ROS 2 Humble · Índice de clases
 
+[Guía rápida de comandos](CHEATSHEET.md) · [PDF A4](CHEATSHEET.pdf)
+
 ## 📖 Autodidacta
 
 Empezá por [00](clases/00.md) con papel o un editor. Probá tu hipótesis antes de consultar las [soluciones](soluciones.md) y contrastá tus evidencias con la [autoevaluación](evaluacion.md).
@@ -22,7 +24,8 @@ Son 15 clases de dos horas (30 horas en total). Estimá otras 18 horas de trabaj
 
 - [00 · ¿Cómo sabemos que un robot se movió?](clases/00.md) — Defender un desplazamiento de 3 m desde la medición hasta el grafo de ROS 2. Cuatro bloques esenciales de 25, 25, 35 y 35 min más 30 min autónomos. Fuera de la carga principal podés sumar 2 h de ampliación de base y 1 h de transferencia. Elegí también rutas opcionales de matemática (90 min), control (75), instrumentación (75), comunicaciones (60) y software (45), con ejercicios incluidos.
 - [01 · Un entorno reproducible](clases/01.md) — Comparar dos intérpretes de Python, verificar el entorno de ROS 2 y seguir un archivo entre la PC y el contenedor.
-- [02 · Leer el grafo](clases/02.md) — Comparar grafos y medir órdenes y estado.
+- [02 · Leer el grafo y descubrir quién mueve la tortuga](clases/02.md) — Seguir un mensaje, contrastar orden y estado, comparar grafos y reconocer tu lector Python.
+  - [📄 Informe experimental — Demoras en ROS 2 y teleoperación de un robot humanoide](informes/Demoras-ROS2-Teleoperacion.pdf). Lectura opcional sobre mediciones locales y una propuesta para estudiar el movimiento físico y el retorno de video.
 
 ### Programar y conectar nodos
 
