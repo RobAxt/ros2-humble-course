@@ -20,9 +20,9 @@ Si la pared se aleja medio metro en el sentido del avance y el alcance disminuye
 Con el eje positivo hacia la pared, Δalcance = Δpared − Δrobot. De −3 m = 0,5 m − Δrobot sale 3,5 m. Si desconocés el movimiento de la pared, la lectura aislada no basta.
 
 - **A.** Tres segundos sirven si la velocidad real es constante e igual a la pedida. Una vuelta mide 0,10π m. Las 9.549,30 cuentas teóricas requieren llegar a 9.550, suponiendo rodadura sin deslizamiento.
-- **B.** La pared sugiere 2,4 m, media de 0,8 m/s y discrepancia del 20 %. Un sesgo de 0,01 m/s² desde el reposo produce 0,5 m ficticios a los 10 s y 18 m al minuto sin corrección.
+- **B.** Con arranque instantáneo, la pared sugiere 2,4 m, media de 0,8 m/s y discrepancia del 20 %. Un sesgo de 0,01 m/s² desde el reposo produce 0,5 m ficticios a los 10 s y 18 m al minuto sin corrección.
 - **C.** Con rampa de 200 ms el avance es 0,08 + 0,8 × 2,8 = 2,32 m. Si el algoritmo espera igualdad exacta puede saltar de 2,99 a 3,01 m sin salir. Una llamada bloqueada impide revisar el plazo.
-- **D.** A −2,5 m/s² el frenado desde 1 m/s ocupa 20 cm, y la espera agrega menos de 10 cm. Con error −0,12 m la ley unilateral pide cero fuera de tolerancia. La traza da +1 u, 0 u y desconocido. Al recuperar la última posición de 5 u el cambio final es cero.
+- **D.** En la prueba independiente sobre piso resbaladizo faltan 60 cm. El temporizador corta y el controlador con LiDAR continúa si queda tiempo. En el ensayo de frenado a −2,5 m/s² el frenado desde 1 m/s ocupa 20 cm, y la espera agrega menos de 10 cm. Con error −0,12 m la ley unilateral pide cero fuera de tolerancia. La traza da +1 u, 0 u y desconocido. Al recuperar la última posición de 5 u el cambio final es cero.
 
 En la transferencia de 5 m comprobá 20.372 cuentas, discrepancia del 8 % y sobrepaso desde 12 hasta menos de 16 cm. La clase desarrolla la solución y los límites del modelo.
 
@@ -93,7 +93,7 @@ Tapá las demás columnas al intentar cada pregunta. Verificá tu razonamiento c
 <details>
 <summary>Ver solución, variante y comprobación</summary>
 
-En 🖥️ A y 🐳 B, `command -v python3` y `python3 --version` identifican ruta y versión. `python3 -c "import rclpy; print(rclpy.__file__)"` revela el archivo cargado cuando la importación funciona. Puede funcionar en ambas. Si solo funciona en B, ejecutá allí el programa que usa ROS 2.
+En 🖥️ Host · Administración (A) y 🐳 Aula · Consultas (B), `command -v python3` y `python3 --version` identifican ruta y versión. `python3 -c "import rclpy; print(rclpy.__file__)"` revela el archivo cargado cuando la importación funciona. Puede funcionar en ambas. Si solo funciona en B, ejecutá allí el programa que usa ROS 2.
 
 En 🐳 B, `humble 25 1` identifica la distribución, el dominio y el alcance local de la sesión. Compará `mi_entorno.py` con la [referencia de 01](../ros2_ws/practicas/01/entorno.py) en `~/ros2_ws/practicas/01`.
 
@@ -334,7 +334,13 @@ Con `from math import sin, cos`, usá `(-x*cos(a)-y*sin(a), x*sin(a)-y*cos(a), -
 <details>
 <summary>Ver solución, variante y comprobación</summary>
 
-Agregá `<xacro:arg name="yaw" default="0"/>` y `rpy="0 0 $(arg yaw)"`. En el original se espera (0.20,0,0.07) y orientación identidad. Distinguí el origen visual del origen del joint.
+Agregá el argumento
+
+```xml
+<xacro:arg name="yaw" default="0"/>
+```
+
+y usá `rpy="0 0 $(arg yaw)"`. En el original se espera (0.20,0,0.07) y orientación identidad. Distinguí el origen visual del origen del joint.
 
 **Variante y comprobación.** También podés parametrizar rpy completo si los otros dos ángulos quedan en cero. Comprobá con TF, no solo con la apariencia. El radio visual no desplaza el marco.
 

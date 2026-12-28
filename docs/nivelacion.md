@@ -8,6 +8,8 @@ Podés empezar por [00](clases/00.md) sin instalar nada. Para esa clase alcanza 
 Dividí por 100 para pasar de centímetros a metros y por 1.000 para pasar de milisegundos a segundos. Obtenés 0,10 m y 0,2 s. Multiplicá m/s por s y verificá que queden metros.
 
 </details>
+En 01 vas a empezar ejecutando ejemplos provistos. Para entender y escribir `mi_entorno.py` al final de esa clase necesitás variables, llamadas, `if` y `print`. En 02 vas a modificar una función existente.
+
 
 Las cuatro preguntas siguientes preparan las prácticas posteriores. Respondé antes de leer las claves.
 

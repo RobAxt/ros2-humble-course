@@ -23,6 +23,7 @@ class Page(HTMLParser):
         self.links = []
         self.images = []
         self.visible = []
+        self.all_text = []
         self.depth = self.answers = self.summaries = 0
         self.expanded = False
         self.feed(source)
@@ -48,6 +49,7 @@ class Page(HTMLParser):
             self.depth -= 1
 
     def handle_data(self, data):
+        self.all_text.append(data)
         if not self.depth:
             self.visible.append(data)
 
@@ -179,6 +181,19 @@ class ManualTest(unittest.TestCase):
         self.assertIn('cheatsheet', self.pages[MANUAL].ids)
         self.assertTrue((DOCS / 'CHEATSHEET.pdf').read_bytes().startswith(b'%PDF-'))
         ET.parse(DOCS / 'figuras/cheatsheet-diagnostico.svg')
+
+    def test_enlaces_control(self):
+        manual = MANUAL.read_text()
+        clase = Page(manual.split('<section id="p5">')[1].split('</section>')[0])
+        for anchor in ('control00', 'factor00'):
+            self.assertIn('00.md#' + anchor, self.pages[DOCS / 'clases/02.md'].links)
+            self.assertIn('#' + anchor, clase.links)
+
+    def test_xacro_literal(self):
+        # Una etiqueta XML literal debe llegar al lector como texto, incluso en details.
+        code = re.search(r'```xml\n(<xacro:arg [^>]+/>)', (DOCS / 'soluciones.md').read_text())
+        self.assertIsNotNone(code)
+        self.assertIn(code[1], ''.join(self.pages[MANUAL].all_text))
 
     def test_rebuild(self):
         expected = MANUAL.read_bytes()

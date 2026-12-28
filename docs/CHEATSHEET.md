@@ -43,15 +43,16 @@
 
 Con el servicio detenido podés consultar el estado, iniciar, recrear y correr las pruebas. `make diagnostico` puede indicar por qué no está listo. Para GPU, nodos, tópicos, aula, simulador, mando y grafo necesitás el servicio activo.
 
-| Terminal del host | Función | Qué ejecutar |
+| Función en TurtleSim | Dónde escribir | Qué ejecutar |
 |---|---|---|
-| A | Comandos ROS 2 | `make aula` |
-| B | Simulador | `make sim` |
-| C | Teleoperación de TurtleSim | `make mando` |
-| D | Grafo | `make grafico` |
-| E | Observación adicional | `make aula` |
+| Consultas o lector de pose (A) | Host → Aula | `make aula` |
+| Simulador (B) | Host | `make sim` |
+| Mando (C) | Host | `make mando` |
+| Grafo (D) | Host | `make grafico` |
+| Observador de órdenes (E) | Host → Aula | `make aula` |
+| Consultas auxiliares si A escucha (F) | Host → Aula | `make aula` |
 
-Esta distribución es para consulta rápida. Si seguís la [Clase 02](clases/02.md), conservá las letras de sus experimentos. En el aula del curso usá `make aula`, `make sim` y `make mando`. Los alias `entrar`, `tortuga` y `teclado` pueden heredar otro dominio.
+Abrí cada terminal cuando la necesites. En la primera prueba de la [Clase 02](clases/02.md) B y C entran al aula como emisor y receptor de texto. En escritorio, con `exit` vuelven al host para lanzar simulador y mando. [Sin pantalla](entorno.md#consola), ambas siguen en el aula y el grafo se consulta en las capturas. Los alias `entrar`, `tortuga` y `teclado` pueden heredar otro dominio.
 
 <a id="cs-entorno"></a>
 
@@ -620,7 +621,7 @@ grep -v '^---' /tmp/rosout.txt | sort | uniq -c
 | QoS incompatible | El lector exige más de lo ofrecido | `ros2 topic info /rosout -v` | Contrastá [las dos matrices](#cs-qos). |
 | TurtleSim sin ventana | Pantalla o X11 | HOST `make diagnostico` | Revisá DISPLAY y autorización en [entorno](entorno.md). |
 | Mesa, OpenGL o libGL | Dispositivos o permisos | HOST `make gpu` | Revisá grupos, renderizador y acceso a /dev/dri. |
-| Las flechas no mueven la tortuga | Foco fuera del mando | `ros2 topic echo /turtle1/cmd_vel` | Pulsá en la terminal C y buscá el Twist. |
+| Las flechas no mueven la tortuga | Foco fuera del mando | `ros2 topic echo /turtle1/cmd_vel` | Dale foco al mando (C), pulsá una flecha y buscá el Twist. |
 | Contenedor detenido | Servicio inactivo | HOST `make estado` | Si el laboratorio está libre, usá `make iniciar`. |
 | Pasan las pruebas pero falla el diagnóstico | Las pruebas usan Python puro | HOST `make diagnostico` | Seguí la primera comprobación fallida del entorno. |
 | Paquete compilado ausente de la lista | Terminal abierta antes del build | `echo "$AMENT_PREFIX_PATH"` | Cargá el overlay en esa terminal. |

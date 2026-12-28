@@ -12,7 +12,7 @@ Pedile al asistente que lea [TUTOR.md](../TUTOR.md) y [00](clases/00.md) y empie
 
 ## Organización
 
-Podés pasar de un recorrido al otro desde la última etapa registrada. Desde 01 usás el entorno de prácticas y desde 03 necesitás Python básico.
+Podés pasar de un recorrido al otro desde la última etapa registrada. Desde 01 usás el entorno de prácticas y al final de 01 necesitás Python básico para escribir `mi_entorno.py`. Antes podés ejecutar los ejemplos provistos y comparar sus salidas.
 
 Son 15 clases de dos horas (30 horas en total). Estimá otras 18 horas de trabajo autónomo, incluidas lectura de guías, programación, análisis y registro de evidencias. Calculá 30 min por clase de 00 a 02, 1 h por clase de 03 a 12, 2 h para 13 y 4 h 30 para 14. Medí aparte la instalación y las compilaciones, que dependen del equipo y la conexión. La nivelación y los laboratorios quedan fuera de esas horas. Guardá en una copia de la [bitácora](../curso/plantillas/bitacora.md) tu predicción, lo que probaste y lo que observaste.
 
@@ -50,4 +50,3 @@ Son 15 clases de dos horas (30 horas en total). Estimá otras 18 horas de trabaj
 
 - [13 · Control de posición sobre X](clases/13.md) — Integrar una orden y comparar dos controles desde la misma pose.
 - [14 · Llegar y detectar fallos](clases/14.md) — Implementar una ley de control y defender una parada con evidencia.
-
