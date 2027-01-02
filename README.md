@@ -9,6 +9,7 @@ En este curso vas a programar en Python una tortuga simulada, guiarla por cuatro
 1. **En la [clase 00](docs/clases/00.md)** prepará papel o un editor. Escribí cómo moverías el robot y compará tu predicción con las mediciones antes de abrir las respuestas. Podés completar el curso sin IA, ni acompañamiento externo.
 2. **En la [clase 01](docs/clases/01.md)** prepará la computadora y comprobá dónde se guardan tus archivos.
 3. **En la [clase 02](docs/clases/02.md)** mové la tortuga con las flechas y observá qué mensajes circulan.
+4. **En la [clase 03](docs/clases/03.md)** programá tu primer nodo en Python y enviá una orden de velocidad. En el desafío, usá la posición de la tortuga para decidir cuándo detenerla.
 
 ## 🤖 Con asistente de IA
 
