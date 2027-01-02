@@ -137,6 +137,22 @@ class ManualTest(unittest.TestCase):
         self.assertEqual(weights, [10, 10, 20, 20, 10, 10, 10, 10])
         self.assertEqual(sum(weights), 100)
 
+    def test_grafos_clase03(self):
+        source = self.pages[DOCS / 'clases/03.md']
+        section = MANUAL.read_text().split('<section id="p6">', 1)[1].split('</section>', 1)[0]
+        for page, base in ((source, '../figuras/'), (Page(section), 'figuras/')):
+            self.assertEqual(len(page.images), 7)
+            for n, src in enumerate(page.images, 1):
+                self.assertRegex(src, rf'^{re.escape(base)}03-{n:02}-[a-z-]+\.webp$')
+                self.assertEqual(page.links.count(src), 2)
+        images = {(DOCS / 'clases' / src).read_bytes() for src in source.images}
+        self.assertEqual(len(images), 7)
+        for data in images:
+            self.assertEqual(data[8:16], b'WEBPVP8L')
+            size = int.from_bytes(data[21:25], 'little')
+            self.assertGreaterEqual((size & 0x3fff) + 1, 1520)
+            self.assertGreaterEqual(((size >> 14) & 0x3fff) + 1, 750)
+
     def test_graph_screenshots(self):
         source = self.pages[DOCS / 'clases/02.md']
         section = MANUAL.read_text().split('<section id="p5">', 1)[1].split('</section>', 1)[0]

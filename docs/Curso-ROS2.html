@@ -64,7 +64,12 @@ cd ros2-humble-course
 <p>Si ya preparaste la PC, probá la <a href="#p5">primera experiencia de diez minutos</a>. Para la primera instalación seguí la <a href="#p4">clase 01</a>.</p>
 <h2>Dónde encontrar cada cosa</h2>
 <ul>
-<li><strong>docs/clases</strong> contiene las guías en orden. El resto de docs reúne material de consulta.</li>
+<li>
+<p><strong>Capturas de la Clase 03</strong>. Podés <a href="../scripts/capturas03.md">repetir los experimentos de rqt_graph</a> en una pantalla virtual independiente.</p>
+</li>
+<li>
+<p><strong>docs/clases</strong> contiene las guías en orden. El resto de docs reúne material de consulta.</p>
+</li>
 <li><strong><a href="../curso/README.md">curso</a></strong> contiene los ejemplos originales que vas a copiar. Sus números identifican carpetas de recursos.</li>
 <li><strong>ros2_ws</strong> es el espacio de trabajo. En <code>ros2_ws/practicas</code> encontrás la <a href="#practica01">práctica fundamental de entorno</a> y los <a href="#practica02">experimentos opcionales de mensajes y latencia</a>. Guardá tus variantes con nombres propios junto a las referencias. Para la Clase 03 usá la carpeta independiente que prepara la clase y dejá los <a href="../ros2_ws/practicas/03/README.md">ejercicios originales</a> para contrastar al final. En <code>ros2_ws/src</code> están los paquetes que vas a compilar.</li>
 </ul>
@@ -3398,17 +3403,30 @@ PY
 <pre><code class="language-bash">time python3 02_publicar.py
 </code></pre>
 <p>El descubrimiento lleva tiempo. Cada 50 ms el programa vuelve a consultar cuántas suscripciones detectó su publicador. Se da hasta cinco segundos. Si al comprobar de nuevo sigue en cero, avisa y decide salir sin publicar. Acabás de provocar una falla reversible. No edites el programa todavía.</p>
+<p>Mientras espera, ¿ya habrá una flecha aunque todavía no haya salido una sola orden? En escritorio podés abrir <code>make grafico</code> en D desde el host. Elegí <strong>Nodes/Topics (all)</strong>, desmarcá <strong>Dead sinks</strong>, <strong>Leaf topics</strong> y <strong>Debug</strong> y refrescá durante la espera. Sin escritorio podés seguir las capturas.</p>
+<p>Para las tres primeras fotos usamos una copia temporal de <code>02_publicar.py</code>. Ampliamos a 45 s tanto el límite para encontrar lectores como la pausa posterior a la publicación. El envío sigue siendo único si hay lector. Los tiempos del relato corresponden al programa original. Filtramos por los nodos del ensayo y el tópico de la orden.</p>
+<p><a href="figuras/03-01-sin-lectores.webp"><img alt="Primera orden apunta a cmd_vel sin ninguna flecha de salida hacia un lector" src="figuras/03-01-sin-lectores.webp" /></a></p>
+<p><em>1 · Espera extendida a 45 s. El publicador ya existe mientras busca a quién enviarle la orden.</em> <a href="figuras/03-01-sin-lectores.webp">Ampliar captura</a></p>
+<p>La flecha termina en el rectángulo. En A, <code>ros2 topic info /turtle1/cmd_vel -v</code> confirmó un publicador y cero suscriptores. El grafo muestra el canal anunciado incluso cuando el programa sigue esperando.</p>
 <p><strong>Segunda pasada · solo un testigo.</strong> Abrí 🐳 <strong>Aula · Observador (E)</strong>. Como todavía puede faltar el publicador, indicá el tipo y dejá la escucha activa.</p>
 <pre><code class="language-bash">ros2 topic echo /turtle1/cmd_vel geometry_msgs/msg/Twist
 </code></pre>
 <p>En A repetí <code>ros2 topic info /turtle1/cmd_vel -v</code> hasta ver al lector. En C volvé a ejecutar <code>time python3 02_publicar.py</code>. Si E muestra el mensaje, ¿quién hizo que esta vez se cumpliera la condición del programa?</p>
+<p>Antes de abrir el simulador, ¿dónde terminará ahora la flecha que faltaba? Con E escuchando y C activo, refrescá D. Si ocultás <strong>Debug</strong>, podés perder de vista al propio observador.</p>
+<p><a href="figuras/03-02-observador.webp"><img alt="El publicador primera_orden llega por cmd_vel al nodo temporal de echo" src="figuras/03-02-observador.webp" /></a></p>
+<p><em>2 · Pausa extendida tras el envío. El único lector es el comando de E.</em> <a href="figuras/03-02-observador.webp">Ampliar captura</a></p>
+<p>El óvalo <code>/_ros2cli_…</code> representa el nodo temporal que creó <code>echo</code> para suscribirse. El número puede cambiar. La consulta detallada mostró un lector. Para saber si recibió el <code>Twist</code> necesitamos mirar la salida de E.</p>
 <p>El propio observador cuenta. En la sesión de referencia el tiempo real del proceso pasó de <strong>5,403 s a 0,912 s</strong>. Incluye arranque de Python, descubrimiento, eventual publicación, la pausa de 0,2 s tras enviar y cierre. No medimos la demora de un mensaje. Después del envío, <code>finally</code> libera el nodo y cierra el contexto. El emisor puede llamar a <code>publish</code> sin <code>spin</code> porque aquí no espera ejecutar callbacks de usuario. La pausa le da margen para transmitir, sin confirmar entrega.</p>
-<p><strong>Tercera pasada · también escucha la tortuga.</strong> Mantené E. Abrí <strong>Simulador (B)</strong>. En escritorio escribí <code>make sim</code> en 🖥️ Host. En consola entrá a otra 🐳 Aula y ejecutá <code>ros2 run turtlesim turtlesim_node</code>. B queda ocupada. Opcionalmente, 🖥️ <strong>Host · Grafo (D)</strong> con <code>make grafico</code> permite seguir las flechas en escritorio.</p>
+<p><strong>Tercera pasada · también escucha la tortuga.</strong> Mantené E. Abrí <strong>Simulador (B)</strong>. En escritorio escribí <code>make sim</code> en 🖥️ Host. En consola entrá a otra 🐳 Aula y ejecutá <code>ros2 run turtlesim turtlesim_node</code>. B queda ocupada. Si abriste el grafo en D, dejalo activo.</p>
 <p>En 🐳 <strong>A</strong>, antes de volver a publicar, comprobá los nombres y tomá la primera posición.</p>
 <pre><code class="language-bash">ros2 topic info /turtle1/cmd_vel -v
 ros2 topic echo /turtle1/pose --once
 </code></pre>
 <p>Con el emisor breve ya cerrado esperamos cero publicadores y dos suscriptores, el simulador y E. Si hay otro emisor, no sigas hasta identificarlo. En C corré <code>python3 02_publicar.py</code>. Buscá en E el valor de <code>linear.x</code> y en A repetí la lectura de pose cuando se detenga. El publicador puede desaparecer antes de que refresques el grafo. <code>get_subscription_count()</code> solo informa suscripciones emparejadas en ese momento. Ni el conteo ni el retorno de <code>publish</code> prueban que se movió la tortuga.</p>
+<p>Ahora que B y E escuchan a la vez, ¿hace falta que C publique dos veces? Volvamos al instante en que los tres procesos coexistían, antes de la salida del emisor.</p>
+<p><a href="figuras/03-03-dos-lectores.webp"><img alt="Desde cmd_vel salen dos flechas hacia turtlesim y el nodo de echo" src="figuras/03-03-dos-lectores.webp" /></a></p>
+<p><em>3 · Pausa extendida tras el envío. Una orden publicada en un tópico con dos lectores descubiertos.</em> <a href="figuras/03-03-dos-lectores.webp">Ampliar captura</a></p>
+<p>Seguí las dos ramas desde el mismo rectángulo. Una llega al simulador y otra a la terminal. Que veas el mensaje en E solo confirma la recepción de esa rama. Por eso volvimos a medir la posición en A.</p>
 <h3>Tu primera modificación</h3>
 <p>🖥️ <strong>Editor</strong>. Cambiá únicamente esta asignación de la copia de <code>02_publicar.py</code>.</p>
 <pre><code class="language-python">mensaje.linear.x = 0.4
@@ -3448,6 +3466,10 @@ ros2 topic echo /turtle1/pose --once
 <pre><code class="language-bash">cat 03_pose.py
 python3 03_pose.py
 </code></pre>
+<p>¿De qué lado de la flecha quedó la tortuga? Con el simulador y el lector activos, en D cambiá el filtro de tópicos a <code>/turtle1/pose</code> y dejá visibles <code>/turtlesim</code> y <code>/lector_pose</code>.</p>
+<p><a href="figuras/03-04-lector-pose.webp"><img alt="Turtlesim publica pose y lector_pose está suscrito" src="figuras/03-04-lector-pose.webp" /></a></p>
+<p><em>4 · La tortuga pasa de recibir órdenes a contarnos dónde está.</em> <a href="figuras/03-04-lector-pose.webp">Ampliar captura</a></p>
+<p>Ahora el camino empieza en <code>/turtlesim</code>. El rectángulo lleva el nombre de la medición. El grafo identifica al lector, pero para saber si Python atiende las muestras vamos a seguir las líneas que imprime C.</p>
 <p>El texto del programa sugiere abrir el mando. C está ocupada y nos interesa conservar la lectura. Por suerte, en 02 aprendimos a ocupar el lugar del teclado. Usá 🐳 <strong>A</strong> para pedir primero un avance y, una vez detenida la tortuga, un giro. Solo en este simulador, sin mando ni otro emisor.</p>
 <pre><code class="language-bash">ros2 topic pub --once /turtle1/cmd_vel geometry_msgs/msg/Twist &quot;{linear: {x: 1.0}}&quot;
 </code></pre>
@@ -3523,6 +3545,10 @@ python3 /curso/01_turtlesim/04_color.py
 <p>Con la tortuga quieta, C escuchando y sin mando, en 🐳 <strong>A</strong> publicá una única muestra desde otro proceso.</p>
 <pre><code class="language-bash">ros2 topic pub --once /turtle1/color_sensor turtlesim/msg/Color &quot;{r: 255, g: 0, b: 0}&quot;
 </code></pre>
+<p>¿Desde qué lado del rectángulo debería aparecer el programa que inyecta el rojo? Para darle tiempo a D, en la captura agregamos <code>--keep-alive 45</code> junto a <code>--once</code>. El publicador sigue visible 45 segundos después de enviar una sola muestra. Dejamos E cerrado, seleccionamos el simulador, el lector y el publicador de la terminal y filtramos los tópicos por <code>/turtle1/color_sensor</code>.</p>
+<p><a href="figuras/03-05-dos-colores.webp"><img alt="Turtlesim y el publicador temporal de la terminal convergen en color_sensor y lector_color escucha" src="figuras/03-05-dos-colores.webp" /></a></p>
+<p><em>5 · Publicador de color activo 45 s tras el envío. Dos fuentes de color comparten el mismo tópico.</em> <a href="figuras/03-05-dos-colores.webp">Ampliar captura</a></p>
+<p>Esta vez hay dos flechas de entrada y una de salida, justo al revés que en la tercera foto. La consulta detallada confirmó ambos publicadores. Para averiguar si C procesó el rojo entre dos lecturas del fondo necesitamos su salida.</p>
 <p>En la sesión de referencia se vio <strong>(179, 184, 255) → (255, 0, 0) → (179, 184, 255)</strong>. El color inicial depende de la escena. Si tu lector no alcanzó a mostrar el rojo, mantené también el <code>echo</code> sin filtro en E y repetí la inyección. Hay dos publicadores durante un instante y la cola de C conserva una sola muestra pendiente. Otra podría reemplazarla antes de atenderla. Cerrá el <code>echo</code> con Ctrl+C.</p>
 <p>Si el mensaje rojo llegó, ¿por qué el fondo sigue igual? En A, <code>ros2 node info /turtlesim</code> muestra que el simulador <strong>publica</strong> ese color. El lector se suscribe. No hay una flecha de ese tópico al mecanismo que pinta el fondo. La transición prueba actividad puntual del callback, sin acreditar que atendió todo.</p>
 <h3>Un lector que da señales de vida</h3>
@@ -3547,6 +3573,10 @@ ros2 param list /turtlesim
 timeout 5s ros2 param list /sensor
 echo $?
 </code></pre>
+<p>Si el programa todavía espera que pulses Enter, ¿qué podrían publicar tres nodos a los que nunca les dimos una orden? En D desmarcá también <strong>Params</strong>. En los filtros de nodos y tópicos escribí respectivamente <code>/sensor,/controlador,/supervisor</code> y <code>/rosout,/parameter_events</code>. Refrescá en la vista <strong>Nodes/Topics (all)</strong>, con <strong>Debug</strong>, <strong>Dead sinks</strong> y <strong>Leaf topics</strong> desmarcados.</p>
+<p><a href="figuras/03-06-multinodo.webp"><img alt="Sensor, controlador y supervisor tienen salidas hacia rosout y parameter_events" src="figuras/03-06-multinodo.webp" /></a></p>
+<p><em>6 · Tres nodos del mismo programa anuncian dos canales comunes.</em> <a href="figuras/03-06-multinodo.webp">Ampliar captura</a></p>
+<p>En A podés contrastar <code>ros2 node list --all</code> con <code>ros2 topic info /rosout -v</code> y <code>ros2 topic info /parameter_events -v</code>. En nuestra sesión los tres figuraban como publicadores en ambos tópicos. También aparecían otros nodos que dejamos fuera de la imagen. Esas flechas no prueban que haya cambiado un parámetro ni que el sensor atienda las consultas.</p>
 <p>En las conexiones predeterminadas buscá <code>/rosout</code> para registros y <code>/parameter_events</code> para cambios de parámetros. Fijate también en los servicios de parámetros. El grafo opcional de D permite identificar tópicos, pero sus flechas no dicen qué PID comparten esos nodos. El simulador atiende solicitudes. El sensor puede anunciar un servicio aunque el programa esté esperando al teclado.</p>
 <p>En C pulsá Enter para que termine esa ejecución. Ahora reemplazamos la espera por <code>rclpy.spin(sensor)</code> usando otra rama del mismo ejemplo.</p>
 <pre><code class="language-bash">python3 /curso/01_turtlesim/referencias03/06_multinodo.py --spin
@@ -3592,6 +3622,13 @@ ls /dev/shm | grep '^fastrtps_'
 <li>Cortá C con Ctrl+C. <strong>Sin reset y con B y E activos</strong>, repetí el mismo programa a 0,5 u/s desde C. La nueva posición inicial debe corresponder al final del viaje anterior. Volvé a comprobar la orden de cero y el reposo antes de cerrar.</li>
 </ol>
 <p>Si dejan de llegar poses, este diseño deja de tomar decisiones. Si se pierde la orden de cero o interrumpís el programa en marcha, el último avance puede seguir actuando. En ese caso cortá tu emisor y desde A enviá <code>ros2 topic pub --once /turtle1/cmd_vel geometry_msgs/msg/Twist "{}"</code>. Comprobá de nuevo la pose. El vigilante propio de TurtleSim puede intervenir sin que el controlador haya cumplido su tarea. Este ensayo no habilita el uso en hardware.</p>
+<h3>Nuestro primer lazo cerrado en TurtleSim</h3>
+<p>En la <a href="#p3">Clase 00</a> queríamos recorrer tres metros. Habíamos aprendido a preguntar qué evidencia volvía del robot después de enviar la orden. Ahora buscamos avanzar una unidad del simulador. Si empezás en el controlador y seguís las flechas, ¿por dónde volvés al punto de partida?</p>
+<p>Con B y C activos después de la parada, en D borrá los filtros de nombres que hayas usado y dejá <code>/</code> en ambos campos. Elegí <strong>Nodes/Topics (all)</strong> y ocultá <strong>Debug</strong>, <strong>Params</strong>, <strong>Dead sinks</strong> y <strong>Leaf topics</strong> como en esta captura del laboratorio. Para aislar el circuito, cerrá las escuchas de A y E una vez guardadas las comprobaciones.</p>
+<p><a href="figuras/03-07-lazo-cerrado.webp"><img alt="Control distancia envía cmd_vel a turtlesim y recibe pose de vuelta para decidir la próxima orden" src="figuras/03-07-lazo-cerrado.webp" /></a></p>
+<p><em>7 · El camino de ida y el de vuelta se encuentran en el controlador.</em> <a href="figuras/03-07-lazo-cerrado.webp">Ampliar captura</a></p>
+<p>El <strong>controlador</strong> <code>/control_distancia</code> envía velocidad por el <strong>canal de actuación</strong> <code>/turtle1/cmd_vel</code>. La <strong>planta simulada</strong> <code>/turtlesim</code> publica su estado. La <strong>realimentación</strong> por <code>/turtle1/pose</code> le permite al mismo controlador comparar la nueva x con su objetivo y decidir si sigue avanzando.</p>
+<p>En otra ejecución con la referencia, <code>ros2 node list</code> mostró los dos nodos. Con <code>ros2 topic info /turtle1/cmd_vel -v</code> y <code>ros2 topic info /turtle1/pose -v</code> vimos que se intercambiaban los papeles de publicador y suscriptor. El circuito puede seguir dibujado después de la última orden. El grafo por sí solo no garantiza circulación de mensajes, estabilidad ni cumplimiento del objetivo. Para juzgar el viaje nos quedan las órdenes y las poses que guardamos antes de cerrar las escuchas.</p>
 <h3>El viaje que parecía medir ocho milésimas</h3>
 <p>En un primer intento del laboratorio la consola informó «Distancia recorrida 0,008» y «Error de posición 0,992». Al mirar las posiciones, la tortuga había avanzado 1,008 unidades. Antes de tocar la velocidad, ¿entre qué dos puntos habrá medido el programa esas ocho milésimas?</p>
 <details>
