@@ -93,7 +93,7 @@ esperar(1)
 comprobar(set(nodo.get_node_names()) == {'banco'}, 'Hay otros nodos')
 prueba('inicio')
 fuente = nodo.create_publisher(Pose, '/turtle1/pose', 1)
-with subprocess.Popen([sys.executable, '/curso/04_supervision/monitor.py']) as monitor:
+with subprocess.Popen([sys.executable, '/curso/supervision/monitor.py']) as monitor:
     try:
         prueba('corte')
         esperar(2.4)

@@ -43,7 +43,7 @@ En una copia de la [bitácora](../curso/plantillas/bitacora.md), compará el tie
 
 ## Balance final
 
-Reuní el código, los registros de [13](clases/13.md) y [14](clases/14.md) y el [contrato del banco](../curso/05_integrador/README.md). Para cada mitad de fila, anotá el archivo, dato o prueba que la respalda. Si solo demostraste A en una fila de 20, contá 10 puntos.
+Reuní el código, los registros de [13](clases/13.md) y [14](clases/14.md) y el [contrato del banco](../curso/integrador/README.md). Para cada mitad de fila, anotá el archivo, dato o prueba que la respalda. Si solo demostraste A en una fila de 20, contá 10 puntos.
 
 ## Rúbrica de 100 puntos
 

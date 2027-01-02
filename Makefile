@@ -28,13 +28,13 @@ sim tortuga:
 mando teclado:
 	$(ROS) ros2 run turtlesim turtle_teleop_key
 monitor:
-	$(ROS) python3 -B /curso/04_supervision/monitor.py
+	$(ROS) python3 -B /curso/supervision/monitor.py
 
 pruebas:
 	python3 -B scripts/test_clase03.py
-	python3 -B curso/04_supervision/test_estado.py
+	python3 -B curso/supervision/test_estado.py
 	python3 -B curso/control_x/test_eje.py
-	python3 -B curso/05_integrador/test_ley.py
+	python3 -B curso/integrador/test_ley.py
 help:
 	@cat docs/ayuda.txt
 
@@ -51,7 +51,7 @@ grafico:
 diagnostico:
 	bash scripts/diagnostico.sh
 integrador:
-	$(ROS) python3 -B /curso/05_integrador/control.py
+	$(ROS) python3 -B /curso/integrador/control.py
 
 .PHONY: consola
 consola:

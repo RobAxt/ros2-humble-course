@@ -9,6 +9,7 @@ En este curso vas a programar en Python una tortuga simulada, guiarla por cuatro
 1. **En la [clase 00](docs/clases/00.md)** prepará papel o un editor. Escribí cómo moverías el robot y compará tu predicción con las mediciones antes de abrir las respuestas. Podés completar el curso sin IA, ni acompañamiento externo.
 2. **En la [clase 01](docs/clases/01.md)** prepará la computadora y comprobá dónde se guardan tus archivos.
 3. **En la [clase 02](docs/clases/02.md)** mové la tortuga con las flechas y observá qué mensajes circulan.
+4. **En la [clase 03](docs/clases/03.md)** programá tu primer nodo en Python y enviá una orden de velocidad. En el desafío, usá la posición de la tortuga para decidir cuándo detenerla.
 
 ## 🤖 Con asistente de IA
 
@@ -56,7 +57,7 @@ Si ya preparaste la PC, probá la [primera experiencia de diez minutos](docs/cla
 - **Capturas de la Clase 03**. Podés [repetir los experimentos de rqt_graph](scripts/capturas03.md) en una pantalla virtual independiente.
 
 - **docs/clases** contiene las guías en orden. El resto de docs reúne material de consulta.
-- **[curso](curso/README.md)** contiene los ejemplos originales que vas a copiar. Sus números identifican carpetas de recursos.
+- **[Mapa de recursos](curso/README.md)**. Buscá tu clase o el archivo que tenés delante para decidir qué ejecutar, qué copiar y qué reservar para después.
 - **ros2_ws** es el espacio de trabajo. En `ros2_ws/practicas` encontrás la [práctica fundamental de entorno](ros2_ws/practicas/01/README.md) y los [experimentos opcionales de mensajes y latencia](ros2_ws/practicas/02/README.md). Guardá tus variantes con nombres propios junto a las referencias. Para la Clase 03 usá la carpeta independiente que prepara la clase y dejá los [ejercicios originales](ros2_ws/practicas/03/README.md) para contrastar al final. En `ros2_ws/src` están los paquetes que vas a compilar.
 
 [Preparación y diagnóstico](docs/entorno.md) · [Comandos](docs/ayuda.txt)

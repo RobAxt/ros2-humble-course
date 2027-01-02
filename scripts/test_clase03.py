@@ -7,7 +7,7 @@ from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
-REFERENCIAS = Path(__file__).resolve().parents[1] / 'curso/01_turtlesim/referencias03'
+REFERENCIAS = Path(__file__).resolve().parents[1] / 'curso/turtlesim/referencias03'
 
 
 class Nodo:

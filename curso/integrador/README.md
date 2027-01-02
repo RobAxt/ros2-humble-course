@@ -44,7 +44,7 @@ read -r archivo
 Pegá la ruta y pulsá Enter. Después ejecutá
 
 ```bash
-python3 /curso/05_integrador/graficar.py "$archivo"
+python3 /curso/integrador/graficar.py "$archivo"
 ```
 
 Abrí el PNG nuevo desde ros2_ws en la PC. Contrastá trayectoria y metas activas con error por tiempo. Sin muestras válidas el gráfico lo indica. Los CSV antiguos carecen de panel angular completo.
@@ -54,7 +54,7 @@ Para repetir el banco de referencia en 🖥️ PC usá `make consola`. Dentro de
 ```bash
 export ROS_DOMAIN_ID=68
 ros2 daemon stop || true
-python3 /curso/05_integrador/ensayo.py
+python3 /curso/integrador/ensayo.py
 ```
 
 El banco usa poses sintéticas para inicio sin datos, corte durante avance y NaN con recuperación seguida de corte. Luego lanza TurtleSim sin ventana para el recorrido completo. Verifica el último Twist cero en cada caso y las cuatro llegadas en el CSV nominal. Para probar tu versión en esa consola ejecutá `python3 ~/ros2_ws/practicas/final/ensayo.py` después de preparar los archivos de la clase 14. El banco imprime la ruta de la ley y verifica la recuperación del supervisor. Cerrá con exit y el comando de [consola](../../docs/entorno.md).

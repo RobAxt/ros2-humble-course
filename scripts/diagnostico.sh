@@ -27,7 +27,7 @@ fi
 echo '[OK] Servicio humble activo'
 comprobar "GPU y OpenGL (ver make gpu)" bash scripts/gpu.sh
 comprobar "Usuario del host sin root" "${aula[@]}" bash -c '[[ $EUID != 0 && $EUID == "$1" ]]' bash "$EUID"
-comprobar "Curso de solo lectura" "${aula[@]}" bash -c '[[ ~/curso -ef /curso && -r ~/curso/04_supervision/monitor.py && ! -w /curso ]]'
+comprobar "Curso de solo lectura" "${aula[@]}" bash -c '[[ ~/curso -ef /curso && -r ~/curso/supervision/monitor.py && ! -w /curso ]]'
 comprobar "Workspace montado y escribible" "${aula[@]}" bash -c 'mountpoint -q ~/ros2_ws && test -w ~/ros2_ws/src'
 comprobar "Humble, dominio 25 y comunicación local" "${aula[@]}" bash -c '[[ $ROS_DISTRO == humble && $ROS_DOMAIN_ID == 25 && $ROS_LOCALHOST_ONLY == 1 ]]'
 comprobar "Python y rclpy" "${aula[@]}" python3 -c 'import rclpy, turtlesim.msg, geometry_msgs.msg'

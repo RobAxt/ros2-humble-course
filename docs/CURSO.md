@@ -1,6 +1,6 @@
 # ROS 2 Humble · Índice de clases
 
-[Guía rápida de comandos](CHEATSHEET.md) · [PDF A4](CHEATSHEET.pdf)
+[Guía rápida de comandos](CHEATSHEET.md) · [PDF A4](CHEATSHEET.pdf) · [Mapa de recursos por clase y archivo](../curso/README.md)
 
 ## 📖 Autodidacta
 
