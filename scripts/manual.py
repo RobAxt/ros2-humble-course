@@ -43,6 +43,11 @@ th,td{overflow-wrap:normal;vertical-align:top}
 #cheatsheet td code{white-space:nowrap}
 #p22 tr>:first-child{min-width:5rem}
 li{margin-bottom:.5rem}nav{margin-top:2rem}
+@media(max-width:32rem){
+#p6 figure table{display:table;table-layout:fixed;width:100%;font-size:.88rem}
+#p6 figure th,#p6 figure td{padding:.35rem;overflow-wrap:anywhere}
+#p6 figure :is(th,td):nth-child(2){width:38%}
+}
 @media print{section{break-before:page}pre{white-space:pre-wrap;color:black}}
 </style><body>''']
 
@@ -85,8 +90,16 @@ def enlace(m):
     return f'{atributo}="{href}"'
 
 
+def ejemplo03(match):
+    """Insertar en el manual el mismo programa que se ejecuta en el aula."""
+    ruta = raiz / 'curso/01_turtlesim/referencias03' / match[1]
+    return '```python\n' + ruta.read_text().rstrip() + '\n```'
+
+
 for pagina in paginas:
     fuente = re.sub(r'```mermaid(.*?)```', diagrama, pagina.read_text(), flags=re.S)
+    if pagina == docs / 'soluciones.md':
+        fuente = re.sub(r'^<!-- ejemplo03:(\w+\.py) -->$', ejemplo03, fuente, flags=re.M)
     # GitHub procesa Markdown dentro de details. Python-Markdown requiere
     # activar expresamente ese comportamiento para cada bloque.
     fuente = fuente.replace('<details>', '<details markdown="block">')

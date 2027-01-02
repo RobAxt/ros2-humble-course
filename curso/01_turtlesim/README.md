@@ -2,11 +2,17 @@
 
 Seguí el [índice del curso](../../docs/CURSO.md) desde la [clase 00](../../docs/clases/00.md). Esta ficha explica los archivos que usan las clases 02, 03 y 05.
 
-Para los scripts 01 a 04, prepará la copia editable de la [clase 03](../../docs/clases/03.md). En el aula trabajá desde `~/ros2_ws/practicas/nodos`. Cada apartado corresponde al número del archivo.
+Para los scripts 01 a 04, prepará la copia editable de la [clase 03](../../docs/clases/03.md). Guardá la ruta que imprime `pwd` y editá en el host la misma carpeta con prefijo `mi03.` dentro de `ros2_ws/practicas`. Los originales de esta carpeta se leen desde `/curso/01_turtlesim`. Copiá solo los cuatro indicados por la clase.
+
+Para 03, 🐳 Programas (C) ejecuta los scripts y 🐳 Observador (E) escucha antes de publicar. 🐳 Consultas (A) queda libre para contrastar el grafo. B mantiene el simulador cuando corresponde. Con escritorio, las órdenes de Make se escriben en el host. En consola seguí las alternativas de la clase.
+
+El [multinodo original](06_multinodo.py) coincide con `05_multinodo.py` de los [ejercicios del alumno](../../ros2_ws/practicas/03/README.md). Atiende al sensor antes de pedir Enter.
+
+La subcarpeta `referencias03` contiene versiones didácticas independientes. [Tres nodos](referencias03/06_multinodo.py) compara la espera de teclado y `--spin`. Para contrastar las variantes de pose, color y control después de tu intento, consultá [las soluciones](../../docs/soluciones.md#sol03). El desafío no se copia durante la preparación.
 
 ## 1. Construir una orden
 
-Primero ejecutá `ros2 interface show geometry_msgs/msg/Twist`. Identificá los dos vectores en la salida. Leé el archivo de arriba de abajo.
+Primero ejecutá `ros2 interface show geometry_msgs/msg/Twist`. Identificá los dos vectores en la salida. Leé el archivo de arriba abajo.
 
 | Instrucción | Qué hace |
 |---|---|
@@ -21,7 +27,7 @@ Primero ejecutá `ros2 interface show geometry_msgs/msg/Twist`. Identificá los 
 
 ## 2. Enviar la misma orden que con ros2 topic pub
 
-Cerrá el mando. En otra aula ejecutá `ros2 topic echo /turtle1/cmd_vel`. Volvé a tu copia y ejecutá `python3 02_publicar.py`. Compará el objeto impreso, el mensaje recibido y el movimiento. El observador también cuenta como suscriptor. Comprobá con `ros2 node info /turtlesim` que el simulador esté presente.
+Cerrá el mando. En otra aula ejecutá `ros2 topic echo /turtle1/cmd_vel geometry_msgs/msg/Twist`. Volvé a tu copia y ejecutá `python3 02_publicar.py`. Compará el objeto impreso, el mensaje recibido y el movimiento. El observador también cuenta como suscriptor. Comprobá con `ros2 node info /turtlesim` que el simulador esté presente.
 
 - `import rclpy` carga la biblioteca de ROS 2 para Python. `rclpy.init()` inicia la comunicación.
 - `create_node` crea el nodo. `create_publisher` elige tipo, tópico y profundidad del historial. El 10 no fija la frecuencia.
@@ -32,11 +38,11 @@ Cerrá el mando. En otra aula ejecutá `ros2 topic echo /turtle1/cmd_vel`. Volv�
 
 ## 3. Recibir posiciones
 
-Ejecutá `python3 03_pose.py`. Usá `make mando` en otra terminal. `def mostrar(pose)` define una función que ROS llama al recibir cada Pose. `spin` atiende esos eventos. La f delante de las comillas inserta valores y .3f muestra tres decimales. Añadí pose.linear_velocity a la impresión. Compará reposo, avance y giro. Salí con Ctrl+C.
+Ejecutá `python3 03_pose.py`. Si querés usar `make mando` desde el host en C, ejecutá el lector en otra sesión del aula. `def mostrar(pose)` define una función que ROS llama al recibir cada Pose. `spin` atiende esos eventos. La f delante de las comillas inserta valores y .3f muestra tres decimales. Añadí pose.linear_velocity a la impresión. Compará reposo, avance y giro. Salí con Ctrl+C.
 
 ## 4. Leer color y conservar estado
 
-Ejecutá `python3 04_color.py`. Una clase agrupa datos y funciones. `self.anterior` recuerda el color de la llamada anterior. `None` indica que todavía no llegó una muestra. Con el mando cruzá un trazo ya dibujado. Compará con `ros2 topic hz /turtle1/color_sensor`. ¿Por qué el programa puede estar en silencio mientras siguen llegando muestras? Cerrá el mando.
+Ejecutá `python3 04_color.py`. Una clase agrupa datos y funciones. `self.anterior` recuerda el color de la llamada anterior. `None` indica que todavía no llegó una muestra. Con el mando cruzá un trazo ya dibujado. Compará con `ros2 topic hz /turtle1/color_sensor`. ¿Por qué el programa puede estar en silencio mientras siguen llegando muestras? Cerrá el mando. En tu variante imprimí además cada décima lectura sin quitar el aviso por cambio.
 
 Para los scripts siguientes, cambiá a `~/ros2_ws/practicas/tiempo` después de preparar la copia de la [clase 05](../../docs/clases/05.md).
 

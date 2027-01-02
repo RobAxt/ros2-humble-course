@@ -60,7 +60,7 @@ class ManualTest(unittest.TestCase):
         cls.pages = {MANUAL: Page(MANUAL.read_text())}
         sources = [ROOT / 'README.md', ROOT / 'TUTOR.md', *DOCS.rglob('*.md'),
                    *(ROOT / 'curso').rglob('*.md'),
-                   *(ROOT / 'ros2_ws/practicas' / n / 'README.md' for n in ('01', '02'))]
+                   *(ROOT / 'ros2_ws/practicas' / n / 'README.md' for n in ('01', '02', '03'))]
         for path in sources:
             source = path.read_text().replace('<details>', '<details markdown="block">')
             cls.pages[path] = Page(markdown.markdown(
@@ -87,6 +87,10 @@ class ManualTest(unittest.TestCase):
                         self.assertIn(dest.relative_to(ROOT / 'ros2_ws/practicas').as_posix(), {
                             '01/README.md', '01/entorno.py', '02/README.md', '02/grados.py',
                             '02/analisis_qos.py', '02/ensayo_latencia.py', '02/barrido_frecuencia.py',
+                            '03/README.md', '03/01_movimiento.py', '03/02_publicar.py',
+                            '03/03_pose.py', '03/03_pose_OOP.py', '03/04_color.py',
+                            '03/05_arco.py', '03/05_multinodo.py', '03/06_distancia.py',
+                            '03/07_frecuencia.py', '03/08_control_distancia.py',
                         }, link)
                     if url.fragment:
                         self.assertIn(unquote(url.fragment), self.pages[dest].ids, link)
@@ -132,6 +136,22 @@ class ManualTest(unittest.TestCase):
         weights = [int(v) for v in re.findall(r'^\| (\d+) \|', rubric, re.M)]
         self.assertEqual(weights, [10, 10, 20, 20, 10, 10, 10, 10])
         self.assertEqual(sum(weights), 100)
+
+    def test_grafos_clase03(self):
+        source = self.pages[DOCS / 'clases/03.md']
+        section = MANUAL.read_text().split('<section id="p6">', 1)[1].split('</section>', 1)[0]
+        for page, base in ((source, '../figuras/'), (Page(section), 'figuras/')):
+            self.assertEqual(len(page.images), 7)
+            for n, src in enumerate(page.images, 1):
+                self.assertRegex(src, rf'^{re.escape(base)}03-{n:02}-[a-z-]+\.webp$')
+                self.assertEqual(page.links.count(src), 2)
+        images = {(DOCS / 'clases' / src).read_bytes() for src in source.images}
+        self.assertEqual(len(images), 7)
+        for data in images:
+            self.assertEqual(data[8:16], b'WEBPVP8L')
+            size = int.from_bytes(data[21:25], 'little')
+            self.assertGreaterEqual((size & 0x3fff) + 1, 1520)
+            self.assertGreaterEqual(((size >> 14) & 0x3fff) + 1, 750)
 
     def test_graph_screenshots(self):
         source = self.pages[DOCS / 'clases/02.md']
@@ -194,6 +214,24 @@ class ManualTest(unittest.TestCase):
         code = re.search(r'```xml\n(<xacro:arg [^>]+/>)', (DOCS / 'soluciones.md').read_text())
         self.assertIsNotNone(code)
         self.assertIn(code[1], ''.join(self.pages[MANUAL].all_text))
+
+    def test_copias_independientes(self):
+        for clase, seleccion in [('03', '01_movimiento,02_publicar,03_pose,04_color'),
+                                  ('05', '05_arco,06_distancia,07_frecuencia')]:
+            texto = (DOCS / 'clases' / f'{clase}.md').read_text()
+            self.assertIn('/curso/01_turtlesim/{' + seleccion + '}.py', texto)
+            self.assertNotIn('/curso/01_turtlesim/*.py', texto)
+            if clase == '03':
+                self.assertIn('mktemp -d "$HOME/ros2_ws/practicas/mi03.XXXXXX"', texto)
+                self.assertNotIn('cd ~/ros2_ws/practicas/03', texto)
+
+    def test_referencias03_offline(self):
+        soluciones = MANUAL.read_text().split('id="sol03"')[1].split('id="sol04"')[0]
+        page = Page(soluciones)
+        for nombre in ('03_pose_OOP.py', '04_color.py', '08_control_distancia.py'):
+            archivo = ROOT / 'curso/01_turtlesim/referencias03' / nombre
+            self.assertIn(archivo.read_text().strip(), ''.join(page.all_text))
+            self.assertNotIn(archivo.read_text().strip(), ''.join(page.visible))
 
     def test_rebuild(self):
         expected = MANUAL.read_bytes()

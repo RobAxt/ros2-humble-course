@@ -554,6 +554,8 @@ print(inspect.getsource(Medida))
 print(Medida.get_fields_and_field_types())
 ```
 
+**Clase 03 · ¿Está escuchando o solo lo descubrí?** En 🐳 Observador (E), `ros2 topic echo /turtle1/cmd_vel geometry_msgs/msg/Twist` permite esperar antes de abrir el simulador. En 🐳 Consultas (A), `ros2 node info /sensor` muestra servicios y `timeout 5s ros2 param list /sensor` prueba si responde en el [laboratorio multinodo](clases/03.md#camino03). Leé la respuesta incluso si `echo $?` da cero. El PID se contrasta con `ps -eo pid,args` en el mismo contenedor. Para ejecutar scripts en C, cerrá primero tu mando y entrá al aula.
+
 <a id="cs-linux"></a>
 
 ## 19 · Quiero capturar texto y contar mensajes

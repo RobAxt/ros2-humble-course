@@ -31,6 +31,7 @@ monitor:
 	$(ROS) python3 -B /curso/04_supervision/monitor.py
 
 pruebas:
+	python3 -B scripts/test_clase03.py
 	python3 -B curso/04_supervision/test_estado.py
 	python3 -B curso/control_x/test_eje.py
 	python3 -B curso/05_integrador/test_ley.py
