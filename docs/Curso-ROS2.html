@@ -70,12 +70,12 @@ cd ros2-humble-course
 <li>
 <p><strong>docs/clases</strong> contiene las guías en orden. El resto de docs reúne material de consulta.</p>
 </li>
-<li><strong><a href="../curso/README.md">curso</a></strong> contiene los ejemplos originales que vas a copiar. Sus números identifican carpetas de recursos.</li>
+<li><strong><a href="../curso/README.md">Mapa de recursos</a></strong>. Buscá tu clase o el archivo que tenés delante para decidir qué ejecutar, qué copiar y qué reservar para después.</li>
 <li><strong>ros2_ws</strong> es el espacio de trabajo. En <code>ros2_ws/practicas</code> encontrás la <a href="#practica01">práctica fundamental de entorno</a> y los <a href="#practica02">experimentos opcionales de mensajes y latencia</a>. Guardá tus variantes con nombres propios junto a las referencias. Para la Clase 03 usá la carpeta independiente que prepara la clase y dejá los <a href="../ros2_ws/practicas/03/README.md">ejercicios originales</a> para contrastar al final. En <code>ros2_ws/src</code> están los paquetes que vas a compilar.</li>
 </ul>
 <p><a href="#p21">Preparación y diagnóstico</a> · <a href="ayuda.txt">Comandos</a></p><nav><a href="#p1">Índice general ↑</a></nav></section>
 <section id="p1"><h1>ROS 2 Humble · Índice de clases</h1>
-<p><a href="#cheatsheet">Guía rápida de comandos</a> · <a href="CHEATSHEET.pdf">PDF A4</a></p>
+<p><a href="#cheatsheet">Guía rápida de comandos</a> · <a href="CHEATSHEET.pdf">PDF A4</a> · <a href="../curso/README.md">Mapa de recursos por clase y archivo</a></p>
 <h2>📖 Autodidacta</h2>
 <p>Empezá por <a href="#p3">00</a> con papel o un editor. Probá tu hipótesis antes de consultar las <a href="#p23">soluciones</a> y contrastá tus evidencias con la <a href="#p22">autoevaluación</a>.</p>
 <h2>🤖 Con asistente de IA</h2>
@@ -3044,7 +3044,7 @@ ros2 topic echo /turtle1/color_sensor --once
 <p>Hasta acá <code>echo</code> eligió cómo mostrar la pose. Si te pido que señales con la mano hacia dónde apunta la tortuga, tal vez prefieras leer 115° en vez de 2,016 rad. Vamos a cambiar <strong>la manera de leer</strong> sin tocar el simulador.</p>
 <p>En 🐳 Consultas (A) prepará tu copia editable desde la plantilla en radianes. Dejá <code>grados.py</code> para contrastar tu solución al final. Vamos a trabajar en <code>mi_grados.py</code>, que queda fuera de Git.</p>
 <pre><code class="language-bash">mkdir -p ~/ros2_ws/practicas/02
-cp -n /curso/01_turtlesim/03_pose.py ~/ros2_ws/practicas/02/mi_grados.py
+cp -n /curso/turtlesim/03_pose.py ~/ros2_ws/practicas/02/mi_grados.py
 cat ~/ros2_ws/practicas/02/mi_grados.py
 </code></pre>
 <p><code>cp -n</code> conserva un <code>mi_grados.py</code> existente. Si ya tenés trabajo ahí y preferís empezar de nuevo, elegí un nombre libre como <code>mi_rumbo.py</code> para el destino de la copia, la lectura, la edición y la ejecución. En el <strong>editor de la PC</strong> abrí <code>ros2_ws/practicas/02/mi_grados.py</code>. Es el mismo archivo del montaje de la clase anterior.</p>
@@ -3367,11 +3367,11 @@ x=6.552 y=5.544 rumbo=115.51°
 <p>En <code>practicas/03</code> ya hay ejercicios resueltos durante el curso. Para que puedas descubrir qué hace cada programa antes de ver otra respuesta, vamos a trabajar en una carpeta nueva junto a esa colección.</p>
 <pre><code class="language-bash">ensayo=$(mktemp -d &quot;$HOME/ros2_ws/practicas/mi03.XXXXXX&quot;) &amp;&amp;
     cd &quot;$ensayo&quot; &amp;&amp;
-    cp -n /curso/01_turtlesim/{01_movimiento,02_publicar,03_pose,04_color}.py . &amp;&amp;
+    cp -n /curso/turtlesim/{01_movimiento,02_publicar,03_pose,04_color}.py . &amp;&amp;
     pwd
 </code></pre>
 <p>Guardá la ruta que imprime <code>pwd</code>. Si falla algún paso, resolvelo antes de editar. En 🖥️ el host abrí dentro de <code>ros2_ws/practicas</code> únicamente esa carpeta <code>mi03.</code> con sus seis caracteres finales. En 🐳 C ejecutá los programas desde ahí. Para retomar en otra sesión usá <code>cd</code> con la ruta guardada. Repetir el bloque crea otro ensayo y deja intacto el anterior.</p>
-<p>Si venís de <code>practicas/nodos</code>, conservá tu trabajo. Podés comparar cualquier copia con su plantilla, por ejemplo con <code>diff -u /curso/01_turtlesim/02_publicar.py 02_publicar.py</code>. Si coinciden, no imprime nada. Una pausa agregada al lector cambia todo el ensayo. Los scripts de arco, distancia y frecuencia quedan para <a href="#p8">05</a>, en <code>practicas/tiempo</code>.</p>
+<p>Si venís de <code>practicas/nodos</code>, conservá tu trabajo. Podés comparar cualquier copia con su plantilla, por ejemplo con <code>diff -u /curso/turtlesim/02_publicar.py 02_publicar.py</code>. Si coinciden, no imprime nada. Una pausa agregada al lector cambia todo el ensayo. Los scripts de arco, distancia y frecuencia quedan para <a href="#p8">05</a>, en <code>practicas/tiempo</code>.</p>
 <p><a id="orden03"></a></p>
 <h2>A · Tres maneras de mirar la misma orden</h2>
 <p>🐳 <strong>Programas (C)</strong>. Con los originales delante, probá primero esto.</p>
@@ -3479,12 +3479,12 @@ python3 03_pose.py
 <p>Si preferís repetir con las flechas, primero interrumpí el lector de C con Ctrl+C. Podés reservar C para Mando y ejecutar el lector en E desde la misma carpeta. En escritorio salí de C con <code>exit</code> y lanzá <code>make mando</code> en el host. En consola usá <code>ros2 run turtlesim turtle_teleop_key</code> en C. Dale foco a esa terminal y omití las publicaciones manuales. Al terminar, Ctrl+C en el mando y en el lector. En escritorio volvé a entrar con <code>make aula</code> desde C. En ambos casos retomá tu carpeta de práctica.</p>
 <p>En el programa pasamos <code>mostrar</code>, sin paréntesis. Si escribiéramos <code>mostrar(pose)</code> trataríamos de llamarla antes de tener el dato. Cuando llega una pose, la suscripción tiene trabajo pendiente. <code>rclpy.spin(nodo)</code> mantiene al <strong>ejecutor</strong> disponible. Puede esperar bloqueado sin gastar un núcleo preguntando constantemente. Cuando hay trabajo, toma una muestra y llama a la función con ese objeto. En este ejemplo atiende un callback por vez. No es una interrupción de hardware.</p>
 <p><strong>Ahora te toca cambiar quién recuerda la cuenta.</strong> Si el lector sigue activo, cortalo con Ctrl+C. En 🐳 C conservá el original con <code>cp -n 03_pose.py 03_pose_OOP.py</code>. Revisá si ya existía. En el editor convertí el lector en una clase derivada de <code>Node</code> que guarde su propio contador. Mantené profundidad 1, sin variables globales ni <code>sleep</code>. Imprimí cada quinta muestra aunque el rumbo siga igual. En C ejecutá <code>python3 03_pose_OOP.py</code>. Esperá las marcas 5 y 10 en reposo y cortá con Ctrl+C. Estás contando llamadas atendidas. El emisor no te envió esos números.</p>
-<p>Si es tu primera subclase, en 🐳 C leé <code>cat /curso/01_turtlesim/04_color.py</code>. Mirá cómo <code>super().__init__</code> le da nombre al nodo y cómo <code>self</code> permite que una llamada deje un dato para la siguiente. Para contar poses, empezá en cero y actualizá el contador en cada llamada. Después del intento podés <a href="#sol03">contrastar el lector</a>.</p>
+<p>Si es tu primera subclase, en 🐳 C leé <code>cat /curso/turtlesim/04_color.py</code>. Mirá cómo <code>super().__init__</code> le da nombre al nodo y cómo <code>self</code> permite que una llamada deje un dato para la siguiente. Para contar poses, empezá en cero y actualizá el contador en cada llamada. Después del intento podés <a href="#sol03">contrastar el lector</a>.</p>
 <p><a href="#color03">Seguir con el color</a> · <a href="#lento03">Investigar el lector lento</a></p>
 <p><a id="lento03"></a></p>
 <details>
 <summary>Laboratorio opcional · ¿Qué pasa cuando el lector se atrasa?</summary>
-<p>🐳 <strong>C</strong>. Usá una variante separada, <code>cp -n /curso/01_turtlesim/03_pose.py pose_lenta.py</code>. Revisá si ya existía. En el editor agregá <code>import time</code> y reemplazá solo la función. Empezá con profundidad 1.</p>
+<p>🐳 <strong>C</strong>. Usá una variante separada, <code>cp -n /curso/turtlesim/03_pose.py pose_lenta.py</code>. Revisá si ya existía. En el editor agregá <code>import time</code> y reemplazá solo la función. Empezá con profundidad 1.</p>
 <pre><code class="language-python">def mostrar(pose):
     entrada = time.monotonic()
     print(f'{entrada:.3f} x={pose.x:.3f}', flush=True)
@@ -3529,13 +3529,13 @@ python3 03_pose.py
 <p>Con 1000, el primer cambio apareció 11,209 s después de la primera impresión. No conocemos el instante de emisión de la primera orden. No podemos atribuir ese intervalo a la red. El lector atendía poses viejas de reposo. Cerca de los 19 s los saltos pasaron de 0,008 a 0,048 y 0,056 u.</p>
 <p>Si entran 62,5 muestras/s y salen 10, la cola crece desde el principio. Con flujo regular, cola inicialmente vacía y sin otros límites, llenarla lleva aproximadamente 1000 / (62,5 − 10) = <strong>19,05 s</strong>. Ya saturada, las últimas mil muestras abarcan unos 1000 / 62,5 = <strong>16 s</strong>. Esa es la antigüedad aproximada de la más vieja. El atraso empezó mucho antes de llenarse.</p>
 <p><code>KEEP_LAST</code> acota el historial. Incluso la última muestra podría ser vieja si cesó la fuente. La profundidad cero tampoco es una forma portátil de desactivar almacenamiento. La vigencia (<em>Lifespan</em>) limita cuánto tiempo puede entregarse una muestra. Detectar silencio exige comprobar cuánto pasó sin datos nuevos. Un vigilante (<em>watchdog</em>) puede usar esa comprobación para intervenir. El resultado depende del middleware y las políticas de calidad de servicio. Para investigar qué muestras faltan podríamos diseñar en otro ensayo un emisor con números de secuencia.</p>
-<p>Cortá C, confirmá que no quede un emisor activo y recuperá <code>python3 /curso/01_turtlesim/03_pose.py</code> sin espera y con profundidad 1. Comprobá la diferencia y cortá con Ctrl+C antes de continuar.</p>
+<p>Cortá C, confirmá que no quede un emisor activo y recuperá <code>python3 /curso/turtlesim/03_pose.py</code> sin espera y con profundidad 1. Comprobá la diferencia y cortá con Ctrl+C antes de continuar.</p>
 </details>
 <p><a id="color03"></a></p>
 <h2>C · La terminal que se quedó callada</h2>
 <p>Con B activo y sin mando, en 🐳 <strong>C</strong> ejecutá el original. Si tu copia ya tiene un contador, podés leer el archivo de referencia directamente.</p>
-<pre><code class="language-bash">cat /curso/01_turtlesim/04_color.py
-python3 /curso/01_turtlesim/04_color.py
+<pre><code class="language-bash">cat /curso/turtlesim/04_color.py
+python3 /curso/turtlesim/04_color.py
 </code></pre>
 <p>Aparece un color y, a veces, nada más. ¿Se habrá detenido el sensor? También podría estar trabado nuestro lector. O quizás el programa se guarda para sí casi todo lo que recibe.</p>
 <p>Dejá C trabajando. En 🐳 <strong>E</strong> usá <code>ros2 topic echo /turtle1/color_sensor</code> sin filtro. Si ves ternas repetidas, interrumpí con Ctrl+C y probá <code>ros2 topic hz /turtle1/color_sensor</code>. Cortá también esa medición. Si tampoco ves datos, en 🐳 <strong>A</strong> revisá <code>ros2 topic info /turtle1/color_sensor -v</code>.</p>
@@ -3562,8 +3562,8 @@ python3 /curso/01_turtlesim/04_color.py
 <p>Este orden de llamadas describe la vida de nuestros scripts. Un nodo gestionado puede tener además transiciones explícitas como configurar y activar. Para el experimento de hoy alcanza con separar proceso, nodo y contexto.</p>
 <details>
 <summary>Laboratorio opcional · Tres nodos, un proceso y una sola respuesta</summary>
-<p>Dejá B simulando. El <a href="../curso/01_turtlesim/06_multinodo.py">experimento original</a> ya entra en <code>spin</code> y espera el teclado después. Para comparar los dos casos por separado, en 🐳 <strong>C</strong> ejecutá la <a href="../curso/01_turtlesim/referencias03/06_multinodo.py">referencia independiente</a>. Podés conservar tus propias variantes.</p>
-<pre><code class="language-bash">python3 /curso/01_turtlesim/referencias03/06_multinodo.py
+<p>Dejá B simulando. El <a href="../curso/turtlesim/06_multinodo.py">experimento original</a> ya entra en <code>spin</code> y espera el teclado después. Para comparar los dos casos por separado, en 🐳 <strong>C</strong> ejecutá la <a href="../curso/turtlesim/referencias03/06_multinodo.py">referencia independiente</a>. Podés conservar tus propias variantes.</p>
+<pre><code class="language-bash">python3 /curso/turtlesim/referencias03/06_multinodo.py
 </code></pre>
 <p>El programa crea <code>sensor</code>, <code>controlador</code> y <code>supervisor</code> en el mismo proceso. Imprime <code>os.getpid()</code>, su identificador de proceso (PID), y espera en <code>input()</code>. Todavía no pulses Enter. En 🐳 <strong>A</strong>, desde el mismo contenedor, compará ese número con la fila de Python.</p>
 <pre><code class="language-bash">ps -eo pid,args | grep '[0]6_multinodo.py'
@@ -3579,7 +3579,7 @@ echo $?
 <p>En A podés contrastar <code>ros2 node list --all</code> con <code>ros2 topic info /rosout -v</code> y <code>ros2 topic info /parameter_events -v</code>. En nuestra sesión los tres figuraban como publicadores en ambos tópicos. También aparecían otros nodos que dejamos fuera de la imagen. Esas flechas no prueban que haya cambiado un parámetro ni que el sensor atienda las consultas.</p>
 <p>En las conexiones predeterminadas buscá <code>/rosout</code> para registros y <code>/parameter_events</code> para cambios de parámetros. Fijate también en los servicios de parámetros. El grafo opcional de D permite identificar tópicos, pero sus flechas no dicen qué PID comparten esos nodos. El simulador atiende solicitudes. El sensor puede anunciar un servicio aunque el programa esté esperando al teclado.</p>
 <p>En C pulsá Enter para que termine esa ejecución. Ahora reemplazamos la espera por <code>rclpy.spin(sensor)</code> usando otra rama del mismo ejemplo.</p>
-<pre><code class="language-bash">python3 /curso/01_turtlesim/referencias03/06_multinodo.py --spin
+<pre><code class="language-bash">python3 /curso/turtlesim/referencias03/06_multinodo.py --spin
 </code></pre>
 <p>En A repetí <code>ros2 node list</code> y compará las tres consultas.</p>
 <pre><code class="language-bash">for nombre in sensor controlador supervisor; do
@@ -3692,7 +3692,7 @@ ls /dev/shm | grep '^fastrtps_'
 <pre><code class="language-bash">mkdir -p practicas/ws/src
 cd practicas/ws/src
 ros2 pkg create --build-type ament_python pulso_aula --dependencies rclpy std_msgs
-cp -n /curso/02_telemetria/pulso.py pulso_aula/pulso_aula/
+cp -n /curso/telemetria/pulso.py pulso_aula/pulso_aula/
 cd ..
 </code></pre>
 <p>En src/pulso_aula/setup.py incorporá esta línea Python dentro de la lista console_scripts</p>
@@ -3737,15 +3737,15 @@ ros2 run pulso_aula latido
 <p>🖥️ PC en la raíz, servicio iniciado con <code>make iniciar</code> y paquetes compilados con <code>make build</code>. Comprobá con <code>make nodos</code> que el aula esté libre. 🐳 Cada letra de contenedor indica una terminal distinta con <code>make aula</code> y <code>cd ~/ros2_ws</code>. Mantené los procesos activos mientras los observás. Interrumpí con Ctrl+C antes de reutilizar una terminal. Los resultados previstos son orientativos.</p>
 <p>🖥️ A <code>make sim</code>. 🐳 B</p>
 <pre><code class="language-bash">mkdir -p practicas/tiempo
-cp -n /curso/01_turtlesim/{05_arco,06_distancia,07_frecuencia}.py practicas/tiempo/
+cp -n /curso/turtlesim/{05_arco,06_distancia,07_frecuencia}.py practicas/tiempo/
 cd practicas/tiempo
 python3 06_distancia.py
 </code></pre>
-<p>🐳 C medí <code>ros2 topic hz /curso/distancia</code> por 20 s. Cortá y ejecutá <code>python3 /curso/01_turtlesim/05_arco.py</code>. Observá la distancia con echo. En B cortá el lector, cambiá solo 0.2 a 0.1 en create_timer y repetí <code>python3 06_distancia.py</code>. Repetí hz con igual ventana.</p>
+<p>🐳 C medí <code>ros2 topic hz /curso/distancia</code> por 20 s. Cortá y ejecutá <code>python3 /curso/turtlesim/05_arco.py</code>. Observá la distancia con echo. En B cortá el lector, cambiá solo 0.2 a 0.1 en create_timer y repetí <code>python3 06_distancia.py</code>. Repetí hz con igual ventana.</p>
 <h3>Cambiar la tasa de la orden</h3>
 <p>Sin mando ni arco activo, dejá B midiendo distancia. 🐳 C ejecutá <code>ros2 topic hz /turtle1/cmd_vel</code> y en 🐳 D probá por separado</p>
-<pre><code class="language-bash">python3 /curso/01_turtlesim/07_frecuencia.py 10
-python3 /curso/01_turtlesim/07_frecuencia.py 5
+<pre><code class="language-bash">python3 /curso/turtlesim/07_frecuencia.py 10
+python3 /curso/turtlesim/07_frecuencia.py 5
 </code></pre>
 <p>El timer manda el mismo giro de 0,3 rad/s durante 20 s y termina con cero. Reiniciá hz entre corridas para no mezclar ventanas. Registrá las dos tasas de orden además de las de distancia. Compará el arco de 05_arco.py, que combina giro y avance, con este giro sobre el centro.</p>
 <h3>Falla reversible</h3>
@@ -3784,13 +3784,13 @@ ros2 service call /spawn turtlesim/srv/Spawn &quot;{x: 2.0, y: 2.0, name: dos}&q
 ros2 action send_goal /dos/rotate_absolute turtlesim/action/RotateAbsolute &quot;{theta: 1.0}&quot; --feedback
 cat src/curso_interfaces/msg/Medida.msg src/curso_interfaces/CMakeLists.txt
 ros2 interface show curso_interfaces/msg/Medida
-python3 /curso/02_telemetria/medida.py
+python3 /curso/telemetria/medida.py
 </code></pre>
 <p>🐳 C ejecutá <code>ros2 topic echo /lectura --once</code>. El paquete ament_cmake invoca rosidl_generate_interfaces para convertir la definición float32 distancia en código importable. medida.py importa Medida, construye una muestra sintética en u y la publica cada medio segundo.</p>
 <h3>Falla reversible</h3>
 <p>Repetí Spawn con dos. Si el nombre ya existe, revisá el registro de A y repetí con tres.</p>
 <h2>Para resolver</h2>
-<p>En C copiá <code>mkdir -p practicas &amp;&amp; cp -n /curso/01_turtlesim/03_pose.py practicas/lector.py</code>. Adaptá ese consumidor Python a Medida y ejecutá <code>python3 practicas/lector.py</code> con B activo. Contrastá tres distancias con echo. Justificá qué interfaz elegirías para calibrar en un instante, transmitir lecturas y ejecutar una calibración cancelable.</p>
+<p>En C copiá <code>mkdir -p practicas &amp;&amp; cp -n /curso/turtlesim/03_pose.py practicas/lector.py</code>. Adaptá ese consumidor Python a Medida y ejecutá <code>python3 practicas/lector.py</code> con B activo. Contrastá tres distancias con echo. Justificá qué interfaz elegirías para calibrar en un instante, transmitir lecturas y ejecutar una calibración cancelable.</p>
 <p><strong>Pista 1.</strong> Cambiá la importación y el tipo.</p>
 <p><strong>Pista 2.</strong> Sustituí también tópico y campos.</p>
 <h2>Cierre</h2>
@@ -3812,9 +3812,9 @@ python3 /curso/02_telemetria/medida.py
 <h2>Práctica guiada</h2>
 <p>🖥️ PC en la raíz, servicio iniciado con <code>make iniciar</code> y paquetes compilados con <code>make build</code>. Comprobá con <code>make nodos</code> que el aula esté libre. 🐳 Cada letra de contenedor indica una terminal distinta con <code>make aula</code> y <code>cd ~/ros2_ws</code>. Mantené los procesos activos mientras los observás. Interrumpí con Ctrl+C antes de reutilizar una terminal. Los resultados previstos son orientativos.</p>
 <p>🐳 A</p>
-<pre><code class="language-bash">cd /curso/02_telemetria
+<pre><code class="language-bash">cd /curso/telemetria
 cat sensor.yaml dos.launch.py
-ros2 launch /curso/02_telemetria/dos.launch.py
+ros2 launch /curso/telemetria/dos.launch.py
 </code></pre>
 <p>🐳 B</p>
 <pre><code class="language-bash">ros2 node list
@@ -3897,7 +3897,7 @@ ros2 topic echo /oeste/distancia --once
 <p>🐳 B repetí con cada solicitud, cambiando solo reliable por best_effort. 🐳 C inspeccioná <code>ros2 topic info /q -v</code>.</p>
 <pre><code class="language-bash">timeout 6 ros2 topic echo /q std_msgs/msg/String --qos-reliability reliable --once
 </code></pre>
-<p>Cerrá el publicador de A. En A ejecutá <code>python3 /curso/02_telemetria/historia.py</code>. Cuando anuncie la muestra 1, mantenelo vivo sin pulsar Enter. Abrí dos lectores tardíos en B y C respectivamente.</p>
+<p>Cerrá el publicador de A. En A ejecutá <code>python3 /curso/telemetria/historia.py</code>. Cuando anuncie la muestra 1, mantenelo vivo sin pulsar Enter. Abrí dos lectores tardíos en B y C respectivamente.</p>
 <pre><code class="language-bash">ros2 topic echo /q std_msgs/msg/String --qos-reliability reliable --qos-durability transient_local
 </code></pre>
 <pre><code class="language-bash">ros2 topic echo /q std_msgs/msg/String --qos-reliability reliable --qos-durability volatile
@@ -4001,14 +4001,14 @@ ros2 run tf2_ros tf2_echo sensor base_link
 <p>🐳 A sin publicador estático de la clase anterior</p>
 <pre><code class="language-bash">mkdir -p practicas
 modelo=$(mktemp practicas/modelo.XXXXXX)
-cat /curso/03_modelo/modelo.xacro
-xacro /curso/03_modelo/modelo.xacro dx:=0.20 &gt; &quot;$modelo&quot;
+cat /curso/modelo/modelo.xacro
+xacro /curso/modelo/modelo.xacro dx:=0.20 &gt; &quot;$modelo&quot;
 grep origin &quot;$modelo&quot;
 ros2 run robot_state_publisher robot_state_publisher &quot;$modelo&quot;
 </code></pre>
 <p>🐳 B consultá <code>ros2 run tf2_ros tf2_echo base_link sensor</code>. Anotá orientación y desplazamiento. Cortá ambos y repetí con dx:=0.10 en otro archivo. El publicador convierte el modelo en transformaciones.</p>
 <h3>Falla reversible</h3>
-<p>Probá <code>xacro /curso/03_modelo/modelo.xacro otro:=1</code> y buscá origin. Un argumento sin uso no cambia la geometría. Corregí el nombre a dx.</p>
+<p>Probá <code>xacro /curso/modelo/modelo.xacro otro:=1</code> y buscá origin. Un argumento sin uso no cambia la geometría. Corregí el nombre a dx.</p>
 <h2>Para resolver</h2>
 <p>En una copia agregá un argumento yaw al soporte y comprobá π/2.</p>
 <p><strong>Pista 1.</strong> Imitá xacro:arg de dx.</p>
@@ -4031,7 +4031,7 @@ ros2 run robot_state_publisher robot_state_publisher &quot;$modelo&quot;
 <p>¿Verías caer una caja si solo abrís RViz2?</p>
 <h2>Práctica guiada</h2>
 <p>🖥️ PC en la raíz, servicio iniciado con <code>make iniciar</code> y paquetes compilados con <code>make build</code>. Comprobá con <code>make nodos</code> que el aula esté libre. 🐳 Cada letra de contenedor indica una terminal distinta con <code>make aula</code> y <code>cd ~/ros2_ws</code>. Mantené los procesos activos mientras los observás. Interrumpí con Ctrl+C antes de reutilizar una terminal. Los resultados previstos son orientativos.</p>
-<p>🐳 A ejecutá <code>ros2 launch /curso/03_modelo/modelo.launch.py</code>. En RViz2 elegí Fixed Frame base_link, Add → TF y RobotModel, Description Topic /robot_description con durabilidad Transient Local. Expandí el árbol base_link → sensor. Este launch usa modelo.urdf con x=0,10 m. 🐳 B</p>
+<p>🐳 A ejecutá <code>ros2 launch /curso/modelo/modelo.launch.py</code>. En RViz2 elegí Fixed Frame base_link, Add → TF y RobotModel, Description Topic /robot_description con durabilidad Transient Local. Expandí el árbol base_link → sensor. Este launch usa modelo.urdf con x=0,10 m. 🐳 B</p>
 <pre><code class="language-bash">echo &quot;$ROS_DISTRO&quot;
 export IGN_IP=127.0.0.1 IGN_PARTITION=curso_local_25
 ign gazebo --versions
@@ -4102,7 +4102,7 @@ python3 /curso/control_x/comparar.py
 <p>Leé el <a href="#p18">contrato y banco de pruebas</a>. 🖥️ A <code>make sim</code>, B <code>make monitor</code>, sin mando. 🐳 C</p>
 <pre><code class="language-bash">mkdir -p practicas/final
 cd practicas/final
-cp -n /curso/05_integrador/{control,ensayo,test_ley}.py .
+cp -n /curso/integrador/{control,ensayo,test_ley}.py .
 cp -n /curso/plantillas/ley.py .
 ros2 topic info /turtle1/cmd_vel -v
 </code></pre>
@@ -4125,7 +4125,7 @@ python3 test_ley.py
 <p><strong>Evidencia y criterio de logro</strong> — Código, grafo, CSV nominal y con corte, gráfica y justificación escrita según la <a href="#rubrica">rúbrica</a>. Incluí tu código y explicá cómo verificaste el cambio. Cerrá cada proceso con Ctrl+C, salí de las aulas con exit y ejecutá <code>make detener</code> en la PC al terminar.</p>
 <p><a href="#sol14">Contrastar mi respuesta</a> · <a href="#p16">← Anterior</a> · <a href="#p1">Índice</a> · <a href="#p22">Siguiente · Autoevaluación →</a></p><nav><a href="#p1">Índice general ↑</a></nav></section>
 <section id="p18"><h1>Contrato del ensayo · Solo TurtleSim</h1>
-<p><a href="#p17">Volver a 14</a> · <a href="../curso/plantillas/ley.py">Plantilla</a> · <a href="../curso/05_integrador/ley.py">Referencia para comparar después de tu intento</a> · <a href="../curso/05_integrador/control.py">Adaptador ROS</a></p>
+<p><a href="#p17">Volver a 14</a> · <a href="../curso/plantillas/ley.py">Plantilla</a> · <a href="../curso/integrador/ley.py">Referencia para comparar después de tu intento</a> · <a href="../curso/integrador/control.py">Adaptador ROS</a></p>
 <table>
 <thead>
 <tr>
@@ -4207,13 +4207,13 @@ python3 test_ley.py
 <pre><code class="language-bash">read -r archivo
 </code></pre>
 <p>Pegá la ruta y pulsá Enter. Después ejecutá</p>
-<pre><code class="language-bash">python3 /curso/05_integrador/graficar.py &quot;$archivo&quot;
+<pre><code class="language-bash">python3 /curso/integrador/graficar.py &quot;$archivo&quot;
 </code></pre>
 <p>Abrí el PNG nuevo desde ros2_ws en la PC. Contrastá trayectoria y metas activas con error por tiempo. Sin muestras válidas el gráfico lo indica. Los CSV antiguos carecen de panel angular completo.</p>
 <p>Para repetir el banco de referencia en 🖥️ PC usá <code>make consola</code>. Dentro de esa consola sin red externa, sin otros nodos, ejecutá</p>
 <pre><code class="language-bash">export ROS_DOMAIN_ID=68
 ros2 daemon stop || true
-python3 /curso/05_integrador/ensayo.py
+python3 /curso/integrador/ensayo.py
 </code></pre>
 <p>El banco usa poses sintéticas para inicio sin datos, corte durante avance y NaN con recuperación seguida de corte. Luego lanza TurtleSim sin ventana para el recorrido completo. Verifica el último Twist cero en cada caso y las cuatro llegadas en el CSV nominal. Para probar tu versión en esa consola ejecutá <code>python3 ~/ros2_ws/practicas/final/ensayo.py</code> después de preparar los archivos de la clase 14. El banco imprime la ruta de la ley y verifica la recuperación del supervisor. Cerrá con exit y el comando de <a href="#p21">consola</a>.</p><nav><a href="#p1">Índice general ↑</a></nav></section>
 <section id="p19"><h1>🟣 Laboratorios opcionales</h1>
@@ -4221,7 +4221,7 @@ python3 /curso/05_integrador/ensayo.py
 <h2>Del mensaje al transporte</h2>
 <p>DDS puede intercambiar datos mediante RTPS (Real-Time Publish-Subscribe). Repetí 08 en el aula local. Si ya contás con Wireshark y permisos de captura, elegí loopback en una máquina de laboratorio exclusiva, filtrá la vista con <code>rtps</code>, iniciá el publicador y después el lector. Detené la captura en diez segundos. Separá anuncios de descubrimiento y datos por instante y tamaño. La memoria compartida puede evitar que veas paquetes de datos. No cambies permisos globales ni compartas capturas.</p>
 <h2>Telemetría y latencia</h2>
-<p>Tomá <a href="../curso/02_telemetria/pulso.py">pulso</a> como base. En dos procesos de la misma máquina, enviá una secuencia y time.monotonic_ns() en un UInt64MultiArray y restá el sello al entrar en el callback receptor. Dividí por un millón para milisegundos. Reuní 100 observaciones y compará mediana y percentil 95 con y sin impresión por pantalla. Incluye esperas de ejecución. Entre máquinas necesitás relojes comparables. Pose por sí sola no mide esa latencia.</p>
+<p>Tomá <a href="../curso/telemetria/pulso.py">pulso</a> como base. En dos procesos de la misma máquina, enviá una secuencia y time.monotonic_ns() en un UInt64MultiArray y restá el sello al entrar en el callback receptor. Dividí por un millón para milisegundos. Reuní 100 observaciones y compará mediana y percentil 95 con y sin impresión por pantalla. Incluye esperas de ejecución. Entre máquinas necesitás relojes comparables. Pose por sí sola no mide esa latencia.</p>
 <h2>Menos mensajes</h2>
 <p>RBE (Report By Exception) envía ante cambios. Probá con distancia en u y una banda muerta de 0,05 respecto de la última enviada. Sumá heartbeat, un envío periódico aun sin cambios. En el timer de 06_distancia.py, después de validar edad, ensayá esta condición inicializando ultima_enviada en None y t_envio en 0 en el constructor</p>
 <pre><code class="language-python">ahora = time.monotonic()
@@ -4658,12 +4658,12 @@ make gpu
 colcon build --symlink-install --base-paths src
 source install/setup.bash
 </code></pre>
-<p>El servicio de consola funciona sin red externa. Podés practicar las consultas de texto de las clases 02 a 11 y los controles de 13 y 14. En vez de make sim usá <code>ros2 run turtlesim turtlesim_node</code> dentro de la consola. Para el mando ejecutá <code>ros2 run turtlesim turtle_teleop_key</code> en otra sesión del mismo servicio y dale foco para usar las flechas. La tortuga funciona sin ventana. Observá los cambios con echo. Para el supervisor usá <code>python3 /curso/04_supervision/monitor.py</code> en otra consola del mismo servicio. Omití las herramientas gráficas y evitá compilar en los dos servicios al mismo tiempo.</p>
+<p>El servicio de consola funciona sin red externa. Podés practicar las consultas de texto de las clases 02 a 11 y los controles de 13 y 14. En vez de make sim usá <code>ros2 run turtlesim turtlesim_node</code> dentro de la consola. Para el mando ejecutá <code>ros2 run turtlesim turtle_teleop_key</code> en otra sesión del mismo servicio y dale foco para usar las flechas. La tortuga funciona sin ventana. Observá los cambios con echo. Para el supervisor usá <code>python3 /curso/supervision/monitor.py</code> en otra consola del mismo servicio. Omití las herramientas gráficas y evitá compilar en los dos servicios al mismo tiempo.</p>
 <p>Para cerrar, salí de las terminales con <code>exit</code> y ejecutá en la PC</p>
 <pre><code class="language-bash">docker compose -p curso_consola -f consola.yaml stop aula
 </code></pre>
 <p>Sin Docker podés hacer la clase 00, los ejercicios de instrumentación y <code>make pruebas</code>.</p>
-<p>Para probar las figuras en esa consola, ejecutá <code>python3 -B /curso/05_integrador/test_grafica.py</code>. Para regenerar las curvas de referencia seguí los ensayos de <a href="#p16">13</a> y <a href="#p17">14</a> con la implementación de referencia. Revisá comparacion.png y el PNG del CSV nominal antes de reemplazar respectivamente docs/figuras/eje.png y docs/figuras/recorrido.png. Los tiempos medidos pueden variar.</p>
+<p>Para probar las figuras en esa consola, ejecutá <code>python3 -B /curso/integrador/test_grafica.py</code>. Para regenerar las curvas de referencia seguí los ensayos de <a href="#p16">13</a> y <a href="#p17">14</a> con la implementación de referencia. Revisá comparacion.png y el PNG del CSV nominal antes de reemplazar respectivamente docs/figuras/eje.png y docs/figuras/recorrido.png. Los tiempos medidos pueden variar.</p>
 <h2>Mantenimiento del manual</h2>
 <p>Para regenerar docs/Curso-ROS2.html a partir de Markdown, desde la raíz de la PC usá un entorno virtual de Python.</p>
 <pre><code class="language-bash">python3 -m venv .venv
@@ -5147,7 +5147,7 @@ finally:
 <summary>¿Cómo cuento sin perder el anuncio de cambio?</summary>
 <p><strong>Variante y comprobación.</strong> Con módulo conservás el total de callbacks. Si preferís contar hasta diez y reiniciar el contador, ponelo en cero tras la impresión periódica. Para pose usá cinco. Ningún contador da por sí solo la secuencia del emisor.</p>
 <p>Con diez poses idénticas se imprimen la quinta y la décima. Con diez colores iguales se anuncia el primero y se imprime la décima muestra. Si cambia justo en la décima, deben salir el aviso de cambio y la lectura periódica. Un <code>elif</code> o un retorno temprano podría silenciar uno de ellos. El filtro RBE sigue funcionando.</p>
-<p><a href="../curso/01_turtlesim/referencias03/03_pose_OOP.py">Ver lector de pose</a></p>
+<p><a href="../curso/turtlesim/referencias03/03_pose_OOP.py">Ver lector de pose</a></p>
 <pre><code class="language-python">&quot;&quot;&quot;Mostrar una de cada cinco llamadas, incluso en reposo.&quot;&quot;&quot;
 import rclpy
 from rclpy.executors import ExternalShutdownException
@@ -5179,7 +5179,7 @@ if __name__ == '__main__':
         nodo.destroy_node()
         rclpy.try_shutdown()
 </code></pre>
-<p><a href="../curso/01_turtlesim/referencias03/04_color.py">Ver lector de color</a></p>
+<p><a href="../curso/turtlesim/referencias03/04_color.py">Ver lector de color</a></p>
 <pre><code class="language-python">&quot;&quot;&quot;Informar cambios de color y, en paralelo, cada décima lectura.&quot;&quot;&quot;
 import rclpy
 from rclpy.executors import ExternalShutdownException
@@ -5215,7 +5215,7 @@ if __name__ == '__main__':
         nodo.destroy_node()
         rclpy.try_shutdown()
 </code></pre>
-<p>En 🐳 Programas (C) podés probar las referencias sin modificar tus archivos. Con B activo ejecutá <code>python3 /curso/01_turtlesim/referencias03/03_pose_OOP.py</code>, cortá con Ctrl+C y después ejecutá <code>python3 /curso/01_turtlesim/referencias03/04_color.py</code>.</p>
+<p>En 🐳 Programas (C) podés probar las referencias sin modificar tus archivos. Con B activo ejecutá <code>python3 /curso/turtlesim/referencias03/03_pose_OOP.py</code>, cortá con Ctrl+C y después ejecutá <code>python3 /curso/turtlesim/referencias03/04_color.py</code>.</p>
 </details>
 <details>
 <summary>¿La cola explica los saltos y el atraso?</summary>
@@ -5224,7 +5224,7 @@ if __name__ == '__main__':
 <details>
 <summary>Después del intento · Contrastar el control de una unidad</summary>
 <p>En el <a href="#desafio03">desafío</a>, guardá x inicial una sola vez, incluso si vale cero. La meta absoluta queda una unidad más adelante. Restar la meta a la medición da el exceso, mientras que restar el inicio da el recorrido. Un error firmado de −0,008 cumple la tolerancia de 0,05, aunque indica sobrepaso.</p>
-<p><a href="../curso/01_turtlesim/referencias03/08_control_distancia.py">Ver controlador para TurtleSim</a></p>
+<p><a href="../curso/turtlesim/referencias03/08_control_distancia.py">Ver controlador para TurtleSim</a></p>
 <pre><code class="language-python">&quot;&quot;&quot;Recorrer una unidad hacia +X. Solo TurtleSim aislado, con rumbo cero.&quot;&quot;&quot;
 import rclpy
 from geometry_msgs.msg import Twist
@@ -5281,7 +5281,7 @@ def main():
 if __name__ == '__main__':
     main()
 </code></pre>
-<p>Para comprobar la referencia, seguí la verificación externa de la clase y sustituí solamente la orden de C por <code>python3 /curso/01_turtlesim/referencias03/08_control_distancia.py</code>. El indicador <code>detenido</code> evita nuevos avances y resúmenes, aunque entren más poses. El programa espera Ctrl+C. Cada nueva instancia fija su propio origen. Si falta una pose no hay decisión nueva y el cero se envía una sola vez. Revisá el resultado con un observador independiente.</p>
+<p>Para comprobar la referencia, seguí la verificación externa de la clase y sustituí solamente la orden de C por <code>python3 /curso/turtlesim/referencias03/08_control_distancia.py</code>. El indicador <code>detenido</code> evita nuevos avances y resúmenes, aunque entren más poses. El programa espera Ctrl+C. Cada nueva instancia fija su propio origen. Si falta una pose no hay decisión nueva y el cero se envía una sola vez. Revisá el resultado con un observador independiente.</p>
 </details>
 <p><a id="sol04"></a></p>
 <h2>04 · Del script al paquete</h2>
@@ -5413,7 +5413,7 @@ if __name__ == '__main__':
 <details>
 <summary>Ver solución, variante y comprobación</summary>
 <p>Contrastá con ley.py de referencia y ensayá el banco. Esperá salida a 0,5 s desde la última válida y monitor sin actualización a 2 s. El monitor vuelve solo. El controlador vencido requiere reinicio.</p>
-<p><strong>Variante y comprobación.</strong> Consultá el <a href="#p18">contrato</a> y la <a href="../curso/05_integrador/ley.py">ley de referencia</a> tras tu intento. Verificá la última muestra de cada punto con distancia ≤ 0,08 u. Sin primera pose válida el plazo es 5 s. Un NaN exige cero y no renueva el plazo. Podés usar otra normalización angular equivalente si respeta el contrato y el giro corto.</p>
+<p><strong>Variante y comprobación.</strong> Consultá el <a href="#p18">contrato</a> y la <a href="../curso/integrador/ley.py">ley de referencia</a> tras tu intento. Verificá la última muestra de cada punto con distancia ≤ 0,08 u. Sin primera pose válida el plazo es 5 s. Un NaN exige cero y no renueva el plazo. Podés usar otra normalización angular equivalente si respeta el contrato y el giro corto.</p>
 <p><strong>Error frecuente.</strong> Afirma que el CSV demuestra frenado. ¿Quién escucha Twist?</p>
 <p><strong>Aceptación.</strong> Contrastá la ruta de la ley, la última muestra de cada una de las cuatro metas y el cero del observador.</p>
 </details>

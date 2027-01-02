@@ -95,6 +95,29 @@ class ManualTest(unittest.TestCase):
                     if url.fragment:
                         self.assertIn(unquote(url.fragment), self.pages[dest].ids, link)
 
+    def test_mapa_recursos(self):
+        curso = ROOT / 'curso'
+        mapa = curso / 'README.md'
+        destinos = set()
+        for link in self.pages[mapa].links:
+            url = urlsplit(link)
+            if url.scheme or not url.path:
+                continue
+            archivo = (curso / unquote(url.path)).resolve()
+            self.assertTrue(archivo.is_file(), link)
+            destinos.add(archivo)
+
+        recursos = {p for p in curso.rglob('*') if p.is_file()
+                    and p.suffix in {'.md', '.py', '.yaml', '.xacro', '.urdf'}}
+        recursos.discard(mapa)
+        recursos.update(DOCS / 'clases' / f'{i:02}.md' for i in range(15))
+        recursos.update(ROOT / 'ros2_ws/practicas' / n / 'README.md'
+                        for n in ('01', '02', '03'))
+        self.assertFalse(recursos - destinos, recursos - destinos)
+        for origen in (ROOT / 'README.md', DOCS / 'CURSO.md', MANUAL):
+            self.assertIn(mapa, {(origen.parent / urlsplit(link).path).resolve()
+                                 for link in self.pages[origen].links})
+
     def test_paths(self):
         for path in [ROOT / 'README.md', DOCS / 'CURSO.md']:
             headings = re.findall(r'^## ([📖🤖].*)$', path.read_text(), re.M)
@@ -180,7 +203,7 @@ class ManualTest(unittest.TestCase):
             self.assertEqual(refs.count(report), 3 if path == MANUAL else 1)
         source = ''.join(self.pages[DOCS / 'clases/02.md'].visible)
         self.assertIn('python3 ~/ros2_ws/practicas/02/mi_grados.py', source)
-        self.assertNotIn('cp -n /curso/01_turtlesim/03_pose.py ~/ros2_ws/practicas/02/grados.py', source)
+        self.assertNotIn('cp -n /curso/turtlesim/03_pose.py ~/ros2_ws/practicas/02/grados.py', source)
         self.assertNotIn('0,817496', source)
         data = json.loads((DOCS / 'datos/demoras02.json').read_text())['1000']
         self.assertEqual(sum(data['histograma']), 10000)
@@ -219,8 +242,8 @@ class ManualTest(unittest.TestCase):
         for clase, seleccion in [('03', '01_movimiento,02_publicar,03_pose,04_color'),
                                   ('05', '05_arco,06_distancia,07_frecuencia')]:
             texto = (DOCS / 'clases' / f'{clase}.md').read_text()
-            self.assertIn('/curso/01_turtlesim/{' + seleccion + '}.py', texto)
-            self.assertNotIn('/curso/01_turtlesim/*.py', texto)
+            self.assertIn('/curso/turtlesim/{' + seleccion + '}.py', texto)
+            self.assertNotIn('/curso/turtlesim/*.py', texto)
             if clase == '03':
                 self.assertIn('mktemp -d "$HOME/ros2_ws/practicas/mi03.XXXXXX"', texto)
                 self.assertNotIn('cd ~/ros2_ws/practicas/03', texto)
@@ -229,7 +252,7 @@ class ManualTest(unittest.TestCase):
         soluciones = MANUAL.read_text().split('id="sol03"')[1].split('id="sol04"')[0]
         page = Page(soluciones)
         for nombre in ('03_pose_OOP.py', '04_color.py', '08_control_distancia.py'):
-            archivo = ROOT / 'curso/01_turtlesim/referencias03' / nombre
+            archivo = ROOT / 'curso/turtlesim/referencias03' / nombre
             self.assertIn(archivo.read_text().strip(), ''.join(page.all_text))
             self.assertNotIn(archivo.read_text().strip(), ''.join(page.visible))
 

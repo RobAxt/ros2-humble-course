@@ -192,15 +192,15 @@ finally:
 
 Con diez poses idénticas se imprimen la quinta y la décima. Con diez colores iguales se anuncia el primero y se imprime la décima muestra. Si cambia justo en la décima, deben salir el aviso de cambio y la lectura periódica. Un `elif` o un retorno temprano podría silenciar uno de ellos. El filtro RBE sigue funcionando.
 
-[Ver lector de pose](../curso/01_turtlesim/referencias03/03_pose_OOP.py)
+[Ver lector de pose](../curso/turtlesim/referencias03/03_pose_OOP.py)
 
 <!-- ejemplo03:03_pose_OOP.py -->
 
-[Ver lector de color](../curso/01_turtlesim/referencias03/04_color.py)
+[Ver lector de color](../curso/turtlesim/referencias03/04_color.py)
 
 <!-- ejemplo03:04_color.py -->
 
-En 🐳 Programas (C) podés probar las referencias sin modificar tus archivos. Con B activo ejecutá `python3 /curso/01_turtlesim/referencias03/03_pose_OOP.py`, cortá con Ctrl+C y después ejecutá `python3 /curso/01_turtlesim/referencias03/04_color.py`.
+En 🐳 Programas (C) podés probar las referencias sin modificar tus archivos. Con B activo ejecutá `python3 /curso/turtlesim/referencias03/03_pose_OOP.py`, cortá con Ctrl+C y después ejecutá `python3 /curso/turtlesim/referencias03/04_color.py`.
 
 </details>
 
@@ -216,11 +216,11 @@ En [el lector lento](clases/03.md#lento03) diez intervalos en 1,014 s dan unos 9
 
 En el [desafío](clases/03.md#desafio03), guardá x inicial una sola vez, incluso si vale cero. La meta absoluta queda una unidad más adelante. Restar la meta a la medición da el exceso, mientras que restar el inicio da el recorrido. Un error firmado de −0,008 cumple la tolerancia de 0,05, aunque indica sobrepaso.
 
-[Ver controlador para TurtleSim](../curso/01_turtlesim/referencias03/08_control_distancia.py)
+[Ver controlador para TurtleSim](../curso/turtlesim/referencias03/08_control_distancia.py)
 
 <!-- ejemplo03:08_control_distancia.py -->
 
-Para comprobar la referencia, seguí la verificación externa de la clase y sustituí solamente la orden de C por `python3 /curso/01_turtlesim/referencias03/08_control_distancia.py`. El indicador `detenido` evita nuevos avances y resúmenes, aunque entren más poses. El programa espera Ctrl+C. Cada nueva instancia fija su propio origen. Si falta una pose no hay decisión nueva y el cero se envía una sola vez. Revisá el resultado con un observador independiente.
+Para comprobar la referencia, seguí la verificación externa de la clase y sustituí solamente la orden de C por `python3 /curso/turtlesim/referencias03/08_control_distancia.py`. El indicador `detenido` evita nuevos avances y resúmenes, aunque entren más poses. El programa espera Ctrl+C. Cada nueva instancia fija su propio origen. Si falta una pose no hay decisión nueva y el cero se envía una sola vez. Revisá el resultado con un observador independiente.
 
 </details>
 
@@ -436,7 +436,7 @@ Con 1 u/s durante 3,3 s el modelo ideal predice −0,3 u de error. Verificá que
 
 Contrastá con ley.py de referencia y ensayá el banco. Esperá salida a 0,5 s desde la última válida y monitor sin actualización a 2 s. El monitor vuelve solo. El controlador vencido requiere reinicio.
 
-**Variante y comprobación.** Consultá el [contrato](../curso/05_integrador/README.md) y la [ley de referencia](../curso/05_integrador/ley.py) tras tu intento. Verificá la última muestra de cada punto con distancia ≤ 0,08 u. Sin primera pose válida el plazo es 5 s. Un NaN exige cero y no renueva el plazo. Podés usar otra normalización angular equivalente si respeta el contrato y el giro corto.
+**Variante y comprobación.** Consultá el [contrato](../curso/integrador/README.md) y la [ley de referencia](../curso/integrador/ley.py) tras tu intento. Verificá la última muestra de cada punto con distancia ≤ 0,08 u. Sin primera pose válida el plazo es 5 s. Un NaN exige cero y no renueva el plazo. Podés usar otra normalización angular equivalente si respeta el contrato y el giro corto.
 
 **Error frecuente.** Afirma que el CSV demuestra frenado. ¿Quién escucha Twist?
 
@@ -453,6 +453,6 @@ Contrastá con ley.py de referencia y ensayá el banco. Esperá salida a 0,5 s d
 
 En una corrida local sin pantalla el centro medido fue (5,544445, 5,544445). Tras avances se leyó x=8,520445. En otro ensayo nominal de cuatro metas el último error fue 0,07827 u a los 8,777 s. Son ejemplos medidos en condiciones distintas. Para comparar estrategias usá el protocolo de 13.
 
-Para validar escritorio desde una copia limpia, seguí [inicio](../README.md), verificá la ventana y el movimiento por teclado en 02, las aristas en make grafico, el estado en rqt_console de 09, el árbol y la odometría de 12 y la curva en rqt_plot de 14. Para consola repetí el [banco](../curso/05_integrador/README.md).
+Para validar escritorio desde una copia limpia, seguí [inicio](../README.md), verificá la ventana y el movimiento por teclado en 02, las aristas en make grafico, el estado en rqt_console de 09, el árbol y la odometría de 12 y la curva en rqt_plot de 14. Para consola repetí el [banco](../curso/integrador/README.md).
 
 </details>

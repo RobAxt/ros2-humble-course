@@ -8,7 +8,7 @@ DDS puede intercambiar datos mediante RTPS (Real-Time Publish-Subscribe). Repet�
 
 ## Telemetría y latencia
 
-Tomá [pulso](../curso/02_telemetria/pulso.py) como base. En dos procesos de la misma máquina, enviá una secuencia y time.monotonic_ns() en un UInt64MultiArray y restá el sello al entrar en el callback receptor. Dividí por un millón para milisegundos. Reuní 100 observaciones y compará mediana y percentil 95 con y sin impresión por pantalla. Incluye esperas de ejecución. Entre máquinas necesitás relojes comparables. Pose por sí sola no mide esa latencia.
+Tomá [pulso](../curso/telemetria/pulso.py) como base. En dos procesos de la misma máquina, enviá una secuencia y time.monotonic_ns() en un UInt64MultiArray y restá el sello al entrar en el callback receptor. Dividí por un millón para milisegundos. Reuní 100 observaciones y compará mediana y percentil 95 con y sin impresión por pantalla. Incluye esperas de ejecución. Entre máquinas necesitás relojes comparables. Pose por sí sola no mide esa latencia.
 
 ## Menos mensajes
 

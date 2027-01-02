@@ -125,7 +125,7 @@ def capturar(destino, numeros):
                     '-e', 'ROS_DOMAIN_ID=25', '-e', 'ROS_LOCALHOST_ONLY=1',
                     '--mount', f'type=bind,src={socket},dst={socket},readonly',
                     '-v', f'{SCRIPT}:/capturas.py:ro', '-v', f'{tmp}:/salida',
-                    '-v', f'{SCRIPT.parents[1]}/curso/01_turtlesim:/ejemplos:ro',
+                    '-v', f'{SCRIPT.parents[1]}/curso/turtlesim:/ejemplos:ro',
                     '-w', '/ejemplos', 'curso-ros2:humble', 'timeout', '50',
                     'python3', '/capturas.py', 'ensayo', str(n)], stdout=log, check=True)
             png = tmp / 'grafo.png'

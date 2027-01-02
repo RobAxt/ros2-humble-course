@@ -19,7 +19,7 @@ Para repetir solo el contraste entre uno y dos lectores, usá otra carpeta.
 python3 scripts/capturas03.py "$HOME/grafos-lectores" --casos 2 3
 ```
 
-El programa crea una pantalla Xvfb con número automático, sin escucha TCP y con su propia cookie temporal de X11. Cada caso arranca un contenedor efímero sin red externa, con comunicación ROS local en el dominio 25. Solo comparte el socket de esa pantalla, una carpeta temporal y, en lectura, el script y los ejemplos de `curso/01_turtlesim`. No monta el workspace, la pantalla del escritorio ni las prácticas del alumno. La generación del manual no ejecuta el laboratorio.
+El programa crea una pantalla Xvfb con número automático, sin escucha TCP y con su propia cookie temporal de X11. Cada caso arranca un contenedor efímero sin red externa, con comunicación ROS local en el dominio 25. Solo comparte el socket de esa pantalla, una carpeta temporal y, en lectura, el script y los ejemplos de `curso/turtlesim`. No monta el workspace, la pantalla del escritorio ni las prácticas del alumno. La generación del manual no ejecuta el laboratorio.
 
 ## Qué cambia durante la captura
 

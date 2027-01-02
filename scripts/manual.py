@@ -12,7 +12,7 @@ destino_manual = docs / 'Curso-ROS2.html'
 clases = sorted((docs / 'clases').glob('*.md'))
 assert clases == [docs / f'clases/{i:02}.md' for i in range(15)]
 paginas = [raiz / 'README.md', docs / 'CURSO.md', docs / 'nivelacion.md',
-           *clases, raiz / 'curso/05_integrador/README.md',
+           *clases, raiz / 'curso/integrador/README.md',
            docs / 'laboratorio.md']
 ids = {ruta: f'p{i}' for i, ruta in enumerate(paginas)}
 # Mantené los destinos publicados de los anexos aunque cambie su orden.
@@ -92,7 +92,7 @@ def enlace(m):
 
 def ejemplo03(match):
     """Insertar en el manual el mismo programa que se ejecuta en el aula."""
-    ruta = raiz / 'curso/01_turtlesim/referencias03' / match[1]
+    ruta = raiz / 'curso/turtlesim/referencias03' / match[1]
     return '```python\n' + ruta.read_text().rstrip() + '\n```'
 
 

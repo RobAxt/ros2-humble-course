@@ -56,7 +56,7 @@ Si ya preparaste la PC, probá la [primera experiencia de diez minutos](docs/cla
 - **Capturas de la Clase 03**. Podés [repetir los experimentos de rqt_graph](scripts/capturas03.md) en una pantalla virtual independiente.
 
 - **docs/clases** contiene las guías en orden. El resto de docs reúne material de consulta.
-- **[curso](curso/README.md)** contiene los ejemplos originales que vas a copiar. Sus números identifican carpetas de recursos.
+- **[Mapa de recursos](curso/README.md)**. Buscá tu clase o el archivo que tenés delante para decidir qué ejecutar, qué copiar y qué reservar para después.
 - **ros2_ws** es el espacio de trabajo. En `ros2_ws/practicas` encontrás la [práctica fundamental de entorno](ros2_ws/practicas/01/README.md) y los [experimentos opcionales de mensajes y latencia](ros2_ws/practicas/02/README.md). Guardá tus variantes con nombres propios junto a las referencias. Para la Clase 03 usá la carpeta independiente que prepara la clase y dejá los [ejercicios originales](ros2_ws/practicas/03/README.md) para contrastar al final. En `ros2_ws/src` están los paquetes que vas a compilar.
 
 [Preparación y diagnóstico](docs/entorno.md) · [Comandos](docs/ayuda.txt)

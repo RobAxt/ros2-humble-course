@@ -16,7 +16,7 @@ Con el servicio iniciado, abrí `make aula` desde la raíz del proyecto en la PC
 ## Profundización · ¿Quién atiende los mensajes?
 
 - [03_pose.py](03_pose.py). Con TurtleSim ejecutá `python3 03_pose.py` y mové la tortuga con `make mando` desde la PC. Esta variante del lector de clase espera 0,1 s en cada callback y admite hasta 1000 muestras en el historial. Podés ver posiciones atrasadas aun después de soltar la tecla. El tiempo impreso corresponde al procesamiento.
-- [05_multinodo.py](05_multinodo.py). Sin simulador ejecutá `python3 05_multinodo.py` y consultá `ros2 node list` desde otra sesión. Un PID reúne sensor, controlador y supervisor. Solo el sensor entra en `spin`. Al interrumpirlo con Ctrl+C, pulsá Enter si aparece el aviso. El [original de curso](../../../curso/01_turtlesim/06_multinodo.py) contiene el mismo experimento. La [variante didáctica](../../../curso/01_turtlesim/referencias03/06_multinodo.py) permite elegir entre esperar y atender callbacks.
+- [05_multinodo.py](05_multinodo.py). Sin simulador ejecutá `python3 05_multinodo.py` y consultá `ros2 node list` desde otra sesión. Un PID reúne sensor, controlador y supervisor. Solo el sensor entra en `spin`. Al interrumpirlo con Ctrl+C, pulsá Enter si aparece el aviso. El [original de curso](../../../curso/turtlesim/06_multinodo.py) contiene el mismo experimento. La [variante didáctica](../../../curso/turtlesim/referencias03/06_multinodo.py) permite elegir entre esperar y atender callbacks.
 
 ## Desafío · ¿Llegamos una unidad más allá?
 
