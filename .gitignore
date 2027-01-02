@@ -7,10 +7,11 @@
 !/ros2_ws/src/
 !/ros2_ws/practicas/
 
-# Solo referencias revisadas. Las copias personales, bags y resultados quedan locales.
+# Solo prácticas revisadas. Las copias personales, bags y resultados quedan locales.
 /ros2_ws/practicas/*
 !/ros2_ws/practicas/01/
 !/ros2_ws/practicas/02/
+!/ros2_ws/practicas/03/
 /ros2_ws/practicas/*/*
 !/ros2_ws/practicas/01/README.md
 !/ros2_ws/practicas/01/entorno.py
@@ -19,6 +20,17 @@
 !/ros2_ws/practicas/02/ensayo_latencia.py
 !/ros2_ws/practicas/02/barrido_frecuencia.py
 !/ros2_ws/practicas/02/grados.py
+!/ros2_ws/practicas/03/README.md
+!/ros2_ws/practicas/03/01_movimiento.py
+!/ros2_ws/practicas/03/02_publicar.py
+!/ros2_ws/practicas/03/03_pose.py
+!/ros2_ws/practicas/03/03_pose_OOP.py
+!/ros2_ws/practicas/03/04_color.py
+!/ros2_ws/practicas/03/05_arco.py
+!/ros2_ws/practicas/03/05_multinodo.py
+!/ros2_ws/practicas/03/06_distancia.py
+!/ros2_ws/practicas/03/07_frecuencia.py
+!/ros2_ws/practicas/03/08_control_distancia.py
 
 /ros2_ws/src/**/__pycache__/
 /ros2_ws/src/**/*.py[co]

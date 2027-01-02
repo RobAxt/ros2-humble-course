@@ -60,7 +60,7 @@ class ManualTest(unittest.TestCase):
         cls.pages = {MANUAL: Page(MANUAL.read_text())}
         sources = [ROOT / 'README.md', ROOT / 'TUTOR.md', *DOCS.rglob('*.md'),
                    *(ROOT / 'curso').rglob('*.md'),
-                   *(ROOT / 'ros2_ws/practicas' / n / 'README.md' for n in ('01', '02'))]
+                   *(ROOT / 'ros2_ws/practicas' / n / 'README.md' for n in ('01', '02', '03'))]
         for path in sources:
             source = path.read_text().replace('<details>', '<details markdown="block">')
             cls.pages[path] = Page(markdown.markdown(
@@ -87,6 +87,10 @@ class ManualTest(unittest.TestCase):
                         self.assertIn(dest.relative_to(ROOT / 'ros2_ws/practicas').as_posix(), {
                             '01/README.md', '01/entorno.py', '02/README.md', '02/grados.py',
                             '02/analisis_qos.py', '02/ensayo_latencia.py', '02/barrido_frecuencia.py',
+                            '03/README.md', '03/01_movimiento.py', '03/02_publicar.py',
+                            '03/03_pose.py', '03/03_pose_OOP.py', '03/04_color.py',
+                            '03/05_arco.py', '03/05_multinodo.py', '03/06_distancia.py',
+                            '03/07_frecuencia.py', '03/08_control_distancia.py',
                         }, link)
                     if url.fragment:
                         self.assertIn(unquote(url.fragment), self.pages[dest].ids, link)
@@ -194,6 +198,16 @@ class ManualTest(unittest.TestCase):
         code = re.search(r'```xml\n(<xacro:arg [^>]+/>)', (DOCS / 'soluciones.md').read_text())
         self.assertIsNotNone(code)
         self.assertIn(code[1], ''.join(self.pages[MANUAL].all_text))
+
+    def test_copias_independientes(self):
+        for clase, seleccion in [('03', '01_movimiento,02_publicar,03_pose,04_color'),
+                                  ('05', '05_arco,06_distancia,07_frecuencia')]:
+            texto = (DOCS / 'clases' / f'{clase}.md').read_text()
+            self.assertIn('/curso/01_turtlesim/{' + seleccion + '}.py', texto)
+            self.assertNotIn('/curso/01_turtlesim/*.py', texto)
+            if clase == '03':
+                self.assertIn('mktemp -d "$HOME/ros2_ws/practicas/mi03.XXXXXX"', texto)
+                self.assertNotIn('cd ~/ros2_ws/practicas/03', texto)
 
     def test_referencias03_offline(self):
         soluciones = MANUAL.read_text().split('id="sol03"')[1].split('id="sol04"')[0]

@@ -2,9 +2,11 @@
 
 Seguí el [índice del curso](../../docs/CURSO.md) desde la [clase 00](../../docs/clases/00.md). Esta ficha explica los archivos que usan las clases 02, 03 y 05.
 
-Para los scripts 01 a 04, prepará la copia editable de la [clase 03](../../docs/clases/03.md). En el aula trabajá desde `~/ros2_ws/practicas/03`. En el host editá `ros2_ws/practicas/03`. Los originales de esta carpeta se leen desde `/curso/01_turtlesim`. Copiá solo los cuatro indicados por la clase.
+Para los scripts 01 a 04, prepará la copia editable de la [clase 03](../../docs/clases/03.md). Guardá la ruta que imprime `pwd` y editá en el host la misma carpeta con prefijo `mi03.` dentro de `ros2_ws/practicas`. Los originales de esta carpeta se leen desde `/curso/01_turtlesim`. Copiá solo los cuatro indicados por la clase.
 
 Para 03, 🐳 Programas (C) ejecuta los scripts y 🐳 Observador (E) escucha antes de publicar. 🐳 Consultas (A) queda libre para contrastar el grafo. B mantiene el simulador cuando corresponde. Con escritorio, las órdenes de Make se escriben en el host. En consola seguí las alternativas de la clase.
+
+El [multinodo original](06_multinodo.py) coincide con `05_multinodo.py` de los [ejercicios del alumno](../../ros2_ws/practicas/03/README.md). Atiende al sensor antes de pedir Enter.
 
 La subcarpeta `referencias03` contiene versiones didácticas independientes. [Tres nodos](referencias03/06_multinodo.py) compara la espera de teclado y `--spin`. Para contrastar las variantes de pose, color y control después de tu intento, consultá [las soluciones](../../docs/soluciones.md#sol03). El desafío no se copia durante la preparación.
 

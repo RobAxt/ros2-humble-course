@@ -66,7 +66,7 @@ cd ros2-humble-course
 <ul>
 <li><strong>docs/clases</strong> contiene las guías en orden. El resto de docs reúne material de consulta.</li>
 <li><strong><a href="../curso/README.md">curso</a></strong> contiene los ejemplos originales que vas a copiar. Sus números identifican carpetas de recursos.</li>
-<li><strong>ros2_ws</strong> es el espacio de trabajo. En <code>ros2_ws/practicas</code> encontrás la <a href="#practica01">práctica fundamental de entorno</a> y los <a href="#practica02">experimentos opcionales de mensajes y latencia</a>. Guardá tus variantes con nombres propios junto a las referencias. Solo las referencias y sus guías están versionadas en esa carpeta. En <code>ros2_ws/src</code> están los paquetes que vas a compilar.</li>
+<li><strong>ros2_ws</strong> es el espacio de trabajo. En <code>ros2_ws/practicas</code> encontrás la <a href="#practica01">práctica fundamental de entorno</a> y los <a href="#practica02">experimentos opcionales de mensajes y latencia</a>. Guardá tus variantes con nombres propios junto a las referencias. Para la Clase 03 usá la carpeta independiente que prepara la clase y dejá los <a href="../ros2_ws/practicas/03/README.md">ejercicios originales</a> para contrastar al final. En <code>ros2_ws/src</code> están los paquetes que vas a compilar.</li>
 </ul>
 <p><a href="#p21">Preparación y diagnóstico</a> · <a href="ayuda.txt">Comandos</a></p><nav><a href="#p1">Índice general ↑</a></nav></section>
 <section id="p1"><h1>ROS 2 Humble · Índice de clases</h1>
@@ -3359,21 +3359,14 @@ x=6.552 y=5.544 rumbo=115.51°
 </ul>
 <p>🐳 <strong>Aula · Consultas (A)</strong>. Cada ventana que entra al aula abre una sesión en el mismo contenedor. En cada sesión comprobá <code>echo "$ROS_DISTRO $ROS_DOMAIN_ID $ROS_LOCALHOST_ONLY"</code>. Esperamos <code>humble 25 1</code>. En A ejecutá <code>ros2 node list</code>. Si hay procesos ajenos, dejalos activos y reservá otro momento. Cerrá con Ctrl+C en su propia terminal cualquier mando, simulador, controlador o escucha que hayas dejado vos.</p>
 <p>🐳 <strong>Aula · Programas (C)</strong>. Abrí ahora esta sesión. Si C venía del mando de escritorio, primero Ctrl+C y después <code>make aula</code> desde el host. En Bash del aula prepará solo las cuatro piezas de hoy.</p>
-<pre><code class="language-bash">mkdir -p ~/ros2_ws/practicas/03
-cd ~/ros2_ws/practicas/03
-cp -n /curso/01_turtlesim/{01_movimiento,02_publicar,03_pose,04_color}.py .
-for f in 01_movimiento.py 02_publicar.py 03_pose.py 04_color.py; do
-    diff -q &quot;/curso/01_turtlesim/$f&quot; &quot;$f&quot;
-done
-</code></pre>
-<p>Si <code>diff</code> no imprime nada, las copias coinciden. <code>cp -n</code> conserva archivos existentes. Si aparece una diferencia, mirá tu cambio con <code>diff -u /curso/01_turtlesim/02_publicar.py 02_publicar.py</code>, adaptando el nombre. Un lector con una pausa agregada cambia todo el ensayo.</p>
-<p>🖥️ <strong>Editor del host</strong>. La carpeta es <code>ros2_ws/practicas/03</code>. Si venís de <code>practicas/nodos</code>, dejá esa carpeta donde está y compará tu versión con la nueva. Para repetir desde cero sin tocar trabajos previos, en 🐳 C podés crear una subcarpeta independiente. Hacelo únicamente si necesitás otra copia.</p>
-<pre><code class="language-bash">ensayo=$(mktemp -d &quot;$HOME/ros2_ws/practicas/03/ensayo.XXXXXX&quot;) &amp;&amp;
+<p>En <code>practicas/03</code> ya hay ejercicios resueltos durante el curso. Para que puedas descubrir qué hace cada programa antes de ver otra respuesta, vamos a trabajar en una carpeta nueva junto a esa colección.</p>
+<pre><code class="language-bash">ensayo=$(mktemp -d &quot;$HOME/ros2_ws/practicas/mi03.XXXXXX&quot;) &amp;&amp;
     cd &quot;$ensayo&quot; &amp;&amp;
-    cp -n /curso/01_turtlesim/{01_movimiento,02_publicar,03_pose,04_color}.py .
-pwd
+    cp -n /curso/01_turtlesim/{01_movimiento,02_publicar,03_pose,04_color}.py . &amp;&amp;
+    pwd
 </code></pre>
-<p>Comprobá que la ruta termine en <code>ensayo.</code> seguido de seis caracteres. Editá esa misma subcarpeta desde el host. Usá este recurso también si ya tenés resueltos los desafíos. Guardá la ruta para retomar. En cualquier caso, los comandos <code>python3 archivo.py</code> de C se ejecutan desde la carpeta elegida. Los scripts de arco, distancia y frecuencia quedan para <a href="#p8">05</a>, en <code>practicas/tiempo</code>.</p>
+<p>Guardá la ruta que imprime <code>pwd</code>. Si falla algún paso, resolvelo antes de editar. En 🖥️ el host abrí dentro de <code>ros2_ws/practicas</code> únicamente esa carpeta <code>mi03.</code> con sus seis caracteres finales. En 🐳 C ejecutá los programas desde ahí. Para retomar en otra sesión usá <code>cd</code> con la ruta guardada. Repetir el bloque crea otro ensayo y deja intacto el anterior.</p>
+<p>Si venís de <code>practicas/nodos</code>, conservá tu trabajo. Podés comparar cualquier copia con su plantilla, por ejemplo con <code>diff -u /curso/01_turtlesim/02_publicar.py 02_publicar.py</code>. Si coinciden, no imprime nada. Una pausa agregada al lector cambia todo el ensayo. Los scripts de arco, distancia y frecuencia quedan para <a href="#p8">05</a>, en <code>practicas/tiempo</code>.</p>
 <p><a id="orden03"></a></p>
 <h2>A · Tres maneras de mirar la misma orden</h2>
 <p>🐳 <strong>Programas (C)</strong>. Con los originales delante, probá primero esto.</p>
@@ -3543,7 +3536,7 @@ python3 /curso/01_turtlesim/04_color.py
 <p>Este orden de llamadas describe la vida de nuestros scripts. Un nodo gestionado puede tener además transiciones explícitas como configurar y activar. Para el experimento de hoy alcanza con separar proceso, nodo y contexto.</p>
 <details>
 <summary>Laboratorio opcional · Tres nodos, un proceso y una sola respuesta</summary>
-<p>Dejá B simulando. En 🐳 <strong>C</strong> ejecutá la <a href="../curso/01_turtlesim/referencias03/06_multinodo.py">referencia independiente</a>. Podés conservar tus propias variantes.</p>
+<p>Dejá B simulando. El <a href="../curso/01_turtlesim/06_multinodo.py">experimento original</a> ya entra en <code>spin</code> y espera el teclado después. Para comparar los dos casos por separado, en 🐳 <strong>C</strong> ejecutá la <a href="../curso/01_turtlesim/referencias03/06_multinodo.py">referencia independiente</a>. Podés conservar tus propias variantes.</p>
 <pre><code class="language-bash">python3 /curso/01_turtlesim/referencias03/06_multinodo.py
 </code></pre>
 <p>El programa crea <code>sensor</code>, <code>controlador</code> y <code>supervisor</code> en el mismo proceso. Imprime <code>os.getpid()</code>, su identificador de proceso (PID), y espera en <code>input()</code>. Todavía no pulses Enter. En 🐳 <strong>A</strong>, desde el mismo contenedor, compará ese número con la fila de Python.</p>
@@ -3587,7 +3580,7 @@ ls /dev/shm | grep '^fastrtps_'
 <p><a href="#cierre03">Ir al cierre del núcleo</a> · <a href="#desafio03">Intentar el desafío</a></p>
 <p><a id="desafio03"></a></p>
 <h2>Desafío integrador · Una unidad sin mirar el reloj</h2>
-<p>Escribí <code>ros2_ws/practicas/03/08_control_distancia.py</code> en el host. Si ya existe, conservá tu versión y usá la carpeta independiente del <a href="#inicio03">inicio</a> para un nuevo intento.</p>
+<p>En el host creá <code>08_control_distancia.py</code> dentro de tu carpeta <code>mi03.</code> del ensayo. Si ya existe, conservá tu versión y usá la carpeta independiente del <a href="#inicio03">inicio</a> para un nuevo intento.</p>
 <p>Un único nodo <code>control_distancia</code> debe suscribirse a <code>/turtle1/pose</code> (Pose), registrar la primera posición y avanzar a 0,5 u/s sobre X positivo. Publicá Twist en <code>/turtle1/cmd_vel</code> hasta alcanzar o superar una unidad de avance. Publicá entonces velocidad cero explícitamente y permanecé detenido hasta Ctrl+C. Liberá los recursos al terminar.</p>
 <p>Partí con rumbo cero, espacio para dos viajes y sin otros emisores de órdenes. No supongas la posición inicial, no estimes la distancia por tiempo ni esperes que el vigilante del simulador frene por vos. Repetí sin reiniciar TurtleSim. En condiciones normales buscamos un error absoluto <strong>menor que 0,05 u</strong> en cada viaje. Solo para el simulador aislado.</p>
 <p>Antes de mirar las ayudas, dejá escrito qué vas a tomar como evidencia de llegada y de reposo. Son dos instantes distintos.</p>
@@ -3640,6 +3633,7 @@ ls /dev/shm | grep '^fastrtps_'
 <h2>Cierre · Lo que ahora podemos demostrar</h2>
 <p>Para tu bitácora, recuperá la orden de 0,4 observada fuera del emisor y los contadores de pose y color. ¿Qué preparó <code>init</code>? ¿Qué línea publicó? ¿Quién llamó a tu función? Si alguien solo te muestra la pantalla de <code>echo</code>, ¿qué podés afirmar y qué medirías para confirmar una parada? <a href="#sol03">Contrastar respuestas</a>.</p>
 <p>En la Clase 00 imaginábamos una función <code>avanzar</code>. Ahora sabemos construir el mensaje que pide avanzar, mirar su efecto desde otro proceso y usar una posición para decidir cuándo pedir cero. El reloj puede seguir sobre la mesa. La decisión la toma el programa cuando compara dos posiciones.</p>
+<p>Después de tu intento, podés comparar tu recorrido con los <a href="../ros2_ws/practicas/03/README.md">ejercicios originales del alumno</a>. Hay decisiones distintas de las referencias didácticas. Antes de comparar dos viajes, fijate si partieron con la misma velocidad.</p>
 <p>Al terminar, interrumpí con Ctrl+C tus programas y escuchas en C, E y A, después el simulador en B. Cerrá el grafo si lo abriste. Salí con <code>exit</code> de cada aula. Si nadie más usa el servicio, en el host ejecutá <code>make detener</code> solo para escritorio o seguí el <a href="#consola">cierre de consola</a>.</p>
 <p>Todavía tenemos que recordar dónde guardamos el script. En la <a href="#p7">Clase 04</a> vamos a instalar un ejemplo como parte de un paquete para que ROS 2 pueda encontrarlo por nombre. ¿Cómo llega desde ese nombre hasta la función <code>main</code>?</p>
 <p><a href="#p5">← Anterior</a> · <a href="#p1">Índice</a> · <a href="#p7">Siguiente →</a></p><nav><a href="#p1">Índice general ↑</a></nav></section>
@@ -3706,7 +3700,7 @@ ros2 run pulso_aula latido
 <p>🖥️ PC en la raíz, servicio iniciado con <code>make iniciar</code> y paquetes compilados con <code>make build</code>. Comprobá con <code>make nodos</code> que el aula esté libre. 🐳 Cada letra de contenedor indica una terminal distinta con <code>make aula</code> y <code>cd ~/ros2_ws</code>. Mantené los procesos activos mientras los observás. Interrumpí con Ctrl+C antes de reutilizar una terminal. Los resultados previstos son orientativos.</p>
 <p>🖥️ A <code>make sim</code>. 🐳 B</p>
 <pre><code class="language-bash">mkdir -p practicas/tiempo
-cp -n /curso/01_turtlesim/*.py practicas/tiempo/
+cp -n /curso/01_turtlesim/{05_arco,06_distancia,07_frecuencia}.py practicas/tiempo/
 cd practicas/tiempo
 python3 06_distancia.py
 </code></pre>
