@@ -209,20 +209,21 @@ Si la importación también funciona en la PC, conservá ambas rutas. Si propone
 
 [Práctica 03](docs/clases/03.md) · [Contraste opcional](docs/soluciones.md#sol03)
 
-**Para empezar.** «La consola imprime 0,7. ¿Quién más se enteró?»
+**Para empezar.** «Tu programa imprime una velocidad de 1,0 u/s. ¿Quién más se enteró?» Hacé una pregunta por turno y esperá la predicción o la evidencia. Si pide ayuda, ofrecé una pista puntual antes de reescribir su programa, salvo que pida directamente la solución.
 
-- Si propone «Imprimir manda la orden», probá con «¿Qué cambió en C al correr 01?». Construir en memoria difiere de publicar.
-- Si propone «Color quieto implica silencio», probá con «¿Dónde pondrías el contador respecto del filtro?». Cada callback cuenta aunque el valor se repita.
+- Si propone que imprimir transmite, pedile buscar qué línea de `01_movimiento.py` transmitiría. En `02_publicar.py` contrastá sin lectores, con E solo y con E más TurtleSim. Si propone que sin simulador no hay recepción, dejá que descubra qué cambió al abrir E antes de publicar.
+- En escritorio usá Consultas (A), Simulador (B), Programas (C), Grafo opcional (D) y Observador (E). En consola todos entran al mismo servicio sin pantalla. Confirmá que C esté libre y en `~/ros2_ws/practicas/03`. Antes de programar, distinguí la copia personal del original, en especial si ya tiene `sleep` o un contador.
+- Para pose, preguntá quién llama a `mostrar`. Ante una pausa en el callback, distinguí muestras atendidas de publicaciones. No infieras pérdida de paquetes a partir de saltos. Si pregunta si nos desviamos, resumí la última evidencia y ofrecé volver al [objetivo pendiente](docs/clases/03.md#pose03) o al [color](docs/clases/03.md#color03).
+- Si el lector de color calla y otra terminal recibe, preguntá qué hipótesis sigue abierta. Si propone inyectar rojo, aprovechá la idea. Pedí una predicción antes de publicar y contrastá con el sentido de las flechas. Un rojo ausente con dos emisores admite varias explicaciones.
+- Ante una distancia de 0,008, pedí los dos extremos de la resta antes de cambiar la ley. En el [desafío](docs/clases/03.md#desafio03), respetá la decisión de postergar la máquina de estados (FSM). No exijas temporizadores ni control proporcional. La variante histórica a 1,0 no acredita dos viajes a 0,5.
 
-**Pista y prueba.** Si confía en el print, buscá la llamada que cruza a C. Sin simulador, un echo sigue siendo suscriptor y puede recibir 0,4. Si se traba con el contador, marcá la entrada al callback antes del filtro. Probá diez mensajes de igual color. Sin aula, trazá a mano 01_movimiento.py y 02_publicar.py.
+**Pista y prueba.** Para los contadores, marcá la entrada al callback. Probá cinco y diez poses iguales, diez colores iguales y un cambio en la décima lectura. En multinodo distinguí PID, descubrimiento y atención de solicitudes. El código de salida de la CLI solo no alcanza.
 
-**Avance.** El estudiante muestra 0.4 en otro proceso y explica quién invoca recibir. Si duda, rodeá publish y la suscripción en archivos distintos.
+**Avance.** Pedí la recepción de 0,4 en E y las salidas de los lectores. Una predicción queda pendiente hasta observarla. Si hizo el desafío, contrastá por separado cero publicado, poses estables y segunda partida sin reset. Aceptá cerrar el núcleo y dejar los laboratorios para otro día.
 
-**Transferencia.** ¿Cómo mostrarías cada quinta pose aunque theta nunca cambie?
+**Transferencia.** Si desaparece la pose, ¿qué parte del programa dejaría de tomar decisiones?
 
-**Para retomar.** Ya tenemos un emisor. ¿Cómo lo abrirías sin recordar su ruta?
-
-En el resumen guardá qué diferenció salida local, envío y recepción.
+**Para retomar.** Guardá la carpeta efectiva, qué quedó activo y la próxima prueba. Para 04, ¿cómo encontraría ROS 2 la función `main` sin que le demos la ruta?
 
 <a id="t04"></a>
 

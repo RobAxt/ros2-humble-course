@@ -29,7 +29,7 @@ Son 15 clases de dos horas (30 horas en total). Estimá otras 18 horas de trabaj
 
 ### Programar y conectar nodos
 
-- [03 · Tu primer nodo](clases/03.md) — Publicar una orden y reconocer callbacks.
+- [03 · Tu primer nodo](clases/03.md) — Seguir un Twist entre procesos, contar poses y distinguir color constante de silencio. El [desafío de una unidad](clases/03.md#desafio03) ocupa 45–60 min de la hora autónoma. Los laboratorios de cola y nodos son extras.
 - [04 · Del script al paquete](clases/04.md) — Instalar un script conocido y diagnosticar el entorno.
 - [05 · Tiempo y estado](clases/05.md) — Medir dos tasas y detectar muestras viejas.
 - [06 · Elegir una interfaz](clases/06.md) — Ejecutar un servicio y una acción y transportar un tipo propio.

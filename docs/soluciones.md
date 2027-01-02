@@ -172,18 +172,55 @@ finally:
 
 ## 03 · Tu primer nodo
 
-[Actividad y consignas](clases/03.md)
+[Volver a las consignas](clases/03.md) · Elegí solo el contraste que necesitás.
 
 <details>
-<summary>Ver solución, variante y comprobación</summary>
+<summary>¿Qué demuestra cada terminal?</summary>
 
-01 solo construye. 02 publica. En `__init__` agregá `self.n = 0`, en recibir `self.n += 1` y en lugar del filtro de cambios `if self.n % 10: return`. Un echo también cuenta como suscriptor.
+`init` prepara el contexto. `Twist()` construye un objeto y `print` lo muestra localmente. En `02_publicar.py` la llamada `salida.publish(mensaje)` ofrece la orden si hay suscripciones detectadas. Sin lectores, el programa agota su espera. E basta para cambiar el resultado aunque no haya simulador. El valor 0,4 en E demuestra recepción allí. Una pose posterior muestra el efecto posible, sin identificar por sí sola la orden exacta.
 
-**Variante y comprobación.** También vale un contador modular que vuelva a cero. Incrementalo antes de filtrar. Para imprimir cada quinta pose usá divisor 5. Un lector externo verifica el envío, aunque el simulador esté cerrado.
+**Error frecuente.** Confundir el registro de `mostrar` con una llamada. El ejecutor que trabaja durante `spin` toma la muestra y ejecuta la función. Si el callback espera, otro callback de ese ejecutor de un solo hilo debe esperar su turno.
 
-**Error frecuente.** Presenta el print como recepción. ¿Qué observa otro proceso?
+**Aceptación.** Conservá el Twist de E, los cambios de x y rumbo y una explicación del silencio de color. Para acreditar una parada contrastá la orden explícita de cero con varias poses posteriores, x estable y velocidades nulas.
 
-**Aceptación.** Verificá que echo indique el nuevo valor y revisá el contador con color constante.
+</details>
+
+<details>
+<summary>¿Cómo cuento sin perder el anuncio de cambio?</summary>
+
+**Variante y comprobación.** Con módulo conservás el total de callbacks. Si preferís contar hasta diez y reiniciar el contador, ponelo en cero tras la impresión periódica. Para pose usá cinco. Ningún contador da por sí solo la secuencia del emisor.
+
+Con diez poses idénticas se imprimen la quinta y la décima. Con diez colores iguales se anuncia el primero y se imprime la décima muestra. Si cambia justo en la décima, deben salir el aviso de cambio y la lectura periódica. Un `elif` o un retorno temprano podría silenciar uno de ellos. El filtro RBE sigue funcionando.
+
+[Ver lector de pose](../curso/01_turtlesim/referencias03/03_pose_OOP.py)
+
+<!-- ejemplo03:03_pose_OOP.py -->
+
+[Ver lector de color](../curso/01_turtlesim/referencias03/04_color.py)
+
+<!-- ejemplo03:04_color.py -->
+
+En 🐳 Programas (C) podés probar las referencias sin modificar tus archivos. Con B activo ejecutá `python3 /curso/01_turtlesim/referencias03/03_pose_OOP.py`, cortá con Ctrl+C y después ejecutá `python3 /curso/01_turtlesim/referencias03/04_color.py`.
+
+</details>
+
+<details>
+<summary>¿La cola explica los saltos y el atraso?</summary>
+
+En [el lector lento](clases/03.md#lento03) diez intervalos en 1,014 s dan unos 9,86 Hz. En movimiento, 29 × 0,048 + 13 × 0,056 = 2,120 u, compatibles con 265 pasos de 0,008 u. Con profundidad 1 puede quedar solo el dato más reciente mientras el lector duerme. Con profundidad 1000 puede atender poses viejas en orden. A tasas ideales, 19,05 s estiman cuándo se llena la cola y 16 s estiman cuánto historial abarca llena. Los 11,209 s hasta ver el primer cambio se contaron desde la primera impresión. Para medir demora desde la orden falta su marca temporal.
+
+</details>
+
+<details>
+<summary>Después del intento · Contrastar el control de una unidad</summary>
+
+En el [desafío](clases/03.md#desafio03), guardá x inicial una sola vez, incluso si vale cero. La meta absoluta queda una unidad más adelante. Restar la meta a la medición da el exceso, mientras que restar el inicio da el recorrido. Un error firmado de −0,008 cumple la tolerancia de 0,05, aunque indica sobrepaso.
+
+[Ver controlador para TurtleSim](../curso/01_turtlesim/referencias03/08_control_distancia.py)
+
+<!-- ejemplo03:08_control_distancia.py -->
+
+Para comprobar la referencia, seguí la verificación externa de la clase y sustituí solamente la orden de C por `python3 /curso/01_turtlesim/referencias03/08_control_distancia.py`. El indicador `detenido` evita nuevos avances y resúmenes, aunque entren más poses. El programa espera Ctrl+C. Cada nueva instancia fija su propio origen. Si falta una pose no hay decisión nueva y el cero se envía una sola vez. Revisá el resultado con un observador independiente.
 
 </details>
 

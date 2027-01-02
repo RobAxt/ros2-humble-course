@@ -195,6 +195,14 @@ class ManualTest(unittest.TestCase):
         self.assertIsNotNone(code)
         self.assertIn(code[1], ''.join(self.pages[MANUAL].all_text))
 
+    def test_referencias03_offline(self):
+        soluciones = MANUAL.read_text().split('id="sol03"')[1].split('id="sol04"')[0]
+        page = Page(soluciones)
+        for nombre in ('03_pose_OOP.py', '04_color.py', '08_control_distancia.py'):
+            archivo = ROOT / 'curso/01_turtlesim/referencias03' / nombre
+            self.assertIn(archivo.read_text().strip(), ''.join(page.all_text))
+            self.assertNotIn(archivo.read_text().strip(), ''.join(page.visible))
+
     def test_rebuild(self):
         expected = MANUAL.read_bytes()
         subprocess.run([sys.executable, str(ROOT / 'scripts/manual.py')], check=True)
